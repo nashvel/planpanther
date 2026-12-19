@@ -390,35 +390,22 @@ export function TakeoffWorkspace() {
 
   return (
     <div className="relative mx-auto w-full max-w-[1160px]">
-      {/* Animated 3D Drafting-Yellow Rounded Star Backdrop behind MacBook */}
+      {/* Animated Drafting-Yellow Rounded Star Backdrop behind MacBook */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center -z-0 -translate-x-20 sm:-translate-x-40 lg:-translate-x-56 -translate-y-4"
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center -z-0 -translate-x-20 sm:-translate-x-40 lg:-translate-x-56 -translate-y-4"
       >
         <svg
-          viewBox="-40 -40 680 680"
-          className="w-[118%] sm:w-[104%] max-w-[980px] h-auto animate-float-right overflow-visible"
+          viewBox="0 0 600 600"
+          className="w-[118%] sm:w-[104%] max-w-[980px] h-auto animate-float-right opacity-90"
         >
-          <defs>
-            <linearGradient id="star3dFill" x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stopColor="#FFF9C4" />
-              <stop offset="48%" stopColor="#FEF08A" />
-              <stop offset="100%" stopColor="#F2CA46" />
-            </linearGradient>
-            <filter id="star3dShadow" x="-20%" y="-20%" width="145%" height="145%">
-              <feDropShadow dx="0" dy="26" stdDeviation="24" floodColor="#A87C0E" floodOpacity="0.24" />
-              <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#07101A" floodOpacity="0.12" />
-            </filter>
-          </defs>
           <path
             d="M277.6 33.4C286.8 14.8 313.2 14.8 322.4 33.4L383.8 157.8C387.4 165.1 394.4 170.2 402.5 171.4L539.8 191.3C560.3 194.3 568.5 219.5 553.7 234L454.3 330.8C448.4 336.5 445.8 344.7 447.2 352.8L470.6 489.5C474.1 510 452.6 525.6 434.2 515.9L311.5 451.4C304.3 447.6 295.7 447.6 288.5 451.4L165.8 515.9C147.4 525.6 125.9 510 129.4 489.5L152.8 352.8C154.2 344.7 151.6 336.5 145.7 330.8L46.3 234C31.5 219.5 39.7 194.3 60.2 191.3L197.5 171.4C205.6 170.2 212.6 165.1 216.2 157.8L277.6 33.4Z"
-            fill="url(#star3dFill)"
-            stroke="#FFFFFF"
-            strokeOpacity="0.7"
-            strokeWidth="3"
-            filter="url(#star3dShadow)"
+            fill="var(--highlight)"
           />
         </svg>
+        {/* Soft Ground Shadow Directly Below the Star (matches MacBook desk shadow) */}
+        <div className="w-[52%] max-w-[460px] h-5 sm:h-6 -mt-2 rounded-full bg-[#07101A]/14 blur-xl" />
       </div>
 
       {/* DESKTOP: Photorealistic MacBook Pro Photo + Live Interactive macOS Desktop Screen */}

@@ -55,74 +55,92 @@ export function ProjectSearchPage({
   return (
     <div className="bg-background min-h-[75vh]">
       {/* Page Header & Search Controls */}
-      <section className="bg-background border-b border-border py-12 lg:py-16">
+      <section className="bg-background border-b border-border pt-10 lg:pt-12 pb-0 overflow-x-clip">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <button
-            type="button"
-            onClick={onBackHome}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors mb-6 cursor-pointer"
-          >
-            <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
-            <span>{ui.backHome}</span>
-          </button>
+          <div className="grid grid-cols-12 gap-8 items-end">
+            {/* Left: Heading, Search Bar & Finish Filter Chips */}
+            <div className="col-span-12 lg:col-span-8 pb-10 lg:pb-14">
+              <button
+                type="button"
+                onClick={onBackHome}
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors mb-6 cursor-pointer"
+              >
+                <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
+                <span>{ui.backHome}</span>
+              </button>
 
-          <div className="max-w-3xl mb-8">
-            <span className="eyebrow text-primary block mb-2">
-              {projectSearchPage.eyebrow}
-            </span>
-            <h1 className="display text-4xl sm:text-5xl md:text-6xl text-foreground mb-3">
-              {projectSearchPage.headline}
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-              {projectSearchPage.description}
-            </p>
-          </div>
+              <div className="max-w-3xl mb-8">
+                <span className="eyebrow text-primary block mb-2">
+                  {projectSearchPage.eyebrow}
+                </span>
+                <h1 className="display text-4xl sm:text-5xl md:text-6xl text-foreground mb-3">
+                  {projectSearchPage.headline}
+                </h1>
+                <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+                  {projectSearchPage.description}
+                </p>
+              </div>
 
-          <ProjectSearchBar
-            initialQuery={query}
-            initialLocation={location}
-            onSearch={onSearch}
-            submitLabel={ui.filterProjects}
-          />
+              <ProjectSearchBar
+                initialQuery={query}
+                initialLocation={location}
+                onSearch={onSearch}
+                submitLabel={ui.filterProjects}
+              />
 
-          {/* Finish Code Filter Chips */}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="eyebrow text-muted-foreground mr-2">{ui.finishCodeLabel}</span>
-            <button
-              type="button"
-              aria-pressed={selectedFinish === ''}
-              onClick={() => setSelectedFinish('')}
-              className={`px-3 py-1 rounded-sm border font-mono text-xs transition-colors cursor-pointer ${
-                selectedFinish === ''
-                  ? 'border-primary bg-accent text-accent-foreground'
-                  : 'border-border bg-card text-foreground hover:border-primary'
-              }`}
-            >
-              {ui.allLabel}
-            </button>
-            {zones.map((zone) => {
-              const active = selectedFinish === zone.code;
-              return (
+              {/* Finish Code Filter Chips */}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span className="eyebrow text-muted-foreground mr-2">{ui.finishCodeLabel}</span>
                 <button
-                  key={zone.code}
                   type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedFinish(active ? '' : zone.code)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm border font-mono text-xs transition-colors cursor-pointer ${
-                    active
+                  aria-pressed={selectedFinish === ''}
+                  onClick={() => setSelectedFinish('')}
+                  className={`px-3 py-1 rounded-sm border font-mono text-xs transition-colors cursor-pointer ${
+                    selectedFinish === ''
                       ? 'border-primary bg-accent text-accent-foreground'
                       : 'border-border bg-card text-foreground hover:border-primary'
                   }`}
                 >
-                  <span
-                    className="size-2 rounded-sm shrink-0"
-                    style={{ backgroundColor: zone.colorVar }}
-                    aria-hidden="true"
-                  />
-                  <span>{zone.code}</span>
+                  {ui.allLabel}
                 </button>
-              );
-            })}
+                {zones.map((zone) => {
+                  const active = selectedFinish === zone.code;
+                  return (
+                    <button
+                      key={zone.code}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedFinish(active ? '' : zone.code)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm border font-mono text-xs transition-colors cursor-pointer ${
+                        active
+                          ? 'border-primary bg-accent text-accent-foreground'
+                          : 'border-border bg-card text-foreground hover:border-primary'
+                      }`}
+                    >
+                      <span
+                        className="size-2 rounded-sm shrink-0"
+                        style={{ backgroundColor: zone.colorVar }}
+                        aria-hidden="true"
+                      />
+                      <span>{zone.code}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right: Estimator Spokesperson Cutout */}
+            <div className="hidden lg:flex lg:col-span-4 justify-end self-end">
+              <img
+                src={data.hero.spokesperson.src}
+                alt={data.hero.spokesperson.alt}
+                width={data.hero.spokesperson.width}
+                height={data.hero.spokesperson.height}
+                loading="eager"
+                decoding="async"
+                className="w-full max-w-[330px] h-auto block select-none"
+              />
+            </div>
           </div>
         </div>
       </section>

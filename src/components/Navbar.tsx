@@ -77,7 +77,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-7 xl:gap-8 text-[15px] font-medium text-foreground/80"
+          className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-7 xl:gap-8 text-[14px] font-semibold uppercase tracking-[0.06em] text-foreground/80"
         >
           {site.navLinks.map((link) => {
             const isActive = link.href === currentPath;
@@ -110,7 +110,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <a
             href="/start?mode=project"
             onClick={(e) => handleNavClick(e, '/start?mode=project')}
-            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-[0.06em] hover:opacity-92 transition-opacity whitespace-nowrap"
           >
             {site.headerCta}
             <ArrowRightIcon className="size-4" aria-hidden="true" />
@@ -182,7 +182,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="min-h-[44px] flex items-center text-base font-medium text-foreground hover:text-primary border-b border-border last:border-b-0"
+                className="min-h-[44px] flex items-center text-sm font-semibold uppercase tracking-[0.06em] text-foreground hover:text-primary border-b border-border last:border-b-0"
               >
                 {link.label}
               </a>
@@ -227,7 +227,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             <a
               href="/start?mode=project"
               onClick={(e) => handleNavClick(e, '/start?mode=project')}
-              className="h-11 inline-flex items-center justify-center gap-2 px-4 bg-primary text-primary-foreground text-sm font-semibold rounded-md"
+              className="h-11 inline-flex items-center justify-center gap-2 px-4 bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-[0.06em] rounded-md"
             >
               {site.headerCta}
               <ArrowRightIcon className="size-4" aria-hidden="true" />

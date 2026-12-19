@@ -7,7 +7,13 @@ interface BrandLogoProps {
 
 export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
   const [imgError, setImgError] = useState(false);
-  const heightClass = size === 'nav' ? 'h-10 w-auto' : 'h-12 w-auto';
+  const isNav = size === 'nav';
+  const heightClass = isNav ? 'h-7 sm:h-8 w-auto' : 'h-12 w-auto';
+  const logoSrc = isNav
+    ? '/assets/aistudio/planpanther-logo-inline.png'
+    : '/assets/aistudio/planpanther-logo-transparent.png';
+  const logoWidth = isNav ? 941 : 493;
+  const logoHeight = isNav ? 146 : 248;
 
   if (imgError) {
     const isLight = variant === 'light';
@@ -25,10 +31,10 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
   return (
     <span className="inline-flex items-center shrink-0 select-none">
       <img
-        src="/assets/aistudio/planpanther-logo-transparent.png"
+        src={logoSrc}
         alt="PlanPanther"
-        width={493}
-        height={248}
+        width={logoWidth}
+        height={logoHeight}
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
         className={`${heightClass} object-contain block ${
