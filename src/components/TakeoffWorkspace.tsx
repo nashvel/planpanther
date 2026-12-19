@@ -8,7 +8,7 @@ export function TakeoffWorkspace() {
     <div className="mx-auto w-full max-w-6xl">
       <figure className="relative mx-auto w-full overflow-hidden">
         <img
-          src="/assets/takeoff/macbook-takeoff.jpg"
+          src="/assets/takeoff/macbook-takeoff.jpg?v=2"
           alt={
             lang === 'es'
               ? 'MacBook Pro mostrando el plano de cuantificación de pisos de oficina de PlanPanther con 6 zonas de acabados codificadas por color y un total de 42,560 pies cuadrados'
