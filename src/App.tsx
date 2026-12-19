@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import ClickSpark from './components/ClickSpark';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
@@ -9,12 +9,22 @@ import { DeliverablePreview } from './components/DeliverablePreview';
 import { CoverageAndPartner } from './components/CoverageAndPartner';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import {
+  PortalTransitionOverlay,
+  type PortalRect,
+  type PortalTransitionState,
+} from './components/PortalTransitionOverlay';
+import { isValidVrZoneCode, type VrZoneCode } from './vr/vrZonesConfig';
+import { VrLiquidGlassDefs } from './vr/VrLiquidGlass';
 
 const ProjectSearchPage = lazy(() =>
   import('./components/ProjectSearchPage').then((m) => ({ default: m.ProjectSearchPage }))
 );
 const ProjectIntakePage = lazy(() =>
   import('./components/ProjectIntakePage').then((m) => ({ default: m.ProjectIntakePage }))
+);
+const TakeoffVrPage = lazy(() =>
+  import('./components/TakeoffVrPage').then((m) => ({ default: m.TakeoffVrPage }))
 );
 
 function setMetaContent(selector: string, content: string) {
@@ -65,6 +75,18 @@ function RouteSeoManager({ pathname }: { pathname: RouteState['pathname'] }) {
             'Sube planos arquitectónicos para una cuantificación División 09 en 24–48 horas o indícanos tu territorio para buscar licitaciones comerciales calificadas.',
         },
       },
+      '/takeoff-vr': {
+        en: {
+          title: '3D VR Division 09 Flooring Walkthrough | PlanPanther',
+          description:
+            'Step inside Sheet A-101 in interactive 3D VR to inspect commercial carpet tile, LVT, porcelain, flash-cove sheet vinyl, rubber, and epoxy finishes with live CAD overlays.',
+        },
+        es: {
+          title: 'Recorrido 3D VR de Pisos División 09 | PlanPanther',
+          description:
+            'Explora la Hoja A-101 en 3D VR interactivo para inspeccionar alfombra modular, LVT, porcelanato, vinílico sanitario, caucho y epóxico con capas CAD en vivo.',
+        },
+      },
     };
 
     const meta = seoMap[pathname][lang];
@@ -94,66 +116,91 @@ function RouteSeoManager({ pathname }: { pathname: RouteState['pathname'] }) {
 }
 
 interface RouteState {
-  pathname: '/' | '/projects' | '/start';
+  pathname: '/' | '/projects' | '/start' | '/takeoff-vr';
   query: string;
   location: string;
   mode: 'sourcing' | 'project';
   projectTitle: string;
+  vrZone: VrZoneCode;
 }
 
 function parseRouteFromWindow(): RouteState {
   const rawPath = window.location.pathname;
   const pathname: RouteState['pathname'] =
-    rawPath === '/projects' || rawPath === '/start' ? rawPath : '/';
+    rawPath === '/projects' || rawPath === '/start' || rawPath === '/takeoff-vr' ? rawPath : '/';
   const params = new URLSearchParams(window.location.search);
   const rawMode = params.get('mode');
+  const rawZone = params.get('zone');
+  const vrZone: VrZoneCode = isValidVrZoneCode(rawZone) ? rawZone : 'CPT-1';
   return {
     pathname,
     query: params.get('q') ?? '',
     location: params.get('location') ?? '',
     mode: rawMode === 'project' ? 'project' : 'sourcing',
     projectTitle: params.get('project') ?? '',
+    vrZone,
   };
 }
 
 export default function App() {
   const [route, setRoute] = useState<RouteState>(parseRouteFromWindow);
+  const [portalTransition, setPortalTransition] = useState<PortalTransitionState | null>(null);
+  const [isVrExiting, setIsVrExiting] = useState(false);
+  const [returnedVrZone, setReturnedVrZone] = useState<VrZoneCode | null>(null);
+
+  const savedScrollYRef = useRef<number | null>(null);
+  const lastOriginRectRef = useRef<PortalRect | null>(null);
+  const transitionIdRef = useRef(0);
+
+  const appendLangParam = useCallback((target: string) => {
+    const currentLang = new URLSearchParams(window.location.search).get('lang');
+    if (!currentLang) return target;
+    const url = new URL(target, window.location.origin);
+    if (!url.searchParams.has('lang')) {
+      url.searchParams.set('lang', currentLang);
+    }
+    return `${url.pathname}${url.search}${url.hash}`;
+  }, []);
 
   useEffect(() => {
-    const handlePopState = () => setRoute(parseRouteFromWindow());
+    const handlePopState = () => {
+      const next = parseRouteFromWindow();
+      setRoute(next);
+      setIsVrExiting(false);
+      if (next.pathname === '/' && savedScrollYRef.current !== null) {
+        const restoreY = savedScrollYRef.current;
+        savedScrollYRef.current = null;
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: restoreY, behavior: 'auto' });
+        });
+      }
+    };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = useCallback((href: string) => {
-    const currentLang = new URLSearchParams(window.location.search).get('lang');
-    const withLang = (target: string) => {
-      if (!currentLang) return target;
-      const url = new URL(target, window.location.origin);
-      if (!url.searchParams.has('lang')) {
-        url.searchParams.set('lang', currentLang);
-      }
-      return `${url.pathname}${url.search}${url.hash}`;
-    };
-
-    if (href.startsWith('#')) {
-      const targetId = href.slice(1);
-      if (window.location.pathname !== '/') {
-        window.history.pushState({}, '', withLang(`/${href}`));
-        setRoute(parseRouteFromWindow());
-        window.setTimeout(() => {
+  const navigate = useCallback(
+    (href: string) => {
+      if (href.startsWith('#')) {
+        const targetId = href.slice(1);
+        if (window.location.pathname !== '/') {
+          window.history.pushState({}, '', appendLangParam(`/${href}`));
+          setRoute(parseRouteFromWindow());
+          window.setTimeout(() => {
+            document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+          }, 60);
+        } else {
           document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 60);
-      } else {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        }
+        return;
       }
-      return;
-    }
 
-    window.history.pushState({}, '', withLang(href));
-    setRoute(parseRouteFromWindow());
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+      window.history.pushState({}, '', appendLangParam(href));
+      setRoute(parseRouteFromWindow());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [appendLangParam]
+  );
 
   const handleSearchProjects = useCallback(
     (query: string, location: string) => {
@@ -176,79 +223,176 @@ export default function App() {
     [navigate]
   );
 
+  const handleEnterVr = useCallback((zoneCode: VrZoneCode, originRect: PortalRect | null) => {
+    if (portalTransition) return;
+    savedScrollYRef.current = window.scrollY;
+    lastOriginRectRef.current = originRect;
+    setIsVrExiting(false);
+    transitionIdRef.current += 1;
+    setPortalTransition({
+      id: transitionIdRef.current,
+      direction: 'in',
+      zoneCode,
+      originRect,
+    });
+  }, [portalTransition]);
+
+  const handleChangeVrZone = useCallback(
+    (nextZone: VrZoneCode) => {
+      const target = appendLangParam(`/takeoff-vr?zone=${encodeURIComponent(nextZone)}`);
+      window.history.replaceState({}, '', target);
+      setRoute((prev) => ({ ...prev, vrZone: nextZone }));
+    },
+    [appendLangParam]
+  );
+
+  const handleExitVr = useCallback(
+    (lastZone: VrZoneCode) => {
+      if (portalTransition) return;
+      setIsVrExiting(true);
+      transitionIdRef.current += 1;
+      setPortalTransition({
+        id: transitionIdRef.current,
+        direction: 'out',
+        zoneCode: lastZone,
+        originRect: lastOriginRectRef.current,
+      });
+    },
+    [portalTransition]
+  );
+
+  const handlePortalMidpoint = useCallback(
+    (activeTransition: PortalTransitionState) => {
+      if (activeTransition.direction === 'in') {
+        const target = appendLangParam(
+          `/takeoff-vr?zone=${encodeURIComponent(activeTransition.zoneCode)}`
+        );
+        window.history.pushState({}, '', target);
+        setRoute(parseRouteFromWindow());
+      } else {
+        setReturnedVrZone(activeTransition.zoneCode);
+        const target = appendLangParam('/');
+        window.history.pushState({}, '', target);
+        setRoute(parseRouteFromWindow());
+        setIsVrExiting(false);
+
+        const restoreY = savedScrollYRef.current;
+        if (restoreY !== null) {
+          savedScrollYRef.current = null;
+          window.requestAnimationFrame(() => {
+            window.scrollTo({ top: restoreY, behavior: 'auto' });
+          });
+        }
+      }
+    },
+    [appendLangParam]
+  );
+
+  const handlePortalComplete = useCallback(() => {
+    setPortalTransition(null);
+  }, []);
+
+  const isVrRoute = route.pathname === '/takeoff-vr';
+
   return (
     <LanguageProvider>
       <RouteSeoManager pathname={route.pathname} />
-      <ClickSpark
-        sparkColor={['#0071B6', '#4BAEED', '#F4C430']}
-        shape="line"
-        sparkCount={8}
-        sparkSize={12}
-        sparkRadius={28}
-        duration={460}
-      >
-        <div className="min-h-screen bg-background text-foreground flex flex-col">
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
-          >
-            Skip to main content
-          </a>
+      <VrLiquidGlassDefs />
+      <PortalTransitionOverlay
+        transition={portalTransition}
+        onMidpoint={handlePortalMidpoint}
+        onComplete={handlePortalComplete}
+      />
 
-          {/* Sticky Header across all pages */}
-          <Navbar currentPath={route.pathname} onNavigate={navigate} />
+      {isVrRoute ? (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 bg-[#07101A] text-[#F2F6F9] flex items-center justify-center font-mono text-xs tracking-wider">
+              LOADING 3D VR SPACE...
+            </div>
+          }
+        >
+          <TakeoffVrPage
+            zoneCode={route.vrZone}
+            exiting={isVrExiting}
+            onChangeZone={handleChangeVrZone}
+            onExitVr={handleExitVr}
+          />
+        </Suspense>
+      ) : (
+        <ClickSpark
+          sparkColor={['#0071B6', '#4BAEED', '#F4C430']}
+          shape="line"
+          sparkCount={8}
+          sparkSize={12}
+          sparkRadius={28}
+          duration={460}
+        >
+          <div className="min-h-screen bg-background text-foreground flex flex-col">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+            >
+              Skip to main content
+            </a>
 
-          <main id="main-content" tabIndex={-1} className="focus:outline-none flex-1">
-            {route.pathname === '/projects' ? (
-              <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
-                <ProjectSearchPage
-                  query={route.query}
-                  location={route.location}
-                  onSearch={handleSearchProjects}
-                  onBackHome={() => navigate('/')}
-                  onRequestProject={(projectTitle, mode) =>
-                    handleStartProject(mode ?? 'project', projectTitle)
-                  }
-                />
-              </Suspense>
-            ) : route.pathname === '/start' ? (
-              <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
-                <ProjectIntakePage
-                  initialMode={route.mode}
-                  selectedProjectTitle={route.projectTitle || undefined}
-                  onBackHome={() => navigate('/')}
-                  onBrowseProjects={() => navigate('/projects')}
-                />
-              </Suspense>
-            ) : (
-              <>
-                <Hero
-                  onSearchProjects={handleSearchProjects}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
-                <ServicesSection
-                  onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
-                <ProcessAndFinishes
-                  onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
-                />
-                <DeliverablePreview
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
-                <CoverageAndPartner />
-                <FinalCtaFooter
-                  onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
-                <ScrollToTopButton />
-              </>
-            )}
-          </main>
+            {/* Sticky Header across all pages */}
+            <Navbar currentPath={route.pathname} onNavigate={navigate} />
 
-          <SiteFooter onNavigate={navigate} />
-        </div>
-      </ClickSpark>
+            <main id="main-content" tabIndex={-1} className="focus:outline-none flex-1">
+              {route.pathname === '/projects' ? (
+                <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
+                  <ProjectSearchPage
+                    query={route.query}
+                    location={route.location}
+                    onSearch={handleSearchProjects}
+                    onBackHome={() => navigate('/')}
+                    onRequestProject={(projectTitle, mode) =>
+                      handleStartProject(mode ?? 'project', projectTitle)
+                    }
+                  />
+                </Suspense>
+              ) : route.pathname === '/start' ? (
+                <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
+                  <ProjectIntakePage
+                    initialMode={route.mode}
+                    selectedProjectTitle={route.projectTitle || undefined}
+                    onBackHome={() => navigate('/')}
+                    onBrowseProjects={() => navigate('/projects')}
+                  />
+                </Suspense>
+              ) : (
+                <>
+                  <Hero
+                    onSearchProjects={handleSearchProjects}
+                    onStartProject={(mode) => handleStartProject(mode ?? 'project')}
+                    initialLockedZone={returnedVrZone}
+                    onEnterVr={handleEnterVr}
+                  />
+                  <ServicesSection
+                    onBrowseProjects={() => navigate('/projects')}
+                    onStartProject={(mode) => handleStartProject(mode ?? 'project')}
+                  />
+                  <ProcessAndFinishes
+                    onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
+                  />
+                  <DeliverablePreview
+                    onStartProject={(mode) => handleStartProject(mode ?? 'project')}
+                  />
+                  <CoverageAndPartner />
+                  <FinalCtaFooter
+                    onBrowseProjects={() => navigate('/projects')}
+                    onStartProject={(mode) => handleStartProject(mode ?? 'project')}
+                  />
+                  <ScrollToTopButton />
+                </>
+              )}
+            </main>
+
+            <SiteFooter onNavigate={navigate} />
+          </div>
+        </ClickSpark>
+      )}
     </LanguageProvider>
   );
 }

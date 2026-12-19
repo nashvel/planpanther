@@ -1,10 +1,17 @@
-import { lazy, Suspense, useState } from 'react';
-import { RotateCcwIcon } from './Icons';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ArrowUpRightIcon, RotateCcwIcon } from './Icons';
 import { FloorplanCadSvg } from './TakeoffCadCanvas';
 import { MacOsDock } from './MacOsDock';
 import type { MacAppId } from './MacOsMiniApps';
 import { useLanguage } from '../context/LanguageContext';
 import { TOTAL_TAKEOFF_SF, type TakeoffZoneItem } from '../data/planpantherData';
+import type { PortalRect } from './PortalTransitionOverlay';
+import { isValidVrZoneCode, type VrZoneCode } from '../vr/vrZonesConfig';
+import {
+  VrLiquidGlassLayers,
+  handleGlassPointerLeave,
+  handleGlassPointerMove,
+} from '../vr/VrLiquidGlass';
 
 const MacOsMiniAppBody = lazy(() =>
   import('./MacOsMiniApps').then((m) => ({ default: m.MacOsMiniAppBody }))
@@ -19,14 +26,41 @@ const APP_TITLES: Record<MacAppId, { menu: string; bar: string }> = {
   notes: { menu: 'Notes', bar: 'Estimator Takeoff Notes' },
 };
 
-export function TakeoffWorkspace() {
+interface TakeoffWorkspaceProps {
+  initialLockedZone?: VrZoneCode | null;
+  onEnterVr?: (zoneCode: VrZoneCode, originRect: PortalRect | null) => void;
+}
+
+export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorkspaceProps) {
   const { lang, data, ui } = useLanguage();
   const { takeoffSheet } = data;
   const zones = takeoffSheet.zones as TakeoffZoneItem[];
-  const [lockedCode, setLockedCode] = useState<string | null>(null);
+  const [lockedCode, setLockedCode] = useState<string | null>(initialLockedZone ?? null);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
   const [activeApp, setActiveApp] = useState<MacAppId>('planpanther');
   const [windowState, setWindowState] = useState<'open' | 'minimized' | 'closed' | 'maximized'>('open');
+  const desktopScreenRef = useRef<HTMLDivElement>(null);
+  const mobileScreenRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialLockedZone) {
+      setLockedCode(initialLockedZone);
+      setActiveApp('planpanther');
+      setWindowState('open');
+    }
+  }, [initialLockedZone]);
+
+  const handleLaunchVr = (isMobile = false) => {
+    if (!onEnterVr || !isValidVrZoneCode(lockedCode)) return;
+    const screenEl = isMobile ? mobileScreenRef.current : desktopScreenRef.current;
+    const rect = screenEl ? screenEl.getBoundingClientRect() : null;
+    onEnterVr(
+      lockedCode,
+      rect
+        ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
+        : null
+    );
+  };
 
   const openApp = (app: MacAppId) => {
     if (activeApp === app && windowState === 'open') {
@@ -88,6 +122,7 @@ export function TakeoffWorkspace() {
 
         {/* Exact Pixel-Mapped Retina Screen Viewport */}
         <div
+          ref={desktopScreenRef}
           className="absolute overflow-hidden flex flex-col justify-between bg-cover bg-center"
           style={{
             left: '14.95%',
@@ -227,12 +262,38 @@ export function TakeoffWorkspace() {
                   {/* Live Interactive 2-Column Takeoff Content */}
                   <div className="flex-1 min-h-0 grid grid-cols-12">
                     {/* Interactive Architectural CAD Floorplan (8 cols) */}
-                    <div className="col-span-8 p-2.5 bg-card border-r border-border flex items-center justify-center min-h-0 overflow-hidden">
+                    <div className="relative col-span-8 p-2.5 bg-card border-r border-border flex items-center justify-center min-h-0 overflow-hidden">
                       <FloorplanCadSvg
                         activeCode={activeCode}
                         onHover={setHoveredCode}
                         onToggle={toggleLock}
                       />
+
+                      {/* Contextual Floating Liquid Glass Enter 3D VR Trigger */}
+                      {onEnterVr && lockedCode && activeZone && isValidVrZoneCode(lockedCode) && (
+                        <button
+                          type="button"
+                          onClick={() => handleLaunchVr(false)}
+                          onPointerMove={handleGlassPointerMove}
+                          onPointerLeave={handleGlassPointerLeave}
+                          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 rounded-full vr-liquid-glass hover:scale-[1.03] active:scale-[0.98] px-3.5 py-1.5 text-[10.5px] font-semibold tracking-tight text-white whitespace-nowrap cursor-pointer vr-lg-text-shadow"
+                        >
+                          <VrLiquidGlassLayers variant="pill" />
+                          <span className="relative z-10 inline-flex items-center gap-1.5">
+                            <span
+                              className="size-2 rounded-full shrink-0 ring-1 ring-white/60"
+                              style={{ backgroundColor: activeZone.colorVar }}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {lang === 'es'
+                                ? `Entrar en 3D VR · ${activeZone.code}`
+                                : `Enter 3D VR · ${activeZone.code}`}
+                            </span>
+                            <ArrowUpRightIcon className="size-3 text-[#7DD3FC] shrink-0" aria-hidden="true" />
+                          </span>
+                        </button>
+                      )}
                     </div>
 
                     {/* Interactive Flooring Breakdown Sidebar (4 cols) */}
@@ -339,7 +400,10 @@ export function TakeoffWorkspace() {
       </div>
 
       {/* MOBILE (< md): Full-Width Interactive macOS Window */}
-      <div className="md:hidden relative z-10 rounded-[18px] bg-card border border-border shadow-sheet overflow-hidden">
+      <div
+        ref={mobileScreenRef}
+        className="md:hidden relative z-10 rounded-[18px] bg-card border border-border shadow-sheet overflow-hidden"
+      >
         <div className="h-8 px-3 bg-[#F1F4F8] border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-[#FF5F56]" />
@@ -358,7 +422,7 @@ export function TakeoffWorkspace() {
           </button>
         </div>
 
-        <div className="p-4 border-b border-border bg-card">
+        <div className="relative p-4 border-b border-border bg-card">
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-ink text-ink-foreground">
               {takeoffSheet.sheetCode}
@@ -374,6 +438,30 @@ export function TakeoffWorkspace() {
             onHover={setHoveredCode}
             onToggle={toggleLock}
           />
+          {onEnterVr && lockedCode && activeZone && isValidVrZoneCode(lockedCode) && (
+            <button
+              type="button"
+              onClick={() => handleLaunchVr(true)}
+              onPointerMove={handleGlassPointerMove}
+              onPointerLeave={handleGlassPointerLeave}
+              className="mt-3 w-full rounded-full vr-liquid-glass px-4 py-2.5 text-xs font-semibold text-white cursor-pointer vr-lg-text-shadow"
+            >
+              <VrLiquidGlassLayers variant="pill" />
+              <span className="relative z-10 inline-flex items-center justify-center gap-2">
+                <span
+                  className="size-2.5 rounded-full shrink-0 ring-1 ring-white/60"
+                  style={{ backgroundColor: activeZone.colorVar }}
+                  aria-hidden="true"
+                />
+                <span>
+                  {lang === 'es'
+                    ? `Entrar en 3D VR · ${activeZone.code} ${activeZone.name}`
+                    : `Enter 3D VR · ${activeZone.code} ${activeZone.name}`}
+                </span>
+                <ArrowUpRightIcon className="size-3.5 text-[#7DD3FC] shrink-0" aria-hidden="true" />
+              </span>
+            </button>
+          )}
         </div>
 
         <div className="divide-y divide-border bg-background">

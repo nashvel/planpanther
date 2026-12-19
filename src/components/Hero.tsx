@@ -5,13 +5,22 @@ import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
+import type { PortalRect } from './PortalTransitionOverlay';
+import type { VrZoneCode } from '../vr/vrZonesConfig';
 
 interface HeroProps {
   onSearchProjects: (query: string, location: string) => void;
   onStartProject: (mode?: 'sourcing' | 'project') => void;
+  initialLockedZone?: VrZoneCode | null;
+  onEnterVr?: (zoneCode: VrZoneCode, originRect: PortalRect | null) => void;
 }
 
-export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
+export function Hero({
+  onSearchProjects,
+  onStartProject,
+  initialLockedZone,
+  onEnterVr,
+}: HeroProps) {
   const { lang, data } = useLanguage();
   const { hero, bottleneck } = data;
 
@@ -164,7 +173,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
           </AnimatedContent>
 
           <AnimatedContent distance={70} duration={0.85} threshold={0.1}>
-            <TakeoffWorkspace />
+            <TakeoffWorkspace initialLockedZone={initialLockedZone} onEnterVr={onEnterVr} />
           </AnimatedContent>
         </div>
       </section>

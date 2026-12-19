@@ -200,6 +200,231 @@
     inset 0 -2px 4px rgba(244, 196, 48, 0.24);
 }
 
+/* ==========================================================================
+   3D VR Floating HUD — Liquid Glass Optics (matches landing Folder glass)
+   Combines cross-browser frosted saturation, SVG bevel refraction + RGB split,
+   curved specular reflections, luminous beveled rims, and high-contrast legibility
+   over bright 3D ceilings/windows AND dark floors.
+   ========================================================================== */
+@layer components {
+.vr-liquid-glass {
+  position: relative;
+  overflow: hidden;
+  --lg-mx: 24%;
+  --lg-my: 16%;
+  --lg-active: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  box-shadow:
+    0 24px 48px -16px rgba(4, 10, 18, 0.52),
+    0 6px 18px -4px rgba(4, 10, 18, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.84),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.54),
+    inset -1.5px -1.5px 3px rgba(75, 174, 237, 0.46),
+    inset 0 -1.5px 3px rgba(244, 196, 48, 0.24);
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    transform 180ms ease;
+}
+
+.vr-liquid-glass:hover {
+  border-color: rgba(255, 255, 255, 0.74);
+  box-shadow:
+    0 28px 54px -16px rgba(4, 10, 18, 0.58),
+    0 8px 22px -4px rgba(0, 113, 182, 0.32),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.68),
+    inset -2px -2px 4px rgba(75, 174, 237, 0.58),
+    inset 0 -2px 4px rgba(244, 196, 48, 0.3);
+}
+
+.vr-liquid-glass-active {
+  border-color: rgba(186, 230, 253, 0.88);
+  box-shadow:
+    0 18px 38px -12px rgba(0, 113, 182, 0.62),
+    0 4px 12px -2px rgba(4, 10, 18, 0.36),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.64),
+    inset -1.5px -1.5px 3px rgba(125, 211, 252, 0.62),
+    inset 0 -1.5px 3px rgba(254, 240, 138, 0.28);
+}
+
+.vr-liquid-glass-active > .vr-lg-sheen {
+  background:
+    radial-gradient(
+      200px circle at var(--lg-mx) var(--lg-my),
+      rgba(255, 255, 255, calc(0.32 * var(--lg-active) + 0.1)) 0%,
+      rgba(186, 230, 253, calc(0.16 * var(--lg-active))) 42%,
+      transparent 72%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.14) 22%,
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(186, 230, 253, 0.22) 100%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(0, 122, 196, 0.64) 0%,
+      rgba(0, 84, 144, 0.5) 55%,
+      rgba(56, 168, 232, 0.44) 100%
+    );
+}
+
+/* Layer 0: Cross-browser crystal frost + saturation directly over the live 3D WebGL scene */
+.vr-lg-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-backdrop-filter: blur(3.5px) saturate(195%) contrast(1.06);
+  backdrop-filter: blur(3.5px) saturate(195%) contrast(1.06);
+}
+
+/* Layer 1: Optical SVG bevel lens distortion + RGB chromatic edge dispersion (Chromium) */
+.vr-lg-refract,
+.vr-lg-refract-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vr-lg-refract {
+  -webkit-backdrop-filter: url(#vr-liquid-glass-refract);
+  backdrop-filter: url(#vr-liquid-glass-refract);
+}
+
+.vr-lg-refract-pill {
+  -webkit-backdrop-filter: url(#vr-liquid-glass-pill);
+  backdrop-filter: url(#vr-liquid-glass-pill);
+}
+
+/* Layer 2: Smoked sapphire glass tint + diagonal specular window reflection + live cursor catchlight */
+.vr-lg-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(
+      230px circle at var(--lg-mx) var(--lg-my),
+      rgba(255, 255, 255, calc(0.32 * var(--lg-active) + 0.09)) 0%,
+      rgba(147, 218, 255, calc(0.14 * var(--lg-active))) 38%,
+      transparent 70%
+    ),
+    linear-gradient(
+      126deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.14) 20%,
+      rgba(255, 255, 255, 0.02) 44%,
+      transparent 56%,
+      rgba(125, 211, 252, 0.1) 82%,
+      rgba(255, 255, 255, 0.24) 100%
+    ),
+    linear-gradient(
+      148deg,
+      rgba(16, 36, 56, 0.44) 0%,
+      rgba(7, 18, 30, 0.36) 46%,
+      rgba(0, 74, 126, 0.32) 100%
+    );
+}
+
+.vr-lg-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.05) 24%,
+    transparent 48%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+/* Inner interactive crystal glass chips inside the floating dock */
+.vr-lg-chip {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 1.5px rgba(7, 16, 26, 0.22);
+  color: rgba(242, 246, 249, 0.9);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    transform 140ms ease;
+}
+
+.vr-lg-chip:hover {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(75, 174, 237, 0.18) 55%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 4px 12px -4px rgba(0, 113, 182, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
+    inset -1px -1px 2px rgba(75, 174, 237, 0.35);
+  color: #ffffff;
+}
+
+.vr-lg-chip-active {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 128, 206, 0.82) 0%,
+    rgba(0, 96, 162, 0.72) 60%,
+    rgba(75, 174, 237, 0.58) 100%
+  );
+  border: 1px solid rgba(186, 230, 253, 0.82);
+  box-shadow:
+    0 6px 18px -6px rgba(0, 113, 182, 0.75),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+    inset -1px -1px 2px rgba(125, 211, 252, 0.45);
+  color: #ffffff;
+}
+
+.vr-lg-chip-toggle-on {
+  background: linear-gradient(
+    145deg,
+    rgba(75, 174, 237, 0.36) 0%,
+    rgba(0, 113, 182, 0.32) 100%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.72);
+  box-shadow:
+    0 4px 14px -6px rgba(75, 174, 237, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.62);
+  color: #e0f2fe;
+}
+
+.vr-lg-text-shadow {
+  text-shadow: 0 1px 2px rgba(4, 10, 18, 0.55);
+}
+}
+
 /* Sleek thin scrollbar for liquid glass menus */
 .glass-scroll {
   scrollbar-width: thin;
