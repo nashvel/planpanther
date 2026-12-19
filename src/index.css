@@ -200,6 +200,25 @@
     inset 0 -2px 4px rgba(244, 196, 48, 0.24);
 }
 
+/* Sleek thin scrollbar for liquid glass menus */
+.glass-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 18, 26, 0.22) transparent;
+}
+.glass-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.glass-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(11, 18, 26, 0.2);
+  border-radius: 9999px;
+}
+.glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 18, 26, 0.34);
+}
+
 .cutout-dark-mask {
   -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000000 66%, transparent 98%);
   mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000000 66%, transparent 98%);

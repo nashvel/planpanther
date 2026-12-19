@@ -65,7 +65,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/85 via-background/60 to-transparent backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] h-full px-6 sm:px-10 flex items-center justify-between gap-6">
+      <div className="relative z-10 w-full h-full px-5 sm:px-8 flex items-center justify-between gap-6">
         <a
           href="/"
           onClick={(e) => handleNavClick(e, '/')}
@@ -77,7 +77,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-8 text-[15px] font-medium text-foreground/80"
+          className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-7 xl:gap-8 text-[15px] font-medium text-foreground/80"
         >
           {site.navLinks.map((link) => {
             const isActive = link.href === currentPath;

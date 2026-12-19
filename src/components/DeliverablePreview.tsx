@@ -123,7 +123,7 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
             threshold={0.12}
             className="col-span-12 lg:col-span-5"
           >
-            <div className="bg-ink-surface/80 bg-grid-ink border border-ink-border rounded-lg px-6 pt-14 pb-7 flex flex-col items-center justify-between gap-8 min-h-[420px]">
+            <div className="bg-ink-surface/80 border border-ink-border rounded-lg px-6 pt-14 pb-7 flex flex-col items-center justify-between gap-8 min-h-[420px]">
               <div className="flex items-center justify-center pt-6 pb-2">
                 <Folder
                   mode="flap"

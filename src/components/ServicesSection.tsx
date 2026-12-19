@@ -52,7 +52,7 @@ export function ServicesSection({
       aria-labelledby="services-heading"
       className="bg-background py-16 lg:py-24 border-b border-border scroll-mt-20 overflow-x-clip relative"
     >
-      {/* Animated Floating Backdrop Shapes (continuous drift + reactive shift on slide change) */}
+      {/* Animated 3D Floating Backdrop Shapes (continuous drift + reactive shift on slide change) */}
       <div
         aria-hidden="true"
         style={{
@@ -60,7 +60,15 @@ export function ServicesSection({
         }}
         className="pointer-events-none absolute -left-32 top-40 z-[1] transition-transform duration-700 ease-out"
       >
-        <div className="size-[560px] rounded-full bg-[#4F9CF9]/45 animate-float-left" />
+        <div
+          className="size-[560px] rounded-full animate-float-left"
+          style={{
+            background:
+              'radial-gradient(circle at 32% 28%, #B5D9FF 0%, #7BB8FC 48%, #4A92F2 100%)',
+            boxShadow:
+              '0 38px 72px -18px rgba(34, 102, 204, 0.34), 0 14px 28px -10px rgba(7, 16, 26, 0.14), inset 14px 16px 32px rgba(255, 255, 255, 0.72), inset -18px -20px 38px rgba(18, 72, 160, 0.22)',
+          }}
+        />
       </div>
       <div
         aria-hidden="true"
@@ -69,7 +77,15 @@ export function ServicesSection({
         }}
         className="pointer-events-none absolute -right-28 -top-4 z-[2] transition-transform duration-700 ease-out"
       >
-        <div className="size-[580px] rounded-[76px] bg-highlight animate-float-right" />
+        <div
+          className="size-[580px] rounded-[76px] animate-float-right"
+          style={{
+            background:
+              'linear-gradient(145deg, #FFF9C2 0%, #FEF08A 48%, #F3CB48 100%)',
+            boxShadow:
+              '0 42px 78px -18px rgba(168, 124, 14, 0.30), 0 16px 30px -10px rgba(7, 16, 26, 0.14), inset 12px 14px 28px rgba(255, 255, 255, 0.78), inset -16px -18px 34px rgba(176, 126, 10, 0.22)',
+          }}
+        />
       </div>
 
       {/* Centered Header */}

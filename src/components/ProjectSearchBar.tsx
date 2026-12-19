@@ -109,27 +109,27 @@ export function ProjectSearchBar({
           <ul
             role="listbox"
             aria-label="Filter by location"
-            className="absolute left-0 right-0 sm:min-w-[220px] top-[calc(100%+6px)] z-50 rounded-lg border border-ink-border bg-ink text-ink-foreground shadow-sheet py-1.5 max-h-64 overflow-y-auto"
+            className="liquid-glass-card glass-scroll absolute left-0 right-0 sm:min-w-[230px] top-[calc(100%+8px)] z-50 rounded-[18px] p-1.5 max-h-64 overflow-y-auto overflow-x-hidden"
           >
             {locationOptions.map((opt) => {
               const selected = opt.value === location;
               return (
-                <li key={opt.label} role="option" aria-selected={selected}>
+                <li key={opt.label} role="option" aria-selected={selected} className="relative z-10">
                   <button
                     type="button"
                     onClick={() => {
                       setLocation(opt.value);
                       setDropdownOpen(false);
                     }}
-                    className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    className={`w-full px-3 py-2 rounded-[10px] text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-ink-surface text-primary-bright font-medium'
-                        : 'text-ink-foreground hover:bg-ink-surface'
+                        ? 'bg-primary/14 text-primary font-semibold'
+                        : 'text-foreground/90 font-medium hover:bg-white/65 hover:text-foreground'
                     }`}
                   >
                     <span className="truncate">{opt.label}</span>
                     {selected && (
-                      <CheckIcon className="size-3.5 text-primary-bright shrink-0" aria-hidden="true" />
+                      <CheckIcon className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                     )}
                   </button>
                 </li>
