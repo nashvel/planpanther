@@ -21,25 +21,25 @@ export function ProjectIntakePage({
   return (
     <section
       aria-labelledby="start-page-heading"
-      className="bg-ink text-ink-foreground py-12 lg:py-20 min-h-[80vh]"
+      className="bg-background text-foreground py-12 lg:py-20 min-h-[80vh]"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-ink-border">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-border">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted hover:text-primary-bright transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
-            <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
+            <ArrowLeftIcon className="size-4" aria-hidden="true" />
             <span>{ui.backHome}</span>
           </button>
 
           <button
             type="button"
             onClick={onBrowseProjects}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary-bright hover:text-ink-foreground transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline transition-colors cursor-pointer"
           >
-            <SearchIcon className="size-3.5" aria-hidden="true" />
+            <SearchIcon className="size-4" aria-hidden="true" />
             <span>{ui.browseActiveProjects}</span>
           </button>
         </div>
@@ -48,16 +48,16 @@ export function ProjectIntakePage({
           {/* Left Column: Copy + Cutout Model (Pose 3) + Phone Card */}
           <div className="col-span-12 lg:col-span-5 flex flex-col gap-6">
             <div>
-              <span className="eyebrow text-primary-bright block mb-2">
+              <span className="eyebrow text-primary block mb-2">
                 {startSection.eyebrow}
               </span>
               <h1
                 id="start-page-heading"
-                className="display text-4xl sm:text-5xl md:text-[56px] text-ink-foreground mb-4"
+                className="display text-4xl sm:text-5xl md:text-[56px] text-foreground mb-4"
               >
                 {startSection.headline}
               </h1>
-              <p className="text-lg text-ink-muted leading-relaxed text-pretty">
+              <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
                 {startSection.description}
               </p>
             </div>
@@ -74,22 +74,22 @@ export function ProjectIntakePage({
               />
             </div>
 
-            <div className="bg-ink-surface border border-ink-border border-t-2 border-t-primary-bright rounded-lg p-8 flex flex-col gap-2">
+            <div className="bg-card border border-border border-t-2 border-t-primary rounded-lg p-8 shadow-xs flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="eyebrow text-ink-muted">
+                <span className="eyebrow text-muted-foreground">
                   {startSection.phoneCard.eyebrow}
                 </span>
-                <span className="eyebrow text-primary-bright">
+                <span className="eyebrow text-primary">
                   {startSection.phoneCard.badge}
                 </span>
               </div>
               <a
                 href={site.phoneHref}
-                className="display text-4xl sm:text-5xl md:text-[60px] text-primary-bright hover:text-ink-foreground transition-colors tabular-nums"
+                className="display text-4xl sm:text-5xl md:text-[60px] text-primary hover:text-foreground transition-colors tabular-nums"
               >
                 {site.phoneDisplay}
               </a>
-              <p className="text-sm text-ink-muted">{site.deskHours}</p>
+              <p className="text-sm text-muted-foreground">{site.deskHours}</p>
             </div>
           </div>
 

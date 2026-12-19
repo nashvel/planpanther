@@ -25,11 +25,12 @@ export function ProjectSearchPage({
   onBackHome,
   onRequestProject,
 }: ProjectSearchPageProps) {
-  const { data, ui } = useLanguage();
+  const { lang, data, ui } = useLanguage();
   const { projectSearchPage } = data;
   const projects = projectSearchPage.projects as CommercialProjectItem[];
   const zones = data.takeoffSheet.zones as TakeoffZoneItem[];
   const [selectedFinish, setSelectedFinish] = useState<string>('');
+  const sqFtLabel = lang === 'es' ? 'pies²' : 'sq ft';
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -63,9 +64,9 @@ export function ProjectSearchPage({
               <button
                 type="button"
                 onClick={onBackHome}
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors mb-6 cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-6 cursor-pointer"
               >
-                <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
+                <ArrowLeftIcon className="size-4" aria-hidden="true" />
                 <span>{ui.backHome}</span>
               </button>
 
@@ -90,18 +91,20 @@ export function ProjectSearchPage({
 
               {/* Finish Code Filter Chips */}
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="eyebrow text-muted-foreground mr-2">{ui.finishCodeLabel}</span>
+                <span className="text-xs font-semibold text-muted-foreground mr-1">
+                  {lang === 'es' ? 'Acabado:' : 'Finish:'}
+                </span>
                 <button
                   type="button"
                   aria-pressed={selectedFinish === ''}
                   onClick={() => setSelectedFinish('')}
-                  className={`px-3 py-1 rounded-sm border font-mono text-xs transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
                     selectedFinish === ''
                       ? 'border-primary bg-accent text-accent-foreground'
                       : 'border-border bg-card text-foreground hover:border-primary'
                   }`}
                 >
-                  {ui.allLabel}
+                  {lang === 'es' ? 'Todos' : 'All'}
                 </button>
                 {zones.map((zone) => {
                   const active = selectedFinish === zone.code;
@@ -111,18 +114,18 @@ export function ProjectSearchPage({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSelectedFinish(active ? '' : zone.code)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm border font-mono text-xs transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer ${
                         active
-                          ? 'border-primary bg-accent text-accent-foreground'
+                          ? 'border-primary bg-accent text-accent-foreground font-semibold'
                           : 'border-border bg-card text-foreground hover:border-primary'
                       }`}
                     >
                       <span
-                        className="size-2 rounded-sm shrink-0"
+                        className="size-2 rounded-full shrink-0"
                         style={{ backgroundColor: zone.colorVar }}
                         aria-hidden="true"
                       />
-                      <span>{zone.code}</span>
+                      <span>{zone.name}</span>
                     </button>
                   );
                 })}
@@ -149,13 +152,17 @@ export function ProjectSearchPage({
       <section className="py-12 lg:py-16">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-border">
-            <span className="font-mono text-xs uppercase tracking-wider text-foreground tabular-nums">
-              {ui.showingLabel} {filteredProjects.length} {ui.ofLabel} {projects.length} {ui.projectsLabel}
-              {location ? ` ${ui.inLabel} ${location.toUpperCase()}` : ''}
-              {query ? ` ${ui.matchingLabel} "${query.toUpperCase()}"` : ''}
+            <span className="text-sm font-semibold text-foreground tabular-nums">
+              {lang === 'es'
+                ? `Mostrando ${filteredProjects.length} de ${projects.length} proyectos`
+                : `Showing ${filteredProjects.length} of ${projects.length} projects`}
+              {location ? ` · ${location}` : ''}
+              {query ? ` · "${query}"` : ''}
             </span>
-            <span className="eyebrow text-muted-foreground">
-              {projectSearchPage.demoNotice}
+            <span className="text-sm text-muted-foreground">
+              {lang === 'es'
+                ? 'Proyectos de muestra · Licitaciones activas enviadas diariamente'
+                : 'Sample active bid feed · Live invitations delivered daily'}
             </span>
           </div>
 
@@ -164,26 +171,28 @@ export function ProjectSearchPage({
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="bg-card border border-border rounded-lg p-6 flex flex-col justify-between gap-5 hover:border-primary transition-colors"
+                  className="bg-card border border-border rounded-[20px] p-6 flex flex-col justify-between gap-5 hover:border-primary transition-colors shadow-xs"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs px-2 py-0.5 rounded-sm bg-ink text-ink-foreground">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-ink text-ink-foreground">
                           {project.id}
                         </span>
-                        <span className="eyebrow text-muted-foreground">{project.sector}</span>
+                        <span className="text-xs font-semibold text-muted-foreground">
+                          {project.sector}
+                        </span>
                       </div>
-                      <span className="font-mono text-[11px] uppercase px-2 py-0.5 rounded-sm border border-primary/30 bg-accent/60 text-accent-foreground">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full border border-primary/25 bg-accent/70 text-accent-foreground">
                         {project.status}
                       </span>
                     </div>
 
-                    <h2 className="display text-2xl sm:text-[28px] leading-[1.05] text-foreground">
+                    <h2 className="text-xl sm:text-[22px] font-bold leading-snug text-foreground">
                       {project.title}
                     </h2>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground font-mono">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                       <span className="inline-flex items-center gap-1.5">
                         <MapPinIcon className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                         <span>{project.city}</span>
@@ -199,27 +208,33 @@ export function ProjectSearchPage({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      {project.finishes.map((code) => (
-                        <span
-                          key={code}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-background font-mono text-xs text-foreground"
-                        >
+                      {project.finishes.map((code) => {
+                        const zoneName = zones.find((z) => z.code === code)?.name ?? code;
+                        return (
                           <span
-                            className="size-2 rounded-sm shrink-0"
-                            style={{ backgroundColor: finishColorMap[code] ?? 'var(--primary)' }}
-                            aria-hidden="true"
-                          />
-                          <span>{code}</span>
-                        </span>
-                      ))}
+                            key={code}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-background text-xs font-medium text-foreground"
+                          >
+                            <span
+                              className="size-2 rounded-full shrink-0"
+                              style={{ backgroundColor: finishColorMap[code] ?? 'var(--primary)' }}
+                              aria-hidden="true"
+                            />
+                            <span>{zoneName}</span>
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
 
                   <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <span className="eyebrow text-muted-foreground block">{ui.estimatedArea}</span>
-                      <span className="font-mono text-base font-semibold text-foreground tabular-nums">
-                        {project.estimatedSf.toLocaleString()} SF
+                      <span className="text-xs font-medium text-muted-foreground block">
+                        {lang === 'es' ? 'Área estimada' : 'Estimated area'}
+                      </span>
+                      <span className="text-lg font-bold text-foreground tabular-nums">
+                        {project.estimatedSf.toLocaleString()}{' '}
+                        <span className="text-sm font-normal text-muted-foreground">{sqFtLabel}</span>
                       </span>
                     </div>
                     <button

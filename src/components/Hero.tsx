@@ -27,27 +27,27 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
 
   return (
     <>
-      {/* 2. Hero Section: Light #F8FAFD with clean 55/45 split + full-width bottom spec strip */}
+      {/* 2. Hero Section: Full-viewport above-the-fold split + full-width bottom spec strip */}
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="bg-background overflow-x-clip"
+        className="bg-background overflow-x-clip lg:min-h-[calc(100svh-80px)] flex flex-col justify-between"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 lg:pt-14 pb-0">
-          <div className="grid grid-cols-12 gap-8 items-end">
+        <div className="flex-1 flex items-end mx-auto w-full max-w-7xl px-5 sm:px-8 pt-10 lg:pt-16 pb-0">
+          <div className="w-full grid grid-cols-12 gap-8 items-end">
             {/* Left Copy Column (7 cols — focused & uncluttered) */}
             <AnimatedContent
               trigger="mount"
               distance={40}
               duration={0.75}
               stagger={0.07}
-              className="col-span-12 lg:col-span-7 pb-12 lg:pb-16 flex flex-col items-start gap-5"
+              className="col-span-12 lg:col-span-7 pb-12 lg:pb-16 xl:pb-20 flex flex-col items-start gap-6"
             >
               <span className="eyebrow text-primary">{hero.eyebrow}</span>
 
               <h1
                 id="hero-heading"
-                className="display text-5xl sm:text-6xl md:text-[80px] leading-[0.94] tracking-[-0.01em] text-foreground text-balance"
+                className="display text-5xl sm:text-6xl md:text-[74px] xl:text-[82px] leading-[0.94] tracking-[-0.01em] text-foreground text-balance"
               >
                 {hero.headlineLines.map((line) => (
                   <span
@@ -64,7 +64,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
                 highlights={heroHighlights}
                 trigger="mount"
                 delay={0.12}
-                className="text-lg text-muted-foreground max-w-xl leading-relaxed text-pretty"
+                className="text-lg lg:text-xl text-muted-foreground max-w-xl leading-relaxed text-pretty"
               />
 
               {/* Hero Project Search Bar */}
@@ -102,7 +102,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="w-full max-w-[390px] h-auto block select-none"
+                className="w-full max-w-[400px] lg:w-[460px] xl:w-[510px] lg:max-w-none h-auto block select-none"
               />
             </AnimatedContent>
           </div>
