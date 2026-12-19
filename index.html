@@ -19,6 +19,9 @@
     />
     <meta name="theme-color" content="#0071B6" />
     <link rel="canonical" href="https://planpanther.pro/" />
+    <link rel="alternate" hreflang="en" href="https://planpanther.pro/?lang=en" />
+    <link rel="alternate" hreflang="es" href="https://planpanther.pro/?lang=es" />
+    <link rel="alternate" hreflang="x-default" href="https://planpanther.pro/" />
 
     <!-- Icons & Manifest -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -30,6 +33,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PlanPanther" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_US" />
     <meta property="og:url" content="https://planpanther.pro/" />
     <meta
       property="og:title"
@@ -39,7 +43,7 @@
       property="og:description"
       content="More opportunities. Less groundwork. Smarter bids. Project sourcing, Division 09 quantity takeoffs, spec cutsheets, and verified GC bidder lists for commercial flooring contractors."
     />
-    <meta property="og:image" content="https://planpanther.pro/og-image.png" />
+    <meta property="og:image" content="https://planpanther.pro/og-image.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -57,7 +61,7 @@
       name="twitter:description"
       content="Project sourcing, Division 09 quantity takeoffs, spec cutsheets, and verified GC bidder lists for commercial flooring contractors."
     />
-    <meta name="twitter:image" content="https://planpanther.pro/og-image.png" />
+    <meta name="twitter:image" content="https://planpanther.pro/og-image.png?v=2" />
     <meta
       name="twitter:image:alt"
       content="PlanPanther Division 09 commercial flooring estimating and color-coded takeoff plan preview"
@@ -74,7 +78,12 @@
             "url": "https://planpanther.pro/",
             "name": "PlanPanther",
             "description": "Commercial flooring estimating, Division 09 quantity takeoffs, specification cutsheets, and verified GC bidder lists for flooring contractors.",
-            "inLanguage": "en-US"
+            "inLanguage": ["en-US", "es-US"],
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://planpanther.pro/projects?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
           },
           {
             "@type": "ProfessionalService",
@@ -82,8 +91,9 @@
             "name": "PlanPanther",
             "url": "https://planpanther.pro/",
             "logo": "https://planpanther.pro/assets/aistudio/planpanther-logo-transparent.png",
-            "image": "https://planpanther.pro/og-image.png",
+            "image": "https://planpanther.pro/og-image.png?v=2",
             "telephone": "+1-916-249-7668",
+            "availableLanguage": ["English", "Spanish"],
             "description": "Division 09 commercial flooring estimating, project sourcing, color-coded quantity takeoffs, specification cutsheets, and verified general contractor bidder lists.",
             "areaServed": [
               { "@type": "State", "name": "California" },

@@ -17,24 +17,78 @@ const ProjectIntakePage = lazy(() =>
   import('./components/ProjectIntakePage').then((m) => ({ default: m.ProjectIntakePage }))
 );
 
-function RouteDocumentTitle({ pathname }: { pathname: RouteState['pathname'] }) {
+function setMetaContent(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) el.setAttribute('content', content);
+}
+
+function RouteSeoManager({ pathname }: { pathname: RouteState['pathname'] }) {
   const { lang } = useLanguage();
   useEffect(() => {
-    const titles: Record<RouteState['pathname'], Record<'en' | 'es', string>> = {
+    const seoMap: Record<
+      RouteState['pathname'],
+      Record<'en' | 'es', { title: string; description: string }>
+    > = {
       '/': {
-        en: 'PlanPanther — Commercial Flooring Estimating & Division 09 Quantity Takeoffs',
-        es: 'PlanPanther — Estimación de Pisos Comerciales y Cuantificaciones División 09',
+        en: {
+          title: 'PlanPanther — Commercial Flooring Estimating & Division 09 Quantity Takeoffs',
+          description:
+            'Commercial flooring estimating, Division 09 quantity takeoffs, specification cutsheets, and verified GC bidder lists for flooring contractors. 24–48 hr turnaround.',
+        },
+        es: {
+          title: 'PlanPanther — Estimación de Pisos Comerciales y Cuantificaciones División 09',
+          description:
+            'Estimación de pisos comerciales, cuantificaciones División 09 a color, hojas técnicas y listas verificadas de contratistas generales. Entrega en 24–48 horas.',
+        },
       },
       '/projects': {
-        en: 'Active Commercial Flooring Projects | PlanPanther',
-        es: 'Proyectos Comerciales Activos de Pisos | PlanPanther',
+        en: {
+          title: 'Active Commercial Flooring Projects | PlanPanther',
+          description:
+            'Browse active Northern & Central California commercial flooring bids with Division 09 finish codes, estimated square footage, and verified GC plan holders.',
+        },
+        es: {
+          title: 'Proyectos Comerciales Activos de Pisos | PlanPanther',
+          description:
+            'Explora licitaciones comerciales activas de pisos en California con códigos División 09, áreas estimadas y contratistas generales verificados.',
+        },
       },
       '/start': {
-        en: 'Start a Division 09 Project | PlanPanther',
-        es: 'Iniciar un Proyecto División 09 | PlanPanther',
+        en: {
+          title: 'Start a Division 09 Project | PlanPanther',
+          description:
+            'Upload architectural plans for a fast 24–48 hr Division 09 flooring takeoff or tell us your territory so we can source qualified commercial bids.',
+        },
+        es: {
+          title: 'Iniciar un Proyecto División 09 | PlanPanther',
+          description:
+            'Sube planos arquitectónicos para una cuantificación División 09 en 24–48 horas o indícanos tu territorio para buscar licitaciones comerciales calificadas.',
+        },
       },
     };
-    document.title = titles[pathname][lang];
+
+    const meta = seoMap[pathname][lang];
+    const basePath = pathname === '/' ? '/' : pathname;
+    const canonicalUrl = `https://planpanther.pro${basePath}${lang === 'es' ? '?lang=es' : ''}`;
+
+    document.title = meta.title;
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[property="og:url"]', canonicalUrl);
+    setMetaContent('meta[property="og:locale"]', lang === 'es' ? 'es_US' : 'en_US');
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+    const enAlt = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="en"]');
+    const esAlt = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="es"]');
+    const xDef = document.querySelector<HTMLLinkElement>('link[rel="alternate"][hreflang="x-default"]');
+    if (enAlt) enAlt.setAttribute('href', `https://planpanther.pro${basePath}?lang=en`);
+    if (esAlt) esAlt.setAttribute('href', `https://planpanther.pro${basePath}?lang=es`);
+    if (xDef) xDef.setAttribute('href', `https://planpanther.pro${basePath}`);
   }, [pathname, lang]);
   return null;
 }
@@ -124,7 +178,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <RouteDocumentTitle pathname={route.pathname} />
+      <RouteSeoManager pathname={route.pathname} />
       <ClickSpark
         sparkColor={['#0071B6', '#4BAEED', '#F4C430']}
         shape="line"
