@@ -67,9 +67,9 @@ export function CoverageAndPartner() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedHubName(hub.name)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border font-mono text-[13px] transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
                           active
-                            ? 'border-primary bg-accent text-accent-foreground'
+                            ? 'border-primary bg-accent text-accent-foreground font-semibold'
                             : 'border-border bg-card text-foreground hover:border-primary'
                         }`}
                       >
@@ -95,8 +95,8 @@ export function CoverageAndPartner() {
                     <span className="eyebrow text-muted-foreground">
                       {serviceAreaSection.mapHeaderLabel}
                     </span>
-                    <span className="font-mono text-xs text-primary tabular-nums" aria-live="polite">
-                      HUB: {selectedHub.name.toUpperCase()} ({selectedHub.distance})
+                    <span className="text-xs font-semibold text-primary tabular-nums" aria-live="polite">
+                      {selectedHub.name} · {selectedHub.distance}
                     </span>
                   </div>
 
@@ -420,7 +420,7 @@ export function CoverageAndPartner() {
                     </svg>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted-foreground">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
                     <span>{serviceAreaSection.mapFooterLeft}</span>
                     <span>{serviceAreaSection.mapFooterRight}</span>
                   </div>

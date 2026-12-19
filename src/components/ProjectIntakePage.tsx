@@ -62,7 +62,7 @@ export function ProjectIntakePage({
               </p>
             </div>
 
-            <div className="flex justify-center lg:justify-start">
+            <div className="flex justify-center lg:justify-start -mb-6">
               <img
                 src={startSection.spokesperson.src}
                 alt={startSection.spokesperson.alt}
@@ -70,7 +70,7 @@ export function ProjectIntakePage({
                 height={startSection.spokesperson.height}
                 loading="eager"
                 decoding="async"
-                className="w-full max-w-[280px] h-auto block select-none"
+                className="w-full max-w-[380px] lg:max-w-[420px] h-auto block select-none"
               />
             </div>
 

@@ -102,7 +102,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <div className="hidden sm:flex items-center gap-4 shrink-0">
           <a
             href={site.phoneHref}
-            className="hidden xl:inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-foreground/85 hover:text-primary transition-colors whitespace-nowrap"
+            className="hidden xl:inline-flex items-center gap-2 tabular-nums text-sm font-semibold text-foreground/85 hover:text-primary transition-colors whitespace-nowrap"
           >
             <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
             {site.phoneDisplay}
@@ -120,7 +120,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <div
             role="group"
             aria-label="Language selector"
-            className="inline-flex items-center gap-1 rounded-md border border-border bg-card/85 p-1 font-mono text-xs"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-card/85 p-1 text-xs font-semibold"
           >
             <GlobeIcon className="size-3.5 text-primary ml-1.5 mr-0.5 shrink-0" aria-hidden="true" />
             <button
@@ -190,11 +190,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </nav>
           <div className="pt-2 flex flex-col sm:hidden gap-2.5">
             <div className="flex items-center justify-between gap-2 pb-1">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
                 <GlobeIcon className="size-3.5 text-primary" aria-hidden="true" />
                 <span>LANGUAGE</span>
               </span>
-              <div className="inline-flex items-center gap-1 rounded-md border border-border bg-background p-1 font-mono text-xs">
+              <div className="inline-flex items-center gap-1 rounded-md border border-border bg-background p-1 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setLang('en')}
@@ -219,7 +219,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             </div>
             <a
               href={site.phoneHref}
-              className="h-11 inline-flex items-center justify-center gap-2 px-4 border border-border rounded-md font-mono tabular-nums text-sm font-medium text-foreground hover:bg-accent transition-colors"
+              className="h-11 inline-flex items-center justify-center gap-2 px-4 border border-border rounded-md tabular-nums text-sm font-semibold text-foreground hover:bg-accent transition-colors"
             >
               <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
               {site.phoneDisplay}

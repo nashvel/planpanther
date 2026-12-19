@@ -147,11 +147,11 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
                 <button
                   type="button"
                   onClick={() => setFolderOpen((prev) => !prev)}
-                  className="px-4 py-2 rounded-md border border-primary-bright/40 bg-primary/15 text-primary-bright font-mono text-xs uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-md border border-primary-bright/40 bg-primary/15 text-primary-bright text-xs font-semibold uppercase tracking-wider hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
                 >
                   {toggleLabel}
                 </button>
-                <p className="font-mono text-[11px] text-ink-muted max-w-xs leading-relaxed">
+                <p className="text-xs text-ink-muted max-w-xs leading-relaxed">
                   {folderHint}
                 </p>
               </div>

@@ -83,13 +83,15 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
       className="bg-card text-foreground border border-border rounded-lg p-6 sm:p-8 shadow-sheet flex flex-col gap-6"
     >
       <div className="border-b border-border pb-4 flex items-center justify-between gap-2">
-        <span className="eyebrow text-foreground">{quoteForm.sheetLabel}</span>
-        <span className="eyebrow text-primary">{quoteForm.divisionTag}</span>
+        <span className="text-base font-bold text-foreground">{quoteForm.sheetLabel}</span>
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent text-primary">
+          {quoteForm.divisionTag}
+        </span>
       </div>
 
       {selectedProjectTitle && (
         <div className="p-3.5 rounded-md border border-primary/30 bg-accent/50 flex flex-col gap-0.5">
-          <span className="eyebrow text-primary">{ui.selectedProjectRef}</span>
+          <span className="text-xs font-semibold text-primary">{ui.selectedProjectRef}</span>
           <span className="text-sm font-semibold text-foreground">{selectedProjectTitle}</span>
         </div>
       )}
@@ -158,7 +160,7 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
       {/* 2-Column Contact Fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">{ui.fullName}</span>
+          <span className="text-sm font-semibold text-foreground">{ui.fullName}</span>
           <input
             type="text"
             required
@@ -170,7 +172,7 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">{ui.company}</span>
+          <span className="text-sm font-semibold text-foreground">{ui.company}</span>
           <input
             type="text"
             required
@@ -182,7 +184,7 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">{ui.workEmail}</span>
+          <span className="text-sm font-semibold text-foreground">{ui.workEmail}</span>
           <input
             type="email"
             required
@@ -194,7 +196,7 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">{ui.phone}</span>
+          <span className="text-sm font-semibold text-foreground">{ui.phone}</span>
           <input
             type="tel"
             required
@@ -206,9 +208,9 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
         </label>
       </div>
 
-      {/* Square Finish Scope Toggles */}
+      {/* Finish Scope Toggles */}
       <div>
-        <span className="eyebrow text-muted-foreground block mb-2.5">
+        <span className="text-sm font-semibold text-foreground block mb-2.5">
           {quoteForm.scopeLabel}
         </span>
         <div className="flex flex-wrap gap-2">
@@ -220,9 +222,9 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleScope(scope)}
-                className={`px-3 py-1.5 rounded-sm border font-mono text-[13px] transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'border-primary bg-accent text-accent-foreground'
+                    ? 'border-primary bg-accent text-accent-foreground font-semibold'
                     : 'border-border bg-card text-foreground hover:border-primary'
                 }`}
               >
@@ -236,7 +238,7 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
       {/* Dashed File Upload */}
       {attachedFileName ? (
         <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-primary bg-background">
-          <span className="font-mono text-[13px] text-foreground truncate">
+          <span className="text-sm font-medium text-foreground truncate">
             {ui.attachedPrefix} {attachedFileName}
           </span>
           <button
@@ -254,7 +256,7 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
           <span className="text-[15px] font-semibold text-foreground">
             {quoteForm.uploadPrompt}
           </span>
-          <span className="eyebrow text-muted-foreground">{quoteForm.uploadHint}</span>
+          <span className="text-xs font-medium text-muted-foreground">{quoteForm.uploadHint}</span>
           <input
             type="file"
             accept=".pdf,.zip"

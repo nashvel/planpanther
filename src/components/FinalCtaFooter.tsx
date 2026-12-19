@@ -162,7 +162,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
 
         <a
           href={site.phoneHref}
-          className="font-mono text-[13px] text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
+          className="text-sm font-semibold text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
         >
           {site.phoneDisplay}
         </a>

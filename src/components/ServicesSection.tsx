@@ -283,7 +283,7 @@ export function ServicesSection({
           <button
             type="button"
             onClick={() => onStartProject?.('project')}
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary hover:underline self-start md:self-auto cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline self-start md:self-auto cursor-pointer"
           >
             <span>{ui.openIntakeSheet}</span>
             <ArrowRightIcon className="size-3.5" aria-hidden="true" />
