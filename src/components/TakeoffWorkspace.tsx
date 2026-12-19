@@ -677,15 +677,7 @@ export function TakeoffWorkspace() {
             </div>
           ) : (
             /* Clean Desktop Wallpaper View when Window is Closed or Minimized */
-            <div className="flex-1 flex items-center justify-center">
-              <button
-                type="button"
-                onClick={() => setWindowState('open')}
-                className="px-3.5 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/80 shadow-md text-[11px] font-semibold text-foreground hover:bg-white transition-colors cursor-pointer"
-              >
-                Click any Dock icon to open · Reopen {APP_TITLES[activeApp].menu}
-              </button>
-            </div>
+            <div className="flex-1" />
           )}
 
           {/* Authentic Interactive Frosted-Glass macOS Dock */}

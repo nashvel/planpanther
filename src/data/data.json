@@ -313,10 +313,10 @@
     "headline": "TELL US WHAT YOU BID.",
     "description": "Upload a set of architectural plans for a fast Division 09 takeoff, or tell us your territory and let us source qualified commercial bids for your bench.",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_contact.png",
+      "src": "/assets/spokesperson/spokesperson_contact.png?v=2",
       "alt": "PlanPanther estimator holding a phone and gesturing toward the project intake form",
-      "width": 797,
-      "height": 969
+      "width": 864,
+      "height": 966
     },
     "phoneCard": {
       "eyebrow": "PREFER TO TALK?",

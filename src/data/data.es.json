@@ -306,10 +306,10 @@
     "headline": "CUÉNTANOS QUÉ LICITAS.",
     "description": "Sube un juego de planos arquitectónicos para una cuantificación rápida de División 09, o indícanos tu territorio y buscaremos licitaciones comerciales calificadas.",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_contact.png",
+      "src": "/assets/spokesperson/spokesperson_contact.png?v=2",
       "alt": "Estimador de PlanPanther sosteniendo un teléfono y señalando el formulario de ingreso de proyectos",
-      "width": 797,
-      "height": 969
+      "width": 864,
+      "height": 966
     },
     "phoneCard": {
       "eyebrow": "¿PREFIERES HABLAR?",

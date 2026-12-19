@@ -86,13 +86,13 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
               </button>
             </AnimatedContent>
 
-            {/* Right Cutout Spokesperson Column (5 cols) */}
+            {/* Right Cutout Spokesperson Column (5 cols — tucked slightly behind the 3D foreground spec ledge) */}
             <AnimatedContent
               trigger="mount"
               distance={50}
               duration={0.85}
               delay={0.14}
-              className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end self-end"
+              className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end self-end relative z-10 -mb-2 lg:-mb-4"
             >
               <img
                 src={hero.spokesperson.src}
@@ -108,8 +108,14 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
           </div>
         </div>
 
-        {/* Full-Width 3-Column Bottom Spec Strip */}
-        <div className="border-t border-b border-border bg-card/80">
+        {/* Full-Width 3D Foreground Spec Ledge (elevated in front of spokesperson) */}
+        <div
+          className="relative z-20 border-t border-white bg-card border-b border-b-border"
+          style={{
+            boxShadow:
+              '0 -18px 38px -12px rgba(7, 16, 26, 0.16), 0 -4px 10px -2px rgba(7, 16, 26, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+          }}
+        >
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
             <ul className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
               {hero.checks.map((item) => (

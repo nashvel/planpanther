@@ -8,9 +8,11 @@ export function ScrollToTopButton() {
 
   useEffect(() => {
     const onScroll = () => {
-      const distanceFromBottom =
-        document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-      setVisible(window.scrollY > 400 && distanceFromBottom < 900);
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      setVisible(window.scrollY >= maxScroll * 0.42);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

@@ -52,26 +52,6 @@ export function ServicesSection({
       aria-labelledby="services-heading"
       className="bg-background py-16 lg:py-24 border-b border-border scroll-mt-20 overflow-x-clip relative"
     >
-      {/* Animated Floating Backdrop Shapes (continuous drift + reactive shift on slide change) */}
-      <div
-        aria-hidden="true"
-        style={{
-          transform: `translate3d(${activeIndex * 18}px, ${activeIndex * -10}px, 0)`,
-        }}
-        className="pointer-events-none absolute -left-32 top-40 z-[1] transition-transform duration-700 ease-out"
-      >
-        <div className="size-[560px] rounded-full bg-[#4F9CF9]/45 animate-float-left" />
-      </div>
-      <div
-        aria-hidden="true"
-        style={{
-          transform: `translate3d(${activeIndex * -20}px, ${activeIndex * 12}px, 0)`,
-        }}
-        className="pointer-events-none absolute -right-28 -top-4 z-[2] transition-transform duration-700 ease-out"
-      >
-        <div className="size-[580px] rounded-[76px] bg-highlight animate-float-right" />
-      </div>
-
       {/* Centered Header */}
       <AnimatedContent
         distance={50}

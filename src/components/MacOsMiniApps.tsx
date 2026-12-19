@@ -8,76 +8,372 @@ interface MacOsMiniAppBodyProps {
   onOpenTakeoff: () => void;
 }
 
-const PACKAGE_FILES = [
-  { name: 'Sheet_A-101_Color_Takeoff.pdf', kind: 'PDF Document', size: '4.2 MB', tag: '#1F86CD' },
-  { name: 'Div09_Finish_Schedule.xlsx', kind: 'Excel Workbook', size: '318 KB', tag: '#16BBBC' },
-  { name: 'Pacific_Med_Cutsheet.pdf', kind: 'PDF Summary', size: '1.1 MB', tag: '#E7B643' },
-  { name: 'Verified_GC_Bidders.csv', kind: 'CSV Contacts', size: '46 KB', tag: '#9F7ED6' },
+interface FinderFile {
+  name: string;
+  modified: string;
+  size: string;
+  kind: string;
+  tag: string;
+  folder: 'package' | 'bids' | 'downloads';
+}
+
+const FINDER_FILES: FinderFile[] = [
+  { name: 'Sheet_A-101_Color_Takeoff.pdf', modified: 'Today, 9:38 AM', size: '4.2 MB', kind: 'PDF Document', tag: '#1F86CD', folder: 'package' },
+  { name: 'Div09_Finish_Schedule.xlsx', modified: 'Today, 9:35 AM', size: '318 KB', kind: 'Excel Workbook', tag: '#16BBBC', folder: 'package' },
+  { name: 'Pacific_Med_Cutsheet.pdf', modified: 'Today, 9:32 AM', size: '1.1 MB', kind: 'PDF Summary', tag: '#E7B643', folder: 'package' },
+  { name: 'Verified_GC_Bidders.csv', modified: 'Yesterday, 4:18 PM', size: '46 KB', kind: 'CSV Contacts', tag: '#9F7ED6', folder: 'package' },
+  { name: 'Addendum_02_Moisture_Spec.pdf', modified: 'Yesterday, 2:05 PM', size: '842 KB', kind: 'PDF Document', tag: '#E87045', folder: 'package' },
+  { name: 'Wall_Base_Transitions.xlsx', modified: 'Dec 17, 11:20 AM', size: '214 KB', kind: 'Excel Workbook', tag: '#53BE70', folder: 'package' },
+  { name: 'Lab_204_Flash_Cove_Detail.pdf', modified: 'Dec 16, 3:44 PM', size: '1.8 MB', kind: 'CAD Detail', tag: '#E87045', folder: 'package' },
+  { name: 'UC_Davis_Wing_Takeoff.pdf', modified: 'Today, 8:50 AM', size: '5.4 MB', kind: 'PDF Document', tag: '#1F86CD', folder: 'bids' },
+  { name: 'Folsom_Tech_Campus_Div09.xlsx', modified: 'Yesterday, 5:12 PM', size: '412 KB', kind: 'Excel Workbook', tag: '#16BBBC', folder: 'bids' },
+  { name: 'TriValley_Innovation_Bid.pdf', modified: 'Dec 17, 1:15 PM', size: '3.6 MB', kind: 'PDF Document', tag: '#E7B643', folder: 'bids' },
+  { name: 'Pacific_Med_Full_Set.zip', modified: 'Today, 9:40 AM', size: '24.8 MB', kind: 'ZIP Archive', tag: '#0071B6', folder: 'downloads' },
+  { name: 'CSI_09_65_00_Checklist.pdf', modified: 'Dec 15, 10:05 AM', size: '620 KB', kind: 'PDF Document', tag: '#9F7ED6', folder: 'downloads' },
 ];
 
+function MacSidebarIcon({
+  kind,
+  active = false,
+}: {
+  kind: 'star' | 'folder' | 'home' | 'desktop' | 'doc' | 'download';
+  active?: boolean;
+}) {
+  const stroke = active ? '#FFFFFF' : '#0088FF';
+  if (kind === 'star') {
+    return (
+      <svg viewBox="0 0 16 16" className="size-3 shrink-0" aria-hidden="true">
+        <path
+          d="M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.34L8 11.54l-3.89 2.05.74-4.34L1.7 6.18l4.35-.63L8 1.6Z"
+          fill="#FACC15"
+        />
+      </svg>
+    );
+  }
+  if (kind === 'home') {
+    return (
+      <svg viewBox="0 0 16 16" className="size-3 shrink-0" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
+        <path d="M2.5 7.2L8 2.6l5.5 4.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4.2 6.5v6.2h7.6V6.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === 'desktop') {
+    return (
+      <svg viewBox="0 0 16 16" className="size-3 shrink-0" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
+        <rect x="2" y="3" width="12" height="8.5" rx="1.4" />
+        <path d="M5.5 13.5h5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === 'doc') {
+    return (
+      <svg viewBox="0 0 16 16" className="size-3 shrink-0" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
+        <path d="M4 2.2h5.2L12.5 5.5v8.3H4V2.2Z" strokeLinejoin="round" />
+        <path d="M9 2.4v3.3h3.3" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === 'download') {
+    return (
+      <svg viewBox="0 0 16 16" className="size-3 shrink-0" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.8" />
+        <path d="M8 5.2v5.4m0 0-2-2m2 2 2-2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 16 16" className="size-3 shrink-0" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
+      <path d="M2 4.4A1.2 1.2 0 0 1 3.2 3.2h3.1l1.2 1.4h5.3A1.2 1.2 0 0 1 14 5.8v6.2a1.2 1.2 0 0 1-1.2 1.2H3.2A1.2 1.2 0 0 1 2 12V4.4Z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function TreeChevron({ open = false, active = false }: { open?: boolean; active?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 10 10"
+      className={`size-2 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`}
+      fill="none"
+      stroke={active ? 'rgba(255,255,255,0.85)' : '#7B8A9C'}
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3.5 2L6.5 5L3.5 8" />
+    </svg>
+  );
+}
+
 export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) {
-  const [selectedFile, setSelectedFile] = useState(0);
+  const [activeFolder, setActiveFolder] = useState<'package' | 'bids' | 'downloads'>('package');
+  const [selectedFileName, setSelectedFileName] = useState('Sheet_A-101_Color_Takeoff.pdf');
+  const [searchQuery, setSearchQuery] = useState('');
   const [chatSent, setChatSent] = useState(false);
   const [noteText, setNoteText] = useState(
     'Pacific Med Plaza — Suite 200\n• Verify moisture limit on LVT-1 corridor\n• Confirm 6" flash cove in Lab 204 (SV-1)\n• Send unit pricing to Turner & Swinerton by Thu 2:00 PM'
   );
 
   if (app === 'finder') {
-    const file = PACKAGE_FILES[selectedFile];
+    const visibleFiles = FINDER_FILES.filter((f) => {
+      const matchesFolder = searchQuery.trim() ? true : f.folder === activeFolder;
+      const matchesSearch =
+        !searchQuery.trim() ||
+        f.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+        f.kind.toLowerCase().includes(searchQuery.trim().toLowerCase());
+      return matchesFolder && matchesSearch;
+    });
+    const selectedFile =
+      visibleFiles.find((f) => f.name === selectedFileName) ?? visibleFiles[0] ?? null;
+    const folderTitle =
+      activeFolder === 'package'
+        ? 'DIV 09 Package'
+        : activeFolder === 'bids'
+          ? 'Active Bids'
+          : 'Downloads';
+
     return (
-      <div className="flex-1 min-h-0 grid grid-cols-12 bg-card text-foreground">
-        <div className="col-span-4 border-r border-border bg-[#F4F6FA] p-2.5 flex flex-col gap-1 text-[10.5px]">
-          <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground px-2 pb-1">
-            Favorites
-          </span>
-          <div className="px-2 py-1 rounded bg-primary/12 text-primary font-semibold">
-            DIV 09 Package
-          </div>
-          <div className="px-2 py-1 rounded text-muted-foreground">Active Bids</div>
-          <div className="px-2 py-1 rounded text-muted-foreground">Downloads</div>
-        </div>
-        <div className="col-span-8 p-3 flex flex-col justify-between min-h-0">
-          <div className="divide-y divide-border border border-border rounded-md overflow-hidden">
-            {PACKAGE_FILES.map((item, idx) => (
+      <div className="flex-1 min-h-0 flex flex-col bg-card text-foreground overflow-hidden">
+        <div className="flex-1 min-h-0 grid grid-cols-12">
+          {/* Authentic Translucent macOS Finder Tree Sidebar */}
+          <aside
+            className="col-span-3 border-r border-black/10 px-1.5 py-2 flex flex-col gap-0.5 text-[9.5px] overflow-y-auto glass-scroll select-none"
+            style={{
+              background: 'linear-gradient(180deg, #E8F4FE 0%, #DFF0FD 100%)',
+            }}
+          >
+            {/* Favorites Group */}
+            <div className="px-1 py-0.5 flex items-center gap-1 text-[#64748B] font-medium">
+              <TreeChevron open />
+              <MacSidebarIcon kind="star" />
+              <span>Favorites</span>
+            </div>
+
+            <div className="pl-2.5 flex flex-col gap-0.5">
+              <div className="px-1 py-0.5 flex items-center gap-1 text-[#1E293B]">
+                <TreeChevron open />
+                <MacSidebarIcon kind="folder" />
+                <span className="truncate">Estimating</span>
+              </div>
               <button
-                key={item.name}
                 type="button"
-                onClick={() => setSelectedFile(idx)}
-                onDoubleClick={onOpenTakeoff}
-                className={`w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-[11px] transition-colors cursor-pointer ${
-                  selectedFile === idx ? 'bg-primary text-primary-foreground' : 'hover:bg-background'
+                onClick={() => {
+                  setActiveFolder('bids');
+                  setSearchQuery('');
+                }}
+                className={`w-full pl-4 pr-1.5 py-0.5 rounded-[5px] flex items-center justify-between gap-1 text-left transition-colors cursor-pointer ${
+                  activeFolder === 'bids'
+                    ? 'bg-[#00A2FF] text-white font-semibold'
+                    : 'text-[#1E293B] hover:bg-black/5'
                 }`}
               >
-                <span className="flex items-center gap-2 min-w-0 font-medium truncate">
-                  <span
-                    className="size-2 rounded-full shrink-0"
-                    style={{ backgroundColor: selectedFile === idx ? '#FFFFFF' : item.tag }}
-                  />
-                  <span className="truncate">{item.name}</span>
-                </span>
-                <span
-                  className={`text-[9.5px] shrink-0 tabular-nums ${
-                    selectedFile === idx ? 'text-primary-foreground/80' : 'text-muted-foreground'
-                  }`}
-                >
-                  {item.size}
+                <span className="flex items-center gap-1.5 truncate">
+                  <MacSidebarIcon kind="folder" active={activeFolder === 'bids'} />
+                  <span className="truncate">Active Bids</span>
                 </span>
               </button>
-            ))}
-          </div>
+            </div>
 
-          <div className="mt-2.5 pt-2 border-t border-border flex items-center justify-between gap-2">
-            <span className="text-[10.5px] text-muted-foreground truncate">
-              {file.kind} · {TOTAL_TAKEOFF_SF.toLocaleString()} sq ft
-            </span>
-            <button
-              type="button"
-              onClick={onOpenTakeoff}
-              className="px-2.5 py-1 rounded bg-primary text-primary-foreground text-[10.5px] font-semibold hover:opacity-90 cursor-pointer shrink-0"
-            >
-              Open Takeoff Plan
-            </button>
+            {/* Home Group */}
+            <div className="mt-1 px-1 py-0.5 flex items-center gap-1 text-[#1E293B] font-medium">
+              <TreeChevron open />
+              <MacSidebarIcon kind="home" />
+              <span>Home</span>
+            </div>
+
+            <div className="pl-3 flex flex-col gap-0.5 text-[#1E293B]">
+              <div className="pl-3 pr-1.5 py-0.5 flex items-center gap-1.5">
+                <MacSidebarIcon kind="desktop" />
+                <span className="truncate">Desktop</span>
+              </div>
+
+              <div className="px-1 py-0.5 flex items-center justify-between gap-1">
+                <span className="flex items-center gap-1 truncate">
+                  <TreeChevron open />
+                  <MacSidebarIcon kind="doc" />
+                  <span className="truncate">Documents</span>
+                </span>
+                <span className="size-1.5 rounded-full bg-[#FF453A] shrink-0" />
+              </div>
+
+              <div className="pl-3 flex flex-col gap-0.5">
+                <div className="px-1 py-0.5 flex items-center justify-between gap-1">
+                  <span className="flex items-center gap-1 truncate">
+                    <TreeChevron />
+                    <MacSidebarIcon kind="folder" />
+                    <span className="truncate">Addenda</span>
+                  </span>
+                  <span className="size-1.5 rounded-full bg-[#FFCC00] shrink-0" />
+                </div>
+
+                <div className="px-1 py-0.5 flex items-center gap-1">
+                  <TreeChevron open />
+                  <MacSidebarIcon kind="folder" />
+                  <span className="truncate">Pacific Med</span>
+                </div>
+
+                <div className="pl-2.5 flex flex-col gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveFolder('package');
+                      setSearchQuery('');
+                    }}
+                    className={`w-full px-1.5 py-0.5 rounded-[5px] flex items-center gap-1.5 text-left transition-colors cursor-pointer ${
+                      activeFolder === 'package'
+                        ? 'bg-[#00A2FF] text-white font-semibold'
+                        : 'text-[#1E293B] hover:bg-black/5'
+                    }`}
+                  >
+                    <MacSidebarIcon kind="folder" active={activeFolder === 'package'} />
+                    <span className="truncate">DIV 09 Package</span>
+                  </button>
+
+                  <div className="px-1 py-0.5 flex items-center gap-1 text-[#334155]">
+                    <TreeChevron />
+                    <MacSidebarIcon kind="folder" />
+                    <span className="truncate">Cutsheets</span>
+                  </div>
+                  <div className="px-1 py-0.5 flex items-center justify-between gap-1 text-[#334155]">
+                    <span className="flex items-center gap-1 truncate">
+                      <TreeChevron />
+                      <MacSidebarIcon kind="folder" />
+                      <span className="truncate">GC Lists</span>
+                    </span>
+                    <span className="size-1.5 rounded-full bg-[#0A84FF] shrink-0" />
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveFolder('downloads');
+                  setSearchQuery('');
+                }}
+                className={`w-full pl-3 pr-1.5 py-0.5 rounded-[5px] flex items-center gap-1.5 text-left transition-colors cursor-pointer ${
+                  activeFolder === 'downloads'
+                    ? 'bg-[#00A2FF] text-white font-semibold'
+                    : 'text-[#1E293B] hover:bg-black/5'
+                }`}
+              >
+                <MacSidebarIcon kind="download" active={activeFolder === 'downloads'} />
+                <span className="truncate">Downloads</span>
+              </button>
+            </div>
+          </aside>
+
+          {/* Right Finder Main File Table */}
+          <div className="col-span-9 flex flex-col min-h-0 bg-white">
+            {/* macOS Finder Toolbar */}
+            <div className="h-[28px] px-2.5 border-b border-black/10 bg-[#F8FAFC] flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-1 text-[#64748B] text-[11px] select-none">
+                  <span>‹</span>
+                  <span>›</span>
+                </div>
+                <span className="text-[11px] font-bold text-[#0F172A] truncate">
+                  {folderTitle}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search"
+                  aria-label="Search Finder files"
+                  className="w-28 sm:w-32 h-[19px] px-2 rounded-[5px] bg-white border border-black/15 text-[9.5px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#0096FF]"
+                />
+                <button
+                  type="button"
+                  onClick={onOpenTakeoff}
+                  className="px-2 py-0.5 rounded-[5px] bg-[#0071B6] text-white text-[9.5px] font-semibold hover:opacity-90 cursor-pointer shrink-0"
+                >
+                  Open Plan
+                </button>
+              </div>
+            </div>
+
+            {/* 4-Column Finder Header */}
+            <div className="grid grid-cols-12 px-2.5 py-1 border-b border-black/10 bg-[#FAFBFD] text-[9px] font-semibold text-[#64748B] select-none shrink-0">
+              <div className="col-span-5">Name ⌃</div>
+              <div className="col-span-3">Date Modified</div>
+              <div className="col-span-2 text-right pr-2">Size</div>
+              <div className="col-span-2">Kind</div>
+            </div>
+
+            {/* Zebra-Striped Interactive File List */}
+            <div className="flex-1 min-h-0 overflow-y-auto glass-scroll">
+              {visibleFiles.map((item, idx) => {
+                const isSelected = selectedFile?.name === item.name;
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => setSelectedFileName(item.name)}
+                    onDoubleClick={onOpenTakeoff}
+                    className={`w-full grid grid-cols-12 items-center px-2.5 py-1.5 text-left text-[10px] transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#0096FF] text-white font-medium'
+                        : idx % 2 === 1
+                          ? 'bg-[#F6F8FB] text-[#0F172A] hover:bg-[#EAF4FF]'
+                          : 'bg-white text-[#0F172A] hover:bg-[#EAF4FF]'
+                    }`}
+                  >
+                    <div className="col-span-5 flex items-center gap-1.5 min-w-0 pr-1.5">
+                      <span
+                        className="size-2 rounded-full shrink-0"
+                        style={{ backgroundColor: isSelected ? '#FFFFFF' : item.tag }}
+                      />
+                      <span className="truncate">{item.name}</span>
+                    </div>
+                    <div
+                      className={`col-span-3 truncate text-[9px] tabular-nums ${
+                        isSelected ? 'text-white/90' : 'text-[#64748B]'
+                      }`}
+                    >
+                      {item.modified}
+                    </div>
+                    <div
+                      className={`col-span-2 text-right pr-2 text-[9px] tabular-nums ${
+                        isSelected ? 'text-white/90' : 'text-[#64748B]'
+                      }`}
+                    >
+                      {item.size}
+                    </div>
+                    <div
+                      className={`col-span-2 truncate text-[9px] ${
+                        isSelected ? 'text-white/90' : 'text-[#64748B]'
+                      }`}
+                    >
+                      {item.kind}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
+        </div>
+
+        {/* Authentic macOS Finder Bottom Breadcrumb & Status Bar */}
+        <div className="h-[22px] px-2.5 border-t border-black/10 bg-[#F3F6FA] flex items-center justify-between text-[9px] text-[#64748B] shrink-0 select-none">
+          <div className="flex items-center gap-1 truncate">
+            <span>PlanPanther</span>
+            <span>›</span>
+            <span>Documents</span>
+            <span>›</span>
+            <span>Pacific Med Plaza</span>
+            <span>›</span>
+            <span className="font-semibold text-[#0F172A]">{folderTitle}</span>
+          </div>
+          <span className="tabular-nums shrink-0">
+            {selectedFile
+              ? `1 of ${visibleFiles.length} selected, ${selectedFile.size}`
+              : `${visibleFiles.length} items`}
+          </span>
         </div>
       </div>
     );

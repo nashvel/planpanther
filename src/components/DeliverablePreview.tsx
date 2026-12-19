@@ -116,14 +116,14 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
 
         {/* Interactive 3D Bid Package Folder + 3 Deliverable Cards */}
         <div className="grid grid-cols-12 gap-8 lg:gap-10 items-center mb-12">
-          {/* Left: Interactive 3D Glass Folder Stage */}
+          {/* Left: Interactive 3D Glass Folder Stage (floating directly on dark ink) */}
           <AnimatedContent
             distance={55}
             duration={0.8}
             threshold={0.12}
             className="col-span-12 lg:col-span-5"
           >
-            <div className="bg-ink-surface/80 border border-ink-border rounded-lg px-6 pt-14 pb-7 flex flex-col items-center justify-between gap-8 min-h-[420px]">
+            <div className="px-2 pt-10 pb-4 flex flex-col items-center justify-center gap-10">
               <div className="flex items-center justify-center pt-6 pb-2">
                 <Folder
                   mode="flap"
@@ -133,7 +133,7 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
                   paperColor="#F8FAFD"
                   label="DIV 09 PKG"
                   tabPosition="left"
-                  size={1.25}
+                  size={1.65}
                   frost={0.28}
                   theme="dark"
                   open={folderOpen}
