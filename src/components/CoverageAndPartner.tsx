@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { MapPin, Phone, Plus } from 'lucide-react';
-import { FAQ_ITEMS, SERVICE_HUBS } from '../data/planpantherData';
+import { MapPinIcon, PhoneIcon, PlusIcon } from './Icons';
+import { FAQ_ITEMS, SERVICE_HUBS, SITE_DATA } from '../data/planpantherData';
 
 export function CoverageAndPartner() {
+  const { serviceAreaSection, faqSection, site } = SITE_DATA;
   const [selectedHubName, setSelectedHubName] = useState<string>('Tri-Valley');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -21,22 +22,23 @@ export function CoverageAndPartner() {
           <div className="grid grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="col-span-12 lg:col-span-5 flex flex-col gap-6">
               <div>
-                <span className="eyebrow text-primary block mb-2">SERVICE AREA</span>
+                <span className="eyebrow text-primary block mb-2">
+                  {serviceAreaSection.eyebrow}
+                </span>
                 <h2
                   id="service-area-heading"
                   className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
                 >
-                  YOUR RADIUS. YOUR TERRITORY.
+                  {serviceAreaSection.headline}
                 </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-                  We track commercial plan rooms across Northern and Central California—so
-                  you only see projects inside the driving radius your crews actually cover.
+                  {serviceAreaSection.description}
                 </p>
               </div>
 
               <div>
                 <span className="eyebrow text-muted-foreground block mb-2.5">
-                  ACTIVE BID HUBS (CLICK TO HIGHLIGHT)
+                  {serviceAreaSection.hubsEyebrow}
                 </span>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Active bid hubs">
                   {SERVICE_HUBS.map((hub) => {
@@ -53,7 +55,7 @@ export function CoverageAndPartner() {
                             : 'border-border bg-card text-foreground hover:border-primary'
                         }`}
                       >
-                        <MapPin className="size-3.5 text-primary shrink-0" aria-hidden="true" />
+                        <MapPinIcon className="size-3.5 text-primary shrink-0" aria-hidden="true" />
                         <span>{hub.name}</span>
                       </button>
                     );
@@ -63,78 +65,342 @@ export function CoverageAndPartner() {
             </div>
 
             <div className="col-span-12 lg:col-span-7">
-              <div className="bg-card border border-border rounded-lg p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-border">
-                  <span className="eyebrow text-muted-foreground">
-                    TERRITORY COVERAGE DIAGRAM // NORCAL
-                  </span>
-                  <span className="font-mono text-[13px] text-primary tabular-nums" aria-live="polite">
-                    HUB: {selectedHub.name.toUpperCase()} ({selectedHub.distance})
-                  </span>
-                </div>
+              <div className="relative pt-24 sm:pt-28 pb-16 lg:pb-0 lg:pr-36">
+                <div className="bg-card border border-border rounded-lg p-4 sm:p-5 shadow-sheet">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-border">
+                    <span className="eyebrow text-muted-foreground">
+                      {serviceAreaSection.mapHeaderLabel}
+                    </span>
+                    <span className="font-mono text-xs text-primary tabular-nums" aria-live="polite">
+                      HUB: {selectedHub.name.toUpperCase()} ({selectedHub.distance})
+                    </span>
+                  </div>
 
-                <svg
-                  viewBox="0 0 640 420"
-                  className="w-full h-auto block select-none"
-                  role="img"
-                  aria-label="Architectural radius diagram showing 50, 100, and 150 mile coverage rings around Northern California hubs"
-                >
-                  <defs>
-                    <pattern id="radGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0071B6" strokeWidth="0.6" strokeOpacity="0.12" />
-                    </pattern>
-                  </defs>
-                  <rect width="640" height="420" fill="url(#radGrid)" />
-                  <line x1="240" y1="16" x2="240" y2="404" stroke="#D3DCE4" strokeWidth="1" />
-                  <line x1="20" y1="210" x2="620" y2="210" stroke="#D3DCE4" strokeWidth="1" />
+                  <div className="relative rounded-md">
+                    <svg
+                      viewBox="0 0 640 430"
+                      className="w-full h-auto block select-none overflow-visible"
+                      role="img"
+                      aria-label="Real Northern California map with hand-drawn 100-mile coverage circle centered on Livermore Tri-Valley shop location and outside hand-drawn callout notes"
+                    >
+                      <defs>
+                        {/* Organic hand-drawn pen wobble filter */}
+                        <filter id="handDrawn" x="-15%" y="-15%" width="130%" height="130%">
+                          <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency="0.032"
+                            numOctaves="2"
+                            seed="7"
+                            result="noise"
+                          />
+                          <feDisplacementMap
+                            in="SourceGraphic"
+                            in2="noise"
+                            scale="2"
+                            xChannelSelector="R"
+                            yChannelSelector="G"
+                          />
+                        </filter>
 
-                  <circle cx="240" cy="210" r="70" fill="#0071B6" fillOpacity="0.04" stroke="#0071B6" strokeWidth="1.2" strokeDasharray="5 5" />
-                  <circle cx="240" cy="210" r="135" fill="none" stroke="#0071B6" strokeWidth="1.2" strokeDasharray="5 5" />
-                  <circle cx="240" cy="210" r="200" fill="none" stroke="#465463" strokeWidth="1" strokeDasharray="6 6" />
+                        {/* Clip ONLY the map image & rings to the crisp 640x430 rectangle */}
+                        <clipPath id="mapClip">
+                          <rect x="0" y="0" width="640" height="430" rx="4" />
+                        </clipPath>
+                      </defs>
 
-                  <g fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="500" fill="#0071B6">
-                    <rect x="246" y="132" width="42" height="16" rx="2" fill="#F8FAFD" />
-                    <text x="267" y="143" textAnchor="middle">50 MI</text>
-                    <rect x="246" y="67" width="48" height="16" rx="2" fill="#F8FAFD" />
-                    <text x="270" y="78" textAnchor="middle">100 MI</text>
-                    <rect x="246" y="4" width="48" height="16" rx="2" fill="#F8FAFD" />
-                    <text x="270" y="15" textAnchor="middle" fill="#465463">150 MI</text>
-                  </g>
+                      {/* Crisp, clear Real Northern & Central California Map */}
+                      <g clipPath="url(#mapClip)">
+                        <image
+                          href={serviceAreaSection.mapImage}
+                          x="0"
+                          y="0"
+                          width="640"
+                          height="430"
+                          preserveAspectRatio="xMidYMid slice"
+                        />
 
-                  <g fontFamily="IBM Plex Mono, monospace" fontSize="11">
-                    {SERVICE_HUBS.map((hub) => {
-                      const active = hub.name === selectedHub.name;
-                      return (
-                        <g
-                          key={hub.name}
-                          transform={`translate(${hub.x}, ${hub.y})`}
-                          role="button"
-                          tabIndex={0}
-                          aria-label={`${hub.name}, ${hub.distance}`}
-                          onClick={() => setSelectedHubName(hub.name)}
-                          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setSelectedHubName(hub.name))}
-                          className="cursor-pointer"
-                        >
+                        {/* Hand-drawn 100-mile & 50-mile marker circles centered on Livermore/Tri-Valley (330.4, 210.2) */}
+                        <g filter="url(#handDrawn)" pointerEvents="none">
+                          {/* Ultra-light tint so map text stays crystal clear */}
                           <circle
-                            r={active ? 7 : 5}
-                            fill={active ? '#0071B6' : '#FFFFFF'}
-                            stroke={active ? '#FFFFFF' : '#0071B6'}
-                            strokeWidth="2"
+                            cx="330.4"
+                            cy="210.2"
+                            r="166"
+                            fill="#0071B6"
+                            fillOpacity="0.05"
+                          />
+
+                          {/* Subtle inner 50-mile dashed ring */}
+                          <circle
+                            cx="330.4"
+                            cy="210.2"
+                            r="83"
+                            fill="none"
+                            stroke="#0071B6"
+                            strokeWidth="1.35"
+                            strokeOpacity="0.4"
+                            strokeDasharray="6 6"
+                            strokeLinecap="round"
+                          />
+
+                          {/* Primary 100-mile hand-drawn felt-tip marker loop */}
+                          <path
+                            d="M 338 44 C 434 48 498 118 496 212 C 494 308 420 378 326 376 C 232 374 162 302 164 208 C 166 114 238 42 336 44 C 356 44.5 374 47 388 52"
+                            fill="none"
+                            stroke="#0071B6"
+                            strokeWidth="4.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M 326 45 C 234 47 166 118 165 210 C 164 300 236 373 330 375 C 424 377 495 304 495 210 C 495 122 430 50 340 45"
+                            fill="none"
+                            stroke="#005B94"
+                            strokeWidth="1.5"
+                            strokeOpacity="0.4"
+                            strokeLinecap="round"
+                          />
+                        </g>
+
+                        {/* 100 MI tag on top of circle */}
+                        <g transform="translate(330, 44)" pointerEvents="none">
+                          <rect
+                            x="-30"
+                            y="-10"
+                            width="60"
+                            height="19"
+                            rx="2"
+                            fill="#FFFFFF"
+                            stroke="#0071B6"
+                            strokeWidth="1.1"
                           />
                           <text
-                            x={hub.labelX}
-                            y={hub.labelY}
-                            textAnchor={hub.textAnchor}
-                            fill={active ? '#0B121A' : '#465463'}
-                            fontWeight={active ? '600' : '500'}
+                            x="0"
+                            y="3"
+                            textAnchor="middle"
+                            fontFamily="'IBM Plex Mono', monospace"
+                            fontSize="10"
+                            fontWeight="600"
+                            fill="#0071B6"
                           >
-                            {hub.name.toUpperCase()}
+                            100 MI
                           </text>
                         </g>
-                      );
-                    })}
-                  </g>
-                </svg>
+
+                        {/* Interactive Hub Pins on Real Geographic Locations */}
+                        <g fontFamily="'IBM Plex Mono', monospace" fontSize="10.5">
+                          {SERVICE_HUBS.map((hub) => {
+                            const active = hub.name === selectedHub.name;
+                            const isShop = hub.name === 'Tri-Valley';
+                            return (
+                              <g
+                                key={hub.name}
+                                transform={`translate(${hub.x}, ${hub.y})`}
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`${hub.name}, ${hub.distance}`}
+                                onClick={() => setSelectedHubName(hub.name)}
+                                onKeyDown={(e) =>
+                                  (e.key === 'Enter' || e.key === ' ') &&
+                                  (e.preventDefault(), setSelectedHubName(hub.name))
+                                }
+                                className="cursor-pointer"
+                              >
+                                {active && (
+                                  <path
+                                    filter="url(#handDrawn)"
+                                    d="M -14 -2 C -14 -12 0 -15 9 -11 C 16 -7 16 7 8 12 C -2 16 -14 10 -14 -2 Z"
+                                    fill="#0071B6"
+                                    fillOpacity="0.16"
+                                    stroke="#0071B6"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                  />
+                                )}
+
+                                {isShop ? (
+                                  <>
+                                    <circle
+                                      r="8.5"
+                                      fill="#0071B6"
+                                      stroke="#FFFFFF"
+                                      strokeWidth="2.5"
+                                    />
+                                    <circle r="3" fill="#FFFFFF" />
+                                  </>
+                                ) : (
+                                  <circle
+                                    r={active ? 6.5 : 4.5}
+                                    fill={active ? '#0071B6' : '#FFFFFF'}
+                                    stroke={active ? '#FFFFFF' : '#0071B6'}
+                                    strokeWidth="2"
+                                  />
+                                )}
+
+                                {active && !isShop && (
+                                  <g transform={`translate(${hub.labelX}, ${hub.labelY - 14})`}>
+                                    <rect
+                                      x={hub.textAnchor === 'end' ? -112 : 0}
+                                      y="-10"
+                                      width="112"
+                                      height="20"
+                                      rx="3"
+                                      fill="#07101A"
+                                      fillOpacity="0.92"
+                                    />
+                                    <text
+                                      x={hub.textAnchor === 'end' ? -56 : 56}
+                                      y="3.5"
+                                      textAnchor="middle"
+                                      fill="#F2F6F9"
+                                      fontSize="9.5"
+                                      fontWeight="600"
+                                    >
+                                      {hub.name.toUpperCase()}
+                                    </text>
+                                  </g>
+                                )}
+                              </g>
+                            );
+                          })}
+                        </g>
+                      </g>
+
+                      {/* Crisp 1px map border */}
+                      <rect
+                        x="0"
+                        y="0"
+                        width="640"
+                        height="430"
+                        rx="4"
+                        fill="none"
+                        stroke="#D3DCE4"
+                        strokeWidth="1.2"
+                        pointerEvents="none"
+                      />
+
+                      {/* OUTSIDE CALLOUT #1 (Completely ABOVE the card on #F8FAFD with generous clearance) */}
+                      <g pointerEvents="none">
+                        <text
+                          x="368"
+                          y="-168"
+                          fontFamily="'Caveat', cursive"
+                          fontSize="26"
+                          fontWeight="700"
+                          fill="#07101A"
+                        >
+                          {serviceAreaSection.radiusNoteLine1}
+                        </text>
+                        <text
+                          x="368"
+                          y="-142"
+                          fontFamily="'Caveat', cursive"
+                          fontSize="26"
+                          fontWeight="700"
+                          fill="#0071B6"
+                        >
+                          {serviceAreaSection.radiusNoteLine2}
+                        </text>
+                        {/* Hand-drawn underline + sweeping curved arrow arching cleanly down over the card border onto the 100-mi circle */}
+                        <g
+                          filter="url(#handDrawn)"
+                          fill="none"
+                          stroke="#0071B6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M 370 -136 Q 453 -139 542 -135" strokeWidth="2" strokeOpacity="0.55" />
+                          <path d="M 448 -132 C 464 -52 456 22 432 70" strokeWidth="2.6" />
+                          <path d="M 426 56 L 430 72 L 445 66" strokeWidth="2.6" />
+                        </g>
+                      </g>
+
+                      {/* OUTSIDE CALLOUT #2 (Desktop: Completely RIGHT of the card on #F8FAFD) */}
+                      <g pointerEvents="none" className="hidden lg:block">
+                        <text
+                          x="682"
+                          y="186"
+                          fontFamily="'Caveat', cursive"
+                          fontSize="27"
+                          fontWeight="700"
+                          fill="#07101A"
+                        >
+                          {serviceAreaSection.shopNoteLine1}
+                        </text>
+                        <text
+                          x="682"
+                          y="212"
+                          fontFamily="'Caveat', cursive"
+                          fontSize="27"
+                          fontWeight="700"
+                          fill="#07101A"
+                        >
+                          {serviceAreaSection.shopNoteLine2}
+                        </text>
+                        <text
+                          x="682"
+                          y="233"
+                          fontFamily="'IBM Plex Mono', monospace"
+                          fontSize="11"
+                          fontWeight="500"
+                          fill="#465463"
+                        >
+                          {serviceAreaSection.shopNoteSub}
+                        </text>
+                        {/* Hand-drawn curved arrow crossing left over the card border straight to the shop pin (330.4, 210.2) */}
+                        <g
+                          filter="url(#handDrawn)"
+                          fill="none"
+                          stroke="#07101A"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M 676 198 C 580 184 456 190 348 208" strokeWidth="2.5" />
+                          <path d="M 360 199 L 346 209 L 362 215" strokeWidth="2.5" />
+                        </g>
+                      </g>
+
+                      {/* OUTSIDE CALLOUT #2 (Mobile/Tablet: Completely BELOW the card on #F8FAFD) */}
+                      <g pointerEvents="none" className="lg:hidden">
+                        <text
+                          x="36"
+                          y="512"
+                          fontFamily="'Caveat', cursive"
+                          fontSize="26"
+                          fontWeight="700"
+                          fill="#07101A"
+                        >
+                          Your shop location
+                        </text>
+                        <text
+                          x="36"
+                          y="532"
+                          fontFamily="'IBM Plex Mono', monospace"
+                          fontSize="11"
+                          fontWeight="500"
+                          fill="#465463"
+                        >
+                          e.g. LIVERMORE, CA
+                        </text>
+                        <g
+                          filter="url(#handDrawn)"
+                          fill="none"
+                          stroke="#07101A"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M 218 504 C 294 478 330 385 330 228" strokeWidth="2.5" />
+                          <path d="M 321 240 L 330 225 L 339 240" strokeWidth="2.5" />
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-muted-foreground">
+                    <span>{serviceAreaSection.mapFooterLeft}</span>
+                    <span>{serviceAreaSection.mapFooterRight}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -150,53 +416,56 @@ export function CoverageAndPartner() {
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="col-span-12 lg:col-span-5">
-              <span className="eyebrow text-primary block mb-2">FAQ</span>
+              <span className="eyebrow text-primary block mb-2">{faqSection.eyebrow}</span>
               <h2
                 id="faq-heading"
                 className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
               >
-                STRAIGHT ANSWERS BEFORE YOU BID.
+                {faqSection.headline}
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed mb-6">
-                Everything commercial flooring contractors ask before sending their first
-                set of plans.
+                {faqSection.description}
               </p>
               <a
-                href="tel:+19162497668"
+                href={site.phoneHref}
                 className="inline-flex items-center gap-2 font-mono text-[13px] text-primary hover:underline tabular-nums"
               >
-                <Phone className="size-4" aria-hidden="true" />
-                <span>Questions? Call (916) 249-7668</span>
+                <PhoneIcon className="size-4" aria-hidden="true" />
+                <span>
+                  {faqSection.phoneCtaPrefix} {site.phoneDisplay}
+                </span>
               </a>
             </div>
 
-            <div className="col-span-12 lg:col-span-7 border-t border-b border-border divide-y divide-border">
-              {FAQ_ITEMS.map((item, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <div key={item.question} className="py-6">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full text-left flex items-center justify-between gap-4 text-xl font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
-                    >
-                      <span>{item.question}</span>
-                      <Plus
-                        className={`size-5 text-primary shrink-0 transition-transform duration-150 ${
-                          isOpen ? 'rotate-45' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="pt-4 pr-8 text-base text-muted-foreground leading-relaxed">
-                        {item.answer}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+            <div className="col-span-12 lg:col-span-7 min-h-[460px] sm:min-h-[440px] lg:min-h-[430px]">
+              <div className="border-t border-b border-border divide-y divide-border">
+                {FAQ_ITEMS.map((item, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div key={item.question} className="py-6">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        className="w-full text-left flex items-center justify-between gap-4 text-xl font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+                      >
+                        <span>{item.question}</span>
+                        <PlusIcon
+                          className={`size-5 text-primary shrink-0 transition-transform duration-150 ${
+                            isOpen ? 'rotate-45' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="pt-4 pr-8 text-base text-muted-foreground leading-relaxed">
+                          {item.answer}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

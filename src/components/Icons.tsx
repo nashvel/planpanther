@@ -1,0 +1,225 @@
+import type { SVGProps } from 'react';
+
+export type IconProps = SVGProps<SVGSVGElement>;
+
+export function PhoneIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M6.62 10.79a15.53 15.53 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
+    </svg>
+  );
+}
+
+export function PhoneCallIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M6.62 10.79a15.53 15.53 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
+      <path d="M14.5 3.25a.75.75 0 0 1 .75-.75A6.25 6.25 0 0 1 21.5 8.75a.75.75 0 0 1-1.5 0A4.75 4.75 0 0 0 15.25 4a.75.75 0 0 1-.75-.75Z" />
+      <path d="M14.5 6.75a.75.75 0 0 1 .75-.75A2.75 2.75 0 0 1 18 8.75a.75.75 0 0 1-1.5 0 1.25 1.25 0 0 0-1.25-1.25.75.75 0 0 1-.75-.75Z" />
+    </svg>
+  );
+}
+
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M13.47 5.22a.75.75 0 0 1 1.06 0l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 1 1-1.06-1.06l4.97-4.97H3.75a.75.75 0 0 1 0-1.5h14.69l-4.97-4.97a.75.75 0 0 1 0-1.06Z" />
+    </svg>
+  );
+}
+
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M7.5 5.25a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-1.5 0V7.06L6.28 18.78a.75.75 0 1 1-1.06-1.06L16.94 6H8.25a.75.75 0 0 1-.75-.75Z" />
+    </svg>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M20.28 5.22a.75.75 0 0 1 0 1.06l-11 11a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.97 3.97L19.22 5.22a.75.75 0 0 1 1.06 0Z" />
+    </svg>
+  );
+}
+
+export function CheckCircleIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 7.53a.75.75 0 0 0-1.06-1.06l-4.47 4.47-1.97-1.97a.75.75 0 1 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"
+      />
+    </svg>
+  );
+}
+
+export function MenuIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <rect x="3" y="5" width="18" height="2.25" rx="1" />
+      <rect x="3" y="10.875" width="18" height="2.25" rx="1" />
+      <rect x="3" y="16.75" width="18" height="2.25" rx="1" />
+    </svg>
+  );
+}
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" />
+    </svg>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1Z" />
+    </svg>
+  );
+}
+
+export function RotateCcwIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 4a8 8 0 1 1-7.446 10.909.9.9 0 1 1 1.676-.654A6.2 6.2 0 1 0 7.61 7.61L9.5 9.5H3.5V3.5l2.835 2.835A7.97 7.97 0 0 1 12 4Z" />
+    </svg>
+  );
+}
+
+export function MapPinIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2.25c-4.556 0-8.25 3.694-8.25 8.25 0 5.66 6.72 10.46 7.82 11.21a.75.75 0 0 0 .86 0c1.1-.75 7.82-5.55 7.82-11.21 0-4.556-3.694-8.25-8.25-8.25Zm0 11.25a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+      />
+    </svg>
+  );
+}
+
+export function UploadCloudIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M7.5 19.5a4.5 4.5 0 0 1-.82-8.925A6.002 6.002 0 0 1 18.25 9.75a4.25 4.25 0 0 1-.25 8.5H16v-1.75h2a2.5 2.5 0 0 0 .148-4.996l-1.158-.068-.224-1.138A4.252 4.252 0 0 0 8.39 11.44l-.165 1.087-1.084.198A2.75 2.75 0 0 0 7.5 17.75h.5v1.75h-.5Zm4.5-9.75a.75.75 0 0 1 .53.22l3 3a.75.75 0 1 1-1.06 1.06l-1.72-1.72V20a.75.75 0 0 1-1.5 0v-7.69l-1.72 1.72a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 .53-.22Z"
+      />
+    </svg>
+  );
+}
+
+export function LoaderIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2.25a9.75 9.75 0 1 0 9.75 9.75.75.75 0 0 0-1.5 0A8.25 8.25 0 1 1 12 3.75a.75.75 0 0 0 0-1.5Z"
+      />
+    </svg>
+  );
+}
+
+export function RadarIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2.25C6.615 2.25 2.25 6.615 2.25 12S6.615 21.75 12 21.75 21.75 17.385 21.75 12 17.385 2.25 12 2.25Zm0 2.5a7.25 7.25 0 1 0 7.25 7.25A7.25 7.25 0 0 0 12 4.75Zm0 2.75a4.5 4.5 0 1 0 4.5 4.5.75.75 0 0 0-1.5 0 3 3 0 1 1-3-3 .75.75 0 0 0 0-1.5Zm1.75 4.5a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0Zm4.03-5.78a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 1 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z"
+      />
+    </svg>
+  );
+}
+
+export function FileTextIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M5.5 2.5A1.5 1.5 0 0 0 4 4v16a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V8.25L14.25 2.5H5.5Zm8 1.75V9h4.75L13.5 4.25ZM8 12.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75Zm0 3.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5A.75.75 0 0 1 8 16Zm.75-8.25a.75.75 0 0 0 0 1.5h2.5a.75.75 0 0 0 0-1.5h-2.5Z"
+      />
+    </svg>
+  );
+}
+
+export function RulerIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M15.88 2.47a1.5 1.5 0 0 1 2.12 0l3.53 3.53a1.5 1.5 0 0 1 0 2.12L8.12 21.53a1.5 1.5 0 0 1-2.12 0L2.47 18a1.5 1.5 0 0 1 0-2.12L15.88 2.47Zm-.35 3.18-1.06 1.06 1.77 1.77a.75.75 0 1 1-1.06 1.06l-1.77-1.77-1.41 1.41 1.06 1.06a.75.75 0 1 1-1.06 1.06l-1.06-1.06-1.42 1.42 1.77 1.77a.75.75 0 1 1-1.06 1.06l-1.77-1.77-1.41 1.41 1.06 1.06a.75.75 0 1 1-1.06 1.06l-1.06-1.06-1.06 1.06 2.47 2.47 12.35-12.35-2.47-2.47-1.7 1.7Z"
+      />
+    </svg>
+  );
+}
+
+export function UsersIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M9.5 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16.5 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 19.5c0-3.038 3.134-5.5 7-5.5s7 2.462 7 5.5a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1Zm15.5 1h2.5a1 1 0 0 0 1-1c0-2.28-2.01-4.185-4.7-4.65a7.3 7.3 0 0 1 1.2 4.65v1Z" />
+    </svg>
+  );
+}
+
+export function LayersIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M11.64 2.58a.75.75 0 0 1 .72 0l9.25 5a.75.75 0 0 1 0 1.32l-9.25 5a.75.75 0 0 1-.72 0l-9.25-5a.75.75 0 0 1 0-1.32l9.25-5Z" />
+      <path d="m2.93 12.1 8.71 4.71a.75.75 0 0 0 .72 0l8.71-4.71a.75.75 0 1 1 .72 1.32l-9.07 4.9a1.5 1.5 0 0 1-1.44 0l-9.07-4.9a.75.75 0 1 1 .72-1.32Z" />
+      <path d="m2.93 16.1 8.71 4.71a.75.75 0 0 0 .72 0l8.71-4.71a.75.75 0 1 1 .72 1.32l-9.07 4.9a1.5 1.5 0 0 1-1.44 0l-9.07-4.9a.75.75 0 1 1 .72-1.32Z" />
+    </svg>
+  );
+}
+
+export function CalculatorIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M5.5 2.5A1.5 1.5 0 0 0 4 4v16a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V4a1.5 1.5 0 0 0-1.5-1.5h-13ZM7 5.5h10v3.75H7V5.5Zm0 6h2.25v2.25H7V11.5Zm3.875 0h2.25v2.25h-2.25V11.5Zm3.875 0H17v2.25h-2.25V11.5ZM7 15.75h2.25V18H7v-2.25Zm3.875 0h2.25V18h-2.25v-2.25Zm3.875 0H17V18h-2.25v-2.25Z"
+      />
+    </svg>
+  );
+}
+
+export function FileSpreadsheetIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M5.5 2.5A1.5 1.5 0 0 0 4 4v16a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V8.25L14.25 2.5H5.5Zm8 1.75V9h4.75L13.5 4.25ZM7.5 11.5h4v2.5h-4v-2.5Zm5 0h4v2.5h-4v-2.5Zm-5 3.75h4v2.5h-4v-2.5Zm5 0h4v2.5h-4v-2.5Z"
+      />
+    </svg>
+  );
+}
+
+export function MapIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M8.5 3.75 3.45 5.91A.75.75 0 0 0 3 6.6v12.9a.75.75 0 0 0 1.05.69L8.5 18.28V3.75Zm1.5 0v14.53l4 1.97V5.72l-4-1.97Zm5.5 1.97v14.53l5.05-2.16a.75.75 0 0 0 .45-.69V4.5a.75.75 0 0 0-1.05-.69L15.5 5.72Z" />
+    </svg>
+  );
+}
+
+export function BuildingIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M4 3.5A1.5 1.5 0 0 1 5.5 2h9A1.5 1.5 0 0 1 16 3.5V9h2.5A1.5 1.5 0 0 1 20 10.5V20h1a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5h1V3.5ZM7.5 5.5h2v2h-2v-2Zm4 0h2v2h-2v-2Zm-4 4h2v2h-2v-2Zm4 0h2v2h-2v-2Zm-4 4h2v2h-2v-2Zm4 0h2v2h-2v-2Zm-2.5 4h2V20H9v-2.5Zm7.5-6h1.5v2H16.5v-2Zm0 4h1.5v2H16.5v-2Z"
+      />
+    </svg>
+  );
+}

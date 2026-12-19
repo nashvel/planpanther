@@ -1,11 +1,13 @@
-import { ArrowRight, PhoneCall } from 'lucide-react';
-import { PROCESS_STEPS } from '../data/planpantherData';
+import { ArrowRightIcon, PhoneCallIcon } from './Icons';
+import { PROCESS_STEPS, SITE_DATA } from '../data/planpantherData';
 
 interface ProcessAndFinishesProps {
   onSelectProjectMode?: (mode: 'sourcing' | 'project') => void;
 }
 
 export function ProcessAndFinishes({ onSelectProjectMode }: ProcessAndFinishesProps) {
+  const { processSection, site } = SITE_DATA;
+
   return (
     <section
       id="how-it-works"
@@ -17,10 +19,10 @@ export function ProcessAndFinishes({ onSelectProjectMode }: ProcessAndFinishesPr
           {/* Left (5 cols): Cutout Estimator Model (Pose 2) */}
           <div className="col-span-12 lg:col-span-5 flex justify-center lg:justify-start">
             <img
-              src="/assets/spokesperson/spokesperson_steps.png"
-              alt="PlanPanther estimator holding an architectural scale ruler and Division 09 specification binder"
-              width={750}
-              height={1076}
+              src={processSection.spokesperson.src}
+              alt={processSection.spokesperson.alt}
+              width={processSection.spokesperson.width}
+              height={processSection.spokesperson.height}
               loading="lazy"
               decoding="async"
               className="w-full max-w-[380px] h-auto block select-none"
@@ -30,12 +32,12 @@ export function ProcessAndFinishes({ onSelectProjectMode }: ProcessAndFinishesPr
           {/* Right (7 cols): 4 Numbered Steps + CTAs */}
           <div className="col-span-12 lg:col-span-7 flex flex-col gap-8">
             <div>
-              <span className="eyebrow text-primary block mb-2">HOW IT WORKS</span>
+              <span className="eyebrow text-primary block mb-2">{processSection.eyebrow}</span>
               <h2
                 id="process-heading"
                 className="display text-4xl sm:text-5xl md:text-[52px] text-foreground"
               >
-                FOUR STEPS FROM INVITE TO BID.
+                {processSection.headline}
               </h2>
             </div>
 
@@ -63,16 +65,16 @@ export function ProcessAndFinishes({ onSelectProjectMode }: ProcessAndFinishesPr
                 onClick={() => onSelectProjectMode?.('sourcing')}
                 className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap"
               >
-                <span>Tell us what you bid</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <span>{processSection.primaryCta}</span>
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
               </a>
 
               <a
-                href="tel:+19162497668"
+                href={site.phoneHref}
                 className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-card text-foreground font-mono text-[13px] hover:border-primary transition-colors tabular-nums whitespace-nowrap"
               >
-                <PhoneCall className="size-4 text-primary" aria-hidden="true" />
-                <span>(916) 249-7668</span>
+                <PhoneCallIcon className="size-4 text-primary" aria-hidden="true" />
+                <span>{site.phoneDisplay}</span>
               </a>
             </div>
           </div>

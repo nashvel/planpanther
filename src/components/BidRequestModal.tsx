@@ -1,21 +1,26 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, Loader2, UploadCloud, X } from 'lucide-react';
-import { FORM_SCOPE_OPTIONS } from '../data/planpantherData';
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CloseIcon,
+  LoaderIcon,
+  UploadCloudIcon,
+} from './Icons';
+import { FORM_SCOPE_OPTIONS, SITE_DATA } from '../data/planpantherData';
 
 interface QuoteFormProps {
   initialMode: 'sourcing' | 'project';
 }
 
 export function BidRequestModal({ initialMode }: QuoteFormProps) {
+  const { quoteForm } = SITE_DATA;
+
   const [mode, setMode] = useState<'sourcing' | 'project'>(initialMode);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedScopes, setSelectedScopes] = useState<string[]>([
-    'CPT-1 Carpet Tile',
-    'LVT-1 Luxury Vinyl',
-  ]);
+  const [selectedScopes, setSelectedScopes] = useState<string[]>(quoteForm.defaultScopes);
   const [attachedFileName, setAttachedFileName] = useState('');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -71,8 +76,8 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
       className="bg-card text-foreground border border-border rounded-lg p-6 sm:p-8 shadow-sheet flex flex-col gap-6"
     >
       <div className="border-b border-border pb-4 flex items-center justify-between gap-2">
-        <span className="eyebrow text-foreground">PROJECT INTAKE SHEET</span>
-        <span className="eyebrow text-primary">DIV 09 // COMMERCIAL</span>
+        <span className="eyebrow text-foreground">{quoteForm.sheetLabel}</span>
+        <span className="eyebrow text-primary">{quoteForm.divisionTag}</span>
       </div>
 
       {/* 2 Request-Type Radio Cards */}
@@ -98,10 +103,10 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
           </span>
           <div>
             <span className="text-[15px] font-semibold text-foreground block">
-              Find projects for me
+              {quoteForm.modes.sourcing.title}
             </span>
             <span className="text-sm text-muted-foreground">
-              Source local commercial bids in my territory.
+              {quoteForm.modes.sourcing.description}
             </span>
           </div>
         </button>
@@ -127,10 +132,10 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
           </span>
           <div>
             <span className="text-[15px] font-semibold text-foreground block">
-              I have a project
+              {quoteForm.modes.project.title}
             </span>
             <span className="text-sm text-muted-foreground">
-              Send drawings for a Division 09 takeoff.
+              {quoteForm.modes.project.description}
             </span>
           </div>
         </button>
@@ -190,7 +195,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
       {/* Square Finish Scope Toggles */}
       <div>
         <span className="eyebrow text-muted-foreground block mb-2.5">
-          FINISH SCOPE (SELECT ALL THAT APPLY)
+          {quoteForm.scopeLabel}
         </span>
         <div className="flex flex-wrap gap-2">
           {FORM_SCOPE_OPTIONS.map((scope) => {
@@ -226,18 +231,16 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
             aria-label="Remove attached file"
             className="inline-flex items-center justify-center size-7 rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer shrink-0"
           >
-            <X className="size-4" aria-hidden="true" />
+            <CloseIcon className="size-4" aria-hidden="true" />
           </button>
         </div>
       ) : (
         <label className="flex flex-col items-center justify-center gap-1.5 p-6 rounded-lg border border-dashed border-border bg-background hover:border-primary cursor-pointer transition-colors text-center">
-          <UploadCloud className="size-6 text-primary" aria-hidden="true" />
+          <UploadCloudIcon className="size-6 text-primary" aria-hidden="true" />
           <span className="text-[15px] font-semibold text-foreground">
-            Drop architectural plans (PDF or ZIP) or click to browse
+            {quoteForm.uploadPrompt}
           </span>
-          <span className="eyebrow text-muted-foreground">
-            MAX 250 MB // SHEET A-101, FINISH SCHEDULES, SPECS
-          </span>
+          <span className="eyebrow text-muted-foreground">{quoteForm.uploadHint}</span>
           <input
             type="file"
             accept=".pdf,.zip"
@@ -264,13 +267,13 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
       >
         {isSending ? (
           <>
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            <span>Sending…</span>
+            <LoaderIcon className="size-4 animate-spin" aria-hidden="true" />
+            <span>{quoteForm.sendingLabel}</span>
           </>
         ) : (
           <>
-            <span>Request Division 09 Takeoff</span>
-            <ArrowRight className="size-4" aria-hidden="true" />
+            <span>{quoteForm.submitLabel}</span>
+            <ArrowRightIcon className="size-4" aria-hidden="true" />
           </>
         )}
       </button>
@@ -281,11 +284,8 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
           aria-live="polite"
           className="p-4 rounded-lg border border-primary bg-accent text-accent-foreground text-sm flex items-center gap-2.5"
         >
-          <CheckCircle2 className="size-4 text-primary shrink-0" aria-hidden="true" />
-          <span>
-            Intake received. A PlanPanther estimator will confirm scope and turnaround
-            within 2 business hours.
-          </span>
+          <CheckCircleIcon className="size-4 text-primary shrink-0" aria-hidden="true" />
+          <span>{quoteForm.successMessage}</span>
         </div>
       )}
     </form>

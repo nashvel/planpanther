@@ -1,0 +1,328 @@
+{
+  "site": {
+    "name": "PlanPanther",
+    "tagline": "COMMERCIAL FLOORING ESTIMATING",
+    "phoneDisplay": "(916) 249-7668",
+    "phoneHref": "tel:+19162497668",
+    "deskHours": "Direct estimator desk · Mon–Fri 7:00 AM – 5:30 PM PT",
+    "headerCta": "Start a project",
+    "navLinks": [
+      { "label": "Services", "href": "#services" },
+      { "label": "How it works", "href": "#how-it-works" },
+      { "label": "What you get", "href": "#deliverables" },
+      { "label": "FAQ", "href": "#faq" }
+    ],
+    "footerLinks": [
+      { "label": "Services", "href": "#services" },
+      { "label": "How it works", "href": "#how-it-works" },
+      { "label": "What you get", "href": "#deliverables" },
+      { "label": "FAQ", "href": "#faq" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "DIVISION 09 · COMMERCIAL FLOORING ESTIMATING",
+    "headlineLines": [
+      { "text": "MORE OPPORTUNITIES.", "highlight": false },
+      { "text": "LESS GROUNDWORK.", "highlight": false },
+      { "text": "SMARTER BIDS.", "highlight": true }
+    ],
+    "description": "We source commercial flooring bids, extract Division 09 specs, and deliver color-coded takeoffs—so your estimators price more work instead of digging through plan rooms.",
+    "checks": [
+      "CSI Division 09 flooring, wall base & moisture prep extracted",
+      "Color-coded floorplans, cutsheets & verified GC bidder lists",
+      "24–48 hour turnaround on most commercial plan sets"
+    ],
+    "primaryCta": "Tell us what you bid",
+    "spokesperson": {
+      "src": "/assets/spokesperson/spokesperson_hero.png",
+      "alt": "PlanPanther commercial flooring estimator holding rolled architectural blueprints and a tablet with a color-coded Division 09 floorplan",
+      "width": 824,
+      "height": 1076
+    }
+  },
+  "bottleneck": {
+    "eyebrow": "THE BOTTLENECK",
+    "headline": "GOOD BIDS DIE IN THE PLAN ROOM.",
+    "description": "Your senior estimators should be negotiating supplier pricing and refining labor margins—not spending 14 hours hunting down Division 09 addenda, cross-checking finish schedules, and measuring corridors. We deliver the complete groundwork as a clean, color-coded drawing set."
+  },
+  "takeoffSheet": {
+    "sheetCode": "SHEET A-101",
+    "title": "Level 02 Tenant Improvement — Division 09 Finish Plan",
+    "scale": "SCALE: 1/8\" = 1'-0\"",
+    "zones": [
+      {
+        "code": "CPT-1",
+        "name": "Carpet Tile",
+        "spec": "24x24 modular · Quarter-turn",
+        "areaSf": 21400,
+        "baseLf": 1840,
+        "colorVar": "var(--finish-1)"
+      },
+      {
+        "code": "LVT-1",
+        "name": "Luxury Vinyl Tile",
+        "spec": "5mm · 20 mil wear layer",
+        "areaSf": 9850,
+        "baseLf": 1120,
+        "colorVar": "var(--finish-2)"
+      },
+      {
+        "code": "PT-1",
+        "name": "Porcelain Tile",
+        "spec": "12x24 rectified · Epoxy grout",
+        "areaSf": 4620,
+        "baseLf": 640,
+        "colorVar": "var(--finish-3)"
+      },
+      {
+        "code": "SV-1",
+        "name": "Sheet Vinyl Flash Cove",
+        "spec": "Heat-welded · 6\" integral cove",
+        "areaSf": 3180,
+        "baseLf": 520,
+        "colorVar": "var(--finish-4)"
+      },
+      {
+        "code": "RF-1",
+        "name": "Rubber Flooring",
+        "spec": "3/8\" vulcanized · Stair treads",
+        "areaSf": 2110,
+        "baseLf": 310,
+        "colorVar": "var(--finish-5)"
+      },
+      {
+        "code": "EP-1",
+        "name": "Epoxy Coating",
+        "spec": "2-part broadcast · Cove base",
+        "areaSf": 1400,
+        "baseLf": 170,
+        "colorVar": "var(--finish-6)"
+      }
+    ]
+  },
+  "servicesSection": {
+    "eyebrow": "SERVICES",
+    "headline": "EVERYTHING BEFORE THE UNIT PRICE.",
+    "services": [
+      {
+        "index": "01",
+        "iconName": "Radar",
+        "title": "Project sourcing",
+        "description": "We monitor regional plan rooms, public bids, and private TI invitations matching your territory and minimum SF threshold.",
+        "footer": "DAILY PLAN-ROOM SWEEP"
+      },
+      {
+        "index": "02",
+        "iconName": "FileText",
+        "title": "Specifications",
+        "description": "Complete Division 09 spec extraction—manufacturers, dye lots, adhesive requirements, moisture limits, and addendum changes.",
+        "footer": "CSI 09 65 00 – 09 68 00"
+      },
+      {
+        "index": "03",
+        "iconName": "Ruler",
+        "title": "Quantity takeoffs",
+        "description": "Room-by-room SF and LF measurements broken down by finish code, wall base, transitions, and stair nosing.",
+        "footer": "SF + LF + TRANSITIONS"
+      },
+      {
+        "index": "04",
+        "iconName": "Users",
+        "title": "GC contacts",
+        "description": "Verified bidding general contractors with direct estimator emails, phone numbers, and bid-due timestamps.",
+        "footer": "VERIFIED GC ESTIMATORS"
+      },
+      {
+        "index": "05",
+        "iconName": "Layers",
+        "title": "Project cutsheets",
+        "description": "One-page executive bid summary highlighting scope risks, prevailing wage flags, phasing, and alternates.",
+        "footer": "1-PAGE SCOPE BRIEF"
+      },
+      {
+        "index": "06",
+        "iconName": "Calculator",
+        "title": "Estimator assistance",
+        "description": "On-demand overflow capacity when bid calendars stack up—plugging directly into your existing estimating workflow.",
+        "footer": "ON-DEMAND BENCH"
+      }
+    ],
+    "finishesEyebrow": "SUPPORTED DIVISION 09 FINISHES",
+    "supportedFinishes": [
+      { "label": "Carpet tile", "colorVar": "var(--finish-1)" },
+      { "label": "LVT", "colorVar": "var(--finish-2)" },
+      { "label": "Sheet vinyl & flash cove", "colorVar": "var(--finish-4)" },
+      { "label": "Porcelain", "colorVar": "var(--finish-3)" },
+      { "label": "Epoxy", "colorVar": "var(--finish-6)" },
+      { "label": "Rubber", "colorVar": "var(--finish-5)" },
+      { "label": "Hardwood" },
+      { "label": "Terrazzo" },
+      { "label": "Wall base & transitions" }
+    ]
+  },
+  "processSection": {
+    "eyebrow": "HOW IT WORKS",
+    "headline": "FOUR STEPS FROM INVITE TO BID.",
+    "primaryCta": "Tell us what you bid",
+    "spokesperson": {
+      "src": "/assets/spokesperson/spokesperson_steps.png",
+      "alt": "PlanPanther estimator holding an architectural scale ruler and Division 09 specification binder",
+      "width": 750,
+      "height": 1076
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Tell us what you bid",
+        "description": "Share your driving radius, Division 09 finish specialties, and minimum SF threshold—or upload a set of drawings you already have."
+      },
+      {
+        "number": "02",
+        "title": "We find your projects",
+        "description": "We sweep regional plan rooms daily, verify active bidding general contractors, and filter out out-of-scope or residential jobs."
+      },
+      {
+        "number": "03",
+        "title": "We prepare your package",
+        "description": "Our estimators extract Division 09 specs, color-code every floorplan zone, and tabulate room-by-room SF/LF quantities and addenda."
+      },
+      {
+        "number": "04",
+        "title": "You price and bid",
+        "description": "Your estimating team opens a clean, bid-ready package within 24–48 hours—ready to apply material pricing, labor, and margin."
+      }
+    ]
+  },
+  "deliverablesSection": {
+    "eyebrow": "WHAT YOU GET",
+    "headline": "ONE PACKAGE. READY TO PRICE.",
+    "cards": [
+      {
+        "eyebrow": "01 / SPECS",
+        "iconName": "FileSpreadsheet",
+        "title": "Division 09 Cutsheet",
+        "description": "Every finish code, manufacturer, pattern, backing, adhesive, and transition detail extracted into a single scannable spec summary.",
+        "format": "FORMAT: PDF + XLSX",
+        "badge": "SPEC SCHEDULE"
+      },
+      {
+        "eyebrow": "02 / TAKEOFFS",
+        "iconName": "Map",
+        "title": "Color-Coded Plans",
+        "description": "Marked-up architectural drawings with transparent finish zones, column grid callouts, and room-by-room SF/LF quantity schedules.",
+        "format": "FORMAT: ANNOTATED PDF",
+        "badge": "SHEET A-101+"
+      },
+      {
+        "eyebrow": "03 / BIDDERS",
+        "iconName": "Building2",
+        "title": "Verified GC List",
+        "description": "Direct estimator contacts for every general contractor bidding the job, complete with bid due dates and submission instructions.",
+        "format": "FORMAT: CSV + CONTACT SHEET",
+        "badge": "BID-DUE DATES"
+      }
+    ],
+    "overflowBanner": {
+      "eyebrow": "OVERFLOW ESTIMATING PARTNER",
+      "headline": "ALREADY HAVE AN ESTIMATING TEAM?",
+      "description": "Use PlanPanther strictly as your on-demand overflow bench during peak bid weeks. No retainers, no long-term contracts.",
+      "ctaLabel": "Send an overflow project"
+    }
+  },
+  "serviceAreaSection": {
+    "eyebrow": "SERVICE AREA",
+    "headline": "YOUR RADIUS. YOUR TERRITORY.",
+    "description": "We track commercial plan rooms across Northern and Central California—so you only see projects inside the driving radius your crews actually cover.",
+    "hubsEyebrow": "ACTIVE BID HUBS (CLICK TO HIGHLIGHT)",
+    "mapHeaderLabel": "100-MILE COVERAGE",
+    "mapFooterLeft": "EXAMPLE: 100-MILE RADIUS AROUND LIVERMORE, CA",
+    "mapFooterRight": "CLICK ANY HUB PIN OR CHIP TO INSPECT",
+    "mapImage": "/assets/maps/norcal-map.png",
+    "radiusNoteLine1": "We find work within",
+    "radiusNoteLine2": "your distance circle",
+    "shopNoteLine1": "Your shop",
+    "shopNoteLine2": "location",
+    "shopNoteSub": "e.g. LIVERMORE, CA",
+    "hubs": [
+      { "name": "Tri-Valley", "distance": "0 MI · SHOP", "x": 330.4, "y": 210.2, "labelX": 14, "labelY": 4, "textAnchor": "start" },
+      { "name": "San Francisco", "distance": "34 MI", "x": 271.1, "y": 199.5, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "Oakland", "distance": "24 MI", "x": 284.6, "y": 196.1, "labelX": 0, "labelY": -14, "textAnchor": "start" },
+      { "name": "San Jose", "distance": "38 MI", "x": 319.6, "y": 249.7, "labelX": -12, "labelY": 16, "textAnchor": "end" },
+      { "name": "Sacramento", "distance": "74 MI", "x": 355.3, "y": 106.1, "labelX": 12, "labelY": -4, "textAnchor": "start" },
+      { "name": "Stockton", "distance": "46 MI", "x": 373.8, "y": 178.4, "labelX": 12, "labelY": 4, "textAnchor": "start" },
+      { "name": "Santa Rosa", "distance": "68 MI", "x": 244.3, "y": 122.5, "labelX": -12, "labelY": -4, "textAnchor": "end" },
+      { "name": "Monterey", "distance": "92 MI", "x": 318.9, "y": 333.7, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "Fresno", "distance": "142 MI", "x": 510.7, "y": 318.1, "labelX": 12, "labelY": 4, "textAnchor": "start" }
+    ]
+  },
+  "faqSection": {
+    "eyebrow": "FAQ",
+    "headline": "STRAIGHT ANSWERS BEFORE YOU BID.",
+    "description": "Everything commercial flooring contractors ask before sending their first set of plans.",
+    "phoneCtaPrefix": "Questions? Call",
+    "items": [
+      {
+        "question": "How fast is turnaround on a commercial Division 09 takeoff?",
+        "answer": "Standard commercial projects under 50,000 SF are delivered within 24 to 48 hours. Larger multi-building campuses or urgent bid-week rush sets are scheduled to hit your internal pricing deadline."
+      },
+      {
+        "question": "What file formats do we receive in each package?",
+        "answer": "Every package includes color-coded floorplan PDFs, a Division 09 finish schedule & cutsheet in Excel/CSV and PDF, and a verified GC bidder contact sheet ready for your CRM or bid log."
+      },
+      {
+        "question": "Can you source local projects if we don't have plans yet?",
+        "answer": "Yes. Select \"Find projects for me\" below with your target territory and finish scope. We monitor regional plan rooms, filter out residential or out-of-scope work, and send you qualified commercial bids."
+      },
+      {
+        "question": "How do you handle addenda or last-minute spec revisions?",
+        "answer": "We log all issued addenda against the original Division 09 finish schedule and update affected SF/LF quantities so your final bid reflects the latest architectural revision."
+      }
+    ]
+  },
+  "startSection": {
+    "eyebrow": "START A PROJECT",
+    "headline": "TELL US WHAT YOU BID.",
+    "description": "Upload a set of architectural plans for a fast Division 09 takeoff, or tell us your territory and let us source qualified commercial bids for your bench.",
+    "spokesperson": {
+      "src": "/assets/spokesperson/spokesperson_contact.png",
+      "alt": "PlanPanther estimator holding a phone and gesturing toward the project intake form",
+      "width": 797,
+      "height": 969
+    },
+    "phoneCard": {
+      "eyebrow": "PREFER TO TALK?",
+      "badge": "DIRECT DESK"
+    }
+  },
+  "quoteForm": {
+    "sheetLabel": "PROJECT INTAKE SHEET",
+    "divisionTag": "DIV 09 // COMMERCIAL",
+    "modes": {
+      "sourcing": {
+        "title": "Find projects for me",
+        "description": "Source local commercial bids in my territory."
+      },
+      "project": {
+        "title": "I have a project",
+        "description": "Send drawings for a Division 09 takeoff."
+      }
+    },
+    "scopeLabel": "FINISH SCOPE (SELECT ALL THAT APPLY)",
+    "defaultScopes": ["CPT-1 Carpet Tile", "LVT-1 Luxury Vinyl"],
+    "scopeOptions": [
+      "CPT-1 Carpet Tile",
+      "LVT-1 Luxury Vinyl",
+      "PT-1 Porcelain Tile",
+      "SV-1 Sheet Vinyl",
+      "RF-1 Rubber",
+      "EP-1 Epoxy",
+      "Wall Base",
+      "Moisture Prep"
+    ],
+    "uploadPrompt": "Drop architectural plans (PDF or ZIP) or click to browse",
+    "uploadHint": "MAX 250 MB // SHEET A-101, FINISH SCHEDULES, SPECS",
+    "submitLabel": "Request Division 09 Takeoff",
+    "sendingLabel": "Sending…",
+    "successMessage": "Intake received. A PlanPanther estimator will confirm scope and turnaround within 2 business hours."
+  }
+}

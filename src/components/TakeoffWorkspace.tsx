@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcwIcon } from './Icons';
 import {
+  SITE_DATA,
   TAKEOFF_ZONES,
   TOTAL_TAKEOFF_LF,
   TOTAL_TAKEOFF_SF,
 } from '../data/planpantherData';
 
 export function TakeoffWorkspace() {
+  const { takeoffSheet } = SITE_DATA;
   const [lockedCode, setLockedCode] = useState<string | null>(null);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
 
@@ -32,14 +34,14 @@ export function TakeoffWorkspace() {
       <div className="px-6 py-4 border-b border-border flex flex-wrap items-center justify-between gap-4 bg-background">
         <div className="flex items-center gap-4">
           <span className="font-mono text-[13px] px-2 py-0.5 rounded-sm bg-ink text-ink-foreground">
-            SHEET A-101
+            {takeoffSheet.sheetCode}
           </span>
           <span className="text-[15px] font-semibold text-foreground">
-            Level 02 Tenant Improvement — Division 09 Finish Plan
+            {takeoffSheet.title}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-6">
-          <span className="eyebrow text-muted-foreground">SCALE: 1/8&quot; = 1&apos;-0&quot;</span>
+          <span className="eyebrow text-muted-foreground">{takeoffSheet.scale}</span>
           <span className="font-mono text-[13px] text-primary tabular-nums">
             TOTAL: {TOTAL_TAKEOFF_SF.toLocaleString()} SF / {TOTAL_TAKEOFF_LF.toLocaleString()} LF
           </span>
@@ -51,7 +53,7 @@ export function TakeoffWorkspace() {
             }}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary eyebrow transition-colors cursor-pointer"
           >
-            <RotateCcw className="size-3" aria-hidden="true" />
+            <RotateCcwIcon className="size-3" aria-hidden="true" />
             <span>Reset</span>
           </button>
         </div>

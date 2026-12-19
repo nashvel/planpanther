@@ -1,17 +1,24 @@
-import { ArrowUpRight, Building2, FileSpreadsheet, Map } from 'lucide-react';
-import { DELIVERABLE_CARDS, type DeliverableCard } from '../data/planpantherData';
+import { ArrowUpRightIcon, BuildingIcon, FileSpreadsheetIcon, MapIcon } from './Icons';
+import {
+  DELIVERABLE_CARDS,
+  SITE_DATA,
+  type DeliverableCard,
+} from '../data/planpantherData';
 
 interface DeliverablePreviewProps {
   onSelectProjectMode?: (mode: 'sourcing' | 'project') => void;
 }
 
-const DELIVERABLE_ICONS: Record<DeliverableCard['iconName'], typeof FileSpreadsheet> = {
-  FileSpreadsheet,
-  Map,
-  Building2,
+const DELIVERABLE_ICONS: Record<DeliverableCard['iconName'], typeof FileSpreadsheetIcon> = {
+  FileSpreadsheet: FileSpreadsheetIcon,
+  Map: MapIcon,
+  Building2: BuildingIcon,
 };
 
 export function DeliverablePreview({ onSelectProjectMode }: DeliverablePreviewProps) {
+  const { deliverablesSection } = SITE_DATA;
+  const { overflowBanner } = deliverablesSection;
+
   return (
     <section
       id="deliverables"
@@ -20,12 +27,14 @@ export function DeliverablePreview({ onSelectProjectMode }: DeliverablePreviewPr
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-12">
-          <span className="eyebrow text-primary-bright block mb-2">WHAT YOU GET</span>
+          <span className="eyebrow text-primary-bright block mb-2">
+            {deliverablesSection.eyebrow}
+          </span>
           <h2
             id="deliverables-heading"
             className="display text-4xl sm:text-5xl md:text-[52px] text-ink-foreground"
           >
-            ONE PACKAGE. READY TO PRICE.
+            {deliverablesSection.headline}
           </h2>
         </div>
 
@@ -40,9 +49,7 @@ export function DeliverablePreview({ onSelectProjectMode }: DeliverablePreviewPr
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="eyebrow text-primary-bright">{card.eyebrow}</span>
-                    <div className="size-9 rounded-md bg-primary/20 border border-primary-bright/30 flex items-center justify-center text-primary-bright">
-                      <Icon className="size-4" aria-hidden="true" />
-                    </div>
+                    <Icon className="size-6 text-primary-bright" aria-hidden="true" />
                   </div>
                   <h3 className="display text-[28px] leading-[1.05] text-ink-foreground mb-2">
                     {card.title}
@@ -64,14 +71,13 @@ export function DeliverablePreview({ onSelectProjectMode }: DeliverablePreviewPr
         <div className="bg-primary border border-primary-bright/40 rounded-lg p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <span className="eyebrow text-primary-foreground block mb-1">
-              OVERFLOW ESTIMATING PARTNER
+              {overflowBanner.eyebrow}
             </span>
             <h3 className="display text-[28px] leading-[1.05] text-primary-foreground mb-1">
-              ALREADY HAVE AN ESTIMATING TEAM?
+              {overflowBanner.headline}
             </h3>
             <p className="text-base text-primary-foreground/95 leading-relaxed">
-              Use PlanPanther strictly as your on-demand overflow bench during peak bid
-              weeks. No retainers, no long-term contracts.
+              {overflowBanner.description}
             </p>
           </div>
           <a
@@ -79,8 +85,8 @@ export function DeliverablePreview({ onSelectProjectMode }: DeliverablePreviewPr
             onClick={() => onSelectProjectMode?.('project')}
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-card text-foreground border border-border text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors shrink-0 whitespace-nowrap"
           >
-            <span>Send an overflow project</span>
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <span>{overflowBanner.ctaLabel}</span>
+            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
           </a>
         </div>
       </div>

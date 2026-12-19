@@ -1,27 +1,30 @@
 import {
-  Calculator,
-  FileText,
-  Layers,
-  Radar,
-  Ruler,
-  Users,
-} from 'lucide-react';
+  CalculatorIcon,
+  FileTextIcon,
+  LayersIcon,
+  RadarIcon,
+  RulerIcon,
+  UsersIcon,
+} from './Icons';
 import {
   SERVICES,
+  SITE_DATA,
   SUPPORTED_FINISH_CHIPS,
   type ServiceItem,
 } from '../data/planpantherData';
 
-const SERVICE_ICONS: Record<ServiceItem['iconName'], typeof Radar> = {
-  Radar,
-  FileText,
-  Ruler,
-  Users,
-  Layers,
-  Calculator,
+const SERVICE_ICONS: Record<ServiceItem['iconName'], typeof RadarIcon> = {
+  Radar: RadarIcon,
+  FileText: FileTextIcon,
+  Ruler: RulerIcon,
+  Users: UsersIcon,
+  Layers: LayersIcon,
+  Calculator: CalculatorIcon,
 };
 
 export function ServicesSection() {
+  const { servicesSection } = SITE_DATA;
+
   return (
     <section
       id="services"
@@ -30,12 +33,12 @@ export function ServicesSection() {
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-12">
-          <span className="eyebrow text-primary block mb-2">SERVICES</span>
+          <span className="eyebrow text-primary block mb-2">{servicesSection.eyebrow}</span>
           <h2
             id="services-heading"
             className="display text-4xl sm:text-5xl md:text-[52px] text-foreground"
           >
-            EVERYTHING BEFORE THE UNIT PRICE.
+            {servicesSection.headline}
           </h2>
         </div>
 
@@ -49,9 +52,7 @@ export function ServicesSection() {
                 className="p-8 border-r border-b border-border flex flex-col justify-between gap-6 bg-card hover:bg-background transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <div className="size-10 rounded-md bg-accent/50 border border-primary/20 flex items-center justify-center text-primary">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </div>
+                  <Icon className="size-7 text-primary" aria-hidden="true" />
                   <span className="eyebrow text-muted-foreground tabular-nums">
                     {service.index}
                   </span>
@@ -77,7 +78,7 @@ export function ServicesSection() {
         {/* Supported Division 09 Finishes Square 2px Chips */}
         <div className="mt-8 pt-8 border-t border-border">
           <span className="eyebrow text-muted-foreground block mb-4">
-            SUPPORTED DIVISION 09 FINISHES
+            {servicesSection.finishesEyebrow}
           </span>
           <ul className="flex flex-wrap gap-2">
             {SUPPORTED_FINISH_CHIPS.map((chip) => (
