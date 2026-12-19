@@ -43,7 +43,7 @@
       "secondaryCta": "Solicitar cuantificación División 09"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_hero.png?v=2",
+      "src": "/assets/spokesperson/spokesperson_hero.webp?v=2",
       "alt": "Estimador comercial de PlanPanther sosteniendo planos arquitectónicos enrollados y una tableta con plano codificado por color de División 09",
       "width": 846,
       "height": 1111
@@ -116,7 +116,7 @@
       {
         "index": "01",
         "iconName": "Radar",
-        "image": "/assets/services/service_sourcing.jpg",
+        "image": "/assets/services/service_sourcing.webp",
         "accentBg": "#6EB8F5",
         "title": "Búsqueda de proyectos",
         "description": "Monitoreamos salas de planos regionales, licitaciones públicas e invitaciones privadas según tu radio y pies cuadrados mínimos.",
@@ -125,7 +125,7 @@
       {
         "index": "02",
         "iconName": "FileText",
-        "image": "/assets/services/service_specs.jpg",
+        "image": "/assets/services/service_specs.webp",
         "accentBg": "#F4D35E",
         "title": "Especificaciones",
         "description": "Extracción completa de División 09: fabricantes, adhesivos, límites de humedad y cambios en adendas.",
@@ -134,7 +134,7 @@
       {
         "index": "03",
         "iconName": "Ruler",
-        "image": "/assets/services/service_takeoffs.jpg",
+        "image": "/assets/services/service_takeoffs.webp",
         "accentBg": "#4CD4C0",
         "title": "Cuantificaciones",
         "description": "Mediciones ambiente por ambiente en SF y LF desglosadas por código de acabado, zócalo, transiciones y escaleras.",
@@ -143,7 +143,7 @@
       {
         "index": "04",
         "iconName": "Users",
-        "image": "/assets/services/service_gc_contacts.jpg",
+        "image": "/assets/services/service_gc_contacts.webp",
         "accentBg": "#C9B6F2",
         "title": "Contactos de GC",
         "description": "Contratistas generales verificados con correos directos de estimadores, teléfonos y hora límite de oferta.",
@@ -152,7 +152,7 @@
       {
         "index": "05",
         "iconName": "Layers",
-        "image": "/assets/services/service_cutsheets.jpg",
+        "image": "/assets/services/service_cutsheets.webp",
         "accentBg": "#F59A73",
         "title": "Fichas de proyecto",
         "description": "Resumen ejecutivo de una página con riesgos de alcance, salario prevaleciente, fases y alternos.",
@@ -161,7 +161,7 @@
       {
         "index": "06",
         "iconName": "Calculator",
-        "image": "/assets/services/service_assistance.jpg",
+        "image": "/assets/services/service_assistance.webp",
         "accentBg": "#6EDB8E",
         "title": "Apoyo de estimación",
         "description": "Capacidad adicional bajo demanda cuando se acumulan las semanas de licitación, integrada a tu flujo actual.",
@@ -187,7 +187,7 @@
     "headline": "CUATRO PASOS DE LA INVITACIÓN A LA OFERTA.",
     "primaryCta": "Cuéntanos qué licitas",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_steps.png",
+      "src": "/assets/spokesperson/spokesperson_steps.webp",
       "alt": "Estimador de PlanPanther sosteniendo un escalímetro arquitectónico y una carpeta de especificaciones División 09",
       "width": 750,
       "height": 1076
@@ -259,7 +259,7 @@
     "mapHeaderLabel": "COBERTURA DE 100 MILLAS",
     "mapFooterLeft": "EJEMPLO: RADIO DE 100 MILLAS DESDE LIVERMORE, CA",
     "mapFooterRight": "HAZ CLIC EN CUALQUIER PIN O CIUDAD",
-    "mapImage": "/assets/maps/norcal-map.png",
+    "mapImage": "/assets/maps/norcal-map.webp",
     "radiusNoteLine1": "Encontramos obras dentro",
     "radiusNoteLine2": "de tu círculo de distancia",
     "shopNoteLine1": "Ubicación de",
@@ -306,7 +306,7 @@
     "headline": "CUÉNTANOS QUÉ LICITAS.",
     "description": "Sube un juego de planos arquitectónicos para una cuantificación rápida de División 09, o indícanos tu territorio y buscaremos licitaciones comerciales calificadas.",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_contact.png?v=2",
+      "src": "/assets/spokesperson/spokesperson_contact.webp?v=2",
       "alt": "Estimador de PlanPanther sosteniendo un teléfono y señalando el formulario de ingreso de proyectos",
       "width": 864,
       "height": 966

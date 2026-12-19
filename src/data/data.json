@@ -43,7 +43,7 @@
       "secondaryCta": "Request a Division 09 takeoff"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_hero.png?v=2",
+      "src": "/assets/spokesperson/spokesperson_hero.webp?v=2",
       "alt": "PlanPanther commercial flooring estimator holding rolled architectural blueprints and a tablet with a color-coded Division 09 floorplan",
       "width": 846,
       "height": 1111
@@ -116,7 +116,7 @@
       {
         "index": "01",
         "iconName": "Radar",
-        "image": "/assets/services/service_sourcing.jpg",
+        "image": "/assets/services/service_sourcing.webp",
         "accentBg": "#6EB8F5",
         "title": "Project sourcing",
         "description": "We monitor regional plan rooms, public bids, and private TI invitations matching your territory and minimum SF threshold.",
@@ -125,7 +125,7 @@
       {
         "index": "02",
         "iconName": "FileText",
-        "image": "/assets/services/service_specs.jpg",
+        "image": "/assets/services/service_specs.webp",
         "accentBg": "#F4D35E",
         "title": "Specifications",
         "description": "Complete Division 09 spec extraction—manufacturers, dye lots, adhesive requirements, moisture limits, and addendum changes.",
@@ -134,7 +134,7 @@
       {
         "index": "03",
         "iconName": "Ruler",
-        "image": "/assets/services/service_takeoffs.jpg",
+        "image": "/assets/services/service_takeoffs.webp",
         "accentBg": "#4CD4C0",
         "title": "Quantity takeoffs",
         "description": "Room-by-room SF and LF measurements broken down by finish code, wall base, transitions, and stair nosing.",
@@ -143,7 +143,7 @@
       {
         "index": "04",
         "iconName": "Users",
-        "image": "/assets/services/service_gc_contacts.jpg",
+        "image": "/assets/services/service_gc_contacts.webp",
         "accentBg": "#C9B6F2",
         "title": "GC contacts",
         "description": "Verified bidding general contractors with direct estimator emails, phone numbers, and bid-due timestamps.",
@@ -152,7 +152,7 @@
       {
         "index": "05",
         "iconName": "Layers",
-        "image": "/assets/services/service_cutsheets.jpg",
+        "image": "/assets/services/service_cutsheets.webp",
         "accentBg": "#F59A73",
         "title": "Project cutsheets",
         "description": "One-page executive bid summary highlighting scope risks, prevailing wage flags, phasing, and alternates.",
@@ -161,7 +161,7 @@
       {
         "index": "06",
         "iconName": "Calculator",
-        "image": "/assets/services/service_assistance.jpg",
+        "image": "/assets/services/service_assistance.webp",
         "accentBg": "#6EDB8E",
         "title": "Estimator assistance",
         "description": "On-demand overflow capacity when bid calendars stack up—plugging directly into your existing estimating workflow.",
@@ -194,7 +194,7 @@
       "secondaryCta": "Request a Division 09 takeoff"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_steps.png",
+      "src": "/assets/spokesperson/spokesperson_steps.webp",
       "alt": "PlanPanther estimator holding an architectural scale ruler and Division 09 specification binder",
       "width": 750,
       "height": 1076
@@ -266,7 +266,7 @@
     "mapHeaderLabel": "100-MILE COVERAGE",
     "mapFooterLeft": "EXAMPLE: 100-MILE RADIUS AROUND LIVERMORE, CA",
     "mapFooterRight": "CLICK ANY HUB PIN OR CHIP TO INSPECT",
-    "mapImage": "/assets/maps/norcal-map.png",
+    "mapImage": "/assets/maps/norcal-map.webp",
     "radiusNoteLine1": "We find work within",
     "radiusNoteLine2": "your distance circle",
     "shopNoteLine1": "Your shop",
@@ -313,7 +313,7 @@
     "headline": "TELL US WHAT YOU BID.",
     "description": "Upload a set of architectural plans for a fast Division 09 takeoff, or tell us your territory and let us source qualified commercial bids for your bench.",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_contact.png?v=2",
+      "src": "/assets/spokesperson/spokesperson_contact.webp?v=2",
       "alt": "PlanPanther estimator holding a phone and gesturing toward the project intake form",
       "width": 864,
       "height": 966

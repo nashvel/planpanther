@@ -8,6 +8,49 @@ interface NavbarProps {
   onNavigate: (path: string) => void;
 }
 
+function FlagBackground({ code }: { code: 'en' | 'es' }) {
+  if (code === 'en') {
+    return (
+      <svg
+        viewBox="0 0 60 36"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full"
+      >
+        <rect width="60" height="36" fill="#FFFFFF" />
+        <rect y="0" width="60" height="3" fill="#C81E2B" />
+        <rect y="6" width="60" height="3" fill="#C81E2B" />
+        <rect y="12" width="60" height="3" fill="#C81E2B" />
+        <rect y="18" width="60" height="3" fill="#C81E2B" />
+        <rect y="24" width="60" height="3" fill="#C81E2B" />
+        <rect y="30" width="60" height="3" fill="#C81E2B" />
+        <rect width="26" height="21" fill="#1B3B7B" />
+        <g fill="#FFFFFF">
+          <circle cx="5" cy="4.5" r="1.2" /><circle cx="11" cy="4.5" r="1.2" /><circle cx="17" cy="4.5" r="1.2" /><circle cx="22.5" cy="4.5" r="1.2" />
+          <circle cx="8" cy="8.5" r="1.2" /><circle cx="14" cy="8.5" r="1.2" /><circle cx="20" cy="8.5" r="1.2" />
+          <circle cx="5" cy="12.5" r="1.2" /><circle cx="11" cy="12.5" r="1.2" /><circle cx="17" cy="12.5" r="1.2" /><circle cx="22.5" cy="12.5" r="1.2" />
+          <circle cx="8" cy="16.5" r="1.2" /><circle cx="14" cy="16.5" r="1.2" /><circle cx="20" cy="16.5" r="1.2" />
+        </g>
+        <rect width="60" height="36" fill="#07101A" fillOpacity="0.34" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 60 36"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 w-full h-full"
+    >
+      <rect width="60" height="36" fill="#C81E2B" />
+      <rect y="9" width="60" height="18" fill="#F4C430" />
+      <rect x="13" y="13.5" width="7" height="9" rx="1.5" fill="#B51B27" fillOpacity="0.85" />
+      <rect width="60" height="36" fill="#07101A" fillOpacity="0.28" />
+    </svg>
+  );
+}
+
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
@@ -120,32 +163,38 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <div
             role="group"
             aria-label="Language selector"
-            className="inline-flex items-center gap-1 rounded-md border border-border bg-card/85 p-1 text-xs font-semibold"
+            className="inline-flex items-center gap-1 rounded-full border border-border bg-card/90 p-1 text-xs font-semibold shadow-xs"
           >
             <GlobeIcon className="size-3.5 text-primary ml-1.5 mr-0.5 shrink-0" aria-hidden="true" />
             <button
               type="button"
               onClick={() => setLang('en')}
               aria-pressed={lang === 'en'}
-              className={`px-2 py-1 rounded-sm transition-colors cursor-pointer ${
+              className={`relative overflow-hidden px-2.5 py-1 rounded-full transition-all cursor-pointer ${
                 lang === 'en'
-                  ? 'bg-primary text-primary-foreground font-semibold'
+                  ? 'text-white font-bold ring-1 ring-black/15 shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              EN
+              {lang === 'en' && <FlagBackground code="en" />}
+              <span className={`relative z-10 ${lang === 'en' ? '[text-shadow:0_1px_2px_rgba(0,0,0,0.85)]' : ''}`}>
+                EN
+              </span>
             </button>
             <button
               type="button"
               onClick={() => setLang('es')}
               aria-pressed={lang === 'es'}
-              className={`px-2 py-1 rounded-sm transition-colors cursor-pointer ${
+              className={`relative overflow-hidden px-2.5 py-1 rounded-full transition-all cursor-pointer ${
                 lang === 'es'
-                  ? 'bg-primary text-primary-foreground font-semibold'
+                  ? 'text-white font-bold ring-1 ring-black/15 shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              ES
+              {lang === 'es' && <FlagBackground code="es" />}
+              <span className={`relative z-10 ${lang === 'es' ? '[text-shadow:0_1px_2px_rgba(0,0,0,0.85)]' : ''}`}>
+                ES
+              </span>
             </button>
           </div>
         </div>
@@ -194,26 +243,32 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 <GlobeIcon className="size-3.5 text-primary" aria-hidden="true" />
                 <span>LANGUAGE</span>
               </span>
-              <div className="inline-flex items-center gap-1 rounded-md border border-border bg-background p-1 text-xs font-semibold">
+              <div className="inline-flex items-center gap-1 rounded-full border border-border bg-background p-1 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setLang('en')}
                   aria-pressed={lang === 'en'}
-                  className={`px-2.5 py-1 rounded-sm cursor-pointer ${
-                    lang === 'en' ? 'bg-primary text-primary-foreground font-semibold' : 'text-muted-foreground'
+                  className={`relative overflow-hidden px-2.5 py-1 rounded-full cursor-pointer ${
+                    lang === 'en' ? 'text-white font-bold ring-1 ring-black/15' : 'text-muted-foreground'
                   }`}
                 >
-                  EN
+                  {lang === 'en' && <FlagBackground code="en" />}
+                  <span className={`relative z-10 ${lang === 'en' ? '[text-shadow:0_1px_2px_rgba(0,0,0,0.85)]' : ''}`}>
+                    EN
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setLang('es')}
                   aria-pressed={lang === 'es'}
-                  className={`px-2.5 py-1 rounded-sm cursor-pointer ${
-                    lang === 'es' ? 'bg-primary text-primary-foreground font-semibold' : 'text-muted-foreground'
+                  className={`relative overflow-hidden px-2.5 py-1 rounded-full cursor-pointer ${
+                    lang === 'es' ? 'text-white font-bold ring-1 ring-black/15' : 'text-muted-foreground'
                   }`}
                 >
-                  ES
+                  {lang === 'es' && <FlagBackground code="es" />}
+                  <span className={`relative z-10 ${lang === 'es' ? '[text-shadow:0_1px_2px_rgba(0,0,0,0.85)]' : ''}`}>
+                    ES
+                  </span>
                 </button>
               </div>
             </div>

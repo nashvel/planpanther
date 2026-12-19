@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { ArrowUpRightIcon, BuildingIcon, FileSpreadsheetIcon, MapIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import Folder from './Folder';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { DeliverableCard } from '../data/planpantherData';
+
+const Folder = lazy(() => import('./Folder'));
 
 interface DeliverablePreviewProps {
   onStartProject?: (mode?: 'sourcing' | 'project') => void;
@@ -25,56 +26,59 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
   const [folderOpen, setFolderOpen] = useState(false);
   const [activeCardIdx, setActiveCardIdx] = useState<number>(1);
 
-  const folderItems = [
-    {
-      content: (
-        <div className="h-full w-full bg-[#F8FAFD] p-3 flex flex-col justify-between text-[#0B121A]">
-          <div className="flex items-center justify-between border-b border-[#D3DCE4] pb-1.5">
-            <span className="font-mono text-[8px] font-semibold text-[#0071B6]">01 / SPECS</span>
-            <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#07101A] text-white">XLSX</span>
-          </div>
-          <div className="my-auto flex flex-col gap-1.5 font-mono text-[8px]">
-            <div className="p-1.5 rounded bg-white border border-[#D3DCE4]">
-              <div className="text-[#0071B6] font-semibold">CPT-1 · 21,400 SF</div>
-              <div className="text-[#465463] text-[7px]">24x24 Modular</div>
+  const folderItems = useMemo(
+    () => [
+      {
+        content: (
+          <div className="h-full w-full bg-[#F8FAFD] p-3 flex flex-col justify-between text-[#0B121A]">
+            <div className="flex items-center justify-between border-b border-[#D3DCE4] pb-1.5">
+              <span className="font-mono text-[8px] font-semibold text-[#0071B6]">01 / SPECS</span>
+              <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#07101A] text-white">XLSX</span>
             </div>
-            <div className="p-1.5 rounded bg-white border border-[#D3DCE4]">
-              <div className="text-[#16BBBC] font-semibold">LVT-1 · 9,850 SF</div>
-              <div className="text-[#465463] text-[7px]">5mm · 20 mil</div>
-            </div>
-          </div>
-          <div className="font-mono text-[7px] text-[#465463] uppercase">DIV 09 CUTSHEET</div>
-        </div>
-      ),
-    },
-    {
-      image: '/assets/services/service_takeoffs.jpg',
-      title: cards[1]?.title ?? 'Color-Coded Plans',
-      alt: 'Color-coded Division 09 floorplan takeoff sheet A-101',
-    },
-    {
-      content: (
-        <div className="h-full w-full bg-[#F8FAFD] p-3 flex flex-col justify-between text-[#0B121A]">
-          <div className="flex items-center justify-between border-b border-[#D3DCE4] pb-1.5">
-            <span className="font-mono text-[8px] font-semibold text-[#0071B6]">03 / BIDDERS</span>
-            <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#0071B6] text-white">CSV</span>
-          </div>
-          <div className="my-auto flex flex-col gap-1.5 text-[8px]">
-            {['Turner Commercial', 'Webcor Builders', 'DPR Construction'].map((gc) => (
-              <div
-                key={gc}
-                className="px-1.5 py-1 rounded bg-white border border-[#D3DCE4] flex items-center justify-between"
-              >
-                <span className="font-semibold truncate">{gc}</span>
-                <span className="font-mono text-[7px] text-[#0071B6]">✓</span>
+            <div className="my-auto flex flex-col gap-1.5 font-mono text-[8px]">
+              <div className="p-1.5 rounded bg-white border border-[#D3DCE4]">
+                <div className="text-[#0071B6] font-semibold">CPT-1 · 21,400 SF</div>
+                <div className="text-[#465463] text-[7px]">24x24 Modular</div>
               </div>
-            ))}
+              <div className="p-1.5 rounded bg-white border border-[#D3DCE4]">
+                <div className="text-[#16BBBC] font-semibold">LVT-1 · 9,850 SF</div>
+                <div className="text-[#465463] text-[7px]">5mm · 20 mil</div>
+              </div>
+            </div>
+            <div className="font-mono text-[7px] text-[#465463] uppercase">DIV 09 CUTSHEET</div>
           </div>
-          <div className="font-mono text-[7px] text-[#465463] uppercase">VERIFIED GC LIST</div>
-        </div>
-      ),
-    },
-  ];
+        ),
+      },
+      {
+        image: '/assets/services/service_takeoffs.webp',
+        title: cards[1]?.title ?? 'Color-Coded Plans',
+        alt: 'Color-coded Division 09 floorplan takeoff sheet A-101',
+      },
+      {
+        content: (
+          <div className="h-full w-full bg-[#F8FAFD] p-3 flex flex-col justify-between text-[#0B121A]">
+            <div className="flex items-center justify-between border-b border-[#D3DCE4] pb-1.5">
+              <span className="font-mono text-[8px] font-semibold text-[#0071B6]">03 / BIDDERS</span>
+              <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#0071B6] text-white">CSV</span>
+            </div>
+            <div className="my-auto flex flex-col gap-1.5 text-[8px]">
+              {['Turner Commercial', 'Webcor Builders', 'DPR Construction'].map((gc) => (
+                <div
+                  key={gc}
+                  className="px-1.5 py-1 rounded bg-white border border-[#D3DCE4] flex items-center justify-between"
+                >
+                  <span className="font-semibold truncate">{gc}</span>
+                  <span className="font-mono text-[7px] text-[#0071B6]">✓</span>
+                </div>
+              ))}
+            </div>
+            <div className="font-mono text-[7px] text-[#465463] uppercase">VERIFIED GC LIST</div>
+          </div>
+        ),
+      },
+    ],
+    [cards]
+  );
 
   const folderHint =
     lang === 'es'
@@ -125,22 +129,24 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
           >
             <div className="px-2 pt-10 pb-4 flex flex-col items-center justify-center gap-10">
               <div className="flex items-center justify-center pt-6 pb-2">
-                <Folder
-                  mode="flap"
-                  variant="glass"
-                  layout="spread"
-                  color="#0071B6"
-                  paperColor="#F8FAFD"
-                  label="DIV 09 PKG"
-                  tabPosition="left"
-                  size={1.65}
-                  frost={0.28}
-                  theme="dark"
-                  open={folderOpen}
-                  onOpenChange={setFolderOpen}
-                  items={folderItems}
-                  onItemClick={(_item: unknown, idx: number) => setActiveCardIdx(idx)}
-                />
+                <Suspense fallback={<div className="h-[320px] w-[370px]" aria-hidden="true" />}>
+                  <Folder
+                    mode="flap"
+                    variant="glass"
+                    layout="spread"
+                    color="#0071B6"
+                    paperColor="#F8FAFD"
+                    label="DIV 09 PKG"
+                    tabPosition="left"
+                    size={1.65}
+                    frost={0.28}
+                    theme="dark"
+                    open={folderOpen}
+                    onOpenChange={setFolderOpen}
+                    items={folderItems}
+                    onItemClick={(_item: unknown, idx: number) => setActiveCardIdx(idx)}
+                  />
+                </Suspense>
               </div>
 
               <div className="flex flex-col items-center gap-3 text-center">

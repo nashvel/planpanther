@@ -10,7 +10,7 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
   const isNav = size === 'nav';
   const heightClass = isNav ? 'h-7 sm:h-8 w-auto' : 'h-12 w-auto';
   const logoSrc = isNav
-    ? '/assets/aistudio/planpanther-logo-inline.png'
+    ? '/assets/aistudio/planpanther-logo-inline.webp'
     : '/assets/aistudio/planpanther-logo-transparent.png';
   const logoWidth = isNav ? 941 : 493;
   const logoHeight = isNav ? 146 : 248;

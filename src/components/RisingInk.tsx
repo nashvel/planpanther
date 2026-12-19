@@ -29,15 +29,33 @@ export function RisingInk({
     if (!chars.length) return undefined;
 
     const state = chars.map(() => ({ lift: 0, rx: 0, ry: 0 }));
+    let centers: Array<{ cx: number; cy: number }> = [];
+    let rectsDirty = true;
     let pointer = { active: false, x: 0, y: 0 };
     let raf = 0;
 
     const shadowColor =
       tone === 'dark' ? 'rgba(0, 0, 0, 0.72)' : 'rgba(7, 16, 26, 0.24)';
 
+    const measureCenters = () => {
+      // Single batched DOM read pass (zero interleaved writes = zero layout thrashing)
+      centers = chars.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          cx: rect.left + rect.width / 2,
+          cy: rect.top + rect.height / 2,
+        };
+      });
+      rectsDirty = false;
+    };
+
     const step = () => {
       raf = 0;
       let moving = false;
+
+      if (pointer.active && rectsDirty) {
+        measureCenters();
+      }
 
       for (let i = 0; i < chars.length; i++) {
         const node = chars[i];
@@ -46,10 +64,8 @@ export function RisingInk({
         let targetRx = 0;
         let targetRy = 0;
 
-        if (pointer.active) {
-          const rect = node.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
+        if (pointer.active && centers[i]) {
+          const { cx, cy } = centers[i];
           const dx = pointer.x - cx;
           const dy = pointer.y - cy;
           const dist = Math.hypot(dx, dy);
@@ -103,6 +119,15 @@ export function RisingInk({
       if (!raf) raf = requestAnimationFrame(step);
     };
 
+    const markDirty = () => {
+      rectsDirty = true;
+    };
+
+    const onPointerEnter = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      rectsDirty = true;
+    };
+
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       pointer = { active: true, x: e.clientX, y: e.clientY };
@@ -114,13 +139,19 @@ export function RisingInk({
       wake();
     };
 
+    el.addEventListener('pointerenter', onPointerEnter);
     el.addEventListener('pointermove', onPointerMove);
     el.addEventListener('pointerleave', onPointerLeave);
+    window.addEventListener('scroll', markDirty, { passive: true });
+    window.addEventListener('resize', markDirty, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
+      el.removeEventListener('pointerenter', onPointerEnter);
       el.removeEventListener('pointermove', onPointerMove);
       el.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('scroll', markDirty);
+      window.removeEventListener('resize', markDirty);
     };
   }, [text, tone, radius, maxLift]);
 

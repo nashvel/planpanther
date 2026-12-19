@@ -7,7 +7,6 @@ import {
   type ReactNode,
 } from 'react';
 import enData from '../data/data.json';
-import esData from '../data/data.es.json';
 
 export type LanguageCode = 'en' | 'es';
 export type SiteDataSchema = typeof enData;
@@ -143,26 +142,68 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = 'planpanther_lang';
 
+function readLangFromUrl(): LanguageCode | null {
+  if (typeof window === 'undefined') return null;
+  const param = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+  if (param === 'es') return 'es';
+  if (param === 'en') return 'en';
+  return null;
+}
+
+function syncLangToUrl(lang: LanguageCode) {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('lang') === lang) return;
+  url.searchParams.set('lang', lang);
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<LanguageCode>(() => {
     if (typeof window === 'undefined') return 'en';
+    const fromUrl = readLangFromUrl();
+    if (fromUrl) return fromUrl;
     const saved = window.localStorage.getItem(STORAGE_KEY);
     return saved === 'es' ? 'es' : 'en';
   });
+  const [esBundle, setEsBundle] = useState<SiteDataSchema | null>(null);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     window.localStorage.setItem(STORAGE_KEY, lang);
+    syncLangToUrl(lang);
   }, [lang]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const fromUrl = readLangFromUrl();
+      if (fromUrl) setLangState(fromUrl);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (lang !== 'es' || esBundle) return;
+    let cancelled = false;
+    import('../data/data.es.json').then((mod) => {
+      if (!cancelled) {
+        setEsBundle(mod.default as SiteDataSchema);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, esBundle]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
       lang,
       setLang: setLangState,
-      data: lang === 'es' ? (esData as SiteDataSchema) : enData,
+      data: lang === 'es' && esBundle ? esBundle : enData,
       ui: UI_LABELS[lang],
     }),
-    [lang]
+    [lang, esBundle]
   );
 
   return (
