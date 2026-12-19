@@ -2,6 +2,7 @@ import { ArrowRightIcon, CheckIcon } from './Icons';
 import { TakeoffWorkspace } from './TakeoffWorkspace';
 import { ProjectSearchBar } from './ProjectSearchBar';
 import AnimatedContent from './AnimatedContent';
+import BlurHighlight from './BlurHighlight';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
@@ -10,8 +11,18 @@ interface HeroProps {
 }
 
 export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
-  const { data } = useLanguage();
+  const { lang, data } = useLanguage();
   const { hero, bottleneck } = data;
+
+  const heroHighlights =
+    lang === 'es'
+      ? ['especificaciones de División 09', 'cuantificaciones a color', 'coticen más obra']
+      : ['Division 09 specs', 'color-coded takeoffs', 'price more work'];
+
+  const bottleneckHighlights =
+    lang === 'es'
+      ? ['negociar precios con proveedores', '14 horas revisando adendas de División 09', 'codificado por color']
+      : ['negotiating supplier pricing', '14 hours hunting down Division 09 addenda', 'color-coded drawing set'];
 
   return (
     <>
@@ -47,9 +58,13 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
                 ))}
               </h1>
 
-              <p className="text-lg text-muted-foreground max-w-xl leading-relaxed text-pretty">
-                {hero.description}
-              </p>
+              <BlurHighlight
+                text={hero.description}
+                highlights={heroHighlights}
+                trigger="mount"
+                delay={0.12}
+                className="text-lg text-muted-foreground max-w-xl leading-relaxed text-pretty"
+              />
 
               {/* Hero Project Search Bar */}
               <div className="w-full pt-2">
@@ -133,9 +148,11 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
               </h2>
             </div>
             <div className="col-span-12 lg:col-span-6">
-              <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-                {bottleneck.description}
-              </p>
+              <BlurHighlight
+                text={bottleneck.description}
+                highlights={bottleneckHighlights}
+                className="text-lg text-muted-foreground leading-relaxed text-pretty"
+              />
             </div>
           </AnimatedContent>
 

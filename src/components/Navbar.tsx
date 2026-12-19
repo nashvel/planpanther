@@ -100,7 +100,23 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </nav>
 
         <div className="hidden sm:flex items-center gap-4 shrink-0">
-          {/* Language Switcher (EN / ES) */}
+          <a
+            href={site.phoneHref}
+            className="hidden xl:inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-foreground/85 hover:text-primary transition-colors whitespace-nowrap"
+          >
+            <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
+            {site.phoneDisplay}
+          </a>
+          <a
+            href="/start?mode=project"
+            onClick={(e) => handleNavClick(e, '/start?mode=project')}
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity whitespace-nowrap"
+          >
+            {site.headerCta}
+            <ArrowRightIcon className="size-4" aria-hidden="true" />
+          </a>
+
+          {/* Language Switcher (EN / ES) pinned at far right edge */}
           <div
             role="group"
             aria-label="Language selector"
@@ -132,22 +148,6 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               ES
             </button>
           </div>
-
-          <a
-            href={site.phoneHref}
-            className="hidden xl:inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-foreground/85 hover:text-primary transition-colors whitespace-nowrap"
-          >
-            <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
-            {site.phoneDisplay}
-          </a>
-          <a
-            href="/start?mode=project"
-            onClick={(e) => handleNavClick(e, '/start?mode=project')}
-            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity whitespace-nowrap"
-          >
-            {site.headerCta}
-            <ArrowRightIcon className="size-4" aria-hidden="true" />
-          </a>
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">

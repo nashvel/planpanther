@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { ArrowRightIcon, SearchIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
 import AnimatedContent from './AnimatedContent';
+import BlurHighlight from './BlurHighlight';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FinalCtaFooterProps {
@@ -10,8 +11,12 @@ interface FinalCtaFooterProps {
 }
 
 export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFooterProps) {
-  const { data, ui } = useLanguage();
+  const { lang, data, ui } = useLanguage();
   const { startSection, site } = data;
+  const startHighlights =
+    lang === 'es'
+      ? ['cuantificación rápida de División 09', 'licitaciones comerciales calificadas']
+      : ['fast Division 09 takeoff', 'qualified commercial bids'];
 
   return (
     <section
@@ -39,9 +44,12 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
               >
                 {startSection.headline}
               </h2>
-              <p className="text-lg text-ink-muted leading-relaxed max-w-2xl text-pretty">
-                {startSection.description}
-              </p>
+              <BlurHighlight
+                text={startSection.description}
+                highlights={startHighlights}
+                tone="dark"
+                className="text-lg text-ink-muted leading-relaxed max-w-2xl text-pretty"
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-4">

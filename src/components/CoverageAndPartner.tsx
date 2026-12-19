@@ -1,12 +1,17 @@
 import { useState } from 'react';
-import { MapPinIcon, PhoneIcon, PlusIcon } from './Icons';
+import { MapPinIcon, PlusIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
+import BlurHighlight from './BlurHighlight';
 import { useLanguage } from '../context/LanguageContext';
 import type { ServiceHub } from '../data/planpantherData';
 
 export function CoverageAndPartner() {
-  const { data } = useLanguage();
-  const { serviceAreaSection, faqSection, site } = data;
+  const { lang, data } = useLanguage();
+  const { serviceAreaSection, faqSection } = data;
+  const serviceAreaHighlights =
+    lang === 'es'
+      ? ['Norte y Centro de California', 'radio que cubren tus cuadrillas']
+      : ['Northern and Central California', 'driving radius your crews actually cover'];
   const hubs = serviceAreaSection.hubs as ServiceHub[];
   const faqItems = faqSection.items;
   const [selectedHubName, setSelectedHubName] = useState<string>('Tri-Valley');
@@ -41,9 +46,11 @@ export function CoverageAndPartner() {
                 >
                   {serviceAreaSection.headline}
                 </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-                  {serviceAreaSection.description}
-                </p>
+                <BlurHighlight
+                  text={serviceAreaSection.description}
+                  highlights={serviceAreaHighlights}
+                  className="text-lg text-muted-foreground leading-relaxed text-pretty"
+                />
               </div>
 
               <div>
@@ -445,18 +452,9 @@ export function CoverageAndPartner() {
               >
                 {faqSection.headline}
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed mb-6">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 {faqSection.description}
               </p>
-              <a
-                href={site.phoneHref}
-                className="inline-flex items-center gap-2 font-mono text-[13px] text-primary hover:underline tabular-nums"
-              >
-                <PhoneIcon className="size-4" aria-hidden="true" />
-                <span>
-                  {faqSection.phoneCtaPrefix} {site.phoneDisplay}
-                </span>
-              </a>
             </AnimatedContent>
 
             <AnimatedContent
