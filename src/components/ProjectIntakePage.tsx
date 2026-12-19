@@ -21,10 +21,10 @@ export function ProjectIntakePage({
   return (
     <section
       aria-labelledby="start-page-heading"
-      className="bg-background text-foreground py-12 lg:py-20 min-h-[80vh]"
+      className="bg-background text-foreground pt-4 pb-12 lg:pt-6 lg:pb-16 min-h-[80vh]"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-border">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-7 pb-4 border-b border-border">
           <button
             type="button"
             onClick={onBackHome}

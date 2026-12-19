@@ -43,10 +43,10 @@
       "secondaryCta": "Request a Division 09 takeoff"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_hero.png",
+      "src": "/assets/spokesperson/spokesperson_hero.png?v=2",
       "alt": "PlanPanther commercial flooring estimator holding rolled architectural blueprints and a tablet with a color-coded Division 09 floorplan",
-      "width": 824,
-      "height": 1076
+      "width": 846,
+      "height": 1111
     }
   },
   "bottleneck": {

@@ -33,7 +33,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip lg:min-h-[calc(100svh-80px)] flex flex-col justify-between"
       >
-        <div className="flex-1 flex items-end mx-auto w-full max-w-7xl px-5 sm:px-8 pt-10 lg:pt-16 pb-0">
+        <div className="flex-1 flex items-end mx-auto w-full max-w-7xl px-5 sm:px-8 pt-4 lg:pt-6 pb-0">
           <div className="w-full grid grid-cols-12 gap-8 items-end">
             {/* Left Copy Column (7 cols — focused & uncluttered) */}
             <AnimatedContent

@@ -10,6 +10,7 @@ import { CoverageAndPartner } from './components/CoverageAndPartner';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
 import { ProjectSearchPage } from './components/ProjectSearchPage';
 import { ProjectIntakePage } from './components/ProjectIntakePage';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 
 interface RouteState {
   pathname: '/' | '/projects' | '/start';
@@ -144,6 +145,7 @@ export default function App() {
                   onBrowseProjects={() => navigate('/projects')}
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                 />
+                <ScrollToTopButton />
               </>
             )}
           </main>

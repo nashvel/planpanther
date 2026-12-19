@@ -268,6 +268,14 @@ export function ArrowLeftIcon(props: IconProps) {
   );
 }
 
+export function ArrowUpIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12.53 3.22a.75.75 0 0 0-1.06 0l-6.25 6.25a.75.75 0 0 0 1.06 1.06l4.97-4.97v14.69a.75.75 0 0 0 1.5 0V5.56l4.97 4.97a.75.75 0 1 0 1.06-1.06l-6.25-6.25Z" />
+    </svg>
+  );
+}
+
 export function CalendarIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>

@@ -7,6 +7,8 @@ import {
   UsersIcon,
 } from './Icons';
 import { ProjectSearchBar } from './ProjectSearchBar';
+import BlurHighlight from './BlurHighlight';
+import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { CommercialProjectItem, TakeoffZoneItem } from '../data/planpantherData';
 
@@ -56,93 +58,87 @@ export function ProjectSearchPage({
   return (
     <div className="bg-background min-h-[75vh]">
       {/* Page Header & Search Controls */}
-      <section className="bg-background border-b border-border pt-10 lg:pt-12 pb-0 overflow-x-clip">
+      <section className="bg-background border-b border-border pt-4 pb-12 lg:pt-6 lg:pb-16">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-12 gap-8 items-end">
-            {/* Left: Heading, Search Bar & Finish Filter Chips */}
-            <div className="col-span-12 lg:col-span-8 pb-10 lg:pb-14">
-              <button
-                type="button"
-                onClick={onBackHome}
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-6 cursor-pointer"
-              >
-                <ArrowLeftIcon className="size-4" aria-hidden="true" />
-                <span>{ui.backHome}</span>
-              </button>
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+            >
+              <ArrowLeftIcon className="size-4" aria-hidden="true" />
+              <span>{ui.backHome}</span>
+            </button>
+          </div>
 
-              <div className="max-w-3xl mb-8">
-                <span className="eyebrow text-primary block mb-2">
-                  {projectSearchPage.eyebrow}
-                </span>
-                <h1 className="display text-4xl sm:text-5xl md:text-6xl text-foreground mb-3">
-                  {projectSearchPage.headline}
-                </h1>
-                <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-                  {projectSearchPage.description}
-                </p>
-              </div>
+          <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
+            <span className="eyebrow text-primary block mb-3">
+              {projectSearchPage.eyebrow}
+            </span>
+            <h1 className="display text-5xl sm:text-6xl md:text-7xl text-foreground mb-5 text-balance">
+              <RisingInk text={projectSearchPage.headline} maxLift={12} radius={145} />
+            </h1>
+            <BlurHighlight
+              text={projectSearchPage.description}
+              highlights={
+                lang === 'es'
+                  ? ['oportunidades comerciales de pisos', 'paquete listo para cotizar']
+                  : ['commercial flooring opportunities', 'bid-ready takeoff package']
+              }
+              trigger="mount"
+              delay={0.1}
+              className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl text-pretty mb-9"
+            />
 
+            <div className="w-full flex justify-center">
               <ProjectSearchBar
                 initialQuery={query}
                 initialLocation={location}
                 onSearch={onSearch}
                 submitLabel={ui.filterProjects}
               />
-
-              {/* Finish Code Filter Chips */}
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-muted-foreground mr-1">
-                  {lang === 'es' ? 'Acabado:' : 'Finish:'}
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={selectedFinish === ''}
-                  onClick={() => setSelectedFinish('')}
-                  className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
-                    selectedFinish === ''
-                      ? 'border-primary bg-accent text-accent-foreground'
-                      : 'border-border bg-card text-foreground hover:border-primary'
-                  }`}
-                >
-                  {lang === 'es' ? 'Todos' : 'All'}
-                </button>
-                {zones.map((zone) => {
-                  const active = selectedFinish === zone.code;
-                  return (
-                    <button
-                      key={zone.code}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setSelectedFinish(active ? '' : zone.code)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer ${
-                        active
-                          ? 'border-primary bg-accent text-accent-foreground font-semibold'
-                          : 'border-border bg-card text-foreground hover:border-primary'
-                      }`}
-                    >
-                      <span
-                        className="size-2 rounded-full shrink-0"
-                        style={{ backgroundColor: zone.colorVar }}
-                        aria-hidden="true"
-                      />
-                      <span>{zone.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
-            {/* Right: Estimator Spokesperson Cutout */}
-            <div className="hidden lg:flex lg:col-span-4 justify-end self-end">
-              <img
-                src={data.hero.spokesperson.src}
-                alt={data.hero.spokesperson.alt}
-                width={data.hero.spokesperson.width}
-                height={data.hero.spokesperson.height}
-                loading="eager"
-                decoding="async"
-                className="w-full max-w-[330px] h-auto block select-none"
-              />
+            {/* Finish Code Filter Chips */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              <span className="text-sm font-semibold text-muted-foreground mr-1">
+                {lang === 'es' ? 'Acabado:' : 'Finish:'}
+              </span>
+              <button
+                type="button"
+                aria-pressed={selectedFinish === ''}
+                onClick={() => setSelectedFinish('')}
+                className={`px-3.5 py-1.5 rounded-full border text-sm font-semibold transition-colors cursor-pointer ${
+                  selectedFinish === ''
+                    ? 'border-primary bg-accent text-accent-foreground'
+                    : 'border-border bg-card text-foreground hover:border-primary'
+                }`}
+              >
+                {lang === 'es' ? 'Todos' : 'All'}
+              </button>
+              {zones.map((zone) => {
+                const active = selectedFinish === zone.code;
+                return (
+                  <button
+                    key={zone.code}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedFinish(active ? '' : zone.code)}
+                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'border-primary bg-accent text-accent-foreground font-semibold'
+                        : 'border-border bg-card text-foreground hover:border-primary'
+                    }`}
+                  >
+                    <span
+                      className="size-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: zone.colorVar }}
+                      aria-hidden="true"
+                    />
+                    <span>{zone.name}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

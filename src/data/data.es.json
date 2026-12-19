@@ -43,10 +43,10 @@
       "secondaryCta": "Solicitar cuantificación División 09"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_hero.png",
+      "src": "/assets/spokesperson/spokesperson_hero.png?v=2",
       "alt": "Estimador comercial de PlanPanther sosteniendo planos arquitectónicos enrollados y una tableta con plano codificado por color de División 09",
-      "width": 824,
-      "height": 1076
+      "width": 846,
+      "height": 1111
     }
   },
   "bottleneck": {
