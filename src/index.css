@@ -153,6 +153,53 @@
   box-shadow: var(--shadow-sheet);
 }
 
+/* Apple-style Liquid Glass card surface (matches Folder glass optics) */
+.liquid-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(255, 255, 255, 0.44) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 24px 50px -18px rgba(7, 16, 26, 0.2),
+    0 4px 12px -2px rgba(7, 16, 26, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.75),
+    inset -1.5px -1.5px 3px rgba(75, 174, 237, 0.26),
+    inset 0 -1.5px 3px rgba(244, 196, 48, 0.18);
+}
+
+.liquid-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    transparent 48%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+}
+
+.liquid-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 56px -16px rgba(7, 16, 26, 0.24),
+    0 6px 16px -2px rgba(7, 16, 26, 0.08),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.85),
+    inset -2px -2px 4px rgba(75, 174, 237, 0.34),
+    inset 0 -2px 4px rgba(244, 196, 48, 0.24);
+}
+
 .cutout-dark-mask {
   -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000000 66%, transparent 98%);
   mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000000 66%, transparent 98%);
@@ -175,28 +222,40 @@
 
 @keyframes floatShapeLeft {
   0%, 100% {
-    transform: translate3d(0px, 0px, 0) scale(1);
+    transform: translate3d(0px, 0px, 0) scale(1.06);
+  }
+  25% {
+    transform: translate3d(52px, -36px, 0) scale(1.06);
   }
   50% {
-    transform: translate3d(42px, -32px, 0) scale(1.06);
+    transform: translate3d(88px, 24px, 0) scale(1.06);
+  }
+  75% {
+    transform: translate3d(32px, 56px, 0) scale(1.06);
   }
 }
 
 @keyframes floatShapeRight {
   0%, 100% {
-    transform: translate3d(0px, 0px, 0) rotate(6deg) scale(1);
+    transform: translate3d(0px, 0px, 0) rotate(8deg) scale(1.05);
+  }
+  25% {
+    transform: translate3d(-56px, 38px, 0) rotate(11deg) scale(1.05);
   }
   50% {
-    transform: translate3d(-44px, 34px, 0) rotate(14deg) scale(1.05);
+    transform: translate3d(-92px, -22px, 0) rotate(14deg) scale(1.05);
+  }
+  75% {
+    transform: translate3d(-34px, -54px, 0) rotate(10deg) scale(1.05);
   }
 }
 
 .animate-float-left {
-  animation: floatShapeLeft 13s ease-in-out infinite;
+  animation: floatShapeLeft 22s linear infinite;
 }
 
 .animate-float-right {
-  animation: floatShapeRight 16s ease-in-out infinite;
+  animation: floatShapeRight 26s linear infinite;
 }
 
 /* 5-second interactive mini-showcase keyframes for Services cards */

@@ -4,7 +4,6 @@ import { ProjectSearchBar } from './ProjectSearchBar';
 import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
-import RibbonType from './RibbonType';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
@@ -127,24 +126,10 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
         </div>
       </section>
 
-      {/* Slim Yellow Satin Ribbon Cut below Hero */}
-      <RibbonType
-        primaryText={
-          lang === 'es'
-            ? 'CUANTIFICACIONES DIVISIÓN 09 · PLANOS A COLOR · FICHAS TÉCNICAS · ENTREGA 24–48 HR'
-            : 'DIVISION 09 TAKEOFFS · COLOR-CODED PLANS · SPEC CUTSHEETS · 24–48 HR TURNAROUND'
-        }
-        secondaryText={
-          lang === 'es'
-            ? 'ALFOMBRA MODULAR · LVT · VINILO EN ROLLO · PORCELANATO · EPÓXICO · CAUCHO · CONTRATISTAS VERIFICADOS'
-            : 'CARPET TILE · LVT · SHEET VINYL · PORCELAIN · EPOXY · RUBBER · VERIFIED GC BIDDERS'
-        }
-      />
-
       {/* 3. Problem Statement ("The bottleneck") + Interactive Sample Takeoff Sheet (White Background) */}
       <section
         aria-labelledby="bottleneck-heading"
-        className="bg-card py-16 lg:py-24 border-b border-border"
+        className="bg-card py-16 lg:py-24 border-b border-border overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <AnimatedContent

@@ -50,7 +50,7 @@ export function ServicesSection({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-background py-16 lg:py-24 border-b border-border scroll-mt-20 overflow-hidden relative"
+      className="bg-background py-16 lg:py-24 border-b border-border scroll-mt-20 overflow-x-clip relative"
     >
       {/* Animated Floating Backdrop Shapes (continuous drift + reactive shift on slide change) */}
       <div
@@ -58,7 +58,7 @@ export function ServicesSection({
         style={{
           transform: `translate3d(${activeIndex * 18}px, ${activeIndex * -10}px, 0)`,
         }}
-        className="pointer-events-none absolute -left-32 top-40 transition-transform duration-700 ease-out"
+        className="pointer-events-none absolute -left-32 top-40 z-[1] transition-transform duration-700 ease-out"
       >
         <div className="size-[560px] rounded-full bg-[#4F9CF9]/45 animate-float-left" />
       </div>
@@ -67,9 +67,9 @@ export function ServicesSection({
         style={{
           transform: `translate3d(${activeIndex * -20}px, ${activeIndex * 12}px, 0)`,
         }}
-        className="pointer-events-none absolute -right-28 top-2 transition-transform duration-700 ease-out"
+        className="pointer-events-none absolute -right-28 -top-4 z-[2] transition-transform duration-700 ease-out"
       >
-        <div className="size-[580px] rounded-[76px] bg-highlight/85 animate-float-right" />
+        <div className="size-[580px] rounded-[76px] bg-highlight animate-float-right" />
       </div>
 
       {/* Centered Header */}
@@ -131,14 +131,12 @@ export function ServicesSection({
                 opacity: isVisible ? 1 : 0,
                 pointerEvents: isVisible ? 'auto' : 'none',
               }}
-              className={`absolute left-1/2 top-2 w-[330px] xl:w-[348px] rounded-[28px] bg-card p-4 border transition-all duration-300 ease-out flex flex-col ${
-                isActive
-                  ? 'border-border shadow-sheet cursor-default'
-                  : 'border-border/80 shadow-lg hover:border-primary/40 cursor-pointer'
+              className={`liquid-glass-card absolute left-1/2 top-2 w-[330px] xl:w-[348px] rounded-[28px] p-4 transition-all duration-300 ease-out flex flex-col overflow-hidden ${
+                isActive ? 'cursor-default' : 'cursor-pointer'
               }`}
             >
               {/* Static 1:1 Artwork -> Crossfades into 5-Second Interactive Mini Showcase on Hover */}
-              <div className="relative w-full aspect-square rounded-[20px] overflow-hidden bg-muted mb-5">
+              <div className="relative z-10 w-full aspect-square rounded-[20px] overflow-hidden bg-white/40 ring-1 ring-white/60 mb-5">
                 <img
                   src={service.image}
                   alt={service.title}
@@ -157,12 +155,12 @@ export function ServicesSection({
               </div>
 
               {/* Clean, Uncluttered Card Copy */}
-              <div className="px-1.5 pb-1.5 flex-1 flex flex-col justify-between gap-4">
+              <div className="relative z-10 px-1.5 pb-1.5 flex-1 flex flex-col justify-between gap-4">
                 <div>
                   <h3 className="display text-[28px] leading-[1.05] text-foreground mb-2">
                     {service.title}
                   </h3>
-                  <p className="text-[15px] text-muted-foreground leading-relaxed line-clamp-3">
+                  <p className="text-[15px] text-foreground/75 leading-relaxed line-clamp-3">
                     {service.description}
                   </p>
                 </div>
@@ -194,9 +192,9 @@ export function ServicesSection({
             <article
               key={service.index}
               onClick={() => setHoveredIndex((prev) => (prev === idx ? null : idx))}
-              className="snap-center shrink-0 w-[300px] rounded-[26px] bg-card p-4 border border-border shadow-sheet flex flex-col"
+              className="liquid-glass-card relative snap-center shrink-0 w-[300px] rounded-[26px] p-4 flex flex-col overflow-hidden"
             >
-              <div className="relative w-full aspect-square rounded-[20px] overflow-hidden bg-muted mb-4">
+              <div className="relative z-10 w-full aspect-square rounded-[20px] overflow-hidden bg-white/40 ring-1 ring-white/60 mb-4">
                 <img
                   src={service.image}
                   alt={service.title}
@@ -213,12 +211,12 @@ export function ServicesSection({
                   />
                 )}
               </div>
-              <div className="px-1 flex-1 flex flex-col justify-between gap-4">
+              <div className="relative z-10 px-1 flex-1 flex flex-col justify-between gap-4">
                 <div>
                   <h3 className="display text-2xl text-foreground mb-1.5">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-foreground/75 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
