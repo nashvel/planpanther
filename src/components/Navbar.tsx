@@ -1,49 +1,148 @@
-import { useState } from 'react';
-import { ArrowRightIcon, CloseIcon, MenuIcon, PhoneIcon } from './Icons';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ArrowRightIcon, CloseIcon, GlobeIcon, MenuIcon, PhoneIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
-import { SITE_DATA } from '../data/planpantherData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
-  onSelectProjectMode?: (mode: 'sourcing' | 'project') => void;
+  currentPath: string;
+  onNavigate: (path: string) => void;
 }
 
-export function Navbar({ onSelectProjectMode }: NavbarProps) {
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { site } = SITE_DATA;
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
+  const tickingRef = useRef(false);
+  const { lang, setLang, data } = useLanguage();
+  const { site } = data;
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      if (tickingRef.current) return;
+      tickingRef.current = true;
+
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollYRef.current;
+
+        if (currentY < 48) {
+          setIsHidden(false);
+        } else if (delta > 8 && currentY > 80) {
+          setIsHidden(true);
+        } else if (delta < -6) {
+          setIsHidden(false);
+        }
+
+        lastScrollYRef.current = currentY;
+        tickingRef.current = false;
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setIsHidden(false);
+    onNavigate(href);
+  };
+
+  const hidden = isHidden && !mobileOpen;
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-background/90 backdrop-blur-md border-b border-border">
-      <div className="mx-auto w-full max-w-7xl h-full px-5 sm:px-8 flex items-center justify-between gap-6">
-        <a href="#hero" aria-label={`${site.name} Home`} className="shrink-0">
+    <header
+      className={`sticky top-0 z-40 h-20 will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        hidden ? '-translate-y-full' : 'translate-y-0'
+      }`}
+    >
+      {/* Borderless frosted-glass blur backdrop that fades softly into the page (like Google Labs) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/85 via-background/60 to-transparent backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] h-full px-6 sm:px-10 flex items-center justify-between gap-6">
+        <a
+          href="/"
+          onClick={(e) => handleNavClick(e, '/')}
+          aria-label={`${site.name} Home`}
+          className="shrink-0"
+        >
           <BrandLogo variant="light" size="nav" />
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-muted-foreground"
+          className="hidden lg:flex items-center gap-8 text-[15px] font-medium text-foreground/80"
         >
-          {site.navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="whitespace-nowrap hover:text-foreground transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          {site.navLinks.map((link) => {
+            const isActive = link.href === currentPath;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`whitespace-nowrap transition-colors ${
+                  isActive
+                    ? 'text-primary font-semibold'
+                    : 'hover:text-foreground'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-5 shrink-0">
+        <div className="hidden sm:flex items-center gap-4 shrink-0">
+          {/* Language Switcher (EN / ES) */}
+          <div
+            role="group"
+            aria-label="Language selector"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-card/85 p-1 font-mono text-xs"
+          >
+            <GlobeIcon className="size-3.5 text-primary ml-1.5 mr-0.5 shrink-0" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`px-2 py-1 rounded-sm transition-colors cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-primary text-primary-foreground font-semibold'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('es')}
+              aria-pressed={lang === 'es'}
+              className={`px-2 py-1 rounded-sm transition-colors cursor-pointer ${
+                lang === 'es'
+                  ? 'bg-primary text-primary-foreground font-semibold'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              ES
+            </button>
+          </div>
+
           <a
             href={site.phoneHref}
-            className="inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-foreground hover:text-primary transition-colors whitespace-nowrap"
+            className="hidden xl:inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-foreground/85 hover:text-primary transition-colors whitespace-nowrap"
           >
             <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
             {site.phoneDisplay}
           </a>
           <a
-            href="#start"
-            onClick={() => onSelectProjectMode?.('project')}
+            href="/start?mode=project"
+            onClick={(e) => handleNavClick(e, '/start?mode=project')}
             className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity whitespace-nowrap"
           >
             {site.headerCta}
@@ -76,13 +175,13 @@ export function Navbar({ onSelectProjectMode }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-card border-b border-border px-5 sm:px-8 py-4 flex flex-col gap-3">
+        <div className="relative z-20 lg:hidden bg-card/95 backdrop-blur-xl border-b border-border px-6 sm:px-10 py-4 flex flex-col gap-3 shadow-sheet">
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {site.navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="min-h-[44px] flex items-center text-base font-medium text-foreground hover:text-primary border-b border-border last:border-b-0"
               >
                 {link.label}
@@ -90,6 +189,34 @@ export function Navbar({ onSelectProjectMode }: NavbarProps) {
             ))}
           </nav>
           <div className="pt-2 flex flex-col sm:hidden gap-2.5">
+            <div className="flex items-center justify-between gap-2 pb-1">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                <GlobeIcon className="size-3.5 text-primary" aria-hidden="true" />
+                <span>LANGUAGE</span>
+              </span>
+              <div className="inline-flex items-center gap-1 rounded-md border border-border bg-background p-1 font-mono text-xs">
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  aria-pressed={lang === 'en'}
+                  className={`px-2.5 py-1 rounded-sm cursor-pointer ${
+                    lang === 'en' ? 'bg-primary text-primary-foreground font-semibold' : 'text-muted-foreground'
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang('es')}
+                  aria-pressed={lang === 'es'}
+                  className={`px-2.5 py-1 rounded-sm cursor-pointer ${
+                    lang === 'es' ? 'bg-primary text-primary-foreground font-semibold' : 'text-muted-foreground'
+                  }`}
+                >
+                  ES
+                </button>
+              </div>
+            </div>
             <a
               href={site.phoneHref}
               className="h-11 inline-flex items-center justify-center gap-2 px-4 border border-border rounded-md font-mono tabular-nums text-sm font-medium text-foreground hover:bg-accent transition-colors"
@@ -98,11 +225,8 @@ export function Navbar({ onSelectProjectMode }: NavbarProps) {
               {site.phoneDisplay}
             </a>
             <a
-              href="#start"
-              onClick={() => {
-                setMobileOpen(false);
-                onSelectProjectMode?.('project');
-              }}
+              href="/start?mode=project"
+              onClick={(e) => handleNavClick(e, '/start?mode=project')}
               className="h-11 inline-flex items-center justify-center gap-2 px-4 bg-primary text-primary-foreground text-sm font-semibold rounded-md"
             >
               {site.headerCta}

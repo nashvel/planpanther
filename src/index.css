@@ -47,9 +47,11 @@
   --font-sans: "Barlow", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -158,6 +160,234 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatShapeLeft {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -32px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatShapeRight {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(6deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-44px, 34px, 0) rotate(14deg) scale(1.05);
+  }
+}
+
+.animate-float-left {
+  animation: floatShapeLeft 13s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: floatShapeRight 16s ease-in-out infinite;
+}
+
+/* 5-second interactive mini-showcase keyframes for Services cards */
+@keyframes cardProgress5s {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Cursor moves in, hovers button, clicks at 26%, then glides aside */
+@keyframes showcaseCursor5s {
+  0% {
+    transform: translate3d(185px, 195px, 0) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  22% {
+    transform: translate3d(136px, 52px, 0) scale(1);
+    opacity: 1;
+  }
+  26% {
+    transform: translate3d(136px, 52px, 0) scale(0.84);
+    opacity: 1;
+  }
+  31% {
+    transform: translate3d(136px, 52px, 0) scale(1);
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(205px, 145px, 0) scale(1);
+    opacity: 0.9;
+  }
+  92% {
+    transform: translate3d(205px, 145px, 0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(185px, 195px, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Click ripple fires right at 26% */
+@keyframes showcaseClickRing5s {
+  0%, 24% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  27% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  38% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Button depresses on click at 26% */
+@keyframes showcaseBtnPress5s {
+  0%, 23% {
+    transform: scale(1);
+  }
+  26% {
+    transform: scale(0.94);
+  }
+  31%, 100% {
+    transform: scale(1);
+  }
+}
+
+/* Result rows appear sequentially after the click (32%, 44%, 56%) */
+@keyframes showcaseStep1 {
+  0%, 31% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  39%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes showcaseStep2 {
+  0%, 42% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  50%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes showcaseStep3 {
+  0%, 53% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  61%, 92% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes showcaseZoneFill1 {
+  0%, 30% { fill-opacity: 0.06; }
+  38%, 92% { fill-opacity: 0.65; }
+  100% { fill-opacity: 0.06; }
+}
+
+@keyframes showcaseZoneFill2 {
+  0%, 40% { fill-opacity: 0.06; }
+  48%, 92% { fill-opacity: 0.65; }
+  100% { fill-opacity: 0.06; }
+}
+
+@keyframes showcaseZoneFill3 {
+  0%, 50% { fill-opacity: 0.06; }
+  58%, 92% { fill-opacity: 0.65; }
+  100% { fill-opacity: 0.06; }
+}
+
+@keyframes showcaseBarFill {
+  0%, 34% { transform: scaleX(0.08); }
+  58%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(0.08); }
+}
+
+.animate-card-progress {
+  transform-origin: left center;
+  animation: cardProgress5s 5s linear infinite;
+}
+.animate-showcase-cursor {
+  animation: showcaseCursor5s 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-showcase-ring {
+  animation: showcaseClickRing5s 5s ease-out infinite;
+}
+.animate-showcase-btn {
+  animation: showcaseBtnPress5s 5s ease-out infinite;
+}
+.animate-showcase-step-1 {
+  animation: showcaseStep1 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-showcase-step-2 {
+  animation: showcaseStep2 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-showcase-step-3 {
+  animation: showcaseStep3 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-showcase-zone-1 {
+  animation: showcaseZoneFill1 5s ease-out infinite;
+}
+.animate-showcase-zone-2 {
+  animation: showcaseZoneFill2 5s ease-out infinite;
+}
+.animate-showcase-zone-3 {
+  animation: showcaseZoneFill3 5s ease-out infinite;
+}
+.animate-showcase-bar {
+  transform-origin: left center;
+  animation: showcaseBarFill 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-left,
+  .animate-float-right,
+  .animate-card-progress,
+  .animate-showcase-cursor,
+  .animate-showcase-ring,
+  .animate-showcase-btn,
+  .animate-showcase-step-1,
+  .animate-showcase-step-2,
+  .animate-showcase-step-3,
+  .animate-showcase-zone-1,
+  .animate-showcase-zone-2,
+  .animate-showcase-zone-3,
+  .animate-showcase-bar {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

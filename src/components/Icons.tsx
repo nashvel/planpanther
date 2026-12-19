@@ -223,3 +223,71 @@ export function BuildingIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M10.5 3a7.5 7.5 0 1 0 4.65 13.38l4.49 4.49a1 1 0 0 0 1.42-1.42l-4.49-4.49A7.5 7.5 0 0 0 10.5 3Zm-5.5 7.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"
+      />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M5.47 8.47a.75.75 0 0 1 1.06 0L12 13.94l5.47-5.47a.75.75 0 1 1 1.06 1.06l-6 6a.75.75 0 0 1-1.06 0l-6-6a.75.75 0 0 1 0-1.06Z" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M15.53 5.47a.75.75 0 0 1 0 1.06L10.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06l-6-6a.75.75 0 0 1 0-1.06l6-6a.75.75 0 0 1 1.06 0Z" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M8.47 5.47a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 1 1-1.06-1.06L13.94 12 8.47 6.53a.75.75 0 0 1 0-1.06Z" />
+    </svg>
+  );
+}
+
+export function ArrowLeftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M10.53 5.22a.75.75 0 0 0-1.06 0l-6.25 6.25a.75.75 0 0 0 0 1.06l6.25 6.25a.75.75 0 1 0 1.06-1.06L5.56 12.75h14.69a.75.75 0 0 0 0-1.5H5.56l4.97-4.97a.75.75 0 0 0 0-1.06Z" />
+    </svg>
+  );
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M7 2.25a.75.75 0 0 1 .75.75v1h8.5V3a.75.75 0 0 1 1.5 0v1h1.75A1.5 1.5 0 0 1 21 5.5v14a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-14A1.5 1.5 0 0 1 4.5 4h1.75V3A.75.75 0 0 1 7 2.25ZM4.5 9.5v10h15v-10h-15Zm3 2.5h3v3h-3v-3Z"
+      />
+    </svg>
+  );
+}
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.5 1.65a8.26 8.26 0 0 0-5.63 4.85h3.55c.46-1.97 1.19-3.67 2.08-4.85Zm3 0c.89 1.18 1.62 2.88 2.08 4.85h3.55a8.26 8.26 0 0 0-5.63-4.85ZM12 4.35c-.86 1.15-1.58 2.75-2 4.4h4c-.42-1.65-1.14-3.25-2-4.4Zm-7.63 5.9a8.29 8.29 0 0 0 0 3.5h3.74a17.4 17.4 0 0 1 0-3.5H4.37Zm5.25 0a15.8 15.8 0 0 0 0 3.5h4.76a15.8 15.8 0 0 0 0-3.5H9.62Zm6.27 0a17.4 17.4 0 0 1 0 3.5h3.74a8.29 8.29 0 0 0 0-3.5h-3.74Zm-11.02 5a8.26 8.26 0 0 0 5.63 4.85c-.89-1.18-1.62-2.88-2.08-4.85H4.87Zm5.13 0c.42 1.65 1.14 3.25 2 4.4.86-1.15 1.58-2.75 2-4.4h-4Zm5.58 0c-.46 1.97-1.19 3.67-2.08 4.85a8.26 8.26 0 0 0 5.63-4.85h-3.55Z"
+      />
+    </svg>
+  );
+}

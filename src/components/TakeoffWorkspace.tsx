@@ -1,20 +1,18 @@
 import { useState } from 'react';
 import { RotateCcwIcon } from './Icons';
-import {
-  SITE_DATA,
-  TAKEOFF_ZONES,
-  TOTAL_TAKEOFF_LF,
-  TOTAL_TAKEOFF_SF,
-} from '../data/planpantherData';
+import { useLanguage } from '../context/LanguageContext';
+import { TOTAL_TAKEOFF_LF, TOTAL_TAKEOFF_SF, type TakeoffZoneItem } from '../data/planpantherData';
 
 export function TakeoffWorkspace() {
-  const { takeoffSheet } = SITE_DATA;
+  const { data, ui } = useLanguage();
+  const { takeoffSheet } = data;
+  const zones = takeoffSheet.zones as TakeoffZoneItem[];
   const [lockedCode, setLockedCode] = useState<string | null>(null);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
 
   const activeCode = lockedCode ?? hoveredCode;
   const activeZone = activeCode
-    ? TAKEOFF_ZONES.find((z) => z.code === activeCode) ?? null
+    ? zones.find((z) => z.code === activeCode) ?? null
     : null;
 
   const getZoneOpacity = (code: string) => {
@@ -54,7 +52,7 @@ export function TakeoffWorkspace() {
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary eyebrow transition-colors cursor-pointer"
           >
             <RotateCcwIcon className="size-3" aria-hidden="true" />
-            <span>Reset</span>
+            <span>{ui.reset}</span>
           </button>
         </div>
       </div>
@@ -64,12 +62,12 @@ export function TakeoffWorkspace() {
         <div className="col-span-12 lg:col-span-8 p-6 border-b lg:border-b-0 lg:border-r border-border bg-card relative">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className="eyebrow text-muted-foreground">
-              CLICK OR HOVER ANY ZONE OR SCHEDULE ROW TO INSPECT
+              {ui.clickOrHoverInspect}
             </span>
             <span className="font-mono text-[13px] text-primary tabular-nums" aria-live="polite">
               {activeZone
                 ? `${activeZone.code} // ${activeZone.areaSf.toLocaleString()} SF · ${activeZone.baseLf.toLocaleString()} LF`
-                : 'ALL ZONES ACTIVE'}
+                : ui.allZonesActive}
             </span>
           </div>
 
@@ -421,12 +419,12 @@ export function TakeoffWorkspace() {
         <div className="col-span-12 lg:col-span-4 flex flex-col justify-between bg-background">
           <div>
             <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-              <span className="eyebrow text-foreground">DIVISION 09 FINISH SCHEDULE</span>
+              <span className="eyebrow text-foreground">{ui.finishScheduleHeader}</span>
               <span className="eyebrow text-muted-foreground">SF / LF</span>
             </div>
 
-            <div className="divide-y divide-border" role="group" aria-label="Division 09 Finish Schedule">
-              {TAKEOFF_ZONES.map((zone) => {
+            <div className="divide-y divide-border" role="group" aria-label={ui.finishScheduleHeader}>
+              {zones.map((zone) => {
                 const isSelected = activeCode === zone.code;
                 return (
                   <button
@@ -465,7 +463,7 @@ export function TakeoffWorkspace() {
           </div>
 
           <div className="px-6 py-4 border-t border-border bg-ink text-ink-foreground flex items-center justify-between">
-            <span className="eyebrow text-ink-muted">TAKEOFF TOTALS (NET)</span>
+            <span className="eyebrow text-ink-muted">{ui.takeoffTotalsNet}</span>
             <span className="font-mono text-[13px] text-primary-bright tabular-nums">
               {TOTAL_TAKEOFF_SF.toLocaleString()} SF // {TOTAL_TAKEOFF_LF.toLocaleString()} LF
             </span>

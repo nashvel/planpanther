@@ -1,14 +1,18 @@
 import { useState } from 'react';
 import { MapPinIcon, PhoneIcon, PlusIcon } from './Icons';
-import { FAQ_ITEMS, SERVICE_HUBS, SITE_DATA } from '../data/planpantherData';
+import AnimatedContent from './AnimatedContent';
+import { useLanguage } from '../context/LanguageContext';
+import type { ServiceHub } from '../data/planpantherData';
 
 export function CoverageAndPartner() {
-  const { serviceAreaSection, faqSection, site } = SITE_DATA;
+  const { data } = useLanguage();
+  const { serviceAreaSection, faqSection, site } = data;
+  const hubs = serviceAreaSection.hubs as ServiceHub[];
+  const faqItems = faqSection.items;
   const [selectedHubName, setSelectedHubName] = useState<string>('Tri-Valley');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const selectedHub =
-    SERVICE_HUBS.find((h) => h.name === selectedHubName) ?? SERVICE_HUBS[0];
+  const selectedHub = hubs.find((h) => h.name === selectedHubName) ?? hubs[0];
 
   return (
     <>
@@ -20,7 +24,13 @@ export function CoverageAndPartner() {
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="col-span-12 lg:col-span-5 flex flex-col gap-6">
+            <AnimatedContent
+              distance={50}
+              duration={0.75}
+              stagger={0.08}
+              threshold={0.12}
+              className="col-span-12 lg:col-span-5 flex flex-col gap-6"
+            >
               <div>
                 <span className="eyebrow text-primary block mb-2">
                   {serviceAreaSection.eyebrow}
@@ -41,7 +51,7 @@ export function CoverageAndPartner() {
                   {serviceAreaSection.hubsEyebrow}
                 </span>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Active bid hubs">
-                  {SERVICE_HUBS.map((hub) => {
+                  {hubs.map((hub) => {
                     const active = hub.name === selectedHub.name;
                     return (
                       <button
@@ -62,9 +72,15 @@ export function CoverageAndPartner() {
                   })}
                 </div>
               </div>
-            </div>
+            </AnimatedContent>
 
-            <div className="col-span-12 lg:col-span-7">
+            <AnimatedContent
+              distance={60}
+              duration={0.85}
+              delay={0.1}
+              threshold={0.12}
+              className="col-span-12 lg:col-span-7"
+            >
               <div className="relative pt-24 sm:pt-28 pb-16 lg:pb-0 lg:pr-36">
                 <div className="bg-card border border-border rounded-lg p-4 sm:p-5 shadow-sheet">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-border">
@@ -189,7 +205,7 @@ export function CoverageAndPartner() {
 
                         {/* Interactive Hub Pins on Real Geographic Locations */}
                         <g fontFamily="'IBM Plex Mono', monospace" fontSize="10.5">
-                          {SERVICE_HUBS.map((hub) => {
+                          {hubs.map((hub) => {
                             const active = hub.name === selectedHub.name;
                             const isShop = hub.name === 'Tri-Valley';
                             return (
@@ -370,7 +386,7 @@ export function CoverageAndPartner() {
                           fontWeight="700"
                           fill="#07101A"
                         >
-                          Your shop location
+                          {serviceAreaSection.shopNoteLine1} {serviceAreaSection.shopNoteLine2}
                         </text>
                         <text
                           x="36"
@@ -380,7 +396,7 @@ export function CoverageAndPartner() {
                           fontWeight="500"
                           fill="#465463"
                         >
-                          e.g. LIVERMORE, CA
+                          {serviceAreaSection.shopNoteSub}
                         </text>
                         <g
                           filter="url(#handDrawn)"
@@ -402,7 +418,7 @@ export function CoverageAndPartner() {
                   </div>
                 </div>
               </div>
-            </div>
+            </AnimatedContent>
           </div>
         </div>
       </section>
@@ -415,7 +431,13 @@ export function CoverageAndPartner() {
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="col-span-12 lg:col-span-5">
+            <AnimatedContent
+              distance={48}
+              duration={0.75}
+              stagger={0.07}
+              threshold={0.12}
+              className="col-span-12 lg:col-span-5"
+            >
               <span className="eyebrow text-primary block mb-2">{faqSection.eyebrow}</span>
               <h2
                 id="faq-heading"
@@ -435,11 +457,17 @@ export function CoverageAndPartner() {
                   {faqSection.phoneCtaPrefix} {site.phoneDisplay}
                 </span>
               </a>
-            </div>
+            </AnimatedContent>
 
-            <div className="col-span-12 lg:col-span-7 min-h-[460px] sm:min-h-[440px] lg:min-h-[430px]">
+            <AnimatedContent
+              distance={55}
+              duration={0.8}
+              delay={0.08}
+              threshold={0.12}
+              className="col-span-12 lg:col-span-7 min-h-[460px] sm:min-h-[440px] lg:min-h-[430px]"
+            >
               <div className="border-t border-b border-border divide-y divide-border">
-                {FAQ_ITEMS.map((item, idx) => {
+                {faqItems.map((item, idx) => {
                   const isOpen = openFaqIndex === idx;
                   return (
                     <div key={item.question} className="py-6">
@@ -466,7 +494,7 @@ export function CoverageAndPartner() {
                   );
                 })}
               </div>
-            </div>
+            </AnimatedContent>
           </div>
         </div>
       </section>

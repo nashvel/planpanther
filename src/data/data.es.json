@@ -1,0 +1,454 @@
+{
+  "site": {
+    "name": "PlanPanther",
+    "tagline": "ESTIMACIÓN DE PISOS COMERCIALES",
+    "phoneDisplay": "(916) 249-7668",
+    "phoneHref": "tel:+19162497668",
+    "deskHours": "Mesa de estimadores · Lun–Vie 7:00 AM – 5:30 PM PT",
+    "headerCta": "Iniciar proyecto",
+    "navLinks": [
+      { "label": "Proyectos", "href": "/projects" },
+      { "label": "Servicios", "href": "#services" },
+      { "label": "Cómo funciona", "href": "#how-it-works" },
+      { "label": "Qué recibes", "href": "#deliverables" },
+      { "label": "Preguntas", "href": "#faq" }
+    ],
+    "footerLinks": [
+      { "label": "Proyectos", "href": "/projects" },
+      { "label": "Servicios", "href": "#services" },
+      { "label": "Cómo funciona", "href": "#how-it-works" },
+      { "label": "Qué recibes", "href": "#deliverables" },
+      { "label": "Preguntas", "href": "#faq" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "DIVISIÓN 09 · ESTIMACIÓN DE PISOS COMERCIALES",
+    "headlineLines": [
+      { "text": "MÁS OPORTUNIDADES.", "highlight": false },
+      { "text": "MENOS TRABAJO PREVIO.", "highlight": false },
+      { "text": "OFERTAS MÁS INTELIGENTES.", "highlight": true }
+    ],
+    "description": "Buscamos licitaciones de pisos comerciales, extraemos especificaciones de División 09 y entregamos cuantificaciones a color para que tus estimadores coticen más obra.",
+    "checks": [
+      "Especificaciones CSI División 09 de pisos, zócalos y control de humedad",
+      "Planos codificados por color, fichas técnicas y lista verificada de contratistas",
+      "Entrega en 24–48 horas en la mayoría de juegos de planos comerciales"
+    ],
+    "primaryCta": "Cuéntanos qué licitas",
+    "searchBar": {
+      "keywordPlaceholder": "Buscar proyecto, alcance o acabado...",
+      "locationAllLabel": "Cualquier ubicación",
+      "submitLabel": "Buscar ahora",
+      "secondaryPrompt": "¿Ya tienes planos?",
+      "secondaryCta": "Solicitar cuantificación División 09"
+    },
+    "spokesperson": {
+      "src": "/assets/spokesperson/spokesperson_hero.png",
+      "alt": "Estimador comercial de PlanPanther sosteniendo planos arquitectónicos enrollados y una tableta con plano codificado por color de División 09",
+      "width": 824,
+      "height": 1076
+    }
+  },
+  "bottleneck": {
+    "eyebrow": "EL CUELLO DE BOTELLA",
+    "headline": "LAS BUENAS OFERTAS MUEREN EN LA SALA DE PLANOS.",
+    "description": "Tus estimadores sénior deberían negociar precios con proveedores y afinar márgenes de mano de obra, no pasar 14 horas revisando adendas de División 09 y midiendo pasillos. Entregamos todo el trabajo previo en un juego de planos claro y codificado por color."
+  },
+  "takeoffSheet": {
+    "sheetCode": "PLANO A-101",
+    "title": "Nivel 02 Mejora de Inquilino — Plano de Acabados División 09",
+    "scale": "ESCALA: 1/8\" = 1'-0\"",
+    "zones": [
+      {
+        "code": "CPT-1",
+        "name": "Alfombra Modular",
+        "spec": "24x24 modular · Cuarto de vuelta",
+        "areaSf": 21400,
+        "baseLf": 1840,
+        "colorVar": "var(--finish-1)"
+      },
+      {
+        "code": "LVT-1",
+        "name": "Vinilo de Lujo (LVT)",
+        "spec": "5mm · Capa de desgaste 20 mil",
+        "areaSf": 9850,
+        "baseLf": 1120,
+        "colorVar": "var(--finish-2)"
+      },
+      {
+        "code": "PT-1",
+        "name": "Porcelanato",
+        "spec": "12x24 rectificado · Boquilla epóxica",
+        "areaSf": 4620,
+        "baseLf": 640,
+        "colorVar": "var(--finish-3)"
+      },
+      {
+        "code": "SV-1",
+        "name": "Vinilo en Rollo con Zócalo Sanitario",
+        "spec": "Termosellado · Zócalo integral de 6\"",
+        "areaSf": 3180,
+        "baseLf": 520,
+        "colorVar": "var(--finish-4)"
+      },
+      {
+        "code": "RF-1",
+        "name": "Piso de Caucho",
+        "spec": "3/8\" vulcanizado · Huellas de escalera",
+        "areaSf": 2110,
+        "baseLf": 310,
+        "colorVar": "var(--finish-5)"
+      },
+      {
+        "code": "EP-1",
+        "name": "Recubrimiento Epóxico",
+        "spec": "Cuarzo 2 componentes · Zócalo sanitario",
+        "areaSf": 1400,
+        "baseLf": 170,
+        "colorVar": "var(--finish-6)"
+      }
+    ]
+  },
+  "servicesSection": {
+    "eyebrow": "SERVICIOS",
+    "headline": "TODO ANTES DEL PRECIO UNITARIO.",
+    "services": [
+      {
+        "index": "01",
+        "iconName": "Radar",
+        "image": "/assets/services/service_sourcing.jpg",
+        "accentBg": "#6EB8F5",
+        "title": "Búsqueda de proyectos",
+        "description": "Monitoreamos salas de planos regionales, licitaciones públicas e invitaciones privadas según tu radio y pies cuadrados mínimos.",
+        "footer": "BARRIDO DIARIO DE PLANOS"
+      },
+      {
+        "index": "02",
+        "iconName": "FileText",
+        "image": "/assets/services/service_specs.jpg",
+        "accentBg": "#F4D35E",
+        "title": "Especificaciones",
+        "description": "Extracción completa de División 09: fabricantes, adhesivos, límites de humedad y cambios en adendas.",
+        "footer": "CSI 09 65 00 – 09 68 00"
+      },
+      {
+        "index": "03",
+        "iconName": "Ruler",
+        "image": "/assets/services/service_takeoffs.jpg",
+        "accentBg": "#4CD4C0",
+        "title": "Cuantificaciones",
+        "description": "Mediciones ambiente por ambiente en SF y LF desglosadas por código de acabado, zócalo, transiciones y escaleras.",
+        "footer": "SF + LF + TRANSICIONES"
+      },
+      {
+        "index": "04",
+        "iconName": "Users",
+        "image": "/assets/services/service_gc_contacts.jpg",
+        "accentBg": "#C9B6F2",
+        "title": "Contactos de GC",
+        "description": "Contratistas generales verificados con correos directos de estimadores, teléfonos y hora límite de oferta.",
+        "footer": "ESTIMADORES VERIFICADOS"
+      },
+      {
+        "index": "05",
+        "iconName": "Layers",
+        "image": "/assets/services/service_cutsheets.jpg",
+        "accentBg": "#F59A73",
+        "title": "Fichas de proyecto",
+        "description": "Resumen ejecutivo de una página con riesgos de alcance, salario prevaleciente, fases y alternos.",
+        "footer": "RESUMEN EN 1 PÁGINA"
+      },
+      {
+        "index": "06",
+        "iconName": "Calculator",
+        "image": "/assets/services/service_assistance.jpg",
+        "accentBg": "#6EDB8E",
+        "title": "Apoyo de estimación",
+        "description": "Capacidad adicional bajo demanda cuando se acumulan las semanas de licitación, integrada a tu flujo actual.",
+        "footer": "BANCO BAJO DEMANDA"
+      }
+    ],
+    "finishesEyebrow": "ALCANCES DE MATERIALES DIVISIÓN 09",
+    "finishesHeadline": "CADA ACABADO DE PISO COMERCIAL.",
+    "supportedFinishes": [
+      { "label": "Alfombra modular", "code": "CPT-1", "csiCode": "09 68 13", "description": "Losetas modulares 24×24 en cuarto de vuelta o monolítico para oficinas y pasillos.", "colorVar": "var(--finish-1)", "image": "/assets/finishes/finish_carpet_tile.jpg" },
+      { "label": "Vinilo de lujo (LVT)", "code": "LVT-1", "csiCode": "09 65 19", "description": "Duelas y losetas comerciales de 5mm con capa de desgaste de 20 mil para alto tráfico.", "colorVar": "var(--finish-2)", "image": "/assets/finishes/finish_lvt.jpg" },
+      { "label": "Vinilo en rollo y zócalo", "code": "SV-1", "csiCode": "09 65 16", "description": "Piso termosellado para salud y laboratorios con zócalo sanitario integral de 6\".", "colorVar": "var(--finish-4)", "image": "/assets/finishes/finish_sheet_vinyl.jpg" },
+      { "label": "Porcelanato y cerámica", "code": "PT-1", "csiCode": "09 30 13", "description": "Porcelanato rectificado para vestíbulos y baños con boquilla epóxica e impermeabilización.", "colorVar": "var(--finish-3)", "image": "/assets/finishes/finish_porcelain.jpg" },
+      { "label": "Epóxico y resinoso", "code": "EP-1", "csiCode": "09 67 23", "description": "Recubrimientos de cuarzo 2 componentes y zócalo sanitario para cuartos técnicos y cocinas.", "colorVar": "var(--finish-6)", "image": "/assets/finishes/finish_epoxy.jpg" },
+      { "label": "Caucho y huellas", "code": "RF-1", "csiCode": "09 65 13", "description": "Losetas deportivas vulcanizadas, descansos con relieve y huellas de escalera.", "colorVar": "var(--finish-5)", "image": "/assets/finishes/finish_rubber.jpg" },
+      { "label": "Madera comercial", "code": "WD-1", "csiCode": "09 64 00", "description": "Duelas de roble de ingeniería, base acústica y perfiles reductores al ras.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_hardwood.jpg" },
+      { "label": "Terrazo", "code": "TZ-1", "csiCode": "09 66 23", "description": "Terrazo epóxico y cementicio colado en sitio con flejes de zinc y escalones prefabricados.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_terrazzo.jpg" },
+      { "label": "Zócalos y transiciones", "code": "RB-1", "csiCode": "09 65 13", "description": "Zócalo de caucho de 4\" y 6\", perfiles Schluter y mitigación de humedad en losa.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_wall_base.jpg" }
+    ]
+  },
+  "processSection": {
+    "eyebrow": "CÓMO FUNCIONA",
+    "headline": "CUATRO PASOS DE LA INVITACIÓN A LA OFERTA.",
+    "primaryCta": "Cuéntanos qué licitas",
+    "spokesperson": {
+      "src": "/assets/spokesperson/spokesperson_steps.png",
+      "alt": "Estimador de PlanPanther sosteniendo un escalímetro arquitectónico y una carpeta de especificaciones División 09",
+      "width": 750,
+      "height": 1076
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Cuéntanos qué licitas",
+        "description": "Comparte tu radio de cobertura, especialidades de División 09 y pies cuadrados mínimos, o sube planos que ya tengas."
+      },
+      {
+        "number": "02",
+        "title": "Encontramos tus proyectos",
+        "description": "Revisamos salas de planos a diario, verificamos contratistas generales activos y filtramos obras fuera de alcance."
+      },
+      {
+        "number": "03",
+        "title": "Preparamos tu paquete",
+        "description": "Nuestros estimadores extraen especificaciones División 09, colorean cada zona del plano y tabulan SF/LF y adendas."
+      },
+      {
+        "number": "04",
+        "title": "Tú cotizas y licitas",
+        "description": "Tu equipo abre un paquete limpio listo para cotizar en 24–48 horas para aplicar precios de material, mano de obra y margen."
+      }
+    ]
+  },
+  "deliverablesSection": {
+    "eyebrow": "QUÉ RECIBES",
+    "headline": "UN PAQUETE. LISTO PARA COTIZAR.",
+    "cards": [
+      {
+        "eyebrow": "01 / ESPECIFICACIONES",
+        "iconName": "FileSpreadsheet",
+        "title": "Ficha Técnica Div. 09",
+        "description": "Cada código de acabado, fabricante, diseño, respaldo, adhesivo y detalle de transición resumido en un documento claro.",
+        "format": "FORMATO: PDF + XLSX",
+        "badge": "TABLA DE SPECS"
+      },
+      {
+        "eyebrow": "02 / CUANTIFICACIÓN",
+        "iconName": "Map",
+        "title": "Planos a Color",
+        "description": "Planos arquitectónicos marcados con zonas de acabado transparentes, ejes estructurales y tablas de cantidades SF/LF.",
+        "format": "FORMATO: PDF ANOTADO",
+        "badge": "PLANO A-101+"
+      },
+      {
+        "eyebrow": "03 / LICITANTES",
+        "iconName": "Building2",
+        "title": "Lista Verificada de GC",
+        "description": "Contactos directos de estimadores para cada contratista general que licita la obra, con fecha límite y envío.",
+        "format": "FORMATO: CSV + DIRECTORIO",
+        "badge": "FECHAS LÍMITE"
+      }
+    ],
+    "overflowBanner": {
+      "eyebrow": "SOCIO DE ESTIMACIÓN DE APOYO",
+      "headline": "¿YA TIENES EQUIPO DE ESTIMACIÓN?",
+      "description": "Usa PlanPanther como tu banco de apoyo bajo demanda durante semanas pico de licitación. Sin contratos largos ni cuotas fijas.",
+      "ctaLabel": "Enviar proyecto de apoyo"
+    }
+  },
+  "serviceAreaSection": {
+    "eyebrow": "ÁREA DE SERVICIO",
+    "headline": "TU RADIO. TU TERRITORIO.",
+    "description": "Monitoreamos salas de planos comerciales en el Norte y Centro de California para que solo veas proyectos dentro del radio que cubren tus cuadrillas.",
+    "hubsEyebrow": "CENTROS ACTIVOS (HAZ CLIC PARA RESALTAR)",
+    "mapHeaderLabel": "COBERTURA DE 100 MILLAS",
+    "mapFooterLeft": "EJEMPLO: RADIO DE 100 MILLAS DESDE LIVERMORE, CA",
+    "mapFooterRight": "HAZ CLIC EN CUALQUIER PIN O CIUDAD",
+    "mapImage": "/assets/maps/norcal-map.png",
+    "radiusNoteLine1": "Encontramos obras dentro",
+    "radiusNoteLine2": "de tu círculo de distancia",
+    "shopNoteLine1": "Ubicación de",
+    "shopNoteLine2": "tu taller",
+    "shopNoteSub": "ej. LIVERMORE, CA",
+    "hubs": [
+      { "name": "Tri-Valley", "distance": "0 MI · TALLER", "x": 330.4, "y": 210.2, "labelX": 14, "labelY": 4, "textAnchor": "start" },
+      { "name": "San Francisco", "distance": "34 MI", "x": 271.1, "y": 199.5, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "Oakland", "distance": "24 MI", "x": 284.6, "y": 196.1, "labelX": 0, "labelY": -14, "textAnchor": "start" },
+      { "name": "San Jose", "distance": "38 MI", "x": 319.6, "y": 249.7, "labelX": -12, "labelY": 16, "textAnchor": "end" },
+      { "name": "Sacramento", "distance": "74 MI", "x": 355.3, "y": 106.1, "labelX": 12, "labelY": -4, "textAnchor": "start" },
+      { "name": "Stockton", "distance": "46 MI", "x": 373.8, "y": 178.4, "labelX": 12, "labelY": 4, "textAnchor": "start" },
+      { "name": "Santa Rosa", "distance": "68 MI", "x": 244.3, "y": 122.5, "labelX": -12, "labelY": -4, "textAnchor": "end" },
+      { "name": "Monterey", "distance": "92 MI", "x": 318.9, "y": 333.7, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "Fresno", "distance": "142 MI", "x": 510.7, "y": 318.1, "labelX": 12, "labelY": 4, "textAnchor": "start" }
+    ]
+  },
+  "faqSection": {
+    "eyebrow": "PREGUNTAS FRECUENTES",
+    "headline": "RESPUESTAS CLARAS ANTES DE LICITAR.",
+    "description": "Todo lo que los contratistas de pisos comerciales preguntan antes de enviar su primer juego de planos.",
+    "phoneCtaPrefix": "¿Preguntas? Llama al",
+    "items": [
+      {
+        "question": "¿Qué tan rápida es la entrega de una cuantificación División 09?",
+        "answer": "Los proyectos comerciales estándar menores a 50,000 SF se entregan en 24 a 48 horas. Los campus más grandes o licitaciones urgentes se programan para cumplir tu fecha interna de cotización."
+      },
+      {
+        "question": "¿Qué formatos de archivo recibimos en cada paquete?",
+        "answer": "Cada paquete incluye planos PDF codificados por color, tabla de acabados y ficha División 09 en Excel/CSV y PDF, más la hoja de contactos verificados de contratistas generales."
+      },
+      {
+        "question": "¿Pueden buscar proyectos locales si aún no tenemos planos?",
+        "answer": "Sí. Selecciona \"Buscar proyectos para mí\" con tu territorio y acabados. Monitoreamos salas de planos regionales, filtramos obras residenciales y te enviamos licitaciones comerciales calificadas."
+      },
+      {
+        "question": "¿Cómo manejan las adendas o revisiones de último minuto?",
+        "answer": "Registramos todas las adendas emitidas contra la tabla original de División 09 y actualizamos las cantidades SF/LF afectadas para que tu oferta final refleje la última revisión."
+      }
+    ]
+  },
+  "startSection": {
+    "eyebrow": "INICIAR UN PROYECTO",
+    "headline": "CUÉNTANOS QUÉ LICITAS.",
+    "description": "Sube un juego de planos arquitectónicos para una cuantificación rápida de División 09, o indícanos tu territorio y buscaremos licitaciones comerciales calificadas.",
+    "spokesperson": {
+      "src": "/assets/spokesperson/spokesperson_contact.png",
+      "alt": "Estimador de PlanPanther sosteniendo un teléfono y señalando el formulario de ingreso de proyectos",
+      "width": 797,
+      "height": 969
+    },
+    "phoneCard": {
+      "eyebrow": "¿PREFIERES HABLAR?",
+      "badge": "MESA DIRECTA"
+    }
+  },
+  "quoteForm": {
+    "sheetLabel": "HOJA DE INGRESO DE PROYECTO",
+    "divisionTag": "DIV 09 // COMERCIAL",
+    "modes": {
+      "sourcing": {
+        "title": "Buscar proyectos para mí",
+        "description": "Encontrar licitaciones comerciales en mi territorio."
+      },
+      "project": {
+        "title": "Ya tengo un proyecto",
+        "description": "Enviar planos para cuantificación División 09."
+      }
+    },
+    "scopeLabel": "ALCANCE DE ACABADOS (SELECCIONA TODOS LOS APLICABLES)",
+    "defaultScopes": ["CPT-1 Alfombra Modular", "LVT-1 Vinilo de Lujo"],
+    "scopeOptions": [
+      "CPT-1 Alfombra Modular",
+      "LVT-1 Vinilo de Lujo",
+      "PT-1 Porcelanato",
+      "SV-1 Vinilo en Rollo",
+      "RF-1 Caucho",
+      "EP-1 Epóxico",
+      "Zócalos",
+      "Control de Humedad"
+    ],
+    "uploadPrompt": "Arrastra planos arquitectónicos (PDF o ZIP) o haz clic para subir",
+    "uploadHint": "MÁX 250 MB // PLANO A-101, TABLAS DE ACABADOS, SPECS",
+    "submitLabel": "Solicitar Cuantificación División 09",
+    "sendingLabel": "Enviando…",
+    "successMessage": "Solicitud recibida. Un estimador de PlanPanther confirmará el alcance y tiempo de entrega en menos de 2 horas hábiles."
+  },
+  "projectSearchPage": {
+    "eyebrow": "SALA DE PLANOS ACTIVA // DIVISIÓN 09",
+    "headline": "BUSCA PROYECTOS DE PISOS COMERCIALES.",
+    "description": "Filtra oportunidades activas de pisos comerciales en el Norte y Centro de California por alcance, código de acabado o ciudad y solicita un paquete listo para cotizar.",
+    "demoNotice": "MUESTRA DE LICITACIONES ACTIVAS — INVITACIONES REALES ENTREGADAS A DIARIO",
+    "projects": [
+      {
+        "id": "PP-2601",
+        "title": "Pacific Medical Plaza — Mejora de Inquilino Nivel 02",
+        "city": "Sacramento, CA",
+        "hub": "Sacramento",
+        "sector": "Salud",
+        "estimatedSf": 42560,
+        "bidDue": "08 Ene 2027",
+        "gcCount": 5,
+        "finishes": ["CPT-1", "LVT-1", "SV-1", "PT-1"],
+        "status": "ADENDA 02"
+      },
+      {
+        "id": "PP-2602",
+        "title": "Tri-Valley Innovation Campus — Edificio B Core & Shell",
+        "city": "Livermore, CA",
+        "hub": "Tri-Valley",
+        "sector": "Oficina Comercial",
+        "estimatedSf": 31800,
+        "bidDue": "12 Ene 2027",
+        "gcCount": 7,
+        "finishes": ["CPT-1", "LVT-1", "RF-1"],
+        "status": "LICITACIÓN ABIERTA"
+      },
+      {
+        "id": "PP-2603",
+        "title": "Bayview Regional Surgery Center — Renovación Ala Estéril",
+        "city": "San Francisco, CA",
+        "hub": "San Francisco",
+        "sector": "Salud",
+        "estimatedSf": 18400,
+        "bidDue": "14 Ene 2027",
+        "gcCount": 4,
+        "finishes": ["SV-1", "EP-1", "RF-1"],
+        "status": "LICITACIÓN URGENTE"
+      },
+      {
+        "id": "PP-2604",
+        "title": "Silicon Valley Logistics Hub — Oficinas y Comedor",
+        "city": "San Jose, CA",
+        "hub": "San Jose",
+        "sector": "Industrial / Oficina",
+        "estimatedSf": 26900,
+        "bidDue": "16 Ene 2027",
+        "gcCount": 6,
+        "finishes": ["LVT-1", "EP-1", "PT-1"],
+        "status": "LICITACIÓN ABIERTA"
+      },
+      {
+        "id": "PP-2605",
+        "title": "Port of Oakland Maritime Terminal — Remodelación de Vestíbulo",
+        "city": "Oakland, CA",
+        "hub": "Oakland",
+        "sector": "Público / Tránsito",
+        "estimatedSf": 54200,
+        "bidDue": "19 Ene 2027",
+        "gcCount": 8,
+        "finishes": ["PT-1", "RF-1", "CPT-1"],
+        "status": "SALARIO PREVALECIENTE"
+      },
+      {
+        "id": "PP-2606",
+        "title": "Central Valley Unified High School — Ala STEM",
+        "city": "Stockton, CA",
+        "hub": "Stockton",
+        "sector": "Educación",
+        "estimatedSf": 38600,
+        "bidDue": "22 Ene 2027",
+        "gcCount": 9,
+        "finishes": ["LVT-1", "SV-1", "RF-1", "EP-1"],
+        "status": "APROBADO DSA"
+      },
+      {
+        "id": "PP-2607",
+        "title": "Sonoma County Civic Annex — Vestíbulo Público y Cortes",
+        "city": "Santa Rosa, CA",
+        "hub": "Santa Rosa",
+        "sector": "Cívico / Municipal",
+        "estimatedSf": 22450,
+        "bidDue": "25 Ene 2027",
+        "gcCount": 5,
+        "finishes": ["PT-1", "CPT-1", "LVT-1"],
+        "status": "LICITACIÓN ABIERTA"
+      },
+      {
+        "id": "PP-2608",
+        "title": "Monterey Bay Hospitality Conference Center — Salón y Foyer",
+        "city": "Monterey, CA",
+        "hub": "Monterey",
+        "sector": "Hotelería",
+        "estimatedSf": 29100,
+        "bidDue": "29 Ene 2027",
+        "gcCount": 4,
+        "finishes": ["CPT-1", "PT-1"],
+        "status": "LICITACIÓN ABIERTA"
+      }
+    ]
+  }
+}

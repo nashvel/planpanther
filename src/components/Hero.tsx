@@ -1,26 +1,36 @@
-import { ArrowRightIcon, CheckIcon, PhoneCallIcon } from './Icons';
+import { ArrowRightIcon, CheckIcon } from './Icons';
 import { TakeoffWorkspace } from './TakeoffWorkspace';
-import { SITE_DATA } from '../data/planpantherData';
+import { ProjectSearchBar } from './ProjectSearchBar';
+import AnimatedContent from './AnimatedContent';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
-  onSelectProjectMode?: (mode: 'sourcing' | 'project') => void;
+  onSearchProjects: (query: string, location: string) => void;
+  onStartProject: (mode?: 'sourcing' | 'project') => void;
 }
 
-export function Hero({ onSelectProjectMode }: HeroProps) {
-  const { hero, bottleneck, site } = SITE_DATA;
+export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
+  const { data } = useLanguage();
+  const { hero, bottleneck } = data;
 
   return (
     <>
-      {/* 2. Hero Section: Light #F8FAFD with 55/45 split & cutout spokesperson */}
+      {/* 2. Hero Section: Light #F8FAFD with clean 55/45 split + full-width bottom spec strip */}
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="bg-background border-b border-border overflow-hidden"
+        className="bg-background border-b border-border overflow-x-clip"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 pb-0">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 lg:pt-14 pb-0">
           <div className="grid grid-cols-12 gap-8 items-end">
-            {/* Left Copy Column (7 cols) */}
-            <div className="col-span-12 lg:col-span-7 pb-14 lg:pb-16 flex flex-col items-start gap-6">
+            {/* Left Copy Column (7 cols — focused & uncluttered) */}
+            <AnimatedContent
+              trigger="mount"
+              distance={40}
+              duration={0.75}
+              stagger={0.07}
+              className="col-span-12 lg:col-span-7 pb-12 lg:pb-16 flex flex-col items-start gap-5"
+            >
               <span className="eyebrow text-primary">{hero.eyebrow}</span>
 
               <h1
@@ -41,38 +51,33 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
                 {hero.description}
               </p>
 
-              {/* 3 Clean Check-Icon Value Bullets */}
-              <ul className="flex flex-col gap-1.5">
-                {hero.checks.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-base text-foreground">
-                    <CheckIcon className="size-4 text-primary shrink-0" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <a
-                  href="#start"
-                  onClick={() => onSelectProjectMode?.('sourcing')}
-                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap"
-                >
-                  <span>{hero.primaryCta}</span>
-                  <ArrowRightIcon className="size-4" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={site.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-card text-foreground font-mono text-[13px] hover:border-primary transition-colors tabular-nums whitespace-nowrap"
-                >
-                  <PhoneCallIcon className="size-4 text-primary" aria-hidden="true" />
-                  <span>{site.phoneDisplay}</span>
-                </a>
+              {/* Hero Project Search Bar */}
+              <div className="w-full pt-2">
+                <ProjectSearchBar onSearch={onSearchProjects} />
               </div>
-            </div>
+
+              {/* Single quiet direct-intake link (phone lives in sticky header) */}
+              <button
+                type="button"
+                onClick={() => onStartProject('project')}
+                className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary hover:underline cursor-pointer"
+              >
+                <span className="text-muted-foreground font-normal">
+                  {hero.searchBar.secondaryPrompt}
+                </span>
+                <span>{hero.searchBar.secondaryCta}</span>
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
+              </button>
+            </AnimatedContent>
 
             {/* Right Cutout Spokesperson Column (5 cols) */}
-            <div className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end self-end">
+            <AnimatedContent
+              trigger="mount"
+              distance={50}
+              duration={0.85}
+              delay={0.14}
+              className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end self-end"
+            >
               <img
                 src={hero.spokesperson.src}
                 alt={hero.spokesperson.alt}
@@ -81,9 +86,26 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="w-full max-w-[400px] h-auto block select-none"
+                className="w-full max-w-[390px] h-auto block select-none"
               />
-            </div>
+            </AnimatedContent>
+          </div>
+        </div>
+
+        {/* Full-Width 3-Column Bottom Spec Strip */}
+        <div className="border-t border-border bg-card/80">
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+            <ul className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+              {hero.checks.map((item) => (
+                <li
+                  key={item}
+                  className="py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex items-center gap-3 text-[15px] font-medium text-foreground leading-snug"
+                >
+                  <CheckIcon className="size-4.5 text-primary shrink-0" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -94,7 +116,13 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
         className="bg-card py-16 lg:py-24 border-b border-border"
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-12 gap-8 items-end mb-12">
+          <AnimatedContent
+            distance={50}
+            duration={0.75}
+            stagger={0.08}
+            threshold={0.12}
+            className="grid grid-cols-12 gap-8 items-end mb-12"
+          >
             <div className="col-span-12 lg:col-span-6">
               <span className="eyebrow text-primary block mb-2">{bottleneck.eyebrow}</span>
               <h2
@@ -109,9 +137,11 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
                 {bottleneck.description}
               </p>
             </div>
-          </div>
+          </AnimatedContent>
 
-          <TakeoffWorkspace />
+          <AnimatedContent distance={70} duration={0.85} threshold={0.1}>
+            <TakeoffWorkspace />
+          </AnimatedContent>
         </div>
       </section>
     </>

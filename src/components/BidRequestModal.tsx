@@ -6,14 +6,17 @@ import {
   LoaderIcon,
   UploadCloudIcon,
 } from './Icons';
-import { FORM_SCOPE_OPTIONS, SITE_DATA } from '../data/planpantherData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface QuoteFormProps {
   initialMode: 'sourcing' | 'project';
+  selectedProjectTitle?: string;
 }
 
-export function BidRequestModal({ initialMode }: QuoteFormProps) {
-  const { quoteForm } = SITE_DATA;
+export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteFormProps) {
+  const { data, ui } = useLanguage();
+  const { quoteForm } = data;
+  const scopeOptions = quoteForm.scopeOptions;
 
   const [mode, setMode] = useState<'sourcing' | 'project'>(initialMode);
   const [name, setName] = useState('');
@@ -30,6 +33,10 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
     setMode(initialMode);
   }, [initialMode]);
 
+  useEffect(() => {
+    setSelectedScopes(quoteForm.defaultScopes);
+  }, [quoteForm.defaultScopes]);
+
   const toggleScope = (scope: string) => {
     setSelectedScopes((prev) =>
       prev.includes(scope) ? prev.filter((item) => item !== scope) : [...prev, scope]
@@ -41,24 +48,24 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
     setError('');
 
     if (!name.trim() || !company.trim()) {
-      setError('Please enter your full name and company.');
+      setError(ui.errNameCompany);
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      setError('Please enter a valid work email address.');
+      setError(ui.errEmail);
       return;
     }
 
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 10) {
-      setError('Please enter a valid 10-digit phone number.');
+      setError(ui.errPhone);
       return;
     }
 
     if (selectedScopes.length === 0) {
-      setError('Please select at least one finish scope.');
+      setError(ui.errScope);
       return;
     }
 
@@ -79,6 +86,13 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
         <span className="eyebrow text-foreground">{quoteForm.sheetLabel}</span>
         <span className="eyebrow text-primary">{quoteForm.divisionTag}</span>
       </div>
+
+      {selectedProjectTitle && (
+        <div className="p-3.5 rounded-md border border-primary/30 bg-accent/50 flex flex-col gap-0.5">
+          <span className="eyebrow text-primary">{ui.selectedProjectRef}</span>
+          <span className="text-sm font-semibold text-foreground">{selectedProjectTitle}</span>
+        </div>
+      )}
 
       {/* 2 Request-Type Radio Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Request type">
@@ -144,7 +158,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
       {/* 2-Column Contact Fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">Full name</span>
+          <span className="eyebrow text-muted-foreground">{ui.fullName}</span>
           <input
             type="text"
             required
@@ -156,7 +170,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">Company</span>
+          <span className="eyebrow text-muted-foreground">{ui.company}</span>
           <input
             type="text"
             required
@@ -168,7 +182,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">Work email</span>
+          <span className="eyebrow text-muted-foreground">{ui.workEmail}</span>
           <input
             type="email"
             required
@@ -180,7 +194,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="eyebrow text-muted-foreground">Phone</span>
+          <span className="eyebrow text-muted-foreground">{ui.phone}</span>
           <input
             type="tel"
             required
@@ -198,7 +212,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
           {quoteForm.scopeLabel}
         </span>
         <div className="flex flex-wrap gap-2">
-          {FORM_SCOPE_OPTIONS.map((scope) => {
+          {scopeOptions.map((scope) => {
             const active = selectedScopes.includes(scope);
             return (
               <button
@@ -223,7 +237,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
       {attachedFileName ? (
         <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-primary bg-background">
           <span className="font-mono text-[13px] text-foreground truncate">
-            Attached: {attachedFileName}
+            {ui.attachedPrefix} {attachedFileName}
           </span>
           <button
             type="button"

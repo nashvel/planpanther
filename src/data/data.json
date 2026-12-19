@@ -7,12 +7,14 @@
     "deskHours": "Direct estimator desk · Mon–Fri 7:00 AM – 5:30 PM PT",
     "headerCta": "Start a project",
     "navLinks": [
+      { "label": "Projects", "href": "/projects" },
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
       { "label": "What you get", "href": "#deliverables" },
       { "label": "FAQ", "href": "#faq" }
     ],
     "footerLinks": [
+      { "label": "Projects", "href": "/projects" },
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
       { "label": "What you get", "href": "#deliverables" },
@@ -33,6 +35,13 @@
       "24–48 hour turnaround on most commercial plan sets"
     ],
     "primaryCta": "Tell us what you bid",
+    "searchBar": {
+      "keywordPlaceholder": "Search project, scope, or finish...",
+      "locationAllLabel": "Any location",
+      "submitLabel": "Search Now",
+      "secondaryPrompt": "Have plans ready?",
+      "secondaryCta": "Request a Division 09 takeoff"
+    },
     "spokesperson": {
       "src": "/assets/spokesperson/spokesperson_hero.png",
       "alt": "PlanPanther commercial flooring estimator holding rolled architectural blueprints and a tablet with a color-coded Division 09 floorplan",
@@ -107,6 +116,8 @@
       {
         "index": "01",
         "iconName": "Radar",
+        "image": "/assets/services/service_sourcing.jpg",
+        "accentBg": "#6EB8F5",
         "title": "Project sourcing",
         "description": "We monitor regional plan rooms, public bids, and private TI invitations matching your territory and minimum SF threshold.",
         "footer": "DAILY PLAN-ROOM SWEEP"
@@ -114,6 +125,8 @@
       {
         "index": "02",
         "iconName": "FileText",
+        "image": "/assets/services/service_specs.jpg",
+        "accentBg": "#F4D35E",
         "title": "Specifications",
         "description": "Complete Division 09 spec extraction—manufacturers, dye lots, adhesive requirements, moisture limits, and addendum changes.",
         "footer": "CSI 09 65 00 – 09 68 00"
@@ -121,6 +134,8 @@
       {
         "index": "03",
         "iconName": "Ruler",
+        "image": "/assets/services/service_takeoffs.jpg",
+        "accentBg": "#4CD4C0",
         "title": "Quantity takeoffs",
         "description": "Room-by-room SF and LF measurements broken down by finish code, wall base, transitions, and stair nosing.",
         "footer": "SF + LF + TRANSITIONS"
@@ -128,6 +143,8 @@
       {
         "index": "04",
         "iconName": "Users",
+        "image": "/assets/services/service_gc_contacts.jpg",
+        "accentBg": "#C9B6F2",
         "title": "GC contacts",
         "description": "Verified bidding general contractors with direct estimator emails, phone numbers, and bid-due timestamps.",
         "footer": "VERIFIED GC ESTIMATORS"
@@ -135,6 +152,8 @@
       {
         "index": "05",
         "iconName": "Layers",
+        "image": "/assets/services/service_cutsheets.jpg",
+        "accentBg": "#F59A73",
         "title": "Project cutsheets",
         "description": "One-page executive bid summary highlighting scope risks, prevailing wage flags, phasing, and alternates.",
         "footer": "1-PAGE SCOPE BRIEF"
@@ -142,28 +161,38 @@
       {
         "index": "06",
         "iconName": "Calculator",
+        "image": "/assets/services/service_assistance.jpg",
+        "accentBg": "#6EDB8E",
         "title": "Estimator assistance",
         "description": "On-demand overflow capacity when bid calendars stack up—plugging directly into your existing estimating workflow.",
         "footer": "ON-DEMAND BENCH"
       }
     ],
-    "finishesEyebrow": "SUPPORTED DIVISION 09 FINISHES",
+    "finishesEyebrow": "DIVISION 09 MATERIAL SCOPES",
+    "finishesHeadline": "EVERY COMMERCIAL FLOORING FINISH.",
     "supportedFinishes": [
-      { "label": "Carpet tile", "colorVar": "var(--finish-1)" },
-      { "label": "LVT", "colorVar": "var(--finish-2)" },
-      { "label": "Sheet vinyl & flash cove", "colorVar": "var(--finish-4)" },
-      { "label": "Porcelain", "colorVar": "var(--finish-3)" },
-      { "label": "Epoxy", "colorVar": "var(--finish-6)" },
-      { "label": "Rubber", "colorVar": "var(--finish-5)" },
-      { "label": "Hardwood" },
-      { "label": "Terrazzo" },
-      { "label": "Wall base & transitions" }
+      { "label": "Carpet tile", "code": "CPT-1", "csiCode": "09 68 13", "description": "24×24 modular tiles, quarter-turn & monolithic layouts for offices and corridors.", "colorVar": "var(--finish-1)", "image": "/assets/finishes/finish_carpet_tile.jpg" },
+      { "label": "Luxury vinyl tile (LVT)", "code": "LVT-1", "csiCode": "09 65 19", "description": "5mm commercial planks & tiles with 20 mil wear layers for high-traffic suites.", "colorVar": "var(--finish-2)", "image": "/assets/finishes/finish_lvt.jpg" },
+      { "label": "Sheet vinyl & flash cove", "code": "SV-1", "csiCode": "09 65 16", "description": "Heat-welded seamless healthcare & lab flooring with 6\" integral flash cove.", "colorVar": "var(--finish-4)", "image": "/assets/finishes/finish_sheet_vinyl.jpg" },
+      { "label": "Porcelain & ceramic tile", "code": "PT-1", "csiCode": "09 30 13", "description": "Rectified lobby, restroom & wet-area porcelain with epoxy grout and waterproofing.", "colorVar": "var(--finish-3)", "image": "/assets/finishes/finish_porcelain.jpg" },
+      { "label": "Epoxy & resinous", "code": "EP-1", "csiCode": "09 67 23", "description": "2-part quartz broadcast coatings and integral cove base for mechanical & kitchen zones.", "colorVar": "var(--finish-6)", "image": "/assets/finishes/finish_epoxy.jpg" },
+      { "label": "Rubber flooring & treads", "code": "RF-1", "csiCode": "09 65 13", "description": "Vulcanized athletic tiles, raised-disc landings, and one-piece stair treads.", "colorVar": "var(--finish-5)", "image": "/assets/finishes/finish_rubber.jpg" },
+      { "label": "Commercial hardwood", "code": "WD-1", "csiCode": "09 64 00", "description": "Engineered white-oak strips, acoustic underlayment, and flush reducer details.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_hardwood.jpg" },
+      { "label": "Terrazzo", "code": "TZ-1", "csiCode": "09 66 23", "description": "Epoxy & cementitious poured terrazzo with zinc divider strips and precast treads.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_terrazzo.jpg" },
+      { "label": "Wall base & transitions", "code": "RB-1", "csiCode": "09 65 13", "description": "4\" & 6\" rubber cove base, Schluter profiles, and subfloor moisture mitigation.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_wall_base.jpg" }
     ]
   },
   "processSection": {
     "eyebrow": "HOW IT WORKS",
     "headline": "FOUR STEPS FROM INVITE TO BID.",
     "primaryCta": "Tell us what you bid",
+    "searchBar": {
+      "keywordPlaceholder": "Search project, scope, or finish...",
+      "locationAllLabel": "Any location",
+      "submitLabel": "Search Now",
+      "secondaryPrompt": "Have plans ready?",
+      "secondaryCta": "Request a Division 09 takeoff"
+    },
     "spokesperson": {
       "src": "/assets/spokesperson/spokesperson_steps.png",
       "alt": "PlanPanther estimator holding an architectural scale ruler and Division 09 specification binder",
@@ -324,5 +353,109 @@
     "submitLabel": "Request Division 09 Takeoff",
     "sendingLabel": "Sending…",
     "successMessage": "Intake received. A PlanPanther estimator will confirm scope and turnaround within 2 business hours."
+  },
+  "projectSearchPage": {
+    "eyebrow": "ACTIVE PLAN ROOM // DIVISION 09",
+    "headline": "SEARCH COMMERCIAL FLOORING PROJECTS.",
+    "description": "Filter active commercial flooring opportunities across Northern and Central California by scope, finish code, or hub—then request a bid-ready takeoff package.",
+    "demoNotice": "SAMPLE ACTIVE PLAN-ROOM FEED — LIVE INVITATIONS DELIVERED DAILY VIA INTAKE",
+    "projects": [
+      {
+        "id": "PP-2601",
+        "title": "Pacific Medical Plaza — Level 02 Tenant Improvement",
+        "city": "Sacramento, CA",
+        "hub": "Sacramento",
+        "sector": "Healthcare",
+        "estimatedSf": 42560,
+        "bidDue": "Jan 08, 2027",
+        "gcCount": 5,
+        "finishes": ["CPT-1", "LVT-1", "SV-1", "PT-1"],
+        "status": "ADDENDUM 02"
+      },
+      {
+        "id": "PP-2602",
+        "title": "Tri-Valley Innovation Campus — Building B Core & Shell",
+        "city": "Livermore, CA",
+        "hub": "Tri-Valley",
+        "sector": "Commercial Office",
+        "estimatedSf": 31800,
+        "bidDue": "Jan 12, 2027",
+        "gcCount": 7,
+        "finishes": ["CPT-1", "LVT-1", "RF-1"],
+        "status": "OPEN FOR BID"
+      },
+      {
+        "id": "PP-2603",
+        "title": "Bayview Regional Surgery Center — Sterile Wing Renovation",
+        "city": "San Francisco, CA",
+        "hub": "San Francisco",
+        "sector": "Healthcare",
+        "estimatedSf": 18400,
+        "bidDue": "Jan 14, 2027",
+        "gcCount": 4,
+        "finishes": ["SV-1", "EP-1", "RF-1"],
+        "status": "RUSH BID"
+      },
+      {
+        "id": "PP-2604",
+        "title": "Silicon Valley Logistics Hub — Admin & Breakroom Suite",
+        "city": "San Jose, CA",
+        "hub": "San Jose",
+        "sector": "Industrial / Office",
+        "estimatedSf": 26900,
+        "bidDue": "Jan 16, 2027",
+        "gcCount": 6,
+        "finishes": ["LVT-1", "EP-1", "PT-1"],
+        "status": "OPEN FOR BID"
+      },
+      {
+        "id": "PP-2605",
+        "title": "Port of Oakland Maritime Terminal — Concourse Refresh",
+        "city": "Oakland, CA",
+        "hub": "Oakland",
+        "sector": "Public / Transit",
+        "estimatedSf": 54200,
+        "bidDue": "Jan 19, 2027",
+        "gcCount": 8,
+        "finishes": ["PT-1", "RF-1", "CPT-1"],
+        "status": "PREVAILING WAGE"
+      },
+      {
+        "id": "PP-2606",
+        "title": "Central Valley Unified High School — STEM Wing",
+        "city": "Stockton, CA",
+        "hub": "Stockton",
+        "sector": "Education",
+        "estimatedSf": 38600,
+        "bidDue": "Jan 22, 2027",
+        "gcCount": 9,
+        "finishes": ["LVT-1", "SV-1", "RF-1", "EP-1"],
+        "status": "DSA APPROVED"
+      },
+      {
+        "id": "PP-2607",
+        "title": "Sonoma County Civic Annex — Public Lobby & Courts",
+        "city": "Santa Rosa, CA",
+        "hub": "Santa Rosa",
+        "sector": "Civic / Municipal",
+        "estimatedSf": 22450,
+        "bidDue": "Jan 25, 2027",
+        "gcCount": 5,
+        "finishes": ["PT-1", "CPT-1", "LVT-1"],
+        "status": "OPEN FOR BID"
+      },
+      {
+        "id": "PP-2608",
+        "title": "Monterey Bay Hospitality Conference Center — Ballroom & Foyer",
+        "city": "Monterey, CA",
+        "hub": "Monterey",
+        "sector": "Hospitality",
+        "estimatedSf": 29100,
+        "bidDue": "Jan 29, 2027",
+        "gcCount": 4,
+        "finishes": ["CPT-1", "PT-1"],
+        "status": "OPEN FOR BID"
+      }
+    ]
   }
 }

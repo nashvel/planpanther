@@ -17,6 +17,8 @@ export interface TakeoffZoneItem {
 export interface ServiceItem {
   index: string;
   iconName: 'Radar' | 'FileText' | 'Ruler' | 'Users' | 'Layers' | 'Calculator';
+  image: string;
+  accentBg: string;
   title: string;
   description: string;
   footer: string;
@@ -24,6 +26,10 @@ export interface ServiceItem {
 
 export interface FinishChipItem {
   label: string;
+  code: string;
+  csiCode: string;
+  description: string;
+  image: string;
   colorVar?: string;
 }
 
@@ -57,6 +63,19 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface CommercialProjectItem {
+  id: string;
+  title: string;
+  city: string;
+  hub: string;
+  sector: string;
+  estimatedSf: number;
+  bidDue: string;
+  gcCount: number;
+  finishes: string[];
+  status: string;
+}
+
 export const SITE_DATA = siteDataJson;
 
 export const TAKEOFF_ZONES = siteDataJson.takeoffSheet.zones as TakeoffZoneItem[];
@@ -71,3 +90,5 @@ export const PROCESS_STEPS = siteDataJson.processSection.steps as ProcessStep[];
 export const DELIVERABLE_CARDS = siteDataJson.deliverablesSection.cards as DeliverableCard[];
 export const SERVICE_HUBS = siteDataJson.serviceAreaSection.hubs as ServiceHub[];
 export const FAQ_ITEMS = siteDataJson.faqSection.items as FaqItem[];
+export const SAMPLE_PROJECTS = siteDataJson.projectSearchPage
+  .projects as CommercialProjectItem[];
