@@ -127,7 +127,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
         </div>
       </section>
 
-      {/* Yellow 3D Satin Ribbon Cut below Hero */}
+      {/* Slim Yellow Satin Ribbon Cut below Hero */}
       <RibbonType
         primaryText={
           lang === 'es'

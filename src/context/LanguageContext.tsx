@@ -34,7 +34,6 @@ interface UiLabels {
   resetFilters: string;
   findProjectsForMe: string;
   reset: string;
-  clickOrHoverInspect: string;
   allZonesActive: string;
   finishScheduleHeader: string;
   takeoffTotalsNet: string;
@@ -76,10 +75,9 @@ const UI_LABELS: Record<LanguageCode, UiLabels> = {
     resetFilters: 'Reset filters',
     findProjectsForMe: 'Find projects for me',
     reset: 'Reset',
-    clickOrHoverInspect: 'CLICK OR HOVER ANY ZONE OR SCHEDULE ROW TO INSPECT',
-    allZonesActive: 'ALL ZONES ACTIVE',
-    finishScheduleHeader: 'DIVISION 09 FINISH SCHEDULE',
-    takeoffTotalsNet: 'TAKEOFF TOTALS (NET)',
+    allZonesActive: 'All rooms shown',
+    finishScheduleHeader: 'Flooring Breakdown',
+    takeoffTotalsNet: 'Total Floor Area',
     browseBids: 'Browse bids',
     tryItNow: 'Try it now',
     fullName: 'Full name',
@@ -116,10 +114,9 @@ const UI_LABELS: Record<LanguageCode, UiLabels> = {
     resetFilters: 'Restablecer filtros',
     findProjectsForMe: 'Buscar proyectos para mí',
     reset: 'Reiniciar',
-    clickOrHoverInspect: 'HAZ CLIC O PASA EL CURSOR POR UNA ZONA PARA INSPECCIONAR',
-    allZonesActive: 'TODAS LAS ZONAS ACTIVAS',
-    finishScheduleHeader: 'TABLA DE ACABADOS DIVISIÓN 09',
-    takeoffTotalsNet: 'TOTALES DE CUANTIFICACIÓN (NETO)',
+    allZonesActive: 'Todos los espacios',
+    finishScheduleHeader: 'Desglose de Pisos',
+    takeoffTotalsNet: 'Área Total de Piso',
     browseBids: 'Ver licitaciones',
     tryItNow: 'Pruébalo ahora',
     fullName: 'Nombre completo',

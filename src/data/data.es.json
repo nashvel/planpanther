@@ -55,14 +55,14 @@
     "description": "Tus estimadores sénior deberían negociar precios con proveedores y afinar márgenes de mano de obra, no pasar 14 horas revisando adendas de División 09 y midiendo pasillos. Entregamos todo el trabajo previo en un juego de planos claro y codificado por color."
   },
   "takeoffSheet": {
-    "sheetCode": "PLANO A-101",
-    "title": "Nivel 02 Mejora de Inquilino — Plano de Acabados División 09",
-    "scale": "ESCALA: 1/8\" = 1'-0\"",
+    "sheetCode": "Plano de Muestra",
+    "title": "Plano de Oficina — Cuantificación de Pisos",
+    "scale": "6 zonas de piso",
     "zones": [
       {
         "code": "CPT-1",
         "name": "Alfombra Modular",
-        "spec": "24x24 modular · Cuarto de vuelta",
+        "spec": "Oficina Abierta y Conferencias",
         "areaSf": 21400,
         "baseLf": 1840,
         "colorVar": "var(--finish-1)"
@@ -70,7 +70,7 @@
       {
         "code": "LVT-1",
         "name": "Vinilo de Lujo (LVT)",
-        "spec": "5mm · Capa de desgaste 20 mil",
+        "spec": "Pasillo y Área de Descanso",
         "areaSf": 9850,
         "baseLf": 1120,
         "colorVar": "var(--finish-2)"
@@ -78,15 +78,15 @@
       {
         "code": "PT-1",
         "name": "Porcelanato",
-        "spec": "12x24 rectificado · Boquilla epóxica",
+        "spec": "Recepción y Baños",
         "areaSf": 4620,
         "baseLf": 640,
         "colorVar": "var(--finish-3)"
       },
       {
         "code": "SV-1",
-        "name": "Vinilo en Rollo con Zócalo Sanitario",
-        "spec": "Termosellado · Zócalo integral de 6\"",
+        "name": "Vinilo en Rollo",
+        "spec": "Laboratorio y Preparación",
         "areaSf": 3180,
         "baseLf": 520,
         "colorVar": "var(--finish-4)"
@@ -94,7 +94,7 @@
       {
         "code": "RF-1",
         "name": "Piso de Caucho",
-        "spec": "3/8\" vulcanizado · Huellas de escalera",
+        "spec": "Escaleras y Gimnasio",
         "areaSf": 2110,
         "baseLf": 310,
         "colorVar": "var(--finish-5)"
@@ -102,7 +102,7 @@
       {
         "code": "EP-1",
         "name": "Recubrimiento Epóxico",
-        "spec": "Cuarzo 2 componentes · Zócalo sanitario",
+        "spec": "Cuarto Técnico y Almacén",
         "areaSf": 1400,
         "baseLf": 170,
         "colorVar": "var(--finish-6)"

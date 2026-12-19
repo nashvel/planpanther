@@ -36,7 +36,7 @@ npm run build   # vite build (must succeed cleanly)
 - **Third Accent (Drafting Highlighter Yellow):**
   - Light surfaces: `--highlight` (`#FEF08A`) / `--highlight-foreground` (`#0B121A`)
   - Dark ink surfaces: `--highlight-ink` (`#F4C430` @ 22%) / `--highlight-ink-foreground` (`#FDE68A`)
-  - **Restraint rule:** Use Drafting Highlighter Yellow strictly for `<BlurHighlight />` key phrase marks, the right floating backdrop shape in `ServicesSection.tsx`, and the subtle `#F4C430` spark in `<ClickSpark />`—never for primary CTA buttons or form fills.
+  - **Restraint rule:** Use Drafting Highlighter Yellow strictly for `<BlurHighlight />` key phrase marks, the slim `RibbonType` satin ribbon cut below Hero, the right floating backdrop shape in `ServicesSection.tsx`, and the subtle `#F4C430` spark in `<ClickSpark />`—never for primary CTA buttons or form fills.
 - **Division 09 Finish Palette:** `--finish-1` (CPT-1 `#1F86CD`), `--finish-2` (LVT-1 `#16BBBC`), `--finish-3` (PT-1 `#E7B643`), `--finish-4` (SV-1 `#E87045`), `--finish-5` (RF-1 `#9F7ED6`), `--finish-6` (EP-1 `#53BE70`). Reserve for takeoff visuals, finish badges, and service showcase accents.
 
 ### Typography
@@ -76,7 +76,7 @@ npm run build   # vite build (must succeed cleanly)
 - Action order on desktop: phone link → **Start a project** primary CTA → **`EN | ES` language switcher pinned at the far right edge**.
 
 ### Landing Page (`/`)
-1. **`Hero.tsx`:** Uncluttered 55/45 split with `<RisingInk />` H1, `<BlurHighlight />` lead copy, `ProjectSearchBar`, single quiet direct-intake link, spokesperson cutout, and full-width 3-column bottom spec strip. Followed by **The Bottleneck** + interactive `TakeoffWorkspace` (Sheet A-101).
+1. **`Hero.tsx`:** Uncluttered 55/45 split with `<RisingInk />` H1, `<BlurHighlight />` lead copy, `ProjectSearchBar`, single quiet direct-intake link, spokesperson cutout, and full-width 3-column bottom spec strip, separated from **The Bottleneck** + interactive `TakeoffWorkspace` (Sheet A-101) by the slim yellow `RibbonType` satin ribbon cut.
 2. **`ServicesSection.tsx`:** Full-bleed fanned 5-card carousel over animated **Blue (left) + Drafting Yellow (right)** floating backdrop shapes. Hovering any card plays a 5-second interactive cursor-driven mini-showcase (`ServiceHoverShowcase.tsx`, no zoom animation). Below it sits the **Division 09 Material Scopes** 3×3 editorial swatch card grid with CSI codes and tactile material photos.
 3. **`ProcessAndFinishes.tsx`:** Spokesperson Pose 2 + 4 numbered steps.
 4. **`DeliverablePreview.tsx`:** Dark ink section featuring the interactive 3D glass `<Folder />` (`color="#0071B6"`, `variant="glass"`, `mode="flap"`, `label="DIV 09 PKG"`) synced with the 3 deliverable detail cards + full-width blue overflow-partner callout band.

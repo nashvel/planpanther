@@ -62,8 +62,8 @@ export function RibbonType({
   const frontPathRef = useRef<SVGPathElement>(null);
   const frontTextRef = useRef<SVGTextPathElement>(null);
 
-  const repeatedPrimary = `${primaryText}   ✦   `.repeat(6);
-  const repeatedSecondary = `${secondaryText ?? primaryText}   ✦   `.repeat(6);
+  const repeatedPrimary = `${primaryText}   ✦   `.repeat(7);
+  const repeatedSecondary = `${secondaryText ?? primaryText}   ✦   `.repeat(7);
 
   useEffect(() => {
     const W = 1600;
@@ -71,43 +71,43 @@ export function RibbonType({
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const renderFrame = (timeSec: number) => {
-      const phaseFront = timeSec * 1.15;
-      const phaseBack = -timeSec * 0.85 + 1.4;
+      const phaseFront = timeSec * 1.1;
+      const phaseBack = -timeSec * 0.8 + 1.4;
 
       if (backBandRef.current) {
         backBandRef.current.setAttribute(
           'd',
-          buildRibbonBand(W, 86, 13, phaseBack, 1.35, 22)
+          buildRibbonBand(W, 50, 7.5, phaseBack, 1.35, 13)
         );
       }
       if (backPathRef.current) {
         backPathRef.current.setAttribute(
           'd',
-          buildWavePath(W, 93, 13, phaseBack, 1.35)
+          buildWavePath(W, 54.5, 7.5, phaseBack, 1.35)
         );
       }
       if (frontBandRef.current) {
         frontBandRef.current.setAttribute(
           'd',
-          buildRibbonBand(W, 82, 16, phaseFront, 1.5, 25)
+          buildRibbonBand(W, 47, 9, phaseFront, 1.5, 14.5)
         );
       }
       if (frontTopRimRef.current) {
         frontTopRimRef.current.setAttribute(
           'd',
-          buildWavePath(W, 59, 16, phaseFront, 1.5)
+          buildWavePath(W, 33.5, 9, phaseFront, 1.5)
         );
       }
       if (frontPathRef.current) {
         frontPathRef.current.setAttribute(
           'd',
-          buildWavePath(W, 90, 16, phaseFront, 1.5)
+          buildWavePath(W, 52, 9, phaseFront, 1.5)
         );
       }
 
       if (!reduce) {
-        const frontOffset = -((timeSec * 3.8) % 28);
-        const backOffset = -28 + ((timeSec * 2.6) % 28);
+        const frontOffset = -((timeSec * 3.6) % 24);
+        const backOffset = -24 + ((timeSec * 2.4) % 24);
         frontTextRef.current?.setAttribute('startOffset', `${frontOffset.toFixed(2)}%`);
         backTextRef.current?.setAttribute('startOffset', `${backOffset.toFixed(2)}%`);
       }
@@ -138,19 +138,19 @@ export function RibbonType({
       />
 
       <svg
-        viewBox="0 0 1600 164"
+        viewBox="0 0 1600 96"
         preserveAspectRatio="xMidYMid slice"
-        className="relative z-10 w-full h-[112px] sm:h-[132px] lg:h-[148px] block"
+        className="relative z-10 w-full h-[64px] sm:h-[76px] lg:h-[84px] block"
         role="img"
         aria-hidden="true"
       >
         <defs>
           <linearGradient id={`satin-back-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#D9A81E" />
-            <stop offset="28%" stopColor="#F4C430" />
-            <stop offset="52%" stopColor="#E2B224" />
-            <stop offset="76%" stopColor="#F6CE46" />
-            <stop offset="100%" stopColor="#D6A41C" />
+            <stop offset="0%" stopColor="#005A94" />
+            <stop offset="28%" stopColor="#0071B6" />
+            <stop offset="52%" stopColor="#1287CF" />
+            <stop offset="76%" stopColor="#0071B6" />
+            <stop offset="100%" stopColor="#005288" />
           </linearGradient>
 
           <linearGradient id={`satin-front-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
@@ -162,26 +162,26 @@ export function RibbonType({
           </linearGradient>
 
           <filter id={`ribbon-shadow-${uid}`} x="-5%" y="-25%" width="110%" height="160%">
-            <feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#07101A" floodOpacity="0.18" />
+            <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#07101A" floodOpacity="0.14" />
           </filter>
 
           <path id={`back-text-path-${uid}`} ref={backPathRef} d="" fill="none" />
           <path id={`front-text-path-${uid}`} ref={frontPathRef} d="" fill="none" />
         </defs>
 
-        <g transform="rotate(-1.8 800 82)" filter={`url(#ribbon-shadow-${uid})`}>
+        <g transform="rotate(-1.1 800 48)" filter={`url(#ribbon-shadow-${uid})`}>
           <path
             ref={backBandRef}
             fill={`url(#satin-back-${uid})`}
-            stroke="#B88912"
-            strokeOpacity="0.35"
+            stroke="#004470"
+            strokeOpacity="0.45"
             strokeWidth="1"
           />
           <text
-            fill="#07101A"
-            fillOpacity="0.72"
+            fill="#FAFCFE"
+            fillOpacity="0.95"
             fontFamily="'Barlow Condensed', sans-serif"
-            fontSize="23"
+            fontSize="15"
             fontWeight="700"
             letterSpacing="0.09em"
           >
@@ -195,7 +195,7 @@ export function RibbonType({
           </text>
         </g>
 
-        <g transform="rotate(1.4 800 82)" filter={`url(#ribbon-shadow-${uid})`}>
+        <g transform="rotate(0.9 800 48)" filter={`url(#ribbon-shadow-${uid})`}>
           <path
             ref={frontBandRef}
             fill={`url(#satin-front-${uid})`}
@@ -208,12 +208,12 @@ export function RibbonType({
             fill="none"
             stroke="#FFFFFF"
             strokeOpacity="0.55"
-            strokeWidth="1.5"
+            strokeWidth="1.2"
           />
           <text
             fill="#07101A"
             fontFamily="'Barlow Condensed', sans-serif"
-            fontSize="26"
+            fontSize="16.5"
             fontWeight="700"
             letterSpacing="0.08em"
           >
