@@ -21,12 +21,13 @@ export function ServicesSection() {
   return (
     <section
       id="services"
+      aria-labelledby="services-heading"
       className="bg-card border-b border-border py-16 lg:py-24 scroll-mt-16"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="eyebrow text-primary">Services · Division 09</p>
-          <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+          <h2 id="services-heading" className="mt-4 display text-5xl sm:text-6xl text-foreground">
             Everything before the unit price.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">

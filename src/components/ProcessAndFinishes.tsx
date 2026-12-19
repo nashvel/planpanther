@@ -4,12 +4,13 @@ export function ProcessAndFinishes() {
   return (
     <section
       id="how-it-works"
+      aria-labelledby="process-heading"
       className="bg-background border-b border-border py-16 lg:py-24 scroll-mt-16"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="eyebrow text-primary">How it works</p>
-          <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+          <h2 id="process-heading" className="mt-4 display text-5xl sm:text-6xl text-foreground">
             Four steps from invite to bid.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">

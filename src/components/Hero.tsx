@@ -17,6 +17,7 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
       {/* 2. Hero: blueprint grid background, condensed display H1, two CTAs, 3-item spec strip, interactive takeoff plan */}
       <section
         id="hero"
+        aria-labelledby="hero-heading"
         className="bg-background bg-grid border-b border-border py-14 lg:py-20"
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
@@ -25,7 +26,7 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
               Division 09 · Commercial Flooring Estimating
             </p>
 
-            <h1 className="mt-5 display text-6xl sm:text-7xl lg:text-[5.5rem] text-foreground">
+            <h1 id="hero-heading" className="mt-5 display text-6xl sm:text-7xl lg:text-[5.5rem] text-foreground">
               <span className="block">More opportunities.</span>
               <span className="block">Less groundwork.</span>
               <span className="block text-primary">Smarter bids.</span>
@@ -72,11 +73,11 @@ export function Hero({ onSelectProjectMode }: HeroProps) {
       </section>
 
       {/* 3. Problem Statement ("The bottleneck") */}
-      <section className="bg-background border-b border-border py-16 lg:py-24">
+      <section aria-labelledby="bottleneck-heading" className="bg-background border-b border-border py-16 lg:py-24">
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-8 lg:gap-12 items-start">
           <div>
             <p className="eyebrow text-primary">The bottleneck</p>
-            <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+            <h2 id="bottleneck-heading" className="mt-4 display text-5xl sm:text-6xl text-foreground">
               Good bids die in the plan room.
             </h2>
           </div>

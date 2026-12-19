@@ -1,0 +1,21 @@
+{
+  "name": "PlanPanther — Commercial Flooring Estimating & Bid Support",
+  "short_name": "PlanPanther",
+  "description": "Commercial flooring estimating, Division 09 quantity takeoffs, specification cutsheets, and verified GC bidder lists for flooring contractors.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFD",
+  "theme_color": "#0071B6",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

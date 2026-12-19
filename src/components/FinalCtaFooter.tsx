@@ -19,13 +19,14 @@ export function FinalCtaFooter({ requestMode }: FinalCtaFooterProps) {
       {/* 9. Start a project (ink): phone block + quote form sheet */}
       <section
         id="start"
+        aria-labelledby="start-heading"
         className="bg-ink bg-grid-ink text-ink-foreground border-b border-ink-border py-16 lg:py-24 scroll-mt-16"
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-12 items-start">
           <div className="flex flex-col gap-8">
             <div>
               <p className="eyebrow text-primary-bright">Start a project</p>
-              <h2 className="mt-4 display text-5xl sm:text-6xl text-ink-foreground">
+              <h2 id="start-heading" className="mt-4 display text-5xl sm:text-6xl text-ink-foreground">
                 Tell us what you bid.
               </h2>
               <p className="mt-4 text-lg text-ink-muted leading-relaxed">

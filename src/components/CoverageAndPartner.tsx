@@ -10,12 +10,13 @@ export function CoverageAndPartner() {
       {/* 7. Service Area: hub chips + radius diagram */}
       <section
         id="service-area"
+        aria-labelledby="service-area-heading"
         className="bg-background border-b border-border py-16 lg:py-24 scroll-mt-16"
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
           <div>
             <p className="eyebrow text-primary">Service area</p>
-            <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+            <h2 id="service-area-heading" className="mt-4 display text-5xl sm:text-6xl text-foreground">
               Your radius. <span className="text-primary">Your territory.</span>
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
@@ -143,12 +144,13 @@ export function CoverageAndPartner() {
       {/* 8. FAQ (card background): asymmetric 2-col accordion */}
       <section
         id="faq"
+        aria-labelledby="faq-heading"
         className="bg-card border-b border-border py-16 lg:py-24 scroll-mt-16"
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-10 lg:gap-12 items-start">
           <div>
             <p className="eyebrow text-primary">FAQ</p>
-            <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+            <h2 id="faq-heading" className="mt-4 display text-5xl sm:text-6xl text-foreground">
               Common questions.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed">

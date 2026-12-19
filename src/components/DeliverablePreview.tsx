@@ -9,12 +9,13 @@ export function DeliverablePreview({ onSelectProjectMode }: DeliverablePreviewPr
   return (
     <section
       id="deliverables"
+      aria-labelledby="deliverables-heading"
       className="bg-ink bg-grid-ink text-ink-foreground border-b border-ink-border py-16 lg:py-24 scroll-mt-16"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="eyebrow text-primary-bright">What you get</p>
-          <h2 className="mt-4 display text-5xl sm:text-6xl text-ink-foreground">
+          <h2 id="deliverables-heading" className="mt-4 display text-5xl sm:text-6xl text-ink-foreground">
             One package. <span className="text-primary-bright">Ready to price.</span>
           </h2>
           <p className="mt-4 text-lg text-ink-muted leading-relaxed">
