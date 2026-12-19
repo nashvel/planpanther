@@ -18,7 +18,7 @@ export function Navbar({ onSelectProjectMode }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 h-16 bg-background/90 backdrop-blur-md border-b border-border">
-      <div className="mx-auto w-full max-w-6xl h-full px-5 sm:px-8 flex items-center justify-between gap-6">
+      <div className="mx-auto w-full max-w-7xl h-full px-5 sm:px-8 flex items-center justify-between gap-6">
         <a href="#hero" aria-label="PlanPanther Home" className="shrink-0">
           <BrandLogo variant="light" size="nav" />
         </a>

@@ -1,4 +1,3 @@
-import { Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { BidRequestModal } from './BidRequestModal';
 
@@ -16,72 +15,91 @@ const FOOTER_LINKS = [
 export function FinalCtaFooter({ requestMode }: FinalCtaFooterProps) {
   return (
     <>
-      {/* 9. Start a project (ink): phone block + quote form sheet */}
+      {/* 9. Start a project (Dark Ink with Spokesperson Pose 3 on Left) */}
       <section
         id="start"
         aria-labelledby="start-heading"
-        className="bg-ink bg-grid-ink text-ink-foreground border-b border-ink-border py-16 lg:py-24 scroll-mt-16"
+        className="bg-ink text-ink-foreground py-16 lg:py-24 scroll-mt-16"
       >
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-12 items-start">
-          <div className="flex flex-col gap-8">
-            <div>
-              <p className="eyebrow text-primary-bright">Start a project</p>
-              <h2 id="start-heading" className="mt-4 display text-5xl sm:text-6xl text-ink-foreground">
-                Tell us what you bid.
-              </h2>
-              <p className="mt-4 text-lg text-ink-muted leading-relaxed">
-                Send over an active drawing set for a single takeoff, or set your
-                territory and Division 09 finishes for ongoing project sourcing.
-              </p>
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Column: Copy + Cutout Model (Pose 3) + Phone Card */}
+            <div className="col-span-12 lg:col-span-5 flex flex-col gap-6">
+              <div>
+                <span className="eyebrow text-primary-bright block mb-2">START A PROJECT</span>
+                <h2
+                  id="start-heading"
+                  className="display text-4xl sm:text-5xl md:text-[52px] text-ink-foreground mb-4"
+                >
+                  TELL US WHAT YOU BID.
+                </h2>
+                <p className="text-lg text-ink-muted leading-relaxed text-pretty">
+                  Upload a set of architectural plans for a fast Division 09 takeoff, or
+                  tell us your territory and let us source qualified commercial bids for
+                  your bench.
+                </p>
+              </div>
+
+              {/* Cutout Estimator Model (Pose 3 on dark ink) */}
+              <div className="flex justify-center lg:justify-start">
+                <img
+                  src="/assets/spokesperson/spokesperson_contact.png"
+                  alt="PlanPanther estimator holding a phone and gesturing toward the project intake form"
+                  width={797}
+                  height={969}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full max-w-[290px] h-auto block select-none"
+                />
+              </div>
+
+              {/* Bordered "Prefer to talk?" Phone Card */}
+              <div className="bg-ink-surface border border-ink-border border-t-2 border-t-primary-bright rounded-lg p-8 flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="eyebrow text-ink-muted">PREFER TO TALK?</span>
+                  <span className="eyebrow text-primary-bright">DIRECT DESK</span>
+                </div>
+                <a
+                  href="tel:+19162497668"
+                  className="display text-4xl sm:text-5xl md:text-[60px] text-primary-bright hover:text-ink-foreground transition-colors tabular-nums"
+                >
+                  (916) 249-7668
+                </a>
+                <p className="text-sm text-ink-muted">
+                  Direct estimator desk · Mon–Fri 7:00 AM – 5:30 PM PT
+                </p>
+              </div>
             </div>
 
-            {/* Bordered Phone Block on Ink */}
-            <a
-              href="tel:+19162497668"
-              className="group block rounded-lg border border-ink-border hover:border-primary-bright bg-ink p-6 transition-colors"
-            >
-              <p className="eyebrow text-primary-bright">Prefer to talk?</p>
-              <div className="mt-3 flex items-center gap-3.5">
-                <Phone
-                  className="size-8 text-primary-bright shrink-0"
-                  aria-hidden="true"
-                />
-                <span className="display text-4xl sm:text-5xl text-ink-foreground tabular-nums">
-                  (916) 249-7668
-                </span>
-              </div>
-              <p className="mt-3 text-sm text-ink-muted">
-                Direct estimating desk · Mon–Fri, Pacific Time
-              </p>
-            </a>
+            {/* Right Column: Lifted White Quote Form Sheet */}
+            <div className="col-span-12 lg:col-span-7">
+              <BidRequestModal initialMode={requestMode} />
+            </div>
           </div>
-
-          {/* White Quote Form Sheet */}
-          <BidRequestModal initialMode={requestMode} />
         </div>
       </section>
 
-      {/* 10. Footer (ink) */}
-      <footer className="bg-ink text-ink-foreground py-12">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+      {/* 10. Dark Ink Footer */}
+      <footer className="bg-ink border-t border-ink-border py-8">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
             <a href="#hero" aria-label="PlanPanther Top" className="shrink-0">
               <BrandLogo variant="dark" size="footer" />
             </a>
-            <span className="font-mono text-xs text-ink-muted">
-              planpanther.pro · Division 09 Commercial Flooring Estimating
+            <span className="eyebrow text-ink-muted">
+              COMMERCIAL FLOORING ESTIMATING
             </span>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-ink-muted"
+            className="flex flex-wrap items-center gap-6 text-sm text-ink-muted"
           >
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-primary-bright transition-colors whitespace-nowrap"
+                className="hover:text-ink-foreground transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -90,9 +108,8 @@ export function FinalCtaFooter({ requestMode }: FinalCtaFooterProps) {
 
           <a
             href="tel:+19162497668"
-            className="inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-ink-foreground hover:text-primary-bright transition-colors whitespace-nowrap shrink-0"
+            className="font-mono text-[13px] text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
           >
-            <Phone className="size-4 text-primary-bright" aria-hidden="true" />
             (916) 249-7668
           </a>
         </div>

@@ -29,8 +29,8 @@ export default function App() {
         {/* 4. Services (card background): 6-tile grid + finishes chips */}
         <ServicesSection />
 
-        {/* 5. How it works: 4 numbered steps */}
-        <ProcessAndFinishes />
+        {/* 5. How it works: spokesperson Pose 2 + 4 numbered steps */}
+        <ProcessAndFinishes onSelectProjectMode={setRequestMode} />
 
         {/* 6. Deliverables (ink): 3 cards + blue overflow-partner band */}
         <DeliverablePreview onSelectProjectMode={setRequestMode} />

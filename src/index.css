@@ -23,9 +23,10 @@
 
   /* Ink (dark sections) */
   --ink: oklch(0.17 0.025 250);                 /* #07101A dark section background */
+  --ink-surface: oklch(0.21 0.028 248);         /* #0D1926 ink cards */
   --ink-foreground: oklch(0.97 0.006 240);      /* #F2F6F9 headlines & text on ink */
   --ink-muted: oklch(0.75 0.025 245);           /* #A1B0BD supporting text on ink */
-  --ink-border: oklch(1 0 0 / 14%);             /* white / 14% card borders & grid lines */
+  --ink-border: oklch(0.28 0.03 248);           /* #1C2B3B ink card borders */
   --primary-bright: oklch(0.72 0.13 240);       /* #4BAEED blue on ink */
 
   /* Finish palette (takeoff plan visuals only) */
@@ -68,6 +69,7 @@
   --color-destructive: var(--destructive);
 
   --color-ink: var(--ink);
+  --color-ink-surface: var(--ink-surface);
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-ink-border: var(--ink-border);
@@ -136,6 +138,22 @@
 
 .shadow-sheet {
   box-shadow: var(--shadow-sheet);
+}
+
+.cutout-dark-mask {
+  -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000000 66%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000000 66%, transparent 98%);
+}
+
+.cutout-light-mask {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000000 8%, #000000 100%),
+    linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000000 8%, #000000 100%),
+    linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .tabular-nums {

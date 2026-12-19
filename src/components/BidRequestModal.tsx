@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, FileUp, Loader2, Phone, X } from 'lucide-react';
-import { FLOOR_FINISH_CHIPS } from '../data/planpantherData';
+import { ArrowRight, CheckCircle2, Loader2, UploadCloud, X } from 'lucide-react';
+import { FORM_SCOPE_OPTIONS } from '../data/planpantherData';
 
 interface QuoteFormProps {
   initialMode: 'sourcing' | 'project';
@@ -12,16 +12,14 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [territory, setTerritory] = useState('');
   const [selectedScopes, setSelectedScopes] = useState<string[]>([
-    'Carpet tile',
-    'Luxury vinyl tile (LVT)',
+    'CPT-1 Carpet Tile',
+    'LVT-1 Luxury Vinyl',
   ]);
   const [attachedFileName, setAttachedFileName] = useState('');
-  const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     setMode(initialMode);
@@ -38,7 +36,7 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
     setError('');
 
     if (!name.trim() || !company.trim()) {
-      setError('Please enter your name and company.');
+      setError('Please enter your full name and company.');
       return;
     }
 
@@ -55,273 +53,202 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
     }
 
     if (selectedScopes.length === 0) {
-      setError('Please select at least one floor finish in scope.');
+      setError('Please select at least one finish scope.');
       return;
     }
 
     setIsSending(true);
     window.setTimeout(() => {
-      const refNumber = `PP-${Math.floor(100000 + Math.random() * 900000)}`;
-      setSubmittedRef(refNumber);
       setIsSending(false);
-    }, 550);
+      setSubmitted(true);
+    }, 400);
   };
-
-  if (submittedRef) {
-    return (
-      <div className="bg-card text-foreground shadow-sheet rounded-lg p-6 sm:p-8 flex flex-col gap-6">
-        <div>
-          <p className="eyebrow text-primary">Reference #{submittedRef}</p>
-          <h3 className="mt-3 display text-4xl sm:text-5xl text-foreground">
-            Request received
-          </h3>
-          <p className="mt-3 text-base text-muted-foreground leading-relaxed">
-            Thanks, <strong className="text-foreground">{name}</strong>. We&apos;ve logged
-            your {mode === 'sourcing' ? 'project sourcing' : 'project takeoff'} request for{' '}
-            <strong className="text-foreground">{company}</strong> and will follow up at{' '}
-            <span className="font-mono text-sm text-foreground">{email}</span> shortly.
-          </p>
-        </div>
-
-        <div className="border-t border-border pt-5 flex flex-wrap items-center justify-between gap-4">
-          <a
-            href="tel:+19162497668"
-            className="inline-flex items-center gap-2 font-mono tabular-nums text-sm font-medium text-foreground hover:text-primary transition-colors"
-          >
-            <Phone className="size-4 text-primary" aria-hidden="true" />
-            Need it sooner? (916) 249-7668
-          </a>
-          <button
-            type="button"
-            onClick={() => setSubmittedRef(null)}
-            className="text-sm font-semibold text-primary hover:underline cursor-pointer"
-          >
-            Submit another request
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-card text-foreground shadow-sheet rounded-lg p-6 sm:p-8 flex flex-col gap-6"
+      className="bg-card text-foreground border border-border rounded-lg p-6 sm:p-8 shadow-sheet flex flex-col gap-6"
     >
-      {/* Request Type Radiogroup */}
-      <fieldset className="flex flex-col gap-2.5">
-        <legend className="text-sm font-medium text-foreground">
-          How can we help? <span className="text-primary">*</span>
-        </legend>
-        <div
-          role="radiogroup"
-          aria-label="Request type"
-          className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+      <div className="border-b border-border pb-4 flex items-center justify-between gap-2">
+        <span className="eyebrow text-foreground">PROJECT INTAKE SHEET</span>
+        <span className="eyebrow text-primary">DIV 09 // COMMERCIAL</span>
+      </div>
+
+      {/* 2 Request-Type Radio Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Request type">
+        <button
+          type="button"
+          role="radio"
+          aria-checked={mode === 'sourcing'}
+          onClick={() => setMode('sourcing')}
+          className={`text-left flex items-start gap-3 p-4 rounded-lg border transition-colors cursor-pointer ${
+            mode === 'sourcing'
+              ? 'border-primary bg-accent/40'
+              : 'border-border bg-card hover:border-primary'
+          }`}
         >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={mode === 'sourcing'}
-            onClick={() => setMode('sourcing')}
-            className={`text-left rounded-md border p-4 transition-colors cursor-pointer ${
-              mode === 'sourcing'
-                ? 'border-primary bg-accent/50'
-                : 'border-input bg-card hover:bg-accent/30'
+          <span
+            className={`mt-1 size-4 rounded-full border flex items-center justify-center shrink-0 ${
+              mode === 'sourcing' ? 'border-primary' : 'border-input'
             }`}
+            aria-hidden="true"
           >
-            <span className="block text-sm font-semibold text-foreground">
+            {mode === 'sourcing' && <span className="size-2 rounded-full bg-primary" />}
+          </span>
+          <div>
+            <span className="text-[15px] font-semibold text-foreground block">
               Find projects for me
             </span>
-            <span className="mt-1 block text-sm text-muted-foreground">
-              Ongoing sourcing, specs &amp; takeoffs in your radius
+            <span className="text-sm text-muted-foreground">
+              Source local commercial bids in my territory.
             </span>
-          </button>
+          </div>
+        </button>
 
-          <button
-            type="button"
-            role="radio"
-            aria-checked={mode === 'project'}
-            onClick={() => setMode('project')}
-            className={`text-left rounded-md border p-4 transition-colors cursor-pointer ${
-              mode === 'project'
-                ? 'border-primary bg-accent/50'
-                : 'border-input bg-card hover:bg-accent/30'
+        <button
+          type="button"
+          role="radio"
+          aria-checked={mode === 'project'}
+          onClick={() => setMode('project')}
+          className={`text-left flex items-start gap-3 p-4 rounded-lg border transition-colors cursor-pointer ${
+            mode === 'project'
+              ? 'border-primary bg-accent/40'
+              : 'border-border bg-card hover:border-primary'
+          }`}
+        >
+          <span
+            className={`mt-1 size-4 rounded-full border flex items-center justify-center shrink-0 ${
+              mode === 'project' ? 'border-primary' : 'border-input'
             }`}
+            aria-hidden="true"
           >
-            <span className="block text-sm font-semibold text-foreground">
+            {mode === 'project' && <span className="size-2 rounded-full bg-primary" />}
+          </span>
+          <div>
+            <span className="text-[15px] font-semibold text-foreground block">
               I have a project
             </span>
-            <span className="mt-1 block text-sm text-muted-foreground">
-              Send drawings or an invite for a single takeoff
+            <span className="text-sm text-muted-foreground">
+              Send drawings for a Division 09 takeoff.
             </span>
-          </button>
-        </div>
-      </fieldset>
+          </div>
+        </button>
+      </div>
 
-      {/* Contact Fields (2-column grid) */}
+      {/* 2-Column Contact Fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="quote-name" className="text-sm font-medium text-foreground">
-            Your name <span className="text-primary">*</span>
-          </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="eyebrow text-muted-foreground">Full name</span>
           <input
-            id="quote-name"
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Jordan Alvarez"
-            className="h-11 px-3 rounded-md border border-input bg-card text-base text-foreground placeholder:text-muted-foreground/70"
+            placeholder="Marcus Vance"
+            className="w-full rounded-md border border-border bg-card text-foreground text-base px-3.5 py-2.5 placeholder:text-muted-foreground/70 focus:border-primary"
           />
-        </div>
+        </label>
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="quote-company" className="text-sm font-medium text-foreground">
-            Company <span className="text-primary">*</span>
-          </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="eyebrow text-muted-foreground">Company</span>
           <input
-            id="quote-company"
             type="text"
             required
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            placeholder="Pacific Commercial Flooring"
-            className="h-11 px-3 rounded-md border border-input bg-card text-base text-foreground placeholder:text-muted-foreground/70"
+            placeholder="Sierra Commercial Flooring"
+            className="w-full rounded-md border border-border bg-card text-foreground text-base px-3.5 py-2.5 placeholder:text-muted-foreground/70 focus:border-primary"
           />
-        </div>
+        </label>
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="quote-email" className="text-sm font-medium text-foreground">
-            Work email <span className="text-primary">*</span>
-          </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="eyebrow text-muted-foreground">Work email</span>
           <input
-            id="quote-email"
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="estimating@company.com"
-            className="h-11 px-3 rounded-md border border-input bg-card text-base text-foreground placeholder:text-muted-foreground/70"
+            placeholder="bids@sierracommercial.com"
+            className="w-full rounded-md border border-border bg-card text-foreground text-base px-3.5 py-2.5 placeholder:text-muted-foreground/70 focus:border-primary"
           />
-        </div>
+        </label>
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="quote-phone" className="text-sm font-medium text-foreground">
-            Phone <span className="text-primary">*</span>
-          </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="eyebrow text-muted-foreground">Phone</span>
           <input
-            id="quote-phone"
             type="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="(916) 555-0148"
-            className="h-11 px-3 rounded-md border border-input bg-card font-mono tabular-nums text-sm text-foreground placeholder:text-muted-foreground/70"
+            className="w-full rounded-md border border-border bg-card text-foreground text-base px-3.5 py-2.5 placeholder:text-muted-foreground/70 focus:border-primary tabular-nums"
           />
-        </div>
-      </div>
-
-      {/* Territory / Project Notes */}
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="quote-territory" className="text-sm font-medium text-foreground">
-          {mode === 'sourcing' ? 'Preferred territory / mile radius' : 'Project name & bid due date'}
         </label>
-        <input
-          id="quote-territory"
-          type="text"
-          value={territory}
-          onChange={(e) => setTerritory(e.target.value)}
-          placeholder={
-            mode === 'sourcing'
-              ? 'e.g. Bay Area & Sacramento, 75-mile radius'
-              : 'e.g. Meridian MOB — bids due Thu 2:00 PM'
-          }
-          className="h-11 px-3 rounded-md border border-input bg-card text-base text-foreground placeholder:text-muted-foreground/70"
-        />
       </div>
 
-      {/* Scope Toggle Chips */}
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-foreground">
-          Floor finishes in scope <span className="text-primary">*</span>
+      {/* Square Finish Scope Toggles */}
+      <div>
+        <span className="eyebrow text-muted-foreground block mb-2.5">
+          FINISH SCOPE (SELECT ALL THAT APPLY)
         </span>
         <div className="flex flex-wrap gap-2">
-          {FLOOR_FINISH_CHIPS.map((finish) => {
-            const active = selectedScopes.includes(finish);
+          {FORM_SCOPE_OPTIONS.map((scope) => {
+            const active = selectedScopes.includes(scope);
             return (
               <button
-                key={finish}
+                key={scope}
                 type="button"
                 aria-pressed={active}
-                onClick={() => toggleScope(finish)}
-                className={`rounded-sm border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                onClick={() => toggleScope(scope)}
+                className={`px-3 py-1.5 rounded-sm border font-mono text-[13px] transition-colors cursor-pointer ${
                   active
-                    ? 'bg-foreground text-background border-foreground'
-                    : 'bg-background text-foreground border-border hover:bg-accent'
+                    ? 'border-primary bg-accent text-accent-foreground'
+                    : 'border-border bg-card text-foreground hover:border-primary'
                 }`}
               >
-                {finish}
+                {scope}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* File Upload Drop Button */}
-      <div className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium text-foreground">Plans or spec sheet</span>
-        {attachedFileName ? (
-          <div className="flex items-center justify-between gap-3 rounded-md border border-input bg-background px-3.5 py-2.5 text-sm">
-            <span className="font-mono text-xs text-foreground truncate">
-              {attachedFileName}
-            </span>
-            <button
-              type="button"
-              onClick={() => setAttachedFileName('')}
-              aria-label="Remove attached file"
-              className="inline-flex items-center justify-center size-7 rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer shrink-0"
-            >
-              <X className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        ) : (
-          <label
-            htmlFor="quote-file"
-            className="flex flex-col sm:flex-row items-center justify-center gap-2.5 rounded-md border border-dashed border-input bg-background px-4 py-4 text-center hover:border-primary hover:bg-accent/40 transition-colors cursor-pointer"
+      {/* Dashed File Upload */}
+      {attachedFileName ? (
+        <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-primary bg-background">
+          <span className="font-mono text-[13px] text-foreground truncate">
+            Attached: {attachedFileName}
+          </span>
+          <button
+            type="button"
+            onClick={() => setAttachedFileName('')}
+            aria-label="Remove attached file"
+            className="inline-flex items-center justify-center size-7 rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer shrink-0"
           >
-            <FileUp className="size-5 text-primary shrink-0" aria-hidden="true" />
-            <span className="text-sm text-muted-foreground">
-              Optional · PDF, PNG, JPG or ZIP, up to 25 MB
-            </span>
-            <input
-              id="quote-file"
-              type="file"
-              accept=".pdf,.png,.jpg,.jpeg,.zip"
-              className="sr-only"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                setAttachedFileName(file ? file.name : '');
-              }}
-            />
-          </label>
-        )}
-      </div>
-
-      {/* Optional Notes */}
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="quote-notes" className="text-sm font-medium text-foreground">
-          Notes
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <label className="flex flex-col items-center justify-center gap-1.5 p-6 rounded-lg border border-dashed border-border bg-background hover:border-primary cursor-pointer transition-colors text-center">
+          <UploadCloud className="size-6 text-primary" aria-hidden="true" />
+          <span className="text-[15px] font-semibold text-foreground">
+            Drop architectural plans (PDF or ZIP) or click to browse
+          </span>
+          <span className="eyebrow text-muted-foreground">
+            MAX 250 MB // SHEET A-101, FINISH SCHEDULES, SPECS
+          </span>
+          <input
+            type="file"
+            accept=".pdf,.zip"
+            className="sr-only"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              setAttachedFileName(file ? file.name : '');
+            }}
+          />
         </label>
-        <textarea
-          id="quote-notes"
-          rows={2}
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Plan room link, minimum SF size, or addendum notes..."
-          className="px-3 py-2.5 rounded-md border border-input bg-card text-base text-foreground placeholder:text-muted-foreground/70 resize-none"
-        />
-      </div>
+      )}
 
       {error && (
         <p role="alert" className="text-sm font-medium text-destructive">
@@ -329,24 +256,38 @@ export function BidRequestModal({ initialMode }: QuoteFormProps) {
         </p>
       )}
 
-      {/* Full-width h-12 Primary Submit Button */}
+      {/* Submit Button */}
       <button
         type="submit"
         disabled={isSending}
-        className="h-12 w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground text-base font-semibold hover:opacity-92 transition-opacity disabled:opacity-60 cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-60 cursor-pointer"
       >
         {isSending ? (
           <>
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            Sending…
+            <span>Sending…</span>
           </>
         ) : (
           <>
-            {mode === 'sourcing' ? 'Tell us what you bid' : 'Start a project'}
+            <span>Request Division 09 Takeoff</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </>
         )}
       </button>
+
+      {submitted && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-4 rounded-lg border border-primary bg-accent text-accent-foreground text-sm flex items-center gap-2.5"
+        >
+          <CheckCircle2 className="size-4 text-primary shrink-0" aria-hidden="true" />
+          <span>
+            Intake received. A PlanPanther estimator will confirm scope and turnaround
+            within 2 business hours.
+          </span>
+        </div>
+      )}
     </form>
   );
 }
