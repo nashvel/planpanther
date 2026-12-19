@@ -29,6 +29,12 @@
   --ink-border: oklch(0.28 0.03 248);           /* #1C2B3B ink card borders */
   --primary-bright: oklch(0.72 0.13 240);       /* #4BAEED blue on ink */
 
+  /* Third accent: Drafting Highlighter Yellow (emphasis marks & micro-accents only) */
+  --highlight: oklch(0.94 0.12 95);                 /* #FEF08A warm highlighter yellow */
+  --highlight-foreground: oklch(0.18 0.02 250);     /* #0B121A crisp ink on yellow */
+  --highlight-ink: oklch(0.84 0.15 88 / 22%);       /* warm amber-gold wash on dark ink */
+  --highlight-ink-foreground: oklch(0.93 0.11 92);  /* #FDE68A yellow text on ink */
+
   /* Finish palette (takeoff plan visuals only) */
   --finish-1: #1F86CD;                          /* CPT-1 Carpet tile */
   --finish-2: #16BBBC;                          /* LVT-1 Luxury vinyl tile */
@@ -76,6 +82,10 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-border: var(--ink-border);
   --color-primary-bright: var(--primary-bright);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-ink: var(--highlight-ink);
+  --color-highlight-ink-foreground: var(--highlight-ink-foreground);
 
   --shadow-sheet: var(--shadow-sheet);
 }

@@ -87,7 +87,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <ClickSpark
-        sparkColor={['#0071B6', '#4BAEED', '#16BBBC']}
+        sparkColor={['#0071B6', '#4BAEED', '#F4C430']}
         shape="line"
         sparkCount={8}
         sparkSize={12}

@@ -3,6 +3,8 @@ import { TakeoffWorkspace } from './TakeoffWorkspace';
 import { ProjectSearchBar } from './ProjectSearchBar';
 import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
+import RisingInk from './RisingInk';
+import RibbonType from './RibbonType';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
@@ -30,7 +32,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="bg-background border-b border-border overflow-x-clip"
+        className="bg-background overflow-x-clip"
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 lg:pt-14 pb-0">
           <div className="grid grid-cols-12 gap-8 items-end">
@@ -53,7 +55,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
                     key={line.text}
                     className={`block ${line.highlight ? 'text-primary' : ''}`}
                   >
-                    {line.text}
+                    <RisingInk text={line.text} maxLift={13} radius={150} />
                   </span>
                 ))}
               </h1>
@@ -108,7 +110,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
         </div>
 
         {/* Full-Width 3-Column Bottom Spec Strip */}
-        <div className="border-t border-border bg-card/80">
+        <div className="border-t border-b border-border bg-card/80">
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
             <ul className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
               {hero.checks.map((item) => (
@@ -124,6 +126,20 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
           </div>
         </div>
       </section>
+
+      {/* Yellow 3D Satin Ribbon Cut below Hero */}
+      <RibbonType
+        primaryText={
+          lang === 'es'
+            ? 'CUANTIFICACIONES DIVISIÓN 09 · PLANOS A COLOR · FICHAS TÉCNICAS · ENTREGA 24–48 HR'
+            : 'DIVISION 09 TAKEOFFS · COLOR-CODED PLANS · SPEC CUTSHEETS · 24–48 HR TURNAROUND'
+        }
+        secondaryText={
+          lang === 'es'
+            ? 'ALFOMBRA MODULAR · LVT · VINILO EN ROLLO · PORCELANATO · EPÓXICO · CAUCHO · CONTRATISTAS VERIFICADOS'
+            : 'CARPET TILE · LVT · SHEET VINYL · PORCELAIN · EPOXY · RUBBER · VERIFIED GC BIDDERS'
+        }
+      />
 
       {/* 3. Problem Statement ("The bottleneck") + Interactive Sample Takeoff Sheet (White Background) */}
       <section
@@ -144,7 +160,7 @@ export function Hero({ onSearchProjects, onStartProject }: HeroProps) {
                 id="bottleneck-heading"
                 className="display text-4xl sm:text-5xl md:text-[52px] text-foreground text-balance"
               >
-                {bottleneck.headline}
+                <RisingInk text={bottleneck.headline} maxLift={10} radius={130} />
               </h2>
             </div>
             <div className="col-span-12 lg:col-span-6">

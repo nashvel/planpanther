@@ -6,6 +6,7 @@ import {
 } from './Icons';
 import { ServiceHoverShowcase } from './ServiceHoverShowcase';
 import AnimatedContent from './AnimatedContent';
+import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { FinishChipItem, ServiceItem } from '../data/planpantherData';
 
@@ -68,7 +69,7 @@ export function ServicesSection({
         }}
         className="pointer-events-none absolute -right-28 top-2 transition-transform duration-700 ease-out"
       >
-        <div className="size-[580px] rounded-[76px] bg-[#3CE68A]/55 animate-float-right" />
+        <div className="size-[580px] rounded-[76px] bg-highlight/85 animate-float-right" />
       </div>
 
       {/* Centered Header */}
@@ -84,9 +85,17 @@ export function ServicesSection({
           id="services-heading"
           className="display text-5xl sm:text-6xl md:text-7xl text-foreground text-balance"
         >
-          {servicesSection.headline.split(' ').slice(0, -2).join(' ')}{' '}
+          <RisingInk
+            text={servicesSection.headline.split(' ').slice(0, -2).join(' ')}
+            maxLift={12}
+            radius={145}
+          />{' '}
           <span className="text-primary">
-            {servicesSection.headline.split(' ').slice(-2).join(' ')}
+            <RisingInk
+              text={servicesSection.headline.split(' ').slice(-2).join(' ')}
+              maxLift={12}
+              radius={145}
+            />
           </span>
         </h2>
       </AnimatedContent>

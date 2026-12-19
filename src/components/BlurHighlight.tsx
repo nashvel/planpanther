@@ -116,11 +116,14 @@ export function BlurHighlight({
     return () => ctx.revert();
   }, [text, highlights, trigger, delay]);
 
-  const highlightBgClass = tone === 'dark' ? 'bg-primary/35' : 'bg-accent';
+  const highlightBgClass =
+    tone === 'dark'
+      ? 'bg-highlight-ink border-b border-highlight-ink-foreground/45'
+      : 'bg-highlight';
   const highlightTextClass =
     tone === 'dark'
-      ? 'text-primary-bright font-medium'
-      : 'text-accent-foreground font-medium';
+      ? 'text-highlight-ink-foreground font-medium'
+      : 'text-highlight-foreground font-semibold';
 
   return (
     <p ref={containerRef} className={className}>

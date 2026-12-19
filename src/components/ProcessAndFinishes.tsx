@@ -1,5 +1,6 @@
 import { ArrowRightIcon, PhoneCallIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
+import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ProcessAndFinishesProps {
@@ -52,7 +53,7 @@ export function ProcessAndFinishes({ onStartProject }: ProcessAndFinishesProps) 
                 id="process-heading"
                 className="display text-4xl sm:text-5xl md:text-[52px] text-foreground"
               >
-                {processSection.headline}
+                <RisingInk text={processSection.headline} maxLift={10} radius={130} />
               </h2>
             </div>
 

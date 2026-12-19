@@ -3,6 +3,7 @@ import { ArrowRightIcon, SearchIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
 import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
+import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FinalCtaFooterProps {
@@ -42,7 +43,7 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
                 id="start-heading"
                 className="display text-4xl sm:text-5xl md:text-[56px] text-ink-foreground mb-4"
               >
-                {startSection.headline}
+                <RisingInk text={startSection.headline} tone="dark" maxLift={11} radius={135} />
               </h2>
               <BlurHighlight
                 text={startSection.description}

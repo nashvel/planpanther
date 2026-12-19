@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRightIcon, BuildingIcon, FileSpreadsheetIcon, MapIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
 import Folder from './Folder';
+import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { DeliverableCard } from '../data/planpantherData';
 
@@ -109,7 +110,7 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
             id="deliverables-heading"
             className="display text-4xl sm:text-5xl md:text-[52px] text-ink-foreground"
           >
-            {deliverablesSection.headline}
+            <RisingInk text={deliverablesSection.headline} tone="dark" maxLift={10} radius={130} />
           </h2>
         </AnimatedContent>
 

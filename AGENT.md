@@ -1,44 +1,54 @@
 # AGENT.md — PlanPanther Engineering & Design Rules
 
-> Mandatory operating manual for AI coding agents working on **PlanPanther (`planpanther.pro`)** — a commercial flooring estimating & CSI Division 09 quantity takeoff web application.
+> Mandatory operating manual for AI coding agents working on **PlanPanther (`planpanther.pro`)** — a commercial flooring estimating & CSI Division 09 quantity takeoff web application. Follow every rule below so all future changes remain visually and architecturally consistent.
 
 ---
 
 ## 1. Tech Stack & Commands
 
 - **Framework:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Animations:** `gsap` + `ScrollTrigger` (`AnimatedContent.tsx`), HTML5 Canvas (`ClickSpark.tsx`), CSS keyframes (`src/index.css`)
-- **Icons:** **Zero external icon packages.** Do **not** install or import `lucide-react`, Heroicons, or FontAwesome. All icons live as custom solid-filled SVGs in `src/components/Icons.tsx`.
-- **Routing:** Lightweight native History API routing in `src/App.tsx` (`/`, `/projects`, `/start`). Do not add a router dependency unless explicitly requested.
+- **Animations & Effects:**
+  - `gsap` + `ScrollTrigger` → `AnimatedContent.tsx` (scroll reveals) & `BlurHighlight.tsx` (key-phrase highlighter reveals)
+  - HTML5 Canvas → `ClickSpark.tsx` (global click burst)
+  - 60fps Pointer-tracked 3D → `RisingInk.tsx` (cursor-reactive 3D letter lift on major display headings)
+  - Interactive 3D Glass Folder → `Folder.jsx` + `Folder.css` (Deliverables package showcase)
+  - CSS Keyframes → `src/index.css` (floating Services backdrop shapes + 5-second interactive hover mini-showcases)
+- **Icons:** **Zero external icon packages.** Never install or import `lucide-react`, Heroicons, or FontAwesome. All icons live as custom solid-filled SVGs (`fill="currentColor"`) in `src/components/Icons.tsx`.
+- **Routing:** Lightweight native History API routing in `src/App.tsx` (`/`, `/projects`, `/start`). Do not add a router package unless explicitly requested.
 
-### Verification Commands (Run Before Finishing Any Edit)
+### Verification Commands (Required Before Finishing Any Edit)
 ```powershell
 npm run lint    # tsc --noEmit (must pass with 0 errors)
 npm run build   # vite build (must succeed cleanly)
 ```
+> Note: `vite.config.ts` pre-bundles `['react', 'react-dom', 'react-dom/client', 'gsap', 'gsap/ScrollTrigger']`. If adding a new runtime package, update `optimizeDeps.include` and restart Vite with `--force` to avoid `504 (Outdated Optimize Dep)`.
 
 ---
 
 ## 2. Visual Direction & Design System
 
-**Direction:** *"Estimator's drawing set"* — crisp, credible, and built for commercial flooring contractors (never generic "AI SaaS" purple gradients, glassmorphism clutter, or stock hard-hat photos).
+**Direction:** *"Estimator's drawing set"* — crisp, credible, and built for commercial flooring contractors (never generic "AI SaaS" purple gradients or stock hard-hat photos).
 
 ### Color Tokens (`src/index.css` — Always Use CSS Variables / Tailwind Tokens)
 - **Light surfaces:** `--background` (`#F8FAFD`), `--card` (`#FFFFFF`), `--foreground` (`#0B121A`), `--muted-foreground` (`#465463`), `--border` (`#D3DCE4`), `--accent` (`#D7EFFF`)
-- **Brand accent (ONE primary hue):** `--primary` (`#0071B6`) on light surfaces; `--primary-bright` (`#4BAEED`) on dark ink surfaces.
-- **Dark ink bands:** `--ink` (`#07101A`), `--ink-surface` (`#0D1926`), `--ink-foreground` (`#F2F6F9`), `--ink-muted` (`#A1B0BD`), `--ink-border` (`white / 14%`).
+- **Primary Brand Accent (Blue):** `--primary` (`#0071B6`) on light surfaces; `--primary-bright` (`#4BAEED`) on dark ink surfaces.
+- **Dark Ink Surfaces (Black/Navy):** `--ink` (`#07101A`), `--ink-surface` (`#0D1926`), `--ink-foreground` (`#F2F6F9`), `--ink-muted` (`#A1B0BD`), `--ink-border` (`#1C2B3B`).
+- **Third Accent (Drafting Highlighter Yellow):**
+  - Light surfaces: `--highlight` (`#FEF08A`) / `--highlight-foreground` (`#0B121A`)
+  - Dark ink surfaces: `--highlight-ink` (`#F4C430` @ 22%) / `--highlight-ink-foreground` (`#FDE68A`)
+  - **Restraint rule:** Use Drafting Highlighter Yellow strictly for `<BlurHighlight />` key phrase marks, the right floating backdrop shape in `ServicesSection.tsx`, and the subtle `#F4C430` spark in `<ClickSpark />`—never for primary CTA buttons or form fills.
 - **Division 09 Finish Palette:** `--finish-1` (CPT-1 `#1F86CD`), `--finish-2` (LVT-1 `#16BBBC`), `--finish-3` (PT-1 `#E7B643`), `--finish-4` (SV-1 `#E87045`), `--finish-5` (RF-1 `#9F7ED6`), `--finish-6` (EP-1 `#53BE70`). Reserve for takeoff visuals, finish badges, and service showcase accents.
 
 ### Typography
-- **Display (`.display`):** `Barlow Condensed` (600, 700), uppercase, tight leading (`0.95`). Use for H1–H3 and display phone numbers only—never long body copy.
+- **Display (`.display`):** `Barlow Condensed` (600, 700), uppercase, tight leading (`0.95`). Wrap all major H1/H2 section headlines in `<RisingInk />`. Never set long body copy in condensed caps.
 - **Body:** `Barlow` (400, 500, 600), `16px` base.
-- **Technical / Data (`.eyebrow`, `font-mono`):** `IBM Plex Mono` (400, 500) with `tabular-nums` for eyebrows, finish codes (`CPT-1`, `LVT-1`), SF/LF quantities, sheet numbers (`SHEET A-101`), and phone numbers.
-- **Hand-drawn map notes only:** `Caveat` (600, 700) reserved strictly for the hand-sketched outside annotations on the Northern California coverage map.
+- **Technical / Eyebrows (`.eyebrow`, `font-mono`):** `IBM Plex Mono` (`0.875rem` / `14px`, `font-weight: 600`, `letter-spacing: 0.12em`, uppercase) with `tabular-nums` for section eyebrows, finish codes (`CPT-1`, `LVT-1`), CSI numbers, SF/LF quantities, sheet numbers (`SHEET A-101`), and phone numbers.
+- **Hand-drawn map notes only:** `Caveat` (600, 700) reserved strictly for the outside hand-sketched annotations on the Northern California coverage map.
 
-### Shape & Depth
-- **Global radius scale (`src/index.css`):** `--radius-sm: 8px`, `--radius-md: 12px`, `--radius-lg: 20px`, `--radius-xl: 24px`, `--radius-2xl: 28px`. Keep all cards smoothly rounded (`rounded-lg` / `rounded-[28px]`).
+### Shape, Icons & Depth
+- **Global radius scale (`src/index.css`):** `--radius-sm: 8px`, `--radius-md: 12px`, `--radius-lg: 20px`, `--radius-xl: 24px`, `--radius-2xl: 28px`. Keep all cards smoothly rounded (`rounded-lg`, `rounded-[22px]`, `rounded-[28px]`).
 - **Shadows:** Reserve `--shadow-sheet` (`shadow-sheet`) for lifted paper/drafting sheets (Hero search bar, Sheet A-101 takeoff card, Service Area map card, Quote form sheet, active Services card).
-- **Icons:** Render custom filled SVGs (`fill="currentColor"`) bare on surfaces—do **not** wrap icons in tinted square boxes.
+- **Icons:** Render custom filled SVGs bare on surfaces—**never** wrap icons in tinted square boxes.
 
 ---
 
@@ -48,9 +58,9 @@ npm run build   # vite build (must succeed cleanly)
   - English data: `src/data/data.json`
   - Spanish data: `src/data/data.es.json`
   - Shared UI chrome strings & provider: `src/context/LanguageContext.tsx` (`useLanguage()`)
-- **Strict EN/ES parity:** Whenever you add or edit any copy in `src/data/data.json`, you **must** add the matching translation key to `src/data/data.es.json` (and `UI_LABELS` in `LanguageContext.tsx` if adding a shared UI label).
-- **Real assets:**
-  - Brand logo: `public/assets/aistudio/planpanther-logo-transparent.png` (keep aspect ratio; never recolor).
+- **Strict EN/ES parity:** Whenever you add or edit copy in `src/data/data.json`, you **must** update `src/data/data.es.json` (and `UI_LABELS` in `LanguageContext.tsx`, plus bilingual highlight arrays for any `<BlurHighlight />` usage).
+- **Real local assets (never use external authenticated CDN URLs):**
+  - Brand logo: `public/assets/aistudio/planpanther-logo-transparent.png` (preserve aspect ratio; never recolor).
   - Spokesperson cutouts: true RGBA transparent PNGs in `public/assets/spokesperson/` (`spokesperson_hero.png`, `spokesperson_steps.png`, `spokesperson_contact.png`). Never use opaque JPEGs with CSS mask hacks.
   - Service card illustrations: `public/assets/services/service_*.jpg` (1:1 colorful studio backdrops).
   - Division 09 material swatches: `public/assets/finishes/finish_*.jpg` (9 tactile flooring swatches).
@@ -58,31 +68,41 @@ npm run build   # vite build (must succeed cleanly)
 
 ---
 
-## 4. Architecture & Motion Patterns
+## 4. Page Structure & Interactive Patterns
 
-### Pages & Routes (`src/App.tsx`)
-1. **`/` (Landing Page):**
-   - Sticky borderless frosted-glass `Navbar` (hides on scroll down, glides back on scroll up, includes `EN / ES` language switcher).
-   - `Hero`: Clean 55/45 split with `ProjectSearchBar` + full-width 3-column bottom spec strip, followed by Bottleneck + interactive `TakeoffWorkspace` (Sheet A-101).
-   - `ServicesSection`: Full-bleed fanned 5-card carousel with animated floating backdrop shapes, 5-second interactive hover mini-showcases (`ServiceHoverShowcase.tsx`), and the 9-swatch Division 09 visual material grid.
-   - `ProcessAndFinishes`: Spokesperson Pose 2 + 4 numbered steps.
-   - `DeliverablePreview`: Dark ink section with 3 deliverable cards + blue overflow-partner callout band.
-   - `CoverageAndPartner`: Real Northern California map with outside hand-drawn ink callouts + fixed-height FAQ accordion (zero layout shift on expand/collapse).
-   - `FinalCtaFooter`: Compact dark ink CTA band linking to `/projects` and `/start`, plus shared `SiteFooter`.
-2. **`/projects` (`ProjectSearchPage.tsx`):** Live searchable & filterable commercial flooring bid directory (pre-populated from Hero search params).
-3. **`/start` (`ProjectIntakePage.tsx`):** Dedicated dark-ink page housing the lifted white `BidRequestModal` Project Intake Sheet.
+### Header (`Navbar.tsx`)
+- Borderless frosted-glass blur (`backdrop-blur-xl` with soft bottom gradient mask), no hard bottom border.
+- Hides smoothly on scroll down (`-translate-y-full`) and glides back on scroll up (`cubic-bezier(0.22,1,0.36,1)`).
+- Action order on desktop: phone link → **Start a project** primary CTA → **`EN | ES` language switcher pinned at the far right edge**.
 
-### Motion Rules
-- **Scroll reveals:** Use `<AnimatedContent />` (`src/components/AnimatedContent.tsx`, GSAP + ScrollTrigger) with subtle distances (`40–70px`), `duration={0.75–0.85}`, `once={true}`.
-- **Global click feedback:** App root is wrapped in `<ClickSpark />` (`src/components/ClickSpark.tsx`).
-- **Accessibility:** Every animation **must** respect `prefers-reduced-motion: reduce`. Maintain keyboard focus rings (`focus-visible:outline-2`), semantic landmarks (`header`, `main`, `nav`, `footer`, one `h1` per view), and `aria-live="polite"` on interactive readouts.
+### Landing Page (`/`)
+1. **`Hero.tsx`:** Uncluttered 55/45 split with `<RisingInk />` H1, `<BlurHighlight />` lead copy, `ProjectSearchBar`, single quiet direct-intake link, spokesperson cutout, and full-width 3-column bottom spec strip. Followed by **The Bottleneck** + interactive `TakeoffWorkspace` (Sheet A-101).
+2. **`ServicesSection.tsx`:** Full-bleed fanned 5-card carousel over animated **Blue (left) + Drafting Yellow (right)** floating backdrop shapes. Hovering any card plays a 5-second interactive cursor-driven mini-showcase (`ServiceHoverShowcase.tsx`, no zoom animation). Below it sits the **Division 09 Material Scopes** 3×3 editorial swatch card grid with CSI codes and tactile material photos.
+3. **`ProcessAndFinishes.tsx`:** Spokesperson Pose 2 + 4 numbered steps.
+4. **`DeliverablePreview.tsx`:** Dark ink section featuring the interactive 3D glass `<Folder />` (`color="#0071B6"`, `variant="glass"`, `mode="flap"`, `label="DIV 09 PKG"`) synced with the 3 deliverable detail cards + full-width blue overflow-partner callout band.
+5. **`CoverageAndPartner.tsx`:** Real Northern California map with hand-drawn ink callouts floating **outside** the map card + fixed-height FAQ accordion (`min-h-[430px+]` so expanding/collapsing never shifts the page; no phone link under the FAQ intro).
+6. **`FinalCtaFooter.tsx`:** Compact dark ink CTA band with `<RisingInk />`, `<BlurHighlight tone="dark" />`, buttons to `/projects` and `/start`, spokesperson Pose 3, and phone card, plus shared `SiteFooter`.
+
+### Dedicated Pages
+- **`/projects` (`ProjectSearchPage.tsx`):** Live searchable & filterable commercial flooring bid directory (pre-populated from Hero search params).
+- **`/start` (`ProjectIntakePage.tsx`):** Dedicated dark-ink page housing the lifted white `BidRequestModal` Project Intake Sheet.
 
 ---
 
-## 5. Pre-Ship Checklist
+## 5. Motion & Accessibility Rules
 
-- [ ] No hardcoded copy in components; `data.json` and `data.es.json` keys match 1:1.
-- [ ] Zero `lucide-react` or external icon imports; all icons come from `src/components/Icons.tsx`.
-- [ ] All interactive elements work in both `EN` and `ES` and across `/`, `/projects`, and `/start`.
-- [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors.
-- [ ] `npm run build` succeeds cleanly.
+- **Scroll reveals:** `<AnimatedContent />` (`distance` 40–70px, `duration` 0.75–0.85s, `once={true}`).
+- **Key-phrase highlights:** `<BlurHighlight />` on lead paragraphs (light yellow on light surfaces, warm amber wash on dark ink).
+- **Display headlines:** `<RisingInk />` on all H1/H2 `.display` section headings (`tone="dark"` on ink sections).
+- **Global click feedback:** App root wrapped in `<ClickSpark sparkColor={['#0071B6', '#4BAEED', '#F4C430']} />`.
+- **Accessibility:** Every animation **must** respect `prefers-reduced-motion: reduce`. Preserve visible `focus-visible` rings, semantic landmarks (`header`, `main`, `nav`, `footer`, one `h1` per view), and `aria-live="polite"` on interactive readouts.
+
+---
+
+## 6. Pre-Ship Checklist
+
+- [ ] No hardcoded copy in JSX; `data.json` and `data.es.json` keys match 1:1.
+- [ ] Zero external icon imports; all icons come from `src/components/Icons.tsx` and render bare (no tinted boxes).
+- [ ] Blue (`#0071B6`) + Ink Black (`#07101A`) + Drafting Yellow (`--highlight`) palette respected consistently.
+- [ ] All interactive flows work in both `EN` and `ES` across `/`, `/projects`, and `/start`.
+- [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors and `npm run build` succeeds cleanly.

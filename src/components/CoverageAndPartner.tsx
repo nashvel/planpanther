@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MapPinIcon, PlusIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
+import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { ServiceHub } from '../data/planpantherData';
 
@@ -44,7 +45,7 @@ export function CoverageAndPartner() {
                   id="service-area-heading"
                   className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
                 >
-                  {serviceAreaSection.headline}
+                  <RisingInk text={serviceAreaSection.headline} maxLift={10} radius={130} />
                 </h2>
                 <BlurHighlight
                   text={serviceAreaSection.description}
@@ -450,7 +451,7 @@ export function CoverageAndPartner() {
                 id="faq-heading"
                 className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
               >
-                {faqSection.headline}
+                <RisingInk text={faqSection.headline} maxLift={10} radius={130} />
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
                 {faqSection.description}
