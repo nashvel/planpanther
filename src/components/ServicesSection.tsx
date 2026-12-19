@@ -1,56 +1,82 @@
-import { SERVICES } from '../data/planpantherData';
+import {
+  ClipboardList,
+  FileText,
+  LifeBuoy,
+  Ruler,
+  Search,
+  Users,
+} from 'lucide-react';
+import { FLOOR_FINISH_CHIPS, SERVICES, type ServiceItem } from '../data/planpantherData';
+
+const SERVICE_ICONS: Record<ServiceItem['iconName'], typeof Search> = {
+  Search,
+  FileText,
+  Ruler,
+  Users,
+  ClipboardList,
+  LifeBuoy,
+};
 
 export function ServicesSection() {
   return (
     <section
       id="services"
-      className="py-14 sm:py-20 lg:py-24 bg-[#F7F5F0] border-b border-[#E4E0D8]"
+      className="bg-card border-b border-border py-16 lg:py-24 scroll-mt-16"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="max-w-[680px] mb-8 sm:mb-12">
-          <p className="text-[12px] sm:text-[13px] font-medium tracking-[0.12em] text-[#0074C8] mb-3">
-            WHAT WE DO · END-TO-END BID PREPARATION
-          </p>
-          <h2 className="font-display text-[30px] sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.02em] leading-[1.15] text-[#18181B]">
-            We do the hard work so you don&apos;t have to.
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="eyebrow text-primary">Services · Division 09</p>
+          <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+            Everything before the unit price.
           </h2>
-          <p className="mt-3.5 sm:mt-4 text-base sm:text-lg leading-[1.6] font-normal text-[#52525B]">
-            From spotting active commercial invitations in your service territory to
-            delivering verified quantities and GC bidder contacts, every step is built
-            for Division 09 flooring teams.
+          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            Built around how commercial flooring estimators qualify, measure, and bid
+            work under tight deadlines.
           </p>
         </div>
 
-        {/* Clean 3x2 Flat White Card Grid with 2px Cobalt Top-Border Hover Accent */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {SERVICES.map((service) => (
-            <article
-              key={service.index}
-              className="group relative bg-[#FFFFFF] border border-[#E4E0D8] rounded-[8px] p-6 sm:p-8 overflow-hidden transition-colors duration-150 hover:border-[#CBC5B9]"
-            >
-              {/* Signature 2px cobalt top rule revealed smoothly on hover */}
-              <span
-                className="absolute top-0 inset-x-0 h-[2px] bg-[#0074C8] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200"
-                aria-hidden="true"
-              />
+        {/* 6-tile grid: 1px gaps form crisp hairlines */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-lg border border-border overflow-hidden">
+          {SERVICES.map((service) => {
+            const Icon = SERVICE_ICONS[service.iconName];
+            return (
+              <article
+                key={service.index}
+                className="bg-card p-7 hover:bg-accent transition-colors flex flex-col justify-between gap-6"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <Icon className="size-7 text-primary shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {service.index}
+                  </span>
+                </div>
 
-              <p className="text-[13px] font-medium tracking-[0.08em] text-[#0074C8]">
-                <span className="font-mono tabular-nums">{service.index}</span> / {service.tag}
-              </p>
+                <div>
+                  <h3 className="display text-2xl text-foreground">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-base text-muted-foreground leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
 
-              <h3 className="mt-4 font-display text-xl font-semibold text-[#18181B]">
-                {service.title}
-              </h3>
-
-              <p className="mt-3 text-base leading-relaxed text-[#18181B] font-normal">
-                {service.description}
-              </p>
-
-              <p className="mt-3.5 pt-3.5 border-t border-[#E4E0D8] text-[15px] leading-relaxed text-[#52525B]">
-                {service.detail}
-              </p>
-            </article>
-          ))}
+        {/* Finishes chips */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <p className="eyebrow text-muted-foreground">Finishes we measure</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {FLOOR_FINISH_CHIPS.map((finish) => (
+              <li
+                key={finish}
+                className="rounded-sm border border-border bg-background px-3 py-2 text-sm font-medium text-foreground"
+              >
+                {finish}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

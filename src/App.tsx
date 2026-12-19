@@ -1,46 +1,46 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { TakeoffWorkspace } from './components/TakeoffWorkspace';
 import { ServicesSection } from './components/ServicesSection';
-import { DeliverablePreview } from './components/DeliverablePreview';
 import { ProcessAndFinishes } from './components/ProcessAndFinishes';
+import { DeliverablePreview } from './components/DeliverablePreview';
 import { CoverageAndPartner } from './components/CoverageAndPartner';
 import { FinalCtaFooter } from './components/FinalCtaFooter';
-import { BidRequestModal } from './components/BidRequestModal';
 
 export default function App() {
-  const [bidModalOpen, setBidModalOpen] = useState(false);
-  const [bidModalMode, setBidModalMode] = useState<'project' | 'sourcing'>('project');
-
-  const handleOpenBidModal = (defaultMode: 'project' | 'sourcing' = 'project') => {
-    setBidModalMode(defaultMode);
-    setBidModalOpen(true);
-  };
+  const [requestMode, setRequestMode] = useState<'sourcing' | 'project'>('sourcing');
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-[var(--shadow-elevated)] focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
       >
         Skip to main content
       </a>
-      <Navbar onOpenBidModal={handleOpenBidModal} />
+
+      {/* 1. Sticky Header */}
+      <Navbar onSelectProjectMode={setRequestMode} />
+
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
-        <Hero onOpenBidModal={handleOpenBidModal} />
-        <TakeoffWorkspace onOpenBidModal={handleOpenBidModal} />
+        {/* 2. Hero + Embedded TakeoffPlan & 3. Problem Statement ("The bottleneck") */}
+        <Hero onSelectProjectMode={setRequestMode} />
+
+        {/* 4. Services (card background): 6-tile grid + finishes chips */}
         <ServicesSection />
-        <DeliverablePreview />
+
+        {/* 5. How it works: 4 numbered steps */}
         <ProcessAndFinishes />
-        <CoverageAndPartner onOpenBidModal={handleOpenBidModal} />
+
+        {/* 6. Deliverables (ink): 3 cards + blue overflow-partner band */}
+        <DeliverablePreview onSelectProjectMode={setRequestMode} />
+
+        {/* 7. Service area: hub chips + radius diagram & 8. FAQ (card background) */}
+        <CoverageAndPartner />
       </main>
-      <FinalCtaFooter onOpenBidModal={handleOpenBidModal} />
-      <BidRequestModal
-        isOpen={bidModalOpen}
-        initialMode={bidModalMode}
-        onClose={() => setBidModalOpen(false)}
-      />
+
+      {/* 9. Start a project (ink): phone block + quote form sheet & 10. Footer (ink) */}
+      <FinalCtaFooter requestMode={requestMode} />
     </div>
   );
 }

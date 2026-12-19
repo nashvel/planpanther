@@ -1,176 +1,100 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
+import { TakeoffWorkspace } from './TakeoffWorkspace';
 
 interface HeroProps {
-  onOpenBidModal: (defaultMode?: 'project' | 'sourcing') => void;
+  onSelectProjectMode?: (mode: 'sourcing' | 'project') => void;
 }
 
-const HERO_PILLARS = [
-  {
-    code: '01 / PROJECT SOURCING',
-    label: 'Commercial projects in your area',
-    href: '#services',
-  },
-  {
-    code: '02 / QUANTITY TAKEOFFS',
-    label: 'Measured, organized, and clear',
-    href: '#takeoff',
-  },
-  {
-    code: '03 / BID CUTSHEETS & GCs',
-    label: 'Specs and verified bidder lists',
-    href: '#deliverables',
-  },
+const SPEC_STRIP = [
+  'Division 09 · All floor finishes',
+  '24–48 hr turnaround',
+  'Verified GC plan holders',
 ];
 
-export function Hero({ onOpenBidModal }: HeroProps) {
-  const [imgError, setImgError] = useState(false);
-
+export function Hero({ onSelectProjectMode }: HeroProps) {
   return (
-    <section
-      id="hero"
-      className="relative bg-slate-hero text-white overflow-hidden border-b border-white/10"
-    >
-      {/* Background Editorial Photograph + Directional Scrim */}
-      <div className="absolute inset-0 pointer-events-none select-none">
-        {!imgError ? (
-          <img
-            src="/src/assets/images/hero_estimator_blueprints_1797646852164.jpg"
-            alt="Commercial flooring estimator measuring architectural floorplan blueprints at a drafting table"
-            width={1600}
-            height={900}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover object-[72%_28%] sm:object-[68%_24%] opacity-90"
-          />
-        ) : (
-          /* Fallback crisp architectural grid on dark slate if image unavailable */
-          <div className="w-full h-full bg-slate-hero">
-            <svg
-              className="w-full h-full opacity-15"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <defs>
-                <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-                  <path
-                    d="M 48 0 L 0 0 0 48"
-                    fill="none"
-                    stroke="#38A3FF"
-                    strokeWidth="0.75"
-                  />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#hero-grid)" />
-            </svg>
-          </div>
-        )}
+    <>
+      {/* 2. Hero: blueprint grid background, condensed display H1, two CTAs, 3-item spec strip, interactive takeoff plan */}
+      <section
+        id="hero"
+        className="bg-background bg-grid border-b border-border py-14 lg:py-20"
+      >
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
+          <div>
+            <p className="eyebrow text-primary">
+              Division 09 · Commercial Flooring Estimating
+            </p>
 
-        {/* Smooth left-to-right directional dark scrim for high-contrast typography */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, #0B131E 0%, #0B131E 35%, rgba(11,19,30,0.9) 52%, rgba(11,19,30,0.45) 74%, rgba(11,19,30,0.22) 100%)',
-          }}
-        />
-        {/* Mobile vertical readability scrim */}
-        <div
-          className="absolute inset-0 lg:hidden"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(11,19,30,0.88) 0%, rgba(11,19,30,0.72) 55%, rgba(11,19,30,0.92) 100%)',
-          }}
-        />
-        {/* Bottom blend into pinned value bar */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-32"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(11,19,30,0) 0%, rgba(11,19,30,0.92) 100%)',
-          }}
-        />
-      </div>
+            <h1 className="mt-5 display text-6xl sm:text-7xl lg:text-[5.5rem] text-foreground">
+              <span className="block">More opportunities.</span>
+              <span className="block">Less groundwork.</span>
+              <span className="block text-primary">Smarter bids.</span>
+            </h1>
 
-      {/* Main Hero Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-14 pb-14 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-28">
-        <div className="max-w-[680px]">
-          <p className="text-[12px] sm:text-[13px] tracking-[0.12em] font-medium text-slate-300 mb-5 sm:mb-6">
-            PLANPANTHER · FOR COMMERCIAL FLOORING CONTRACTORS
-          </p>
+            <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
+              We find commercial projects in your territory, pull the Division 09 specs,
+              measure every floor finish, and verify the bidding GCs—so your estimators
+              spend their week pricing, not digging through plan rooms.
+            </p>
 
-          <h1 className="font-display font-semibold text-[34px] sm:text-5xl lg:text-[64px] leading-[1.06] tracking-[-0.025em] text-white">
-            <span className="block">More opportunities.</span>
-            <span className="block">Less groundwork.</span>
-            <span className="block text-accent-hero">Smarter bids.</span>
-          </h1>
-
-          <p className="mt-5 sm:mt-7 text-base sm:text-lg leading-relaxed font-normal text-slate-200 max-w-[560px]">
-            We find it, spec it, and measure it. Get the project information you need to
-            focus on preparing your next bid.
-          </p>
-
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => onOpenBidModal('sourcing')}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-primary hover:bg-primary-hover text-primary-foreground text-[15px] font-medium rounded-md transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-hero focus-visible:ring-offset-2 focus-visible:ring-offset-slate-hero"
-            >
-              Request Project Sourcing
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-
-            <a
-              href="#takeoff"
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/30 hover:border-white/60 text-white text-[15px] font-medium rounded-md transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-hero"
-            >
-              Inspect Sample Takeoff
-              <ArrowDown className="w-4 h-4 text-accent-hero" aria-hidden="true" />
-            </a>
-          </div>
-
-          <p className="mt-7 sm:mt-9 text-[14px] sm:text-[15px] leading-relaxed font-normal text-slate-200">
-            Project sourcing <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
-            All floor finishes <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
-            Detailed takeoffs
-          </p>
-        </div>
-      </div>
-
-      {/* Pinned Bottom 3-Column Value Bar */}
-      <div className="relative border-t border-white/15 bg-[#0B131E]/95">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/12">
-            {HERO_PILLARS.map((pillar) => (
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                key={pillar.code}
-                href={pillar.href}
-                className="group relative py-4 sm:py-6 md:px-7 first:md:pl-0 last:md:pr-0 flex items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors duration-150"
+                href="#start"
+                onClick={() => onSelectProjectMode?.('sourcing')}
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-primary text-primary-foreground text-base font-semibold hover:opacity-92 transition-opacity whitespace-nowrap"
               >
-                <span
-                  className="hidden md:block absolute top-0 inset-x-0 h-[2px] bg-[#38A3FF] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200"
-                  aria-hidden="true"
-                />
-                <div>
-                  <span className="block font-mono tabular-nums text-xs font-medium tracking-[0.08em] text-[#38A3FF]">
-                    {pillar.code}
-                  </span>
-                  <span className="mt-1 sm:mt-1.5 block text-[15px] sm:text-base font-medium text-white">
-                    {pillar.label}
-                  </span>
-                </div>
-                <ArrowUpRight
-                  className="w-4 h-4 text-slate-400 group-hover:text-[#38A3FF] transition-colors duration-150 shrink-0"
-                  aria-hidden="true"
-                />
+                Tell us what you bid
+                <ArrowRight className="size-4" aria-hidden="true" />
               </a>
-            ))}
+
+              <a
+                href="tel:+19162497668"
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-card text-foreground text-base font-semibold hover:bg-accent transition-colors whitespace-nowrap"
+              >
+                <Phone className="size-4 text-primary" aria-hidden="true" />
+                (916) 249-7668
+              </a>
+            </div>
+
+            {/* 3-item spec strip */}
+            <ul className="mt-8 pt-6 border-t border-border flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground">
+              {SPEC_STRIP.map((item) => (
+                <li key={item} className="inline-flex items-center gap-2">
+                  <span className="size-1.5 bg-primary rounded-[1px]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <TakeoffWorkspace />
+        </div>
+      </section>
+
+      {/* 3. Problem Statement ("The bottleneck") */}
+      <section className="bg-background border-b border-border py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-8 lg:gap-12 items-start">
+          <div>
+            <p className="eyebrow text-primary">The bottleneck</p>
+            <h2 className="mt-4 display text-5xl sm:text-6xl text-foreground">
+              Good bids die in the plan room.
+            </h2>
+          </div>
+          <div className="flex flex-col gap-5">
+            <p className="text-2xl sm:text-3xl font-medium leading-snug text-foreground">
+              Most commercial flooring contractors don&apos;t lose work on price—they lose
+              it because their estimators run out of hours before bid day.
+            </p>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Between sorting through invitations with no real flooring scope, hunting down
+              addenda, measuring sheets, and chasing which general contractors are actually
+              bidding, half the week disappears before a single unit rate gets entered.
+              PlanPanther handles the groundwork and hands you a clean Division 09 package
+              ready to price.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
