@@ -457,5 +457,45 @@
         "status": "OPEN FOR BID"
       }
     ]
+  },
+  "testimonialsSection": {
+    "eyebrow": "CONTRACTOR FEEDBACK",
+    "headline": "BUILT FOR REAL ESTIMATING BENCHES.",
+    "description": "How commercial flooring estimators and principals across Northern California use PlanPanther to turn around more bids without adding headcount.",
+    "items": [
+      {
+        "quote": "Our senior estimator used to lose an entire Tuesday just chasing Division 09 addenda and measuring corridors. Now we open a color-coded Sheet A-101 and Excel cutsheet in 36 hours and go straight to supplier pricing.",
+        "name": "David Morales",
+        "role": "Chief Estimator",
+        "company": "Valley Commercial Interiors",
+        "location": "Sacramento, CA",
+        "scopeTag": "CPT-1 · LVT-1",
+        "projectMetric": "42,500 SF · Medical TI",
+        "colorVar": "var(--finish-1)",
+        "initials": "DM"
+      },
+      {
+        "quote": "They caught a 6-inch integral flash cove requirement buried in Addendum 02 on a surgical suite renovation. That single spec catch paid for an entire quarter of overflow takeoffs.",
+        "name": "Rachel Lindholm",
+        "role": "VP of Estimating",
+        "company": "Bayline Flooring Systems",
+        "location": "Tri-Valley, CA",
+        "scopeTag": "SV-1 · Flash Cove",
+        "projectMetric": "18,400 SF · Healthcare",
+        "colorVar": "var(--finish-4)",
+        "initials": "RL"
+      },
+      {
+        "quote": "Having verified GC estimator emails and bid-due timestamps attached to every takeoff package doubled our monthly bid volume—without hiring a second full-time estimator.",
+        "name": "Carlos Mendoza",
+        "role": "Operations Principal",
+        "company": "Pacific Coast Surface Group",
+        "location": "San Jose, CA",
+        "scopeTag": "PT-1 · RF-1",
+        "projectMetric": "54,200 SF · Public Transit",
+        "colorVar": "var(--finish-2)",
+        "initials": "CM"
+      }
+    ]
   }
 }

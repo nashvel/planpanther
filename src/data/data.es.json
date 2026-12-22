@@ -450,5 +450,45 @@
         "status": "LICITACIÓN ABIERTA"
       }
     ]
+  },
+  "testimonialsSection": {
+    "eyebrow": "OPINIONES DE CONTRATISTAS",
+    "headline": "HECHO PARA MESAS DE ESTIMACIÓN REALES.",
+    "description": "Cómo estimadores y directores de pisos comerciales en el Norte de California usan PlanPanther para cotizar más obras sin aumentar nómina.",
+    "items": [
+      {
+        "quote": "Nuestro estimador principal perdía un martes entero rastreando adendas de División 09 y midiendo pasillos. Ahora abrimos la Hoja A-101 a color y el resumen en Excel en 36 horas y pasamos directo a cotizar con proveedores.",
+        "name": "David Morales",
+        "role": "Estimador Principal",
+        "company": "Valley Commercial Interiors",
+        "location": "Sacramento, CA",
+        "scopeTag": "CPT-1 · LVT-1",
+        "projectMetric": "42,500 SF · Clínica TI",
+        "colorVar": "var(--finish-1)",
+        "initials": "DM"
+      },
+      {
+        "quote": "Detectaron un requisito de zócalo sanitario de 6 pulgadas oculto en la Adenda 02 de una renovación quirúrgica. Ese solo hallazgo cubrió todo un trimestre de cuantificaciones.",
+        "name": "Rachel Lindholm",
+        "role": "VP de Estimación",
+        "company": "Bayline Flooring Systems",
+        "location": "Tri-Valley, CA",
+        "scopeTag": "SV-1 · Zócalo Sanitario",
+        "projectMetric": "18,400 SF · Salud",
+        "colorVar": "var(--finish-4)",
+        "initials": "RL"
+      },
+      {
+        "quote": "Recibir correos verificados de estimadores de contratistas generales y fechas límite en cada paquete duplicó nuestro volumen mensual de licitaciones sin contratar otro estimador.",
+        "name": "Carlos Mendoza",
+        "role": "Director de Operaciones",
+        "company": "Pacific Coast Surface Group",
+        "location": "San Jose, CA",
+        "scopeTag": "PT-1 · RF-1",
+        "projectMetric": "54,200 SF · Tránsito Público",
+        "colorVar": "var(--finish-2)",
+        "initials": "CM"
+      }
+    ]
   }
 }

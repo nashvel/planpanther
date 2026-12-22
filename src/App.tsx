@@ -7,6 +7,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { ProcessAndFinishes } from './components/ProcessAndFinishes';
 import { DeliverablePreview } from './components/DeliverablePreview';
 import { CoverageAndPartner } from './components/CoverageAndPartner';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
@@ -516,6 +517,7 @@ export default function App() {
                     onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                   />
                   <CoverageAndPartner />
+                  <TestimonialsSection />
                   <FinalCtaFooter
                     onBrowseProjects={() => navigate('/projects')}
                     onStartProject={(mode) => handleStartProject(mode ?? 'project')}

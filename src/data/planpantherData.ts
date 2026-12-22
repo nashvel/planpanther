@@ -63,6 +63,18 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface TestimonialItem {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  location: string;
+  scopeTag: string;
+  projectMetric: string;
+  colorVar: string;
+  initials: string;
+}
+
 export interface CommercialProjectItem {
   id: string;
   title: string;
