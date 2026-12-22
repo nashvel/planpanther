@@ -1,0 +1,83 @@
+# PlanPanther — Complete Reference for AI Assistants & Search Engines
+
+> **Entity:** PlanPanther — Commercial Flooring Estimating & CSI Division 09 Quantity Takeoffs
+> **Canonical URL:** https://planpanther.pro/
+> **Direct Estimator Desk:** (916) 249-7668 | Mon–Fri 7:00 AM – 5:30 PM PT
+> **Languages Supported:** English (`https://planpanther.pro/?lang=en`) and Spanish (`https://planpanther.pro/?lang=es`)
+
+## 1. What PlanPanther Does
+PlanPanther helps commercial flooring contractors win more bids with less plan-room groundwork. Instead of senior estimators spending 14+ hours digging through invitations, reading Division 09 specifications, and measuring corridors, PlanPanther sources qualified commercial flooring bids, extracts CSI Division 09 specs and addenda, produces color-coded digital quantity takeoffs (SF, LF, transitions, stair treads), and delivers verified general contractor (GC) bidder lists in 24–48 hours.
+
+Contractors can use PlanPanther in two ways:
+1. **Project Sourcing ("Find projects for me"):** Daily monitoring of public and private commercial plan rooms matching the contractor's driving radius, finish specialties, and minimum square-footage threshold.
+2. **On-Demand Takeoffs & Overflow Support ("I have a project"):** Upload architectural drawings (PDF or ZIP up to 250 MB) for fast 24–48 hour turnaround with no retainers and no long-term contracts.
+
+## 2. Six Core Services
+1. **Project Sourcing (`DAILY PLAN-ROOM SWEEP`):** Daily monitoring of regional plan rooms, public bids, and private tenant improvement (TI) invitations matching territory and minimum SF threshold.
+2. **Specifications (`CSI 09 65 00 – 09 68 00`):** Complete Division 09 spec extraction including basis-of-design manufacturers, dye lots, adhesive requirements, moisture mitigation limits, and addendum changes.
+3. **Quantity Takeoffs (`SF + LF + TRANSITIONS`):** Room-by-room net square footage (SF) and linear footage (LF) broken down by finish code, wall base, transitions, and stair nosing.
+4. **GC Contacts (`VERIFIED GC ESTIMATORS`):** Verified bidding general contractors with direct estimator names, emails, phone numbers, and bid-due timestamps.
+5. **Project Cutsheets (`1-PAGE SCOPE BRIEF`):** One-page executive bid summary highlighting scope risks, prevailing wage flags, phasing, and alternates.
+6. **Estimator Assistance (`ON-DEMAND BENCH`):** Overflow estimating capacity during peak bid weeks without hiring overhead.
+
+## 3. Supported CSI Division 09 Flooring Scopes
+| Finish Scope | Code | CSI MasterFormat | Details |
+|---|---|---|---|
+| Carpet tile | `CPT-1` | `09 68 13` | 24×24 modular tiles, quarter-turn & monolithic layouts for offices and corridors |
+| Luxury vinyl tile (LVT) | `LVT-1` | `09 65 19` | 5mm commercial planks & tiles with 20 mil wear layers for high-traffic suites |
+| Sheet vinyl & flash cove | `SV-1` | `09 65 16` | Heat-welded seamless healthcare & lab flooring with 6" integral flash cove |
+| Porcelain & ceramic tile | `PT-1` | `09 30 13` | Rectified lobby, restroom & wet-area porcelain with epoxy grout and waterproofing |
+| Epoxy & resinous | `EP-1` | `09 67 23` | 2-part quartz broadcast coatings and integral cove base for mechanical & kitchen zones |
+| Rubber flooring & treads | `RF-1` | `09 65 13` | Vulcanized athletic tiles, raised-disc landings, and one-piece stair treads |
+| Commercial hardwood | `WD-1` | `09 64 00` | Engineered white-oak strips, acoustic underlayment, and flush reducer details |
+| Terrazzo | `TZ-1` | `09 66 23` | Epoxy & cementitious poured terrazzo with zinc divider strips and precast treads |
+| Wall base & transitions | `RB-1` | `09 65 13` | 4" & 6" rubber cove base, Schluter profiles, and subfloor moisture mitigation |
+
+## 4. What Is Included in Every Bid Package
+Every PlanPanther package arrives ready to price in standard industry formats:
+- **01 / Division 09 Cutsheet (`PDF + XLSX`):** Every finish code, manufacturer, pattern, backing, adhesive, moisture limit, and transition detail extracted into a single scannable spec summary.
+- **02 / Color-Coded Plans (`ANNOTATED PDF`):** Marked-up architectural drawings (Sheet A-101+) with transparent finish zones, column grid callouts, and room-by-room SF/LF quantity schedules.
+- **03 / Verified GC List (`CSV + CONTACT SHEET`):** Direct estimator contacts for every general contractor bidding the project, complete with bid due dates and submission instructions.
+
+## 5. Four-Step Workflow
+1. **Tell us what you bid:** Share your driving radius, Division 09 finish specialties, and minimum SF threshold—or upload a drawing set.
+2. **We find your projects:** Daily plan-room sweeps verify active bidding GCs and filter out residential or out-of-scope jobs.
+3. **We prepare your package:** Estimators extract Division 09 specs, color-code every floorplan zone, and tabulate room-by-room SF/LF quantities and addenda.
+4. **You price and bid:** Receive a clean, bid-ready package within 24–48 hours—ready to apply material pricing, labor, and margin.
+
+## 6. Service Area (Northern & Central California)
+PlanPanther tracks commercial plan rooms across Northern and Central California around each contractor's driving radius (example 100-mile circle centered on Tri-Valley / Livermore, CA):
+- **Tri-Valley (Livermore, CA)**
+- **San Francisco, CA** (~34 mi)
+- **Oakland, CA** (~24 mi)
+- **San Jose, CA** (~38 mi)
+- **Stockton, CA** (~46 mi)
+- **Santa Rosa, CA** (~68 mi)
+- **Sacramento, CA** (~74 mi)
+- **Monterey, CA** (~92 mi)
+- **Fresno, CA** (~142 mi)
+
+## 7. Frequently Asked Questions
+
+### How fast is turnaround on a commercial Division 09 takeoff?
+Standard commercial projects under 50,000 SF are delivered within 24 to 48 hours. Larger multi-building campuses or urgent bid-week rush sets are scheduled to hit your internal pricing deadline.
+
+### What file formats do we receive in each package?
+Every package includes color-coded floorplan PDFs, a Division 09 finish schedule and cutsheet in Excel/CSV and PDF, and a verified GC bidder contact sheet ready for your CRM or bid log.
+
+### Can you source local projects if we don't have plans yet?
+Yes. Select "Find projects for me" on https://planpanther.pro/start?mode=sourcing with your target territory and finish scope. PlanPanther monitors regional plan rooms, filters out residential or out-of-scope work, and sends qualified commercial bids.
+
+### How do you handle addenda or last-minute spec revisions?
+PlanPanther logs all issued addenda against the original Division 09 finish schedule and updates affected SF/LF quantities so your final bid reflects the latest architectural revision.
+
+### Which commercial flooring finishes do you measure?
+All CSI Division 09 flooring scopes: modular carpet tile, broadloom, commercial LVT/LVP, homogeneous and heterogeneous sheet vinyl with flash coving, porcelain and ceramic tile, epoxy and resinous flooring, rubber flooring and stair treads, commercial hardwood, terrazzo, rubber wall base, transition strips, and subfloor moisture mitigation.
+
+## 8. Site Navigation & Interactive Tools
+- **Homepage:** https://planpanther.pro/
+- **Active Commercial Projects Search:** https://planpanther.pro/projects
+- **Project Intake & Plan Upload:** https://planpanther.pro/start
+- **Interactive 3D VR Sheet A-101 Walkthrough:** https://planpanther.pro/takeoff-vr
+- **Spanish Edition:** https://planpanther.pro/?lang=es
+- **Sitemap:** https://planpanther.pro/sitemap.xml

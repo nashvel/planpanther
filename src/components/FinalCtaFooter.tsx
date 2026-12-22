@@ -5,6 +5,7 @@ import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
+import { openCookieSettings } from '../lib/consent';
 
 interface FinalCtaFooterProps {
   onBrowseProjects: () => void;
@@ -121,8 +122,9 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ onNavigate }: SiteFooterProps) {
-  const { data } = useLanguage();
+  const { lang, data } = useLanguage();
   const { site } = data;
+  const isEs = lang === 'es';
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -131,41 +133,77 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
 
   return (
     <footer className="bg-ink border-t border-ink-border py-8">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-          <a
-            href="/"
-            onClick={(e) => handleClick(e, '/')}
-            aria-label={`${site.name} Top`}
-            className="shrink-0"
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 flex flex-col gap-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <a
+              href="/"
+              onClick={(e) => handleClick(e, '/')}
+              aria-label={`${site.name} Top`}
+              className="shrink-0"
+            >
+              <BrandLogo variant="dark" size="footer" />
+            </a>
+            <span className="eyebrow text-ink-muted">{site.tagline}</span>
+          </div>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-6 text-sm text-ink-muted"
           >
-            <BrandLogo variant="dark" size="footer" />
+            {site.footerLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleClick(e, link.href)}
+                className="hover:text-ink-foreground transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            href={site.phoneHref}
+            className="text-sm font-semibold text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
+          >
+            {site.phoneDisplay}
           </a>
-          <span className="eyebrow text-ink-muted">{site.tagline}</span>
         </div>
 
-        <nav
-          aria-label="Footer navigation"
-          className="flex flex-wrap items-center gap-6 text-sm text-ink-muted"
-        >
-          {site.footerLinks.map((link) => (
+        <div className="pt-5 border-t border-ink-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">
+          <span>© {new Date().getFullYear()} {site.name}. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
+          <div className="flex flex-wrap items-center gap-5">
             <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
-              className="hover:text-ink-foreground transition-colors whitespace-nowrap"
+              href="/privacy"
+              onClick={(e) => handleClick(e, '/privacy')}
+              className="hover:text-ink-foreground transition-colors"
             >
-              {link.label}
+              {isEs ? 'Privacidad' : 'Privacy Policy'}
             </a>
-          ))}
-        </nav>
-
-        <a
-          href={site.phoneHref}
-          className="text-sm font-semibold text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
-        >
-          {site.phoneDisplay}
-        </a>
+            <a
+              href="/terms"
+              onClick={(e) => handleClick(e, '/terms')}
+              className="hover:text-ink-foreground transition-colors"
+            >
+              {isEs ? 'Términos' : 'Terms'}
+            </a>
+            <a
+              href="/cookies"
+              onClick={(e) => handleClick(e, '/cookies')}
+              className="hover:text-ink-foreground transition-colors"
+            >
+              {isEs ? 'Cookies' : 'Cookie Policy'}
+            </a>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="hover:text-ink-foreground transition-colors cursor-pointer"
+            >
+              {isEs ? 'Preferencias de cookies' : 'Cookie Settings'}
+            </button>
+          </div>
+        </div>
       </div>
     </footer>
   );

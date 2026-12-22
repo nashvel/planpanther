@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -7,6 +7,11 @@ import {
   UploadCloudIcon,
 } from './Icons';
 import { useLanguage } from '../context/LanguageContext';
+import { trackFormSubmission } from '../lib/analytics';
+
+const MAX_UPLOAD_BYTES = 250 * 1024 * 1024; // 250 MB
+const ALLOWED_EXTENSIONS = ['.pdf', '.zip'];
+const SUBMIT_COOLDOWN_MS = 10_000;
 
 interface QuoteFormProps {
   initialMode: 'sourcing' | 'project';
@@ -14,7 +19,7 @@ interface QuoteFormProps {
 }
 
 export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteFormProps) {
-  const { data, ui } = useLanguage();
+  const { lang, data, ui } = useLanguage();
   const { quoteForm } = data;
   const scopeOptions = quoteForm.scopeOptions;
 
@@ -23,11 +28,14 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [selectedScopes, setSelectedScopes] = useState<string[]>(quoteForm.defaultScopes);
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [attachedFileName, setAttachedFileName] = useState('');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const lastSubmitAtRef = useRef<number>(0);
 
   useEffect(() => {
     setMode(initialMode);
@@ -43,9 +51,25 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
     );
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
+
+    // Silent honeypot trap for automated spam bots
+    if (honeypot.trim()) {
+      setSubmitted(true);
+      return;
+    }
+
+    // Client-side rate-limit cooldown
+    if (Date.now() - lastSubmitAtRef.current < SUBMIT_COOLDOWN_MS) {
+      setError(
+        lang === 'es'
+          ? 'Ya recibimos tu solicitud reciente. Espera unos segundos antes de enviar otra.'
+          : 'We just received your request. Please wait a few seconds before submitting again.'
+      );
+      return;
+    }
 
     if (!name.trim() || !company.trim()) {
       setError(ui.errNameCompany);
@@ -70,10 +94,44 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
     }
 
     setIsSending(true);
-    window.setTimeout(() => {
-      setIsSending(false);
+    const endpoint = (import.meta.env.VITE_INTAKE_ENDPOINT as string | undefined)?.trim();
+
+    try {
+      if (endpoint) {
+        const body = new FormData();
+        body.append('mode', mode);
+        body.append('name', name.trim());
+        body.append('company', company.trim());
+        body.append('email', email.trim());
+        body.append('phone', phone.trim());
+        body.append('scopes', selectedScopes.join(', '));
+        if (selectedProjectTitle) body.append('projectTitle', selectedProjectTitle);
+        if (attachedFile) body.append('planFile', attachedFile);
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          body,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) {
+          throw new Error(`Intake submission failed (${res.status})`);
+        }
+      } else {
+        await new Promise((resolve) => window.setTimeout(resolve, 350));
+      }
+
+      lastSubmitAtRef.current = Date.now();
+      trackFormSubmission(mode, selectedScopes.length, Boolean(attachedFile));
       setSubmitted(true);
-    }, 400);
+    } catch {
+      setError(
+        lang === 'es'
+          ? 'No pudimos enviar el formulario en este momento. Intenta de nuevo o llámanos al (916) 249-7668.'
+          : 'We could not send your request right now. Please try again or call our desk at (916) 249-7668.'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -82,6 +140,20 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
       noValidate
       className="bg-card text-foreground border border-border rounded-lg p-6 sm:p-8 shadow-sheet flex flex-col gap-6"
     >
+      {/* Hidden Honeypot Anti-Spam Field */}
+      <div className="sr-only" aria-hidden="true">
+        <label>
+          Website
+          <input
+            type="text"
+            name="website_url"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </label>
+      </div>
       <div className="border-b border-border pb-4 flex items-center justify-between gap-2">
         <span className="text-base font-bold text-foreground">{quoteForm.sheetLabel}</span>
         <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent text-primary">
@@ -243,7 +315,10 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
           </span>
           <button
             type="button"
-            onClick={() => setAttachedFileName('')}
+            onClick={() => {
+              setAttachedFile(null);
+              setAttachedFileName('');
+            }}
             aria-label="Remove attached file"
             className="inline-flex items-center justify-center size-7 rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer shrink-0"
           >
@@ -263,7 +338,34 @@ export function BidRequestModal({ initialMode, selectedProjectTitle }: QuoteForm
             className="sr-only"
             onChange={(e) => {
               const file = e.target.files?.[0];
-              setAttachedFileName(file ? file.name : '');
+              if (!file) {
+                setAttachedFile(null);
+                setAttachedFileName('');
+                return;
+              }
+              const lower = file.name.toLowerCase();
+              const validExt = ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
+              if (!validExt) {
+                setError(
+                  lang === 'es'
+                    ? 'Solo se permiten archivos PDF o ZIP.'
+                    : 'Only PDF or ZIP plan files are supported.'
+                );
+                e.target.value = '';
+                return;
+              }
+              if (file.size > MAX_UPLOAD_BYTES) {
+                setError(
+                  lang === 'es'
+                    ? 'El archivo excede el límite de 250 MB.'
+                    : 'File exceeds the 250 MB upload limit.'
+                );
+                e.target.value = '';
+                return;
+              }
+              setError('');
+              setAttachedFile(file);
+              setAttachedFileName(file.name);
             }}
           />
         </label>

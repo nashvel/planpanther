@@ -1,0 +1,22 @@
+# PlanPanther
+
+> PlanPanther (https://planpanther.pro) provides commercial flooring estimating, project sourcing, CSI Division 09 specification cutsheets, color-coded quantity takeoffs, and verified general contractor (GC) bidder lists for commercial flooring contractors across Northern and Central California.
+
+## Core Facts
+- **Website:** https://planpanther.pro/
+- **Phone (Direct Estimator Desk):** (916) 249-7668 (`+1-916-249-7668`)
+- **Desk Hours:** Monday–Friday, 7:00 AM – 5:30 PM PT
+- **Languages:** English (`?lang=en`), Spanish (`?lang=es`)
+- **Turnaround:** 24–48 hours on standard commercial plan sets under 50,000 SF
+- **Primary Trade Focus:** CSI Division 09 Commercial Flooring (09 30 00 – 09 68 00)
+- **Service Territory:** Northern & Central California (Tri-Valley / Livermore, San Francisco, Oakland, San Jose, Sacramento, Stockton, Santa Rosa, Monterey, Fresno)
+
+## Key Pages
+- [Home & Capabilities](https://planpanther.pro/): Full overview of PlanPanther's Division 09 estimating workflow, interactive MacBook Sheet A-101 takeoff preview, 3D deliverable package, service area map, and FAQ.
+- [Active Commercial Flooring Projects](https://planpanther.pro/projects): Searchable Northern & Central California commercial flooring plan-room feed filterable by finish code, hub, and keyword.
+- [Start a Project / Intake Sheet](https://planpanther.pro/start): Upload architectural plans (PDF/ZIP up to 250 MB) for a 24–48 hr Division 09 takeoff or request local project sourcing.
+- [3D VR Division 09 Walkthrough](https://planpanther.pro/takeoff-vr): Interactive 3D walkthrough of commercial Sheet A-101 flooring zones with live CAD finish overlays.
+- [Spanish Version (Español)](https://planpanther.pro/?lang=es): Full Spanish localization of all PlanPanther pages and intake tools.
+
+## Extended AI Reference
+- [Full Machine-Readable Reference](https://planpanther.pro/llms-full.txt): Complete services catalog, all 9 CSI Division 09 MasterFormat finish scopes, deliverables & file formats, 4-step workflow, regional coverage hubs, and verbatim FAQs.

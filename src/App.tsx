@@ -9,6 +9,8 @@ import { DeliverablePreview } from './components/DeliverablePreview';
 import { CoverageAndPartner } from './components/CoverageAndPartner';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { initScrollDepthTracking, trackPageView } from './lib/analytics';
 import {
   PortalTransitionOverlay,
   type PortalRect,
@@ -25,6 +27,12 @@ const ProjectIntakePage = lazy(() =>
 );
 const TakeoffVrPage = lazy(() =>
   import('./components/TakeoffVrPage').then((m) => ({ default: m.TakeoffVrPage }))
+);
+const LegalPages = lazy(() =>
+  import('./components/LegalPages').then((m) => ({ default: m.LegalPages }))
+);
+const NotFoundPage = lazy(() =>
+  import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
 function setMetaContent(selector: string, content: string) {
@@ -87,18 +95,71 @@ function RouteSeoManager({ pathname }: { pathname: RouteState['pathname'] }) {
             'Explora la Hoja A-101 en 3D VR interactivo para inspeccionar alfombra modular, LVT, porcelanato, vinílico sanitario, caucho y epóxico con capas CAD en vivo.',
         },
       },
+      '/privacy': {
+        en: {
+          title: 'Privacy Policy | PlanPanther',
+          description:
+            'How PlanPanther handles project intake details, architectural plan confidentiality, and optional cookie preferences.',
+        },
+        es: {
+          title: 'Política de Privacidad | PlanPanther',
+          description:
+            'Cómo PlanPanther protege tus datos de ingreso de proyectos, confidencialidad de planos y preferencias de cookies.',
+        },
+      },
+      '/terms': {
+        en: {
+          title: 'Terms & Conditions | PlanPanther',
+          description:
+            'Terms governing PlanPanther commercial flooring estimating, Division 09 quantity takeoffs, and plan confidentiality.',
+        },
+        es: {
+          title: 'Términos y Condiciones | PlanPanther',
+          description:
+            'Términos que rigen los servicios de estimación comercial de pisos División 09 y confidencialidad de planos de PlanPanther.',
+        },
+      },
+      '/cookies': {
+        en: {
+          title: 'Cookie Policy | PlanPanther',
+          description:
+            'Details on strictly necessary browser storage and optional analytics/marketing consent controls on planpanther.pro.',
+        },
+        es: {
+          title: 'Política de Cookies | PlanPanther',
+          description:
+            'Detalles sobre el almacenamiento estrictamente necesario y controles de consentimiento opcional en planpanther.pro.',
+        },
+      },
+      '/404': {
+        en: {
+          title: 'Page Not Found (404) | PlanPanther',
+          description: 'The requested PlanPanther page could not be found.',
+        },
+        es: {
+          title: 'Página No Encontrada (404) | PlanPanther',
+          description: 'No se encontró la página solicitada en PlanPanther.',
+        },
+      },
     };
 
     const meta = seoMap[pathname][lang];
-    const basePath = pathname === '/' ? '/' : pathname;
+    const basePath = pathname === '/' || pathname === '/404' ? '/' : pathname;
     const canonicalUrl = `https://planpanther.pro${basePath}${lang === 'es' ? '?lang=es' : ''}`;
 
     document.title = meta.title;
+    setMetaContent(
+      'meta[name="robots"]',
+      pathname === '/404'
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     setMetaContent('meta[name="description"]', meta.description);
     setMetaContent('meta[property="og:title"]', meta.title);
     setMetaContent('meta[property="og:description"]', meta.description);
     setMetaContent('meta[property="og:url"]', canonicalUrl);
     setMetaContent('meta[property="og:locale"]', lang === 'es' ? 'es_US' : 'en_US');
+    setMetaContent('meta[property="og:locale:alternate"]', lang === 'es' ? 'en_US' : 'es_US');
     setMetaContent('meta[name="twitter:title"]', meta.title);
     setMetaContent('meta[name="twitter:description"]', meta.description);
 
@@ -111,12 +172,58 @@ function RouteSeoManager({ pathname }: { pathname: RouteState['pathname'] }) {
     if (enAlt) enAlt.setAttribute('href', `https://planpanther.pro${basePath}?lang=en`);
     if (esAlt) esAlt.setAttribute('href', `https://planpanther.pro${basePath}?lang=es`);
     if (xDef) xDef.setAttribute('href', `https://planpanther.pro${basePath}`);
+
+    // Dynamic per-route BreadcrumbList JSON-LD for search & AI answer engines
+    const crumbLabels: Record<RouteState['pathname'], Record<'en' | 'es', string>> = {
+      '/': { en: 'Home', es: 'Inicio' },
+      '/projects': { en: 'Projects', es: 'Proyectos' },
+      '/start': { en: 'Start a Project', es: 'Iniciar Proyecto' },
+      '/takeoff-vr': { en: '3D VR Takeoff Walkthrough', es: 'Recorrido 3D VR' },
+      '/privacy': { en: 'Privacy Policy', es: 'Política de Privacidad' },
+      '/terms': { en: 'Terms & Conditions', es: 'Términos y Condiciones' },
+      '/cookies': { en: 'Cookie Policy', es: 'Política de Cookies' },
+      '/404': { en: 'Not Found', es: 'No Encontrada' },
+    };
+    const itemListElement = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: crumbLabels['/'][lang],
+        item: `https://planpanther.pro/${lang === 'es' ? '?lang=es' : ''}`,
+      },
+      ...(pathname !== '/' && pathname !== '/404'
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: crumbLabels[pathname][lang],
+              item: canonicalUrl,
+            },
+          ]
+        : []),
+    ];
+
+    let crumbScript = document.getElementById('route-breadcrumb-jsonld') as HTMLScriptElement | null;
+    if (!crumbScript) {
+      crumbScript = document.createElement('script');
+      crumbScript.id = 'route-breadcrumb-jsonld';
+      crumbScript.type = 'application/ld+json';
+      document.head.appendChild(crumbScript);
+    }
+    crumbScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement,
+    });
+
+    trackPageView(pathname, meta.title);
+    return initScrollDepthTracking(pathname);
   }, [pathname, lang]);
   return null;
 }
 
 interface RouteState {
-  pathname: '/' | '/projects' | '/start' | '/takeoff-vr';
+  pathname: '/' | '/projects' | '/start' | '/takeoff-vr' | '/privacy' | '/terms' | '/cookies' | '/404';
   query: string;
   location: string;
   mode: 'sourcing' | 'project';
@@ -124,10 +231,21 @@ interface RouteState {
   vrZone: VrZoneCode;
 }
 
+const KNOWN_ROUTES = new Set<RouteState['pathname']>([
+  '/',
+  '/projects',
+  '/start',
+  '/takeoff-vr',
+  '/privacy',
+  '/terms',
+  '/cookies',
+]);
+
 function parseRouteFromWindow(): RouteState {
-  const rawPath = window.location.pathname;
-  const pathname: RouteState['pathname'] =
-    rawPath === '/projects' || rawPath === '/start' || rawPath === '/takeoff-vr' ? rawPath : '/';
+  const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const pathname: RouteState['pathname'] = KNOWN_ROUTES.has(rawPath as RouteState['pathname'])
+    ? (rawPath as RouteState['pathname'])
+    : '/404';
   const params = new URLSearchParams(window.location.search);
   const rawMode = params.get('mode');
   const rawZone = params.get('zone');
@@ -361,6 +479,24 @@ export default function App() {
                     onBrowseProjects={() => navigate('/projects')}
                   />
                 </Suspense>
+              ) : route.pathname === '/privacy' ||
+                route.pathname === '/terms' ||
+                route.pathname === '/cookies' ? (
+                <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
+                  <LegalPages
+                    page={route.pathname.slice(1) as 'privacy' | 'terms' | 'cookies'}
+                    onBackHome={() => navigate('/')}
+                    onNavigate={navigate}
+                  />
+                </Suspense>
+              ) : route.pathname === '/404' ? (
+                <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
+                  <NotFoundPage
+                    onBackHome={() => navigate('/')}
+                    onBrowseProjects={() => navigate('/projects')}
+                    onStartProject={() => handleStartProject('project')}
+                  />
+                </Suspense>
               ) : (
                 <>
                   <Hero
@@ -390,6 +526,7 @@ export default function App() {
             </main>
 
             <SiteFooter onNavigate={navigate} />
+            <CookieConsentBanner onNavigate={navigate} />
           </div>
         </ClickSpark>
       )}

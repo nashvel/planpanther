@@ -22,6 +22,8 @@
     <link rel="alternate" hreflang="en" href="https://planpanther.pro/?lang=en" />
     <link rel="alternate" hreflang="es" href="https://planpanther.pro/?lang=es" />
     <link rel="alternate" hreflang="x-default" href="https://planpanther.pro/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://planpanther.pro/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs-Full.txt" href="https://planpanther.pro/llms-full.txt" />
 
     <!-- Icons & Manifest -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -86,6 +88,19 @@
             }
           },
           {
+            "@type": "WebPage",
+            "@id": "https://planpanther.pro/#webpage",
+            "url": "https://planpanther.pro/",
+            "name": "PlanPanther — Commercial Flooring Estimating & Division 09 Quantity Takeoffs",
+            "isPartOf": { "@id": "https://planpanther.pro/#website" },
+            "about": { "@id": "https://planpanther.pro/#organization" },
+            "inLanguage": ["en-US", "es-US"],
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": ["#hero-heading", "#bottleneck-heading", "#services-heading", "#faq-heading"]
+            }
+          },
+          {
             "@type": "ProfessionalService",
             "@id": "https://planpanther.pro/#organization",
             "name": "PlanPanther",
@@ -94,13 +109,45 @@
             "image": "https://planpanther.pro/og-image.png?v=2",
             "telephone": "+1-916-249-7668",
             "availableLanguage": ["English", "Spanish"],
+            "priceRange": "$$",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+1-916-249-7668",
+              "contactType": "estimating desk",
+              "areaServed": "US-CA",
+              "availableLanguage": ["English", "Spanish"],
+              "hoursAvailable": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "07:00",
+                "closes": "17:30"
+              }
+            },
+            "knowsAbout": [
+              "CSI Division 09 Commercial Flooring",
+              "CSI 09 68 13 Carpet Tile Takeoffs",
+              "CSI 09 65 19 Commercial LVT Quantity Takeoffs",
+              "CSI 09 65 16 Sheet Vinyl & Integral Flash Cove",
+              "CSI 09 30 13 Commercial Porcelain & Ceramic Tile",
+              "CSI 09 67 23 Epoxy & Resinous Flooring",
+              "CSI 09 65 13 Rubber Flooring, Stair Treads & Wall Base",
+              "CSI 09 64 00 Commercial Hardwood",
+              "CSI 09 66 23 Terrazzo",
+              "Subfloor Moisture Mitigation & Addenda Tracking",
+              "General Contractor Bidder List Verification"
+            ],
             "description": "Division 09 commercial flooring estimating, project sourcing, color-coded quantity takeoffs, specification cutsheets, and verified general contractor bidder lists.",
             "areaServed": [
               { "@type": "State", "name": "California" },
+              { "@type": "Place", "name": "Tri-Valley (Livermore)" },
               { "@type": "Place", "name": "San Francisco Bay Area" },
-              { "@type": "Place", "name": "Sacramento" },
-              { "@type": "Place", "name": "Tri-Valley" },
+              { "@type": "Place", "name": "Oakland" },
               { "@type": "Place", "name": "San Jose" },
+              { "@type": "Place", "name": "Sacramento" },
+              { "@type": "Place", "name": "Stockton" },
+              { "@type": "Place", "name": "Santa Rosa" },
+              { "@type": "Place", "name": "Monterey" },
+              { "@type": "Place", "name": "Fresno" },
               { "@type": "Place", "name": "Central Valley" }
             ],
             "serviceType": [
@@ -167,39 +214,80 @@
             }
           },
           {
+            "@type": "HowTo",
+            "@id": "https://planpanther.pro/#how-it-works",
+            "name": "How to Get a Bid-Ready Division 09 Commercial Flooring Takeoff",
+            "description": "Four steps from commercial bid invite to priced flooring proposal with PlanPanther.",
+            "totalTime": "PT48H",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Tell us what you bid",
+                "text": "Share your driving radius, Division 09 finish specialties, and minimum SF threshold—or upload a set of drawings you already have."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "We find your projects",
+                "text": "We sweep regional plan rooms daily, verify active bidding general contractors, and filter out out-of-scope or residential jobs."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "We prepare your package",
+                "text": "Our estimators extract Division 09 specs, color-code every floorplan zone, and tabulate room-by-room SF/LF quantities and addenda."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "You price and bid",
+                "text": "Your estimating team opens a clean, bid-ready package within 24–48 hours—ready to apply material pricing, labor, and margin."
+              }
+            ]
+          },
+          {
             "@type": "FAQPage",
             "@id": "https://planpanther.pro/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "How fast is turnaround on a commercial Division 09 takeoff?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Standard commercial projects under 50,000 SF are delivered within 24 to 48 hours. Larger multi-building campuses or urgent bid-week rush sets are scheduled to hit your internal pricing deadline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What file formats do we receive in each package?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every package includes color-coded floorplan PDFs, a Division 09 finish schedule and cutsheet in Excel/CSV and PDF, and a verified GC bidder contact sheet ready for your CRM or bid log."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you source local projects if we don't have plans yet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Select Find projects for me with your target territory and finish scope. We monitor regional plan rooms, filter out residential or out-of-scope work, and send you qualified commercial bids."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you handle addenda or last-minute spec revisions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We log all issued addenda against the original Division 09 finish schedule and update affected SF/LF quantities so your final bid reflects the latest architectural revision."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Which commercial flooring finishes do you measure?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "We cover the full Division 09 flooring scope: modular carpet tile, broadloom, commercial LVT/LVP, homogeneous and heterogeneous sheet vinyl with flash coving, epoxy and resinous flooring, terrazzo, hardwood, porcelain and ceramic tile, rubber flooring, stair treads, wall base, and metal transition strips."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is included in every project package?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Every package arrives in your inbox ready to price: a Division 09 Specification Cutsheet (manufacturers, product codes, substrate/moisture limits, addenda), color-coded PDF takeoff plans with room-by-room SF and LF markups, and a verified General Contractor bidder list with estimator contact info."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is your typical turnaround time?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Standard commercial takeoffs are delivered within 24 to 48 business hours depending on square footage and sheet count. For overflow bids with tight deadlines, include your bid date when submitting plans so we schedule delivery ahead of your pricing review."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can you support our in-house estimating team during peak bid weeks?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Many clients already have senior estimators who get bottlenecked when multiple large commercial bids land in the same week. Forward us the invite or drawing set—we handle spec review and digital takeoffs so your team focuses on pricing and GC relationships."
+                  "text": "We cover the full CSI Division 09 flooring scope: modular carpet tile (09 68 13), commercial LVT/LVP (09 65 19), sheet vinyl with flash cove (09 65 16), porcelain and ceramic tile (09 30 13), epoxy and resinous flooring (09 67 23), rubber flooring and stair treads (09 65 13), commercial hardwood (09 64 00), terrazzo (09 66 23), wall base, transition strips, and moisture mitigation."
                 }
               }
             ]
@@ -225,15 +313,40 @@
   <body class="bg-background text-foreground antialiased selection:bg-primary/15 selection:text-foreground">
     <div id="root"></div>
     <noscript>
-      <main style="max-width: 720px; margin: 40px auto; padding: 0 20px; font-family: sans-serif;">
-        <h1>PlanPanther — Commercial Flooring Estimating &amp; Division 09 Quantity Takeoffs</h1>
+      <main style="max-width: 780px; margin: 40px auto; padding: 0 20px; font-family: sans-serif; line-height: 1.6;">
+        <h1>PlanPanther — Commercial Flooring Estimating &amp; CSI Division 09 Quantity Takeoffs</h1>
         <p>
-          More opportunities. Less groundwork. Smarter bids. We provide commercial flooring
-          project sourcing, Division 09 specification cutsheets, color-coded quantity takeoffs
-          (carpet tile, LVT, sheet vinyl with flash cove, porcelain tile, rubber, epoxy, terrazzo,
-          hardwood, wall base and transitions), and verified general contractor bidder lists.
+          More opportunities. Less groundwork. Smarter bids. PlanPanther sources commercial flooring
+          bids, extracts CSI Division 09 specifications, delivers color-coded digital quantity
+          takeoffs (PDF + Excel/CSV), and verifies general contractor bidder lists within 24–48 hours.
         </p>
-        <p>Call our estimating desk at <a href="tel:+19162497668">(916) 249-7668</a>.</p>
+        <h2>Core Division 09 Estimating Services</h2>
+        <ul>
+          <li><strong>Project Sourcing:</strong> Daily regional plan-room monitoring matching your territory and minimum SF threshold.</li>
+          <li><strong>Specifications (CSI 09 65 00 – 09 68 00):</strong> Manufacturers, finish codes, adhesives, moisture limits, and addenda flags.</li>
+          <li><strong>Quantity Takeoffs:</strong> Color-coded floorplans with room-by-room net SF, perimeter base LF, transitions, and stair treads.</li>
+          <li><strong>Verified GC Contacts:</strong> Direct general contractor estimator names, emails, phones, and bid-due dates.</li>
+          <li><strong>Project Cutsheets &amp; Overflow Estimating:</strong> 1-page scope briefs and on-demand estimating bench with no retainers.</li>
+        </ul>
+        <h2>Supported Commercial Flooring Scopes</h2>
+        <p>
+          Carpet Tile (09 68 13), Luxury Vinyl Tile / LVT (09 65 19), Sheet Vinyl &amp; Flash Cove (09 65 16),
+          Porcelain &amp; Ceramic Tile (09 30 13), Epoxy &amp; Resinous Flooring (09 67 23), Rubber Flooring &amp;
+          Stair Treads (09 65 13), Commercial Hardwood (09 64 00), Terrazzo (09 66 23), Wall Base &amp; Moisture Prep.
+        </p>
+        <h2>Service Territory</h2>
+        <p>
+          Northern and Central California: Tri-Valley (Livermore), San Francisco, Oakland, San Jose,
+          Sacramento, Stockton, Santa Rosa, Monterey, and Fresno.
+        </p>
+        <p>
+          Direct estimator desk (Mon–Fri 7:00 AM – 5:30 PM PT):
+          <a href="tel:+19162497668">(916) 249-7668</a> ·
+          <a href="/projects">Active Projects</a> ·
+          <a href="/start">Start a Project</a> ·
+          <a href="/takeoff-vr">3D VR Walkthrough</a> ·
+          <a href="/llms.txt">AI Reference (llms.txt)</a>
+        </p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
