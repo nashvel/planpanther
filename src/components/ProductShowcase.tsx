@@ -45,7 +45,7 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
     <section
       id="takeoff"
       aria-labelledby="takeoff-heading"
-      className="relative z-10 overflow-x-clip bg-transparent px-5 sm:px-8 xl:px-20 pt-16 pb-16 lg:-mt-24 lg:pt-24 lg:pb-24"
+      className="relative z-10 overflow-x-clip bg-transparent px-5 sm:px-8 xl:px-20 pt-16 pb-16 lg:-mt-48 lg:pt-24 lg:pb-24"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         <AnimatedContent distance={36} duration={0.75} threshold={0.08} className="w-full">

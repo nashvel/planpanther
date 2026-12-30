@@ -69,7 +69,7 @@ export function Hero({
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip -mt-[4.5rem]"
       >
-        <div className="relative lg:h-[min(74vh,680px)]">
+        <div className="relative lg:h-[min(calc(74vh+6rem),776px)]">
           <div className="relative overflow-hidden rounded-b-[28px] lg:absolute lg:inset-0 lg:rounded-b-[48px]">
             <video
               ref={copyVideoRef}
@@ -85,7 +85,7 @@ export function Hero({
             </video>
             <div className="pointer-events-none absolute inset-0 bg-background/58" />
           </div>
-          <div className="relative mx-auto flex w-full max-w-7xl items-start px-5 py-10 sm:px-8 lg:h-full lg:items-center lg:pt-[4.5rem] lg:pb-10">
+          <div className="relative z-10 mx-auto flex w-full max-w-7xl items-start px-5 py-10 sm:px-8 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[min(74vh,680px)] lg:items-center lg:pt-[4.5rem] lg:pb-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <AnimatedContent
               trigger="mount"
