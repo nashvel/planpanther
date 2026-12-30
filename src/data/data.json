@@ -224,9 +224,13 @@
   "hero": {
     "parallax": {
       "title": "PlanPanther",
-      "backgroundAlt": "Estimator reviewing floor plans and coating samples at a desk",
+      "backgroundAlt": "California commercial interior with a polished concrete floor and a measured floor-plan overlay",
       "midAlt": "Measured commercial floor plan with epoxy, polished concrete, and sealed concrete zones",
       "foregroundAlt": "Epoxy flake sample, polished concrete chips, sealed concrete tile, rolled drawings, and a scale ruler"
+    },
+    "copyVideo": {
+      "src": "/assets/hero/parallax-bg.mp4",
+      "label": "Estimator reviewing floor plans and coating samples at a desk"
     },
     "headline": "Browse free California floor-coating leads",
     "description": "Search epoxy, urethane cement, polished concrete, and sealed concrete jobs at no cost. Pay only when you unlock PlanPanther’s measured package.",

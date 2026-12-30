@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRightIcon, FileTextIcon, SearchIcon } from './Icons';
 import { ProductShowcase } from './ProductShowcase';
 import { UnlockPreviewCard } from './UnlockPreviewCard';
@@ -23,6 +24,29 @@ export function Hero({
 }: HeroProps) {
   const { data } = useLanguage();
   const { hero, bottleneck } = data;
+  const copyVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = copyVideoRef.current;
+    if (!video) return;
+
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPlayback = () => {
+      if (media.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+        return;
+      }
+      video.muted = true;
+      void video.play().catch(() => {
+        // Autoplay can be blocked; the first frame still shows.
+      });
+    };
+
+    syncPlayback();
+    media.addEventListener('change', syncPlayback);
+    return () => media.removeEventListener('change', syncPlayback);
+  }, []);
 
   const runAction = (id: string) => {
     if (id === 'browse') {
@@ -48,15 +72,29 @@ export function Hero({
       >
         <ParallaxScrolling
           title={hero.parallax.title}
-          backgroundSrc="/assets/hero/parallax-bg.mp4"
+          backgroundSrc="/assets/hero/parallax-bg.jpg"
           midSrc="/assets/hero/parallax-mid.png"
           foregroundSrc="/assets/hero/parallax-fg.png"
           backgroundAlt={hero.parallax.backgroundAlt}
           midAlt={hero.parallax.midAlt}
           foregroundAlt={hero.parallax.foregroundAlt}
         />
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-16 pb-16 lg:pt-24 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="relative overflow-hidden">
+          <video
+            ref={copyVideoRef}
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={hero.copyVideo.label}
+          >
+            <source src={hero.copyVideo.src} type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-background/80" />
+          <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 pt-16 pb-16 lg:pt-24 lg:pb-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <AnimatedContent
               trigger="mount"
               distance={28}
@@ -124,6 +162,7 @@ export function Hero({
                 ))}
               </ul>
             </AnimatedContent>
+            </div>
           </div>
         </div>
       </section>

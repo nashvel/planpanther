@@ -32,7 +32,6 @@ export function ParallaxScrolling({
   foregroundAlt,
 }: ParallaxScrollingProps) {
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const root = parallaxRef.current;
@@ -69,46 +68,20 @@ export function ParallaxScrolling({
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncPlayback = () => {
-      if (media.matches) {
-        video.pause();
-        video.removeAttribute('autoplay');
-        return;
-      }
-      video.muted = true;
-      void video.play().catch(() => {
-        // Autoplay can be blocked; the first frame still shows.
-      });
-    };
-
-    syncPlayback();
-    media.addEventListener('change', syncPlayback);
-    return () => media.removeEventListener('change', syncPlayback);
-  }, []);
-
   return (
     <div className="parallax" ref={parallaxRef}>
       <div className="parallax__header">
         <div className="parallax__visuals">
           <div data-parallax-layers className="parallax__layers">
-            <video
-              ref={videoRef}
-              className="parallax__layer-img is-background"
+            <img
+              src={backgroundSrc}
+              loading="eager"
+              width={1600}
+              height={900}
               data-parallax-layer="1"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label={backgroundAlt}
-            >
-              <source src={backgroundSrc} type="video/mp4" />
-            </video>
+              alt={backgroundAlt}
+              className="parallax__layer-img is-background"
+            />
             <img
               src={midSrc}
               loading="eager"
