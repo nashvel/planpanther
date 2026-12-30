@@ -95,7 +95,7 @@
             "heading": "Desbloquear",
             "links": [
               { "label": "Paquete de muestra", "href": "/projects/260001" },
-              { "label": "Precios de desbloqueo", "href": "#pricing-snapshot" },
+              { "label": "Precios de desbloqueo", "href": "/pricing" },
               { "label": "Explorar leads", "href": "/projects" }
             ]
           }
@@ -191,7 +191,7 @@
           "heading": "Paquete",
           "links": [
             { "label": "Seis entregables", "href": "#deliverables" },
-            { "label": "Precios de desbloqueo", "href": "#pricing-snapshot" },
+            { "label": "Precios de desbloqueo", "href": "/pricing" },
             { "label": "Paquete de muestra", "href": "/projects/260001" },
             { "label": "Explorar leads", "href": "/projects" }
           ]
@@ -693,7 +693,7 @@
         "1 crédito desbloquea cualquier tamaño elegible",
         "Acceso permanente y actualizaciones de adendas gratis"
       ],
-      "cta": "Ver planes"
+      "cta": "Ver niveles de suscripción"
     }
   },
   "startSection": {

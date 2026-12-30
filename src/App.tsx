@@ -12,7 +12,6 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
-import { PricingSnapshot } from './components/PricingSnapshot';
 import { BRAND } from './config/brand';
 import { initScrollDepthTracking, trackPageView } from './lib/analytics';
 
@@ -506,10 +505,6 @@ export default function App() {
                 <ProcessAndFinishes
                   onBrowseProjects={() => navigate('/projects')}
                   onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
-                />
-                <PricingSnapshot
-                  onViewPricing={() => navigate('/pricing')}
-                  onBrowseProjects={() => navigate('/projects')}
                 />
                 <ServicesSection
                   onBrowseProjects={() => navigate('/projects')}

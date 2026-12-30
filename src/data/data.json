@@ -95,7 +95,7 @@
             "heading": "Unlock",
             "links": [
               { "label": "Sample package", "href": "/projects/260001" },
-              { "label": "Unlock pricing", "href": "#pricing-snapshot" },
+              { "label": "Unlock pricing", "href": "/pricing" },
               { "label": "Browse leads", "href": "/projects" }
             ]
           }
@@ -191,7 +191,7 @@
           "heading": "Package",
           "links": [
             { "label": "Six deliverables", "href": "#deliverables" },
-            { "label": "Unlock pricing", "href": "#pricing-snapshot" },
+            { "label": "Unlock pricing", "href": "/pricing" },
             { "label": "Sample package", "href": "/projects/260001" },
             { "label": "Browse leads", "href": "/projects" }
           ]
@@ -693,7 +693,7 @@
         "1 credit unlocks any eligible project size",
         "Permanent access plus free addenda updates"
       ],
-      "cta": "See plans"
+      "cta": "See subscription levels"
     }
   },
   "startSection": {

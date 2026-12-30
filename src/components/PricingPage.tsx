@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, CheckIcon } from './Icons';
-import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import { BRAND } from '../config/brand';
 
@@ -72,8 +71,9 @@ export function PricingPage({
   onSignIn,
   onBackHome,
 }: PricingPageProps) {
-  const { lang, ui } = useLanguage();
+  const { lang, ui, data } = useLanguage();
   const isEs = lang === 'es';
+  const snapshot = data.pricingSnapshot;
 
   const [jobsPerMonth, setJobsPerMonth] = useState<number>(4);
   const [typicalSize, setTypicalSize] = useState<CalcSize>('medium');
@@ -117,31 +117,66 @@ export function PricingPage({
             <span>{ui.backHome}</span>
           </button>
 
-          <div className="max-w-3xl">
-            <span className="eyebrow text-primary block mb-2">
-              {isEs
-                ? 'PRECIOS TRANSPARENTES · CALIFORNIA'
-                : 'TRANSPARENT MARKETPLACE PRICING · CALIFORNIA'}
-            </span>
-            <h1 className="display text-5xl sm:text-6xl md:text-[68px] leading-[0.95] text-foreground mb-4">
-              <RisingInk
-                text={isEs ? 'CRÉDITOS O PAGO POR PROYECTO.' : 'CREDITS OR PAY-PER-PROJECT.'}
-                maxLift={11}
-                radius={140}
-              />
+          <div className="mx-auto w-full max-w-[920px]">
+            <h1 className="text-center text-[36px] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px]">
+              {snapshot.headline}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-              {isEs
-                ? 'Explora gratis todos los leads de recubrimientos de pisos en California. Desbloquea paquetes medidos con 1 crédito de suscriptor ($100–$150 efectivo) o paga la tarifa publicada en efectivo sin suscripción.'
-                : 'Browse California floor-coatings leads for free. Unlock measured scope packages with 1 subscriber credit ($100–$150 effective) or pay posted cash tiers with no subscription required.'}
-            </p>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <article className="flex min-h-[420px] flex-col rounded-[28px] bg-muted px-7 py-8 sm:px-8">
+                <p className="text-[18px] font-semibold text-foreground">{snapshot.free.name}</p>
+                <p className="mt-4 text-[52px] font-semibold leading-none tracking-[-0.04em] text-foreground tabular-nums">
+                  {snapshot.free.price}
+                </p>
+                <ul className="mt-8 flex flex-col gap-3.5">
+                  {snapshot.free.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-[15px] leading-snug text-foreground">
+                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#22c55e]" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={onBrowseProjects}
+                  className="mt-auto inline-flex h-12 w-full items-center justify-center rounded-full bg-card text-[15px] font-semibold text-foreground shadow-sm hover:bg-background transition-colors cursor-pointer"
+                >
+                  {snapshot.free.cta}
+                </button>
+              </article>
+
+              <article className="flex min-h-[420px] flex-col rounded-[28px] border-2 border-primary bg-card px-7 py-8 sm:px-8">
+                <p className="text-[18px] font-semibold text-foreground">{snapshot.paid.name}</p>
+                <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-[52px] font-semibold leading-none tracking-[-0.04em] text-foreground tabular-nums">
+                    {snapshot.paid.price}
+                  </span>
+                  <span className="text-[15px] text-muted-foreground">{snapshot.paid.priceNote}</span>
+                </p>
+                <ul className="mt-8 flex flex-col gap-3.5">
+                  {snapshot.paid.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-[15px] leading-snug text-foreground">
+                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#22c55e]" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('subscription-levels')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="mt-auto inline-flex h-12 w-full items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-primary-foreground hover:opacity-92 transition-opacity cursor-pointer"
+                >
+                  {snapshot.paid.cta}
+                </button>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-10 lg:pt-14 flex flex-col gap-14">
         {/* 1. 3 Subscription Levels */}
-        <section aria-labelledby="sub-tiers-heading">
+        <section id="subscription-levels" aria-labelledby="sub-tiers-heading">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <span className="eyebrow text-primary block mb-1.5">
