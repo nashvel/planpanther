@@ -280,6 +280,7 @@
     "name": "Paquete de muestra",
     "description": "Planos medidos, reporte de recubrimientos, resumen técnico, lista de postores, detalles del proyecto y documentos de un lead de recubrimientos en California.",
     "cta": "Ver paquete de muestra",
+    "mascotAlt": "Mascota de PlanPanther asomándose sobre la vista previa del paquete de muestra",
     "specPagesLabel": "Páginas de especificación revisadas",
     "wageLabel": "Estatus de salario prevaleciente",
     "biddersLabel": "contratistas generales confirmados",
@@ -669,25 +670,30 @@
     ]
   },
   "pricingSnapshot": {
-    "eyebrow": "CRÉDITOS O EFECTIVO",
-    "headline": "DESBLOQUEA CON 1 CRÉDITO O PRECIO PUBLICADO.",
-    "description": "Los suscriptores usan 1 crédito en cualquier tamaño de proyecto. El resto paga el precio en efectivo publicado. Cada nivel de suscripción cuesta menos por proyecto que comprar sin suscripción.",
-    "cta": "Comparar precios completos",
-    "monthLabel": "mes",
-    "creditsLabel": "créditos / mes",
-    "perProjectLabel": "por proyecto",
-    "cashEyebrow": "TARIFAS EN EFECTIVO SIN SUSCRIPCIÓN",
-    "termNote": "Las suscripciones corren en plazos de 3 meses. Los créditos vencen al cierre de mes, con un rollover limitado el primer mes para altas tardías. Consulta Precios para los términos completos.",
-    "levels": [
-      { "name": "Nivel 1", "credits": 2, "monthlyPrice": 300, "perProject": 150 },
-      { "name": "Nivel 2", "credits": 4, "monthlyPrice": 500, "perProject": 125 },
-      { "name": "Nivel 3", "credits": 8, "monthlyPrice": 800, "perProject": 100 }
-    ],
-    "cashTiers": [
-      { "name": "Pequeño", "price": 150, "detail": "Hasta 20,000 SF" },
-      { "name": "Mediano", "price": 200, "detail": "Más de 20,000 SF con varios alcances" },
-      { "name": "Grande", "price": 275, "detail": "Más de 100,000 SF con varios alcances" }
-    ]
+    "headline": "Gratis para empezar",
+    "free": {
+      "name": "Gratis",
+      "price": "$0",
+      "features": [
+        "Explora cada lead de recubrimientos en California",
+        "Ve fechas de cierre, alcances y conteo de CG confirmados",
+        "Busca por ciudad, condado y oficio",
+        "Previsualiza un paquete medido de muestra"
+      ],
+      "cta": "Explorar proyectos gratis"
+    },
+    "paid": {
+      "name": "Desbloquear",
+      "price": "$300",
+      "priceNote": "/ mes, o efectivo desde $150",
+      "features": [
+        "Planos medidos y reporte de recubrimientos",
+        "Resumen técnico, contactos de postores y documentos",
+        "1 crédito desbloquea cualquier tamaño elegible",
+        "Acceso permanente y actualizaciones de adendas gratis"
+      ],
+      "cta": "Ver planes"
+    }
   },
   "startSection": {
     "eyebrow": "BÚSQUEDAS GUARDADAS Y SERVICIOS DE SUSCRIPTOR",

@@ -507,7 +507,10 @@ export default function App() {
                   onBrowseProjects={() => navigate('/projects')}
                   onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
                 />
-                <PricingSnapshot onViewPricing={() => navigate('/pricing')} />
+                <PricingSnapshot
+                  onViewPricing={() => navigate('/pricing')}
+                  onBrowseProjects={() => navigate('/projects')}
+                />
                 <ServicesSection
                   onBrowseProjects={() => navigate('/projects')}
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}

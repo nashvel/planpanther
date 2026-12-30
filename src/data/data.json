@@ -280,6 +280,7 @@
     "name": "Sample package",
     "description": "Measured plans, coatings report, spec summary, bidder list, project details, and documents for one California floor-coatings lead.",
     "cta": "View sample package",
+    "mascotAlt": "Cute PlanPanther mascot peeking over the sample package preview",
     "specPagesLabel": "Spec pages reviewed",
     "wageLabel": "Prevailing wage status",
     "biddersLabel": "confirmed general contractors",
@@ -669,25 +670,30 @@
     ]
   },
   "pricingSnapshot": {
-    "eyebrow": "CREDITS OR CASH",
-    "headline": "UNLOCK WITH 1 CREDIT OR POSTED CASH.",
-    "description": "Subscribers spend 1 credit on any project size. Everyone else pays the posted cash price. Every subscription level costs less per project than buying without a subscription.",
-    "cta": "Compare full pricing",
-    "monthLabel": "mo",
-    "creditsLabel": "credits / month",
-    "perProjectLabel": "per project",
-    "cashEyebrow": "NON-SUBSCRIBER CASH TIERS",
-    "termNote": "Subscriptions run in 3-month terms. Credits expire at month end, with a limited first-month rollover for late sign-ups. See Pricing for full terms.",
-    "levels": [
-      { "name": "Level 1", "credits": 2, "monthlyPrice": 300, "perProject": 150 },
-      { "name": "Level 2", "credits": 4, "monthlyPrice": 500, "perProject": 125 },
-      { "name": "Level 3", "credits": 8, "monthlyPrice": 800, "perProject": 100 }
-    ],
-    "cashTiers": [
-      { "name": "Small", "price": 150, "detail": "Up to 20,000 SF" },
-      { "name": "Medium", "price": 200, "detail": "Over 20,000 SF with multiple scopes" },
-      { "name": "Large", "price": 275, "detail": "Over 100,000 SF with multiple scopes" }
-    ]
+    "headline": "Free to start",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "features": [
+        "Browse every California floor-coatings lead",
+        "See bid dates, scopes, and confirmed GC counts",
+        "Search by city, county, and trade",
+        "Preview a sample measured package"
+      ],
+      "cta": "Browse projects free"
+    },
+    "paid": {
+      "name": "Unlock",
+      "price": "$300",
+      "priceNote": "/ mo, or cash from $150",
+      "features": [
+        "Measured plans and coatings report",
+        "Spec summary, bidder contacts, and documents",
+        "1 credit unlocks any eligible project size",
+        "Permanent access plus free addenda updates"
+      ],
+      "cta": "See plans"
+    }
   },
   "startSection": {
     "eyebrow": "SAVED SEARCHES & SUBSCRIBER SERVICES",

@@ -162,8 +162,8 @@ export function PricingPage({
             {SUBSCRIPTION_TIERS.map((tier) => (
               <article
                 key={tier.id}
-                className={`rounded-[22px] border p-6 sm:p-7 flex flex-col justify-between gap-6 bg-card shadow-sheet ${
-                  tier.popular ? 'border-primary ring-1 ring-primary/25' : 'border-border'
+                className={`rounded-[28px] border-2 p-6 sm:p-8 flex flex-col justify-between gap-6 ${
+                  tier.popular ? 'border-primary bg-card' : 'border-transparent bg-muted'
                 }`}
               >
                 <div className="flex flex-col gap-4">
@@ -197,7 +197,7 @@ export function PricingPage({
 
                   <ul className="pt-4 border-t border-border flex flex-col gap-2.5 text-sm text-foreground/90">
                     <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
                       <span>
                         {isEs
                           ? `Créditos extra: $${tier.extraCreditPrice} c/u (expiran en 1 mes)`
@@ -205,7 +205,7 @@ export function PricingPage({
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
                       <span>
                         {isEs
                           ? 'Desbloquea proyectos Pequeños, Medianos o Grandes por 1 crédito'
@@ -213,7 +213,7 @@ export function PricingPage({
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
                       <span>
                         {isEs
                           ? 'Incluye acceso a Procesar mi proyecto y Plano y propuesta de visita'
@@ -221,7 +221,7 @@ export function PricingPage({
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
                       <span>
                         {isEs
                           ? 'Acceso permanente en Mis Proyectos + adendas y postores gratis'
@@ -234,10 +234,10 @@ export function PricingPage({
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className={`h-11 w-full rounded-md text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`h-12 w-full rounded-full text-[15px] font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer ${
                     tier.popular
                       ? 'bg-primary text-primary-foreground hover:opacity-92'
-                      : 'border border-border bg-background text-foreground hover:border-primary hover:text-primary'
+                      : 'bg-card text-foreground shadow-sm hover:bg-background'
                   }`}
                 >
                   <span>{isEs ? 'Elegir plan (Fase 2)' : 'Select plan (Phase 2)'}</span>
