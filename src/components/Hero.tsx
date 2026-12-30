@@ -85,7 +85,7 @@ export function Hero({
             </video>
             <div className="pointer-events-none absolute inset-0 bg-background/58" />
           </div>
-          <div className="relative mx-auto flex w-full max-w-7xl items-center px-5 py-16 sm:px-8 lg:min-h-[calc(56.25vw+4.5rem)] lg:pt-[calc(4.5rem+5rem)] lg:pb-20">
+          <div className="relative mx-auto flex w-full max-w-7xl items-start px-5 py-10 sm:px-8 lg:min-h-[calc(56.25vw+4.5rem)] lg:pt-[7.5rem] lg:pb-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <AnimatedContent
               trigger="mount"
