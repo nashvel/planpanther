@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BRAND } from '../config/brand';
+import { useTheme } from '../context/ThemeContext';
 
 interface BrandLogoProps {
   variant?: 'light' | 'dark';
@@ -8,12 +9,14 @@ interface BrandLogoProps {
 
 export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
   const [imgError, setImgError] = useState(false);
+  const { resolved } = useTheme();
   const isNav = size === 'nav';
-  const heightClass = isNav ? 'h-7 sm:h-8 w-auto' : 'h-12 w-auto';
+  const resolvedVariant = variant === 'light' && resolved === 'dark' ? 'dark' : variant;
+  const heightClass = isNav ? 'h-7 sm:h-8 w-auto' : 'h-14 sm:h-16 w-auto';
   const logo = isNav ? BRAND.logos.inline : BRAND.logos.stacked;
 
   if (imgError) {
-    const isLight = variant === 'light';
+    const isLight = resolvedVariant === 'light';
     return (
       <span
         className={`display inline-flex items-center text-2xl leading-none whitespace-nowrap shrink-0 ${
@@ -35,7 +38,7 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
         className={`${heightClass} object-contain block ${
-          variant === 'dark' ? 'brightness-0 invert' : ''
+          resolvedVariant === 'dark' ? 'brightness-0 invert' : ''
         }`}
       />
     </span>

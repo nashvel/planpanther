@@ -20,7 +20,114 @@ const APP_TITLES: Record<MacAppId, { menu: string; bar: string }> = {
   notes: { menu: 'Notes', bar: 'Estimator Takeoff Notes' },
 };
 
-export function TakeoffWorkspace() {
+interface MeasuredAreasPanelProps {
+  zones: TakeoffZoneItem[];
+  header: string;
+  scale: string;
+  totalLabel: string;
+  sqFtLabel: string;
+  lfLabel: string;
+  linearOnlyLabel: string;
+  activeCode: string | null;
+  lockedCode: string | null;
+  onHover: (code: string | null) => void;
+  onToggle: (code: string) => void;
+}
+
+function MeasuredAreasPanel({
+  zones,
+  header,
+  scale,
+  totalLabel,
+  sqFtLabel,
+  lfLabel,
+  linearOnlyLabel,
+  activeCode,
+  lockedCode,
+  onHover,
+  onToggle,
+}: MeasuredAreasPanelProps) {
+  return (
+    <div className="flex flex-col gap-2.5 bg-muted/50 p-3 min-h-0 lg:h-full">
+      <div className="flex items-center justify-between gap-2 px-1 shrink-0">
+        <span className="text-[12px] font-semibold text-foreground truncate">{header}</span>
+        <span className="text-[10px] font-medium text-muted-foreground shrink-0">{scale}</span>
+      </div>
+
+      <div
+        className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+        role="group"
+        aria-label={header}
+      >
+        {zones.map((zone) => {
+          const isSelected = activeCode === zone.code;
+          return (
+            <button
+              key={zone.code}
+              type="button"
+              aria-pressed={lockedCode === zone.code}
+              onMouseEnter={() => onHover(zone.code)}
+              onMouseLeave={() => onHover(null)}
+              onClick={() => onToggle(zone.code)}
+              className={`w-full text-left rounded-2xl border px-3 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer lg:flex-1 ${
+                isSelected
+                  ? 'border-primary/25 bg-accent shadow-[0_8px_20px_rgba(7,16,26,0.06)]'
+                  : 'border-border/70 bg-card hover:bg-card hover:border-border'
+              }`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className="size-8 rounded-xl shrink-0 flex items-center justify-center"
+                  style={{ backgroundColor: `color-mix(in srgb, ${zone.colorVar} 18%, transparent)` }}
+                  aria-hidden="true"
+                >
+                  <span
+                    className="size-2.5 rounded-full"
+                    style={{ backgroundColor: zone.colorVar }}
+                  />
+                </span>
+                <div className="min-w-0 leading-tight">
+                  <div className="text-[12px] font-semibold text-foreground truncate">{zone.name}</div>
+                  <div className="text-[10px] text-muted-foreground truncate">{zone.spec}</div>
+                </div>
+              </div>
+              <div className="text-right tabular-nums shrink-0 leading-tight">
+                {zone.areaSf > 0 ? (
+                  <>
+                    <div className="text-[12px] font-semibold text-foreground">
+                      {zone.areaSf.toLocaleString()}{' '}
+                      <span className="text-[10px] font-normal text-muted-foreground">{sqFtLabel}</span>
+                    </div>
+                    <div className="text-[10px] text-muted-foreground">
+                      {zone.baseLf.toLocaleString()} {lfLabel}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-[12px] font-semibold text-foreground">
+                      {zone.baseLf.toLocaleString()}{' '}
+                      <span className="text-[10px] font-normal text-muted-foreground">{lfLabel}</span>
+                    </div>
+                    <div className="text-[10px] text-muted-foreground">{linearOnlyLabel}</div>
+                  </>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <span className="text-[11px] font-medium text-muted-foreground truncate">{totalLabel}</span>
+        <span className="text-[13px] font-semibold text-primary tabular-nums shrink-0">
+          {TOTAL_TAKEOFF_SF.toLocaleString()} {sqFtLabel}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function TakeoffWorkspace({ embedded = false }: { embedded?: boolean }) {
   const { lang, data, ui } = useLanguage();
   const { takeoffSheet } = data;
   const zones = takeoffSheet.zones as TakeoffZoneItem[];
@@ -55,6 +162,79 @@ export function TakeoffWorkspace() {
     setLockedCode(null);
     setHoveredCode(null);
   };
+
+  const takeoffBody = (
+    <>
+      <div className="px-3 py-1.5 border-b border-border bg-background/80 flex items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-ink text-ink-foreground shrink-0">
+            {takeoffSheet.sheetCode}
+          </span>
+          <span className="text-[12px] font-semibold text-foreground truncate">
+            {takeoffSheet.title}
+          </span>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            className="text-[11px] font-semibold text-primary tabular-nums"
+            aria-live="polite"
+          >
+            {activeZone
+              ? activeZone.areaSf > 0
+                ? `${activeZone.code} · ${activeZone.areaSf.toLocaleString()} ${sqFtLabel}`
+                : `${activeZone.code} · ${activeZone.baseLf.toLocaleString()} ${lfLabel}`
+              : `${TOTAL_TAKEOFF_SF.toLocaleString()} ${sqFtLabel}`}
+          </span>
+          <button
+            type="button"
+            onClick={resetSelection}
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold transition-colors ${
+              lockedCode
+                ? 'border-primary/40 bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground cursor-pointer'
+                : 'border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer'
+            }`}
+          >
+            <RotateCcwIcon className="size-2.5" aria-hidden="true" />
+            <span>{ui.reset}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
+        <div className="lg:col-span-8 p-2.5 bg-card flex items-center justify-center min-h-[220px] lg:min-h-0 overflow-hidden">
+          <FloorplanCadSvg
+            activeCode={activeCode}
+            onHover={setHoveredCode}
+            onToggle={toggleLock}
+          />
+        </div>
+
+        <div className="lg:col-span-4 min-h-0 lg:h-full">
+          <MeasuredAreasPanel
+            zones={zones}
+            header={ui.finishScheduleHeader}
+            scale={takeoffSheet.scale}
+            totalLabel={ui.takeoffTotalsNet}
+            sqFtLabel={sqFtLabel}
+            lfLabel={lfLabel}
+            linearOnlyLabel={linearOnlyLabel}
+            activeCode={activeCode}
+            lockedCode={lockedCode}
+            onHover={setHoveredCode}
+            onToggle={toggleLock}
+          />
+        </div>
+      </div>
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div className="flex h-full min-h-0 flex-col overflow-hidden bg-card">
+        {takeoffBody}
+      </div>
+    );
+  }
 
   return (
     <div className="relative mx-auto w-full max-w-[1160px]">
@@ -231,7 +411,7 @@ export function TakeoffWorkspace() {
                   {/* Live Interactive 2-Column Takeoff Content */}
                   <div className="flex-1 min-h-0 grid grid-cols-12">
                     {/* Interactive Architectural CAD Floorplan (8 cols) */}
-                    <div className="col-span-8 p-2.5 bg-card border-r border-border flex items-center justify-center min-h-0 overflow-hidden">
+                    <div className="col-span-8 p-2.5 bg-card flex items-center justify-center min-h-0 overflow-hidden">
                       <FloorplanCadSvg
                         activeCode={activeCode}
                         onHover={setHoveredCode}
@@ -239,94 +419,20 @@ export function TakeoffWorkspace() {
                       />
                     </div>
 
-                    {/* Interactive Flooring Breakdown Sidebar (4 cols) */}
-                    <div className="col-span-4 flex flex-col justify-between bg-background min-h-0">
-                      <div className="min-h-0 flex-1 flex flex-col">
-                        <div className="px-3 py-1.5 border-b border-border flex items-center justify-between shrink-0">
-                          <span className="text-[11px] font-bold text-foreground truncate">
-                            {ui.finishScheduleHeader}
-                          </span>
-                          <span className="text-[9.5px] font-medium text-muted-foreground shrink-0">
-                            {takeoffSheet.scale}
-                          </span>
-                        </div>
-
-                        <div
-                          className="divide-y divide-border flex-1 flex flex-col justify-between overflow-y-auto"
-                          role="group"
-                          aria-label={ui.finishScheduleHeader}
-                        >
-                          {zones.map((zone) => {
-                            const isSelected = activeCode === zone.code;
-                            return (
-                              <button
-                                key={zone.code}
-                                type="button"
-                                aria-pressed={lockedCode === zone.code}
-                                onMouseEnter={() => setHoveredCode(zone.code)}
-                                onMouseLeave={() => setHoveredCode(null)}
-                                onClick={() => toggleLock(zone.code)}
-                                className={`w-full flex-1 text-left px-3 py-1 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                                  isSelected ? 'bg-accent' : 'hover:bg-accent/50'
-                                }`}
-                              >
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <span
-                                    className="size-2.5 rounded-full shrink-0"
-                                    style={{ backgroundColor: zone.colorVar }}
-                                    aria-hidden="true"
-                                  />
-                                  <div className="min-w-0 leading-tight">
-                                    <div className="text-[11px] font-semibold text-foreground truncate">
-                                      {zone.name}
-                                    </div>
-                                    <div className="text-[9.5px] text-muted-foreground truncate">
-                                      {zone.spec}
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="text-right tabular-nums shrink-0 leading-tight">
-                                  {zone.areaSf > 0 ? (
-                                    <>
-                                      <div className="text-[11px] font-semibold text-foreground">
-                                        {zone.areaSf.toLocaleString()}{' '}
-                                        <span className="text-[9px] font-normal text-muted-foreground">
-                                          {sqFtLabel}
-                                        </span>
-                                      </div>
-                                      <div className="text-[9px] text-muted-foreground">
-                                        {zone.baseLf.toLocaleString()} {lfLabel}
-                                      </div>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <div className="text-[11px] font-semibold text-foreground">
-                                        {zone.baseLf.toLocaleString()}{' '}
-                                        <span className="text-[9px] font-normal text-muted-foreground">
-                                          {lfLabel}
-                                        </span>
-                                      </div>
-                                      <div className="text-[9px] text-muted-foreground">
-                                        {linearOnlyLabel}
-                                      </div>
-                                    </>
-                                  )}
-                                </div>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Compact Totals Bar */}
-                      <div className="px-3 py-2 border-t border-border bg-ink text-ink-foreground flex items-center justify-between gap-2 shrink-0">
-                        <span className="text-[10.5px] font-semibold text-ink-muted truncate">
-                          {ui.takeoffTotalsNet}
-                        </span>
-                        <span className="text-[12px] font-bold text-primary-bright tabular-nums shrink-0">
-                          {TOTAL_TAKEOFF_SF.toLocaleString()} {sqFtLabel}
-                        </span>
-                      </div>
+                    <div className="col-span-4 min-h-0">
+                      <MeasuredAreasPanel
+                        zones={zones}
+                        header={ui.finishScheduleHeader}
+                        scale={takeoffSheet.scale}
+                        totalLabel={ui.takeoffTotalsNet}
+                        sqFtLabel={sqFtLabel}
+                        lfLabel={lfLabel}
+                        linearOnlyLabel={linearOnlyLabel}
+                        activeCode={activeCode}
+                        lockedCode={lockedCode}
+                        onHover={setHoveredCode}
+                        onToggle={toggleLock}
+                      />
                     </div>
                   </div>
                 </>
@@ -398,66 +504,19 @@ export function TakeoffWorkspace() {
           />
         </div>
 
-        <div className="divide-y divide-border bg-background">
-          {zones.map((zone) => {
-            const isSelected = activeCode === zone.code;
-            return (
-              <button
-                key={zone.code}
-                type="button"
-                aria-pressed={lockedCode === zone.code}
-                onClick={() => toggleLock(zone.code)}
-                className={`w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                  isSelected ? 'bg-accent' : 'hover:bg-accent/50'
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
-                    className="size-3 rounded-full shrink-0"
-                    style={{ backgroundColor: zone.colorVar }}
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-foreground truncate">
-                      {zone.name}
-                    </div>
-                    <div className="text-xs text-muted-foreground truncate">
-                      {zone.spec}
-                    </div>
-                  </div>
-                </div>
-                <div className="text-right tabular-nums shrink-0">
-                  {zone.areaSf > 0 ? (
-                    <>
-                      <div className="text-sm font-semibold text-foreground">
-                        {zone.areaSf.toLocaleString()} {sqFtLabel}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {zone.baseLf.toLocaleString()} {lfLabel}
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="text-sm font-semibold text-foreground">
-                        {zone.baseLf.toLocaleString()} {lfLabel}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {linearOnlyLabel}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="px-4 py-3 bg-ink text-ink-foreground flex items-center justify-between">
-          <span className="text-xs font-semibold text-ink-muted">{ui.takeoffTotalsNet}</span>
-          <span className="text-sm font-bold text-primary-bright tabular-nums">
-            {TOTAL_TAKEOFF_SF.toLocaleString()} {sqFtLabel}
-          </span>
-        </div>
+        <MeasuredAreasPanel
+          zones={zones}
+          header={ui.finishScheduleHeader}
+          scale={takeoffSheet.scale}
+          totalLabel={ui.takeoffTotalsNet}
+          sqFtLabel={sqFtLabel}
+          lfLabel={lfLabel}
+          linearOnlyLabel={linearOnlyLabel}
+          activeCode={activeCode}
+          lockedCode={lockedCode}
+          onHover={setHoveredCode}
+          onToggle={toggleLock}
+        />
       </div>
     </div>
   );

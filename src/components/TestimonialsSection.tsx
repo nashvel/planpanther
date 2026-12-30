@@ -1,21 +1,15 @@
 import { StarIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import { LAUNCH_FLAGS } from '../config/brand';
 import type { TestimonialItem } from '../data/planpantherData';
 
 export function TestimonialsSection() {
-  const { lang, data } = useLanguage();
+  const { data } = useLanguage();
   if (!LAUNCH_FLAGS.showTestimonials) return null;
   const { testimonialsSection } = data;
   const items = testimonialsSection.items as TestimonialItem[];
-
-  const highlights =
-    lang === 'es'
-      ? ['cotizar más obras', 'sin aumentar nómina']
-      : ['turn around more bids', 'without adding headcount'];
 
   return (
     <section
@@ -30,9 +24,9 @@ export function TestimonialsSection() {
           duration={0.75}
           stagger={0.08}
           threshold={0.12}
-          className="grid grid-cols-12 gap-8 items-end mb-12"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12"
         >
-          <div className="col-span-12 lg:col-span-6">
+          <div className="lg:col-span-6">
             <span className="eyebrow text-primary block mb-2">
               {testimonialsSection.eyebrow}
             </span>
@@ -43,12 +37,10 @@ export function TestimonialsSection() {
               <RisingInk text={testimonialsSection.headline} maxLift={10} radius={130} />
             </h2>
           </div>
-          <div className="col-span-12 lg:col-span-6">
-            <BlurHighlight
-              text={testimonialsSection.description}
-              highlights={highlights}
-              className="text-lg text-muted-foreground leading-relaxed text-pretty"
-            />
+          <div className="lg:col-span-6">
+            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+              {testimonialsSection.description}
+            </p>
           </div>
         </AnimatedContent>
 

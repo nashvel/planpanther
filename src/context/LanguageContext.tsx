@@ -38,6 +38,7 @@ interface UiLabels {
   takeoffTotalsNet: string;
   browseBids: string;
   tryItNow: string;
+  viewPricing: string;
   fullName: string;
   company: string;
   workEmail: string;
@@ -75,10 +76,11 @@ const UI_LABELS: Record<LanguageCode, UiLabels> = {
     findProjectsForMe: 'Find projects for me',
     reset: 'Reset',
     allZonesActive: 'All rooms shown',
-    finishScheduleHeader: 'Flooring Breakdown',
+    finishScheduleHeader: 'Measured areas',
     takeoffTotalsNet: 'Total Floor Area',
     browseBids: 'Browse bids',
     tryItNow: 'Try it now',
+    viewPricing: 'View pricing',
     fullName: 'Full name',
     company: 'Company',
     workEmail: 'Work email',
@@ -114,10 +116,11 @@ const UI_LABELS: Record<LanguageCode, UiLabels> = {
     findProjectsForMe: 'Buscar proyectos para mí',
     reset: 'Reiniciar',
     allZonesActive: 'Todos los espacios',
-    finishScheduleHeader: 'Desglose de Pisos',
+    finishScheduleHeader: 'Áreas medidas',
     takeoffTotalsNet: 'Área Total de Piso',
     browseBids: 'Ver licitaciones',
     tryItNow: 'Pruébalo ahora',
+    viewPricing: 'Ver precios',
     fullName: 'Nombre completo',
     company: 'Empresa',
     workEmail: 'Correo laboral',

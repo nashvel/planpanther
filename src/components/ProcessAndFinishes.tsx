@@ -20,7 +20,7 @@ export function ProcessAndFinishes({ onStartProject, onBrowseProjects }: Process
       className="bg-card py-16 lg:py-24 border-b border-border scroll-mt-16"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left (5 cols): Cutout Estimator Model (Pose 2) */}
           <AnimatedContent
             direction="horizontal"
@@ -28,7 +28,7 @@ export function ProcessAndFinishes({ onStartProject, onBrowseProjects }: Process
             distance={60}
             duration={0.8}
             threshold={0.15}
-            className="col-span-12 lg:col-span-5 flex justify-center lg:justify-start"
+            className="lg:col-span-5 flex justify-center lg:justify-start"
           >
             <img
               src={processSection.spokesperson.src}
@@ -37,7 +37,7 @@ export function ProcessAndFinishes({ onStartProject, onBrowseProjects }: Process
               height={processSection.spokesperson.height}
               loading="lazy"
               decoding="async"
-              className="w-full max-w-[380px] h-auto block select-none"
+              className="w-full max-w-[360px] h-auto block select-none"
             />
           </AnimatedContent>
 
@@ -47,7 +47,7 @@ export function ProcessAndFinishes({ onStartProject, onBrowseProjects }: Process
             duration={0.75}
             stagger={0.08}
             threshold={0.12}
-            className="col-span-12 lg:col-span-7 flex flex-col gap-8"
+            className="lg:col-span-7 flex flex-col gap-8"
           >
             <div>
               <span className="eyebrow text-primary block mb-2">{processSection.eyebrow}</span>

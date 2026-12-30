@@ -8,12 +8,155 @@
     "headerCta": "Browse projects",
     "signInLabel": "Sign in",
     "signUpCta": "Sign up free",
+    "signInModal": {
+      "title": "Sign in to PlanPanther",
+      "subtitle": "Save searches and unlock measured packages so your next bid starts with the quantities already done.",
+      "google": "Continue with Google",
+      "or": "or",
+      "emailPlaceholder": "Email address",
+      "continue": "Continue",
+      "github": "Continue with GitHub",
+      "legalPrefix": "By continuing you agree to our",
+      "terms": "Terms",
+      "and": "and",
+      "privacy": "Privacy Policy",
+      "close": "Close sign in",
+      "phaseNote": "Live sign-in launches in Phase 2. You can still browse California leads and compare pricing now.",
+      "invalidEmail": "Enter a valid work email address."
+    },
+    "searchLabel": "Search projects",
+    "search": {
+      "dialogLabel": "Search projects",
+      "placeholder": "Search projects, city, or scope",
+      "resultsLabel": "Results",
+      "noResults": "No results for",
+      "trySearching": "Try searching for:",
+      "emptyHint": "Search California floor-coatings projects by name, city, county, or scope.",
+      "suggestions": ["Epoxy", "Sacramento", "260001", "Fresno"],
+      "seeAll": "See all matching projects",
+      "selectHint": "to select",
+      "navigateHint": "to navigate",
+      "closeHint": "to close",
+      "clearLabel": "Clear search"
+    },
+    "languageLabel": "Language",
+    "openMenuLabel": "Open menu",
+    "closeMenuLabel": "Close menu",
     "navLinks": [
       { "label": "Projects", "href": "/projects" },
+      { "label": "Package", "href": "#deliverables" },
       { "label": "Pricing", "href": "/pricing" },
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
       { "label": "FAQ", "href": "#faq" }
+    ],
+    "navItems": [
+      {
+        "id": "projects",
+        "label": "Projects",
+        "href": "/projects",
+        "columns": [
+          {
+            "heading": "Store",
+            "links": [
+              { "label": "Browse leads", "href": "/projects" },
+              { "label": "Sample package", "href": "/projects/260001" },
+              { "label": "Saved searches", "href": "/start?mode=saved-search" }
+            ]
+          },
+          {
+            "heading": "Launch scopes",
+            "links": [
+              { "label": "Epoxy", "href": "/projects?scope=EPX" },
+              { "label": "Urethane Cement", "href": "/projects?scope=UC" },
+              { "label": "Polished Concrete", "href": "/projects?scope=PC" },
+              { "label": "Sealed Concrete", "href": "/projects?scope=SC" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "package",
+        "label": "Package",
+        "href": "#deliverables",
+        "columns": [
+          {
+            "heading": "Six deliverables",
+            "links": [
+              { "label": "Measured plans", "href": "#deliverables" },
+              { "label": "Coatings report (PDF)", "href": "#deliverables" },
+              { "label": "Spec summary", "href": "#deliverables" },
+              { "label": "Bidder list", "href": "#deliverables" },
+              { "label": "Project details", "href": "#deliverables" },
+              { "label": "Project documents", "href": "#deliverables" }
+            ]
+          },
+          {
+            "heading": "Unlock",
+            "links": [
+              { "label": "Sample package", "href": "/projects/260001" },
+              { "label": "Unlock pricing", "href": "#pricing-snapshot" },
+              { "label": "Browse leads", "href": "/projects" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pricing",
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "id": "services",
+        "label": "Services",
+        "href": "#services",
+        "columns": [
+          {
+            "heading": "Store",
+            "links": [
+              { "label": "Free CA bid leads", "href": "#services" },
+              { "label": "Measured takeoff packages", "href": "#services" },
+              { "label": "Spec summary & documents", "href": "#services" },
+              { "label": "Confirmed bidder lists", "href": "#services" }
+            ]
+          },
+          {
+            "heading": "Subscribers",
+            "links": [
+              { "label": "Process my project", "href": "/start?mode=project" },
+              { "label": "Job-walk plan & proposal", "href": "/start?mode=project" },
+              { "label": "Saved searches", "href": "/start?mode=saved-search" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "label": "How it works",
+        "href": "#how-it-works"
+      },
+      {
+        "id": "faq",
+        "label": "FAQ",
+        "href": "#faq",
+        "columns": [
+          {
+            "heading": "Help",
+            "links": [
+              { "label": "FAQ", "href": "#faq" },
+              { "label": "How it works", "href": "#how-it-works" },
+              { "label": "California coverage", "href": "#service-area" }
+            ]
+          },
+          {
+            "heading": "Account",
+            "links": [
+              { "label": "Pricing", "href": "/pricing" },
+              { "label": "Sign in", "href": "/signin" }
+            ]
+          }
+        ]
+      }
     ],
     "footerLinks": [
       { "label": "Projects", "href": "/projects" },
@@ -21,34 +164,184 @@
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
       { "label": "FAQ", "href": "#faq" }
-    ]
+    ],
+    "footer": {
+      "navLabel": "Footer",
+      "languageLabel": "Language",
+      "languageEnglish": "ENGLISH",
+      "languageSpanish": "ESPAÑOL",
+      "themeLabel": "Theme",
+      "themeDark": "Dark",
+      "themeSystem": "System",
+      "themeLight": "Light",
+      "rightsReserved": "All rights reserved.",
+      "cookieSettings": "Cookie Settings",
+      "columns": [
+        {
+          "heading": "Store",
+          "links": [
+            { "label": "Projects", "href": "/projects" },
+            { "label": "Pricing", "href": "/pricing" },
+            { "label": "Services", "href": "#services" },
+            { "label": "How it works", "href": "#how-it-works" },
+            { "label": "FAQ", "href": "#faq" }
+          ]
+        },
+        {
+          "heading": "Package",
+          "links": [
+            { "label": "Six deliverables", "href": "#deliverables" },
+            { "label": "Unlock pricing", "href": "#pricing-snapshot" },
+            { "label": "Sample package", "href": "/projects/260001" },
+            { "label": "Browse leads", "href": "/projects" }
+          ]
+        },
+        {
+          "heading": "Subscribers",
+          "links": [
+            { "label": "Saved searches", "href": "/start?mode=saved-search" },
+            { "label": "Process my project", "href": "/start?mode=project" },
+            { "label": "Job-walk plan & proposal", "href": "/start?mode=project" },
+            { "label": "Sign in", "href": "/signin" }
+          ]
+        },
+        {
+          "heading": "Support",
+          "links": [
+            { "label": "California coverage", "href": "#service-area" },
+            { "label": "Estimator desk", "href": "tel:+19162497668" },
+            { "label": "Sign in", "href": "/signin" }
+          ]
+        }
+      ],
+      "legalLinks": [
+        { "label": "Privacy Policy", "href": "/privacy" },
+        { "label": "Terms", "href": "/terms" },
+        { "label": "Cookie Policy", "href": "/cookies" }
+      ]
+    }
   },
   "hero": {
-    "eyebrow": "CALIFORNIA FLOOR-COATINGS BID MARKETPLACE",
-    "headlineLines": [
-      { "text": "FREE CA LEADS.", "highlight": false },
-      { "text": "MEASURED PACKAGES.", "highlight": false },
-      { "text": "FASTER BIDS.", "highlight": true }
+    "headline": "Browse free California floor-coating leads",
+    "description": "Search epoxy, urethane cement, polished concrete, and sealed concrete jobs at no cost. Pay only when you unlock PlanPanther’s measured package.",
+    "actions": [
+      { "id": "browse", "label": "Browse free leads" },
+      { "id": "sample", "label": "View sample package" },
+      { "id": "pricing", "label": "View pricing" }
     ],
-    "description": "Browse California epoxy, urethane cement, polished concrete, and sealed concrete bid leads for free—then unlock measured scope packages with 1 subscriber credit or pay-per-project cash pricing.",
+    "whatsNew": {
+      "label": "What's new",
+      "items": [
+        { "label": "Free basic info on every California floor-coatings lead", "href": "/projects" },
+        { "label": "Measured plans, coatings report, spec summary, bidder list, and documents", "href": "#deliverables" },
+        { "label": "Unlock with 1 credit, or $150 / $200 / $275 cash", "href": "/pricing" },
+        { "label": "Monday 7 AM Pacific saved-search alerts, minimum 75-mile radius", "href": "/start?mode=saved-search" }
+      ]
+    },
+    "sampleDisplay": {
+      "eyebrow": "LIVE STORE LEAD",
+      "headline": "FREE BASIC INFO. LOCKED MEASURED PACKAGE.",
+      "description": "Every California lead shows bid date, scopes, wage type, and confirmed GCs for free. Street address, owner, architect, and the six deliverables stay locked until you unlock."
+    },
     "checks": [
-      "Free California floor-coatings leads — unlock only the jobs you bid",
-      "1-credit subscriber unlocks or $150 / $200 / $275 cash tiers",
-      "Ready now or processed in 48 hours (never later than 2 days before bid due)"
+      "Free basic project info — unlock only the jobs you bid",
+      "1 subscriber credit, or $150 / $200 / $275 cash",
+      "Ready now, or processed in 48 hours and never later than 2 days before bid due"
     ],
-    "primaryCta": "Browse CA projects",
+    "unlockPreview": {
+      "sampleEyebrow": "SAMPLE STORE LEAD",
+      "freeLabel": "FREE BASIC INFO",
+      "lockedLabel": "LOCKED PACKAGE",
+      "lockedNote": "Processed packages unlock instantly. Unprocessed jobs deliver in 48 hours, and never later than 2 days before bid due.",
+      "unlockCta": "View package",
+      "browseCta": "Browse all CA leads",
+      "creditLabel": "1 credit",
+      "orCash": "or",
+      "gcCountLabel": "GCs confirmed",
+      "scopesLabel": "Scopes",
+      "dueLabel": "Bid due",
+      "wageLabel": "Wage type",
+      "statusReady": "Ready now",
+      "statusLater": "After order",
+      "noAddress": "Street address, owner, and architect stay locked until you unlock the package."
+    },
     "searchBar": {
-      "keywordPlaceholder": "Search project, code (e.g. 260001), or scope...",
+      "keywordPlaceholder": "Search project, code, or scope...",
       "locationAllLabel": "All California",
       "submitLabel": "Search Store",
-      "secondaryPrompt": "Compare credit plans?",
-      "secondaryCta": "View subscription & cash pricing"
-    },
-    "spokesperson": {
-      "src": "/assets/hero/under-construction.webp?v=2",
-      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
-      "width": 744,
-      "height": 711
+      "secondaryPrompt": "Need credits or cash pricing?",
+      "secondaryCta": "Compare subscription and cash tiers"
+    }
+  },
+  "productShowcase": {
+    "tryLabel": "Preview a sample PlanPanther package",
+    "railLabel": "Six package deliverables",
+    "windowTitle": "planpanther.pro/projects/260001",
+    "name": "Sample package",
+    "description": "Measured plans, coatings report, spec summary, bidder list, project details, and documents for one California floor-coatings lead.",
+    "cta": "View sample package",
+    "specPagesLabel": "Spec pages reviewed",
+    "wageLabel": "Prevailing wage status",
+    "biddersLabel": "confirmed general contractors",
+    "dueLabel": "Bid due",
+    "walkLabel": "Walkthrough",
+    "docsLabel": "source documents in the package",
+    "rail": [
+      { "id": "plans", "label": "Plans" },
+      { "id": "report", "label": "Report" },
+      { "id": "specs", "label": "Specs" },
+      { "id": "bidders", "label": "Bidders" },
+      { "id": "details", "label": "Details" },
+      { "id": "docs", "label": "Docs" }
+    ],
+    "preview": {
+      "wasteLabel": "Waste factor",
+      "wasteValue": "10%",
+      "netLabel": "Net SF",
+      "orderLabel": "Order SF",
+      "jointFillLabel": "Joint-fill estimate",
+      "materialNotesLabel": "Material notes",
+      "specSourceLabel": "Spec source",
+      "specSource": "Project manual, Division 09 floor-coatings sections",
+      "legendLabel": "Finish legend and schedule",
+      "requirementsLabel": "General requirements",
+      "requirements": [
+        "Verify slab moisture per ASTM F2170 before epoxy and urethane cement.",
+        "Shot-blast to CSP 3–4 before coating.",
+        "Include 6 in. cant cove in washdown rooms."
+      ],
+      "scopeNotesLabel": "Per-scope notes",
+      "exclusionsLabel": "Exclusions",
+      "exclusions": [
+        "Moisture mitigation beyond the specified primer.",
+        "Floor drains, trench grates, and equipment pads by others."
+      ],
+      "biddersNote": "Company and contact info as available. Other GCs may also be bidding. The list updates as more invites arrive.",
+      "contactUnavailable": "Contact not listed",
+      "bidders": [
+        { "company": "Sierra Ridge Builders", "contact": "A. Chen", "detail": "Estimating · (916) 555-0142" },
+        { "company": "Capitol Peak Construction", "contact": "M. Alvarez", "detail": "Bid desk · (916) 555-0198" },
+        { "company": "Delta Line GC", "contact": "R. Okonkwo", "detail": "Estimating · (916) 555-0114" },
+        { "company": "North Fork Contractors", "contact": "J. Patel", "detail": "Contact not listed" },
+        { "company": "River City Builders", "contact": "S. Nguyen", "detail": "Bid desk · (916) 555-0176" }
+      ],
+      "addressLabel": "Full address",
+      "address": "1840 Industrial Blvd, Sacramento, CA 95814",
+      "ownerLabel": "Owner",
+      "owner": "Valley Cold Storage LLC",
+      "architectLabel": "Architect",
+      "architect": "Sierra Design Group",
+      "instructionsLabel": "Bid instructions",
+      "instructions": "Submit the coatings proposal to the bidding GC by Jan 11, 2027, 2:00 PM Pacific. Include unit prices for epoxy, urethane cement, polished concrete, and sealed concrete.",
+      "shareNote": "Plans, specs, and addenda are included where PlanPanther has the right to share them. The package downloads as one PDF plus the original files.",
+      "documents": [
+        { "name": "Architectural floor plans", "kind": "Plans" },
+        { "name": "Refrigerated expansion sheets", "kind": "Plans" },
+        { "name": "Division 09 coatings specifications", "kind": "Specs" },
+        { "name": "Finish legend and schedule", "kind": "Specs" },
+        { "name": "Addendum 01", "kind": "Addenda" },
+        { "name": "Bid form and instructions", "kind": "Bid" }
+      ]
     }
   },
   "bottleneck": {
@@ -58,7 +351,7 @@
   },
   "takeoffSheet": {
     "sheetCode": "260001",
-    "title": "Valley Cold Storage — CA Floor Coatings Takeoff",
+    "title": "Valley Cold Storage & Logistics — Refrigerated Expansion",
     "scale": "4 coating scopes + LF",
     "zones": [
       {
@@ -237,10 +530,10 @@
       "secondaryCta": "See subscription & cash pricing"
     },
     "spokesperson": {
-      "src": "/assets/hero/under-construction.webp?v=2",
-      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
-      "width": 744,
-      "height": 711
+      "src": "/assets/spokesperson/spokesperson_steps.png?v=4",
+      "alt": "PlanPanther spokesperson, a black panther in a charcoal suit, presenting with an open hand",
+      "width": 856,
+      "height": 1135
     },
     "steps": [
       {
@@ -375,15 +668,36 @@
       }
     ]
   },
+  "pricingSnapshot": {
+    "eyebrow": "CREDITS OR CASH",
+    "headline": "UNLOCK WITH 1 CREDIT OR POSTED CASH.",
+    "description": "Subscribers spend 1 credit on any project size. Everyone else pays the posted cash price. Every subscription level costs less per project than buying without a subscription.",
+    "cta": "Compare full pricing",
+    "monthLabel": "mo",
+    "creditsLabel": "credits / month",
+    "perProjectLabel": "per project",
+    "cashEyebrow": "NON-SUBSCRIBER CASH TIERS",
+    "termNote": "Subscriptions run in 3-month terms. Credits expire at month end, with a limited first-month rollover for late sign-ups. See Pricing for full terms.",
+    "levels": [
+      { "name": "Level 1", "credits": 2, "monthlyPrice": 300, "perProject": 150 },
+      { "name": "Level 2", "credits": 4, "monthlyPrice": 500, "perProject": 125 },
+      { "name": "Level 3", "credits": 8, "monthlyPrice": 800, "perProject": 100 }
+    ],
+    "cashTiers": [
+      { "name": "Small", "price": 150, "detail": "Up to 20,000 SF" },
+      { "name": "Medium", "price": 200, "detail": "Over 20,000 SF with multiple scopes" },
+      { "name": "Large", "price": 275, "detail": "Over 100,000 SF with multiple scopes" }
+    ]
+  },
   "startSection": {
     "eyebrow": "SAVED SEARCHES & SUBSCRIBER SERVICES",
     "headline": "GET MONDAY 7 AM LEADS OR UNLOCK SERVICES.",
     "description": "Create a free California floor-coatings saved search (minimum 75-mile radius) for weekly Monday 7 AM Pacific email suggestions—or preview subscriber-only custom takeoff and job-walk services.",
     "spokesperson": {
-      "src": "/assets/hero/under-construction.webp?v=2",
-      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
-      "width": 744,
-      "height": 711
+      "src": "/assets/spokesperson/spokesperson_contact.png?v=4",
+      "alt": "PlanPanther spokesperson, a black panther in a charcoal suit, standing with arms crossed",
+      "width": 786,
+      "height": 1135
     },
     "phoneCard": {
       "eyebrow": "NEED HELP?",
@@ -441,15 +755,15 @@
         "daysUntilDue": 14,
         "wageType": "Prevailing wage",
         "gcCount": 5,
-        "finishes": ["EPX", "UC", "SC"],
+        "finishes": ["EPX", "UC", "PC", "SC"],
         "processed": true,
         "cashTier": "Medium",
         "cashPrice": 200,
         "status": "PROCESSED — READY NOW",
         "deliverableSummary": {
-          "measuredRooms": 14,
-          "coveBaseLf": 1840,
-          "jointFillLf": 3120,
+          "measuredRooms": 6,
+          "coveBaseLf": 4120,
+          "jointFillLf": 1940,
           "specPagesReviewed": 38,
           "documentCount": 6
         }

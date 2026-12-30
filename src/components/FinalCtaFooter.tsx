@@ -1,25 +1,29 @@
-import type { MouseEvent } from 'react';
-import { ArrowRightIcon, SearchIcon } from './Icons';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import {
+  ArrowRightIcon,
+  ChevronDownIcon,
+  GlobeIcon,
+  MonitorIcon,
+  MoonIcon,
+  SearchIcon,
+  SunIcon,
+} from './Icons';
 import { BrandLogo } from './BrandLogo';
 import AnimatedContent from './AnimatedContent';
-import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme, type ThemePreference } from '../context/ThemeContext';
 import { openCookieSettings } from '../lib/consent';
 import { BRAND } from '../config/brand';
 
 interface FinalCtaFooterProps {
   onBrowseProjects: () => void;
-  onStartProject: (mode?: 'sourcing' | 'project') => void;
+  onViewPricing: () => void;
 }
 
-export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFooterProps) {
+export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFooterProps) {
   const { lang, data, ui } = useLanguage();
   const { startSection, site } = data;
-  const startHighlights =
-    lang === 'es'
-      ? ['búsqueda guardada gratuita', 'lunes 7 AM Pacífico', 'solo para suscriptores']
-      : ['free California floor-coatings saved search', 'Monday 7 AM Pacific', 'subscriber-only'];
 
   return (
     <section
@@ -28,14 +32,14 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
       className="bg-card text-foreground border-t border-border py-16 lg:py-20 scroll-mt-16"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy + Dual Page CTAs + Phone Card */}
           <AnimatedContent
             distance={50}
             duration={0.75}
             stagger={0.08}
             threshold={0.12}
-            className="col-span-12 lg:col-span-7 flex flex-col gap-6"
+            className="lg:col-span-7 flex flex-col gap-6"
           >
             <div>
               <span className="eyebrow text-primary block mb-2">
@@ -47,11 +51,9 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
               >
                 <RisingInk text={startSection.headline} maxLift={11} radius={135} />
               </h2>
-              <BlurHighlight
-                text={startSection.description}
-                highlights={startHighlights}
-                className="text-lg text-muted-foreground leading-relaxed max-w-2xl text-pretty"
-              />
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl text-pretty">
+                {startSection.description}
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -66,10 +68,10 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
 
               <button
                 type="button"
-                onClick={() => onStartProject('project')}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-background text-foreground text-[15px] font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap cursor-pointer"
+                onClick={onViewPricing}
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-card text-foreground text-[15px] font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap cursor-pointer"
               >
-                <span>{ui.openIntakeSheet}</span>
+                <span>{ui.viewPricing}</span>
                 <ArrowRightIcon className="size-4" aria-hidden="true" />
               </button>
             </div>
@@ -100,7 +102,7 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
             duration={0.85}
             delay={0.12}
             threshold={0.12}
-            className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end"
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <img
               src={startSection.spokesperson.src}
@@ -123,19 +125,84 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ onNavigate }: SiteFooterProps) {
-  const { lang, data } = useLanguage();
+  const { lang, setLang, data } = useLanguage();
+  const { preference, setPreference } = useTheme();
   const { site } = data;
-  const isEs = lang === 'es';
+  const footer = site.footer;
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languageRef = useRef<HTMLDivElement>(null);
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('tel:')) return;
     e.preventDefault();
     onNavigate(href);
   };
 
+  useEffect(() => {
+    if (!languageOpen) return;
+    const handleOutsideClick = (event: globalThis.MouseEvent) => {
+      if (languageRef.current && !languageRef.current.contains(event.target as Node)) {
+        setLanguageOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLanguageOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [languageOpen]);
+
+  const themeOptions: { id: ThemePreference; label: string; icon: typeof MonitorIcon }[] = [
+    { id: 'system', label: footer.themeSystem, icon: MonitorIcon },
+    { id: 'dark', label: footer.themeDark, icon: MoonIcon },
+    { id: 'light', label: footer.themeLight, icon: SunIcon },
+  ];
+
   return (
-    <footer className="bg-ink border-t border-ink-border py-8">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 flex flex-col gap-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <footer className="site-footer border-t border-border">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-14 pb-8 lg:pt-16 lg:pb-10">
+        <div className="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-16">
+          <a
+            href="/"
+            onClick={(e) => handleClick(e, '/')}
+            aria-label={`${BRAND.name} Top`}
+            className="shrink-0 self-start"
+          >
+            <BrandLogo variant="light" size="footer" />
+          </a>
+
+          <nav
+            aria-label={footer.navLabel}
+            className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 flex-1"
+          >
+            {footer.columns.map((column) => (
+              <div key={column.heading}>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-4">
+                  {column.heading}
+                </p>
+                <ul className="flex flex-col gap-2.5">
+                  {column.links.map((link) => (
+                    <li key={`${column.heading}-${link.label}`}>
+                      <a
+                        href={link.href}
+                        onClick={(e) => handleClick(e, link.href)}
+                        className="text-[15px] text-foreground hover:text-primary transition-colors"
+                      >
+                        {link.href.startsWith('tel:') ? BRAND.phoneDisplay : link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mt-12 pt-5 border-t border-border flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-sm text-muted-foreground">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
             <a
               href="/"
@@ -143,66 +210,109 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               aria-label={`${BRAND.name} Top`}
               className="shrink-0"
             >
-              <BrandLogo variant="dark" size="footer" />
+              <BrandLogo variant="light" size="nav" />
             </a>
-            <span className="eyebrow text-ink-muted">{site.tagline}</span>
+            <span>
+              © {new Date().getFullYear()} {BRAND.name}. {footer.rightsReserved}
+            </span>
           </div>
 
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-6 text-sm text-ink-muted"
-          >
-            {site.footerLinks.map((link) => (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {footer.legalLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleClick(e, link.href)}
-                className="hover:text-ink-foreground transition-colors whitespace-nowrap"
+                className="hover:text-foreground transition-colors"
               >
                 {link.label}
               </a>
             ))}
-          </nav>
-
-          <a
-            href={BRAND.phoneHref}
-            className="text-sm font-semibold text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
-          >
-            {BRAND.phoneDisplay}
-          </a>
-        </div>
-
-        <div className="pt-5 border-t border-ink-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">
-          <span>© {new Date().getFullYear()} {BRAND.name}. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href="/privacy"
-              onClick={(e) => handleClick(e, '/privacy')}
-              className="hover:text-ink-foreground transition-colors"
-            >
-              {isEs ? 'Privacidad' : 'Privacy Policy'}
-            </a>
-            <a
-              href="/terms"
-              onClick={(e) => handleClick(e, '/terms')}
-              className="hover:text-ink-foreground transition-colors"
-            >
-              {isEs ? 'Términos' : 'Terms'}
-            </a>
-            <a
-              href="/cookies"
-              onClick={(e) => handleClick(e, '/cookies')}
-              className="hover:text-ink-foreground transition-colors"
-            >
-              {isEs ? 'Cookies' : 'Cookie Policy'}
-            </a>
             <button
               type="button"
               onClick={openCookieSettings}
-              className="hover:text-ink-foreground transition-colors cursor-pointer"
+              className="hover:text-foreground transition-colors cursor-pointer"
             >
-              {isEs ? 'Preferencias de cookies' : 'Cookie Settings'}
+              {footer.cookieSettings}
             </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+            <div
+              role="group"
+              aria-label={footer.themeLabel}
+              className="inline-flex items-center gap-0.5 rounded-full border border-border bg-card p-1"
+            >
+              {themeOptions.map((option) => {
+                const Icon = option.icon;
+                const selected = preference === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-label={option.label}
+                    aria-pressed={selected}
+                    onClick={() => setPreference(option.id)}
+                    className={`inline-flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-muted text-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div ref={languageRef} className="relative">
+              <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={languageOpen}
+                aria-label={footer.languageLabel}
+                onClick={() => setLanguageOpen((open) => !open)}
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-foreground cursor-pointer"
+              >
+                <GlobeIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                <span>{lang === 'es' ? footer.languageSpanish : footer.languageEnglish}</span>
+                <ChevronDownIcon
+                  className={`size-3.5 text-muted-foreground transition-transform ${languageOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {languageOpen && (
+                <ul
+                  role="listbox"
+                  aria-label={footer.languageLabel}
+                  className="absolute right-0 bottom-[calc(100%+8px)] z-50 min-w-full rounded-xl border border-border bg-card p-1 shadow-sheet"
+                >
+                  {(
+                    [
+                      { id: 'en', label: footer.languageEnglish },
+                      { id: 'es', label: footer.languageSpanish },
+                    ] as const
+                  ).map((option) => (
+                    <li key={option.id} role="option" aria-selected={lang === option.id}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLang(option.id);
+                          setLanguageOpen(false);
+                        }}
+                        className={`w-full rounded-lg px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.08em] cursor-pointer ${
+                          lang === option.id
+                            ? 'bg-muted text-foreground'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         </div>
       </div>

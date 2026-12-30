@@ -131,13 +131,13 @@ export function DeliverablePreview({ onStartProject, onViewPricing }: Deliverabl
         </AnimatedContent>
 
         {/* Interactive 3D Bid Package Folder + 3 Deliverable Cards */}
-        <div className="grid grid-cols-12 gap-8 lg:gap-10 items-center mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12">
           {/* Left: Interactive 3D Glass Folder Stage (floating directly on dark ink) */}
           <AnimatedContent
             distance={55}
             duration={0.8}
             threshold={0.12}
-            className="col-span-12 lg:col-span-5"
+            className="lg:col-span-5"
           >
             <div className="px-2 pt-10 pb-4 flex flex-col items-center justify-center gap-10">
               <div className="flex items-center justify-center pt-6 pb-2">
@@ -182,7 +182,7 @@ export function DeliverablePreview({ onStartProject, onViewPricing }: Deliverabl
             duration={0.8}
             stagger={0.07}
             threshold={0.12}
-            className="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {cards.map((card, idx) => {
               const Icon = DELIVERABLE_ICONS[card.iconName];

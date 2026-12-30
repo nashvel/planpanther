@@ -162,7 +162,7 @@ export function RisingInk({
       ref={containerRef}
       aria-label={text}
       style={{ perspective: '700px' }}
-      className={`inline-block cursor-default select-none ${className}`}
+      className={`inline-block max-w-full whitespace-normal cursor-default select-none ${className}`}
     >
       {words.map((word, wIdx) => (
         <span

@@ -18,6 +18,19 @@
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#0071B6" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('planpanther_theme') || 'system';
+          var dark =
+            pref === 'dark' ||
+            (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.dataset.themePreference = pref;
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://planpanther.pro/" />
     <link rel="alternate" hreflang="en" href="https://planpanther.pro/?lang=en" />
     <link rel="alternate" hreflang="es" href="https://planpanther.pro/?lang=es" />
@@ -300,13 +313,13 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/assets/spokesperson/spokesperson_hero.webp?v=2"
+      href="/assets/takeoff/macbook-wallpaper.webp"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

@@ -8,12 +8,155 @@
     "headerCta": "Explorar proyectos",
     "signInLabel": "Iniciar sesión",
     "signUpCta": "Regístrate gratis",
+    "signInModal": {
+      "title": "Inicia sesión en PlanPanther",
+      "subtitle": "Guarda búsquedas y desbloquea paquetes medidos para empezar la oferta con las cantidades ya hechas.",
+      "google": "Continuar con Google",
+      "or": "o",
+      "emailPlaceholder": "Correo electrónico",
+      "continue": "Continuar",
+      "github": "Continuar con GitHub",
+      "legalPrefix": "Al continuar aceptas nuestros",
+      "terms": "Términos",
+      "and": "y",
+      "privacy": "Política de privacidad",
+      "close": "Cerrar inicio de sesión",
+      "phaseNote": "El inicio de sesión en vivo llega en la Fase 2. Mientras tanto puedes explorar leads de California y comparar precios.",
+      "invalidEmail": "Ingresa un correo de trabajo válido."
+    },
+    "searchLabel": "Buscar proyectos",
+    "search": {
+      "dialogLabel": "Buscar proyectos",
+      "placeholder": "Buscar proyectos, ciudad o alcance",
+      "resultsLabel": "Resultados",
+      "noResults": "No hay resultados para",
+      "trySearching": "Prueba buscando:",
+      "emptyHint": "Busca proyectos de recubrimientos en California por nombre, ciudad, condado o alcance.",
+      "suggestions": ["Epóxico", "Sacramento", "260001", "Fresno"],
+      "seeAll": "Ver todos los proyectos coincidentes",
+      "selectHint": "para seleccionar",
+      "navigateHint": "para navegar",
+      "closeHint": "para cerrar",
+      "clearLabel": "Borrar búsqueda"
+    },
+    "languageLabel": "Idioma",
+    "openMenuLabel": "Abrir menú",
+    "closeMenuLabel": "Cerrar menú",
     "navLinks": [
       { "label": "Proyectos", "href": "/projects" },
+      { "label": "Paquete", "href": "#deliverables" },
       { "label": "Precios", "href": "/pricing" },
       { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
       { "label": "Preguntas", "href": "#faq" }
+    ],
+    "navItems": [
+      {
+        "id": "projects",
+        "label": "Proyectos",
+        "href": "/projects",
+        "columns": [
+          {
+            "heading": "Tienda",
+            "links": [
+              { "label": "Explorar leads", "href": "/projects" },
+              { "label": "Paquete de muestra", "href": "/projects/260001" },
+              { "label": "Búsquedas guardadas", "href": "/start?mode=saved-search" }
+            ]
+          },
+          {
+            "heading": "Alcances de lanzamiento",
+            "links": [
+              { "label": "Epóxico", "href": "/projects?scope=EPX" },
+              { "label": "Cemento uretano", "href": "/projects?scope=UC" },
+              { "label": "Concreto pulido", "href": "/projects?scope=PC" },
+              { "label": "Concreto sellado", "href": "/projects?scope=SC" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "package",
+        "label": "Paquete",
+        "href": "#deliverables",
+        "columns": [
+          {
+            "heading": "Seis entregables",
+            "links": [
+              { "label": "Planos medidos", "href": "#deliverables" },
+              { "label": "Reporte de recubrimientos (PDF)", "href": "#deliverables" },
+              { "label": "Resumen técnico", "href": "#deliverables" },
+              { "label": "Lista de postores", "href": "#deliverables" },
+              { "label": "Detalles del proyecto", "href": "#deliverables" },
+              { "label": "Documentos del proyecto", "href": "#deliverables" }
+            ]
+          },
+          {
+            "heading": "Desbloquear",
+            "links": [
+              { "label": "Paquete de muestra", "href": "/projects/260001" },
+              { "label": "Precios de desbloqueo", "href": "#pricing-snapshot" },
+              { "label": "Explorar leads", "href": "/projects" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pricing",
+        "label": "Precios",
+        "href": "/pricing"
+      },
+      {
+        "id": "services",
+        "label": "Servicios",
+        "href": "#services",
+        "columns": [
+          {
+            "heading": "Tienda",
+            "links": [
+              { "label": "Leads gratis en CA", "href": "#services" },
+              { "label": "Paquetes medidos", "href": "#services" },
+              { "label": "Resumen técnico y documentos", "href": "#services" },
+              { "label": "Postores confirmados", "href": "#services" }
+            ]
+          },
+          {
+            "heading": "Suscriptores",
+            "links": [
+              { "label": "Procesar mi proyecto", "href": "/start?mode=project" },
+              { "label": "Plano y propuesta de visita", "href": "/start?mode=project" },
+              { "label": "Búsquedas guardadas", "href": "/start?mode=saved-search" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "label": "Cómo funciona",
+        "href": "#how-it-works"
+      },
+      {
+        "id": "faq",
+        "label": "Preguntas",
+        "href": "#faq",
+        "columns": [
+          {
+            "heading": "Ayuda",
+            "links": [
+              { "label": "Preguntas", "href": "#faq" },
+              { "label": "Cómo funciona", "href": "#how-it-works" },
+              { "label": "Cobertura en California", "href": "#service-area" }
+            ]
+          },
+          {
+            "heading": "Cuenta",
+            "links": [
+              { "label": "Precios", "href": "/pricing" },
+              { "label": "Iniciar sesión", "href": "/signin" }
+            ]
+          }
+        ]
+      }
     ],
     "footerLinks": [
       { "label": "Proyectos", "href": "/projects" },
@@ -21,34 +164,184 @@
       { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
       { "label": "Preguntas", "href": "#faq" }
-    ]
+    ],
+    "footer": {
+      "navLabel": "Pie de página",
+      "languageLabel": "Idioma",
+      "languageEnglish": "ENGLISH",
+      "languageSpanish": "ESPAÑOL",
+      "themeLabel": "Tema",
+      "themeDark": "Oscuro",
+      "themeSystem": "Sistema",
+      "themeLight": "Claro",
+      "rightsReserved": "Todos los derechos reservados.",
+      "cookieSettings": "Preferencias de cookies",
+      "columns": [
+        {
+          "heading": "Tienda",
+          "links": [
+            { "label": "Proyectos", "href": "/projects" },
+            { "label": "Precios", "href": "/pricing" },
+            { "label": "Servicios", "href": "#services" },
+            { "label": "Cómo funciona", "href": "#how-it-works" },
+            { "label": "Preguntas", "href": "#faq" }
+          ]
+        },
+        {
+          "heading": "Paquete",
+          "links": [
+            { "label": "Seis entregables", "href": "#deliverables" },
+            { "label": "Precios de desbloqueo", "href": "#pricing-snapshot" },
+            { "label": "Paquete de muestra", "href": "/projects/260001" },
+            { "label": "Explorar leads", "href": "/projects" }
+          ]
+        },
+        {
+          "heading": "Suscriptores",
+          "links": [
+            { "label": "Búsquedas guardadas", "href": "/start?mode=saved-search" },
+            { "label": "Procesar mi proyecto", "href": "/start?mode=project" },
+            { "label": "Plano y propuesta de visita", "href": "/start?mode=project" },
+            { "label": "Iniciar sesión", "href": "/signin" }
+          ]
+        },
+        {
+          "heading": "Soporte",
+          "links": [
+            { "label": "Cobertura en California", "href": "#service-area" },
+            { "label": "Mesa de estimación", "href": "tel:+19162497668" },
+            { "label": "Iniciar sesión", "href": "/signin" }
+          ]
+        }
+      ],
+      "legalLinks": [
+        { "label": "Privacidad", "href": "/privacy" },
+        { "label": "Términos", "href": "/terms" },
+        { "label": "Cookies", "href": "/cookies" }
+      ]
+    }
   },
   "hero": {
-    "eyebrow": "MERCADO DE RECUBRIMIENTOS DE PISOS EN CALIFORNIA",
-    "headlineLines": [
-      { "text": "LEADS GRATIS EN CA.", "highlight": false },
-      { "text": "PAQUETES MEDIDOS.", "highlight": false },
-      { "text": "COTIZA MÁS RÁPIDO.", "highlight": true }
+    "headline": "Explora gratis leads de recubrimientos en California",
+    "description": "Busca sin costo trabajos de epóxico, cemento uretano, concreto pulido y concreto sellado. Paga solo cuando desbloqueas el paquete medido de PlanPanther.",
+    "actions": [
+      { "id": "browse", "label": "Ver leads gratis" },
+      { "id": "sample", "label": "Ver paquete de muestra" },
+      { "id": "pricing", "label": "Ver precios" }
     ],
-    "description": "Explora gratis licitaciones de epóxico, cemento uretano, concreto pulido y concreto sellado en California—luego desbloquea paquetes medidos con 1 crédito de suscriptor o pago por proyecto.",
+    "whatsNew": {
+      "label": "Novedades",
+      "items": [
+        { "label": "Información básica gratis en cada lead de recubrimientos en California", "href": "/projects" },
+        { "label": "Planos medidos, reporte de recubrimientos, resumen técnico, lista de licitantes y documentos", "href": "#deliverables" },
+        { "label": "Desbloquea con 1 crédito, o $150 / $200 / $275 en efectivo", "href": "/pricing" },
+        { "label": "Alertas de búsqueda guardada los lunes 7 AM Pacífico, radio mínimo de 75 millas", "href": "/start?mode=saved-search" }
+      ]
+    },
+    "sampleDisplay": {
+      "eyebrow": "LEAD EN VIVO",
+      "headline": "INFORMACIÓN BÁSICA GRATIS. PAQUETE MEDIDO BLOQUEADO.",
+      "description": "Cada lead de California muestra gratis la fecha de cierre, alcances, tipo de salario y GCs confirmados. La dirección, el propietario, el arquitecto y los seis entregables permanecen bloqueados hasta desbloquear."
+    },
     "checks": [
-      "Leads gratuitos de recubrimientos en California — desbloquea solo lo que cotizas",
-      "Desbloqueos de 1 crédito para suscriptores o pago de $150 / $200 / $275",
-      "Listo ahora o procesado en 48 horas (nunca después de 2 días antes del cierre)"
+      "Información básica gratis — desbloquea solo los trabajos que cotizas",
+      "1 crédito de suscriptor, o $150 / $200 / $275 en efectivo",
+      "Listo ahora, o procesado en 48 horas y nunca después de 2 días antes del cierre"
     ],
-    "primaryCta": "Ver proyectos en CA",
+    "unlockPreview": {
+      "sampleEyebrow": "LEAD DE MUESTRA",
+      "freeLabel": "INFORMACIÓN BÁSICA GRATIS",
+      "lockedLabel": "PAQUETE BLOQUEADO",
+      "lockedNote": "Los paquetes procesados se desbloquean al instante. Los trabajos no procesados se entregan en 48 horas, y nunca después de 2 días antes del cierre.",
+      "unlockCta": "Ver paquete",
+      "browseCta": "Ver todos los leads de CA",
+      "creditLabel": "1 crédito",
+      "orCash": "o",
+      "gcCountLabel": "GCs confirmados",
+      "scopesLabel": "Alcances",
+      "dueLabel": "Cierre",
+      "wageLabel": "Tipo de salario",
+      "statusReady": "Listo ahora",
+      "statusLater": "Tras el pedido",
+      "noAddress": "La dirección, el propietario y el arquitecto permanecen bloqueados hasta desbloquear el paquete."
+    },
     "searchBar": {
-      "keywordPlaceholder": "Buscar proyecto, código (ej. 260001) o alcance...",
+      "keywordPlaceholder": "Buscar proyecto, código o alcance...",
       "locationAllLabel": "Todo California",
       "submitLabel": "Buscar Tienda",
-      "secondaryPrompt": "¿Comparar planes de créditos?",
-      "secondaryCta": "Ver suscripciones y precios en efectivo"
-    },
-    "spokesperson": {
-      "src": "/assets/hero/under-construction.webp?v=2",
-      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
-      "width": 744,
-      "height": 711
+      "secondaryPrompt": "¿Necesitas créditos o precios en efectivo?",
+      "secondaryCta": "Comparar suscripción y tarifas en efectivo"
+    }
+  },
+  "productShowcase": {
+    "tryLabel": "Vista previa de un paquete PlanPanther",
+    "railLabel": "Seis entregables del paquete",
+    "windowTitle": "planpanther.pro/projects/260001",
+    "name": "Paquete de muestra",
+    "description": "Planos medidos, reporte de recubrimientos, resumen técnico, lista de postores, detalles del proyecto y documentos de un lead de recubrimientos en California.",
+    "cta": "Ver paquete de muestra",
+    "specPagesLabel": "Páginas de especificación revisadas",
+    "wageLabel": "Estatus de salario prevaleciente",
+    "biddersLabel": "contratistas generales confirmados",
+    "dueLabel": "Cierre",
+    "walkLabel": "Visita de obra",
+    "docsLabel": "documentos fuente en el paquete",
+    "rail": [
+      { "id": "plans", "label": "Planos" },
+      { "id": "report", "label": "Reporte" },
+      { "id": "specs", "label": "Specs" },
+      { "id": "bidders", "label": "Postores" },
+      { "id": "details", "label": "Detalles" },
+      { "id": "docs", "label": "Docs" }
+    ],
+    "preview": {
+      "wasteLabel": "Factor de desperdicio",
+      "wasteValue": "10%",
+      "netLabel": "SF neto",
+      "orderLabel": "SF a pedir",
+      "jointFillLabel": "Estimado de relleno de juntas",
+      "materialNotesLabel": "Notas de material",
+      "specSourceLabel": "Fuente de especificaciones",
+      "specSource": "Manual del proyecto, secciones de recubrimientos de la División 09",
+      "legendLabel": "Leyenda y tabla de acabados",
+      "requirementsLabel": "Requisitos generales",
+      "requirements": [
+        "Verificar humedad de losa según ASTM F2170 antes de epóxico y cemento uretano.",
+        "Granallar a CSP 3–4 antes de recubrir.",
+        "Incluir zócalo sanitario de 6 in en cuartos de lavado."
+      ],
+      "scopeNotesLabel": "Notas por alcance",
+      "exclusionsLabel": "Exclusiones",
+      "exclusions": [
+        "Mitigación de humedad más allá del primario especificado.",
+        "Drenes, rejillas y bases de equipo por otros."
+      ],
+      "biddersNote": "Empresa y contacto según disponibilidad. Otros contratistas generales también pueden estar licitando. La lista se actualiza cuando llegan más invitaciones.",
+      "contactUnavailable": "Contacto no publicado",
+      "bidders": [
+        { "company": "Sierra Ridge Builders", "contact": "A. Chen", "detail": "Estimaciones · (916) 555-0142" },
+        { "company": "Capitol Peak Construction", "contact": "M. Alvarez", "detail": "Mesa de ofertas · (916) 555-0198" },
+        { "company": "Delta Line GC", "contact": "R. Okonkwo", "detail": "Estimaciones · (916) 555-0114" },
+        { "company": "North Fork Contractors", "contact": "J. Patel", "detail": "Contacto no publicado" },
+        { "company": "River City Builders", "contact": "S. Nguyen", "detail": "Mesa de ofertas · (916) 555-0176" }
+      ],
+      "addressLabel": "Dirección completa",
+      "address": "1840 Industrial Blvd, Sacramento, CA 95814",
+      "ownerLabel": "Propietario",
+      "owner": "Valley Cold Storage LLC",
+      "architectLabel": "Arquitecto",
+      "architect": "Sierra Design Group",
+      "instructionsLabel": "Instrucciones de oferta",
+      "instructions": "Entregar la propuesta de recubrimientos al contratista general el 11 Ene 2027, 2:00 PM Pacífico. Incluir precios unitarios de epóxico, cemento uretano, concreto pulido y concreto sellado.",
+      "shareNote": "Planos, especificaciones y adendas se incluyen donde PlanPanther tiene derecho a compartirlos. El paquete se descarga como un PDF más los archivos originales.",
+      "documents": [
+        { "name": "Planos arquitectónicos de piso", "kind": "Planos" },
+        { "name": "Hojas de expansión refrigerada", "kind": "Planos" },
+        { "name": "Especificaciones de recubrimientos División 09", "kind": "Specs" },
+        { "name": "Leyenda y tabla de acabados", "kind": "Specs" },
+        { "name": "Adenda 01", "kind": "Adendas" },
+        { "name": "Formulario e instrucciones de oferta", "kind": "Oferta" }
+      ]
     }
   },
   "bottleneck": {
@@ -58,7 +351,7 @@
   },
   "takeoffSheet": {
     "sheetCode": "260001",
-    "title": "Valley Cold Storage — Cuantificación de Recubrimientos CA",
+    "title": "Valley Cold Storage & Logistics — Expansión Refrigerada",
     "scale": "4 alcances + LF",
     "zones": [
       {
@@ -237,10 +530,10 @@
       "secondaryCta": "Ver suscripciones y precios"
     },
     "spokesperson": {
-      "src": "/assets/hero/under-construction.webp?v=2",
-      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
-      "width": 744,
-      "height": 711
+      "src": "/assets/spokesperson/spokesperson_steps.png?v=4",
+      "alt": "Portavoz de PlanPanther, una pantera negra con traje carbón, presentando con la mano abierta",
+      "width": 856,
+      "height": 1135
     },
     "steps": [
       {
@@ -375,15 +668,36 @@
       }
     ]
   },
+  "pricingSnapshot": {
+    "eyebrow": "CRÉDITOS O EFECTIVO",
+    "headline": "DESBLOQUEA CON 1 CRÉDITO O PRECIO PUBLICADO.",
+    "description": "Los suscriptores usan 1 crédito en cualquier tamaño de proyecto. El resto paga el precio en efectivo publicado. Cada nivel de suscripción cuesta menos por proyecto que comprar sin suscripción.",
+    "cta": "Comparar precios completos",
+    "monthLabel": "mes",
+    "creditsLabel": "créditos / mes",
+    "perProjectLabel": "por proyecto",
+    "cashEyebrow": "TARIFAS EN EFECTIVO SIN SUSCRIPCIÓN",
+    "termNote": "Las suscripciones corren en plazos de 3 meses. Los créditos vencen al cierre de mes, con un rollover limitado el primer mes para altas tardías. Consulta Precios para los términos completos.",
+    "levels": [
+      { "name": "Nivel 1", "credits": 2, "monthlyPrice": 300, "perProject": 150 },
+      { "name": "Nivel 2", "credits": 4, "monthlyPrice": 500, "perProject": 125 },
+      { "name": "Nivel 3", "credits": 8, "monthlyPrice": 800, "perProject": 100 }
+    ],
+    "cashTiers": [
+      { "name": "Pequeño", "price": 150, "detail": "Hasta 20,000 SF" },
+      { "name": "Mediano", "price": 200, "detail": "Más de 20,000 SF con varios alcances" },
+      { "name": "Grande", "price": 275, "detail": "Más de 100,000 SF con varios alcances" }
+    ]
+  },
   "startSection": {
     "eyebrow": "BÚSQUEDAS GUARDADAS Y SERVICIOS DE SUSCRIPTOR",
     "headline": "RECIBE LEADS LOS LUNES 7 AM O ACTIVA SERVICIOS.",
     "description": "Crea una búsqueda guardada gratis de recubrimientos en California (radio mínimo de 75 millas) para sugerencias cada lunes 7 AM PT—o explora los servicios exclusivos para suscriptores.",
     "spokesperson": {
-      "src": "/assets/hero/under-construction.webp?v=2",
-      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
-      "width": 744,
-      "height": 711
+      "src": "/assets/spokesperson/spokesperson_contact.png?v=4",
+      "alt": "Portavoz de PlanPanther, una pantera negra con traje carbón, de pie con los brazos cruzados",
+      "width": 786,
+      "height": 1135
     },
     "phoneCard": {
       "eyebrow": "¿NECESITAS AYUDA?",
@@ -441,15 +755,15 @@
         "daysUntilDue": 14,
         "wageType": "Prevailing wage",
         "gcCount": 5,
-        "finishes": ["EPX", "UC", "SC"],
+        "finishes": ["EPX", "UC", "PC", "SC"],
         "processed": true,
         "cashTier": "Medium",
         "cashPrice": 200,
         "status": "PROCESADO — LISTO AHORA",
         "deliverableSummary": {
-          "measuredRooms": 14,
-          "coveBaseLf": 1840,
-          "jointFillLf": 3120,
+          "measuredRooms": 6,
+          "coveBaseLf": 4120,
+          "jointFillLf": 1940,
           "specPagesReviewed": 38,
           "documentCount": 6
         }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -16,6 +16,7 @@ import type {
 interface ProjectSearchPageProps {
   query: string;
   location: string;
+  scope?: string;
   onSearch: (query: string, location: string) => void;
   onBackHome: () => void;
   onRequestProject: (projectTitle?: string, mode?: 'sourcing' | 'project') => void;
@@ -40,9 +41,16 @@ const WAGE_OPTIONS: WageType[] = ['Private', 'Prevailing wage', 'Davis-Bacon', '
 type SortBy = 'due' | 'newest' | 'price';
 type DueRangeFilter = 'all' | '7' | '14' | '30';
 
+function scopesFromParam(scope?: string): CoatingScopeCode[] {
+  return SCOPE_OPTIONS.some((option) => option.code === scope)
+    ? [scope as CoatingScopeCode]
+    : [];
+}
+
 export function ProjectSearchPage({
   query,
   location,
+  scope,
   onSearch,
   onBackHome,
   onRequestProject,
@@ -56,7 +64,9 @@ export function ProjectSearchPage({
 
   const [keyword, setKeyword] = useState(query);
   const [locationInput, setLocationInput] = useState(location);
-  const [selectedScopes, setSelectedScopes] = useState<CoatingScopeCode[]>([]);
+  const [selectedScopes, setSelectedScopes] = useState<CoatingScopeCode[]>(() =>
+    scopesFromParam(scope),
+  );
   const [statusReady, setStatusReady] = useState(false);
   const [statusUnprocessed, setStatusUnprocessed] = useState(false);
   const [selectedWages, setSelectedWages] = useState<WageType[]>([]);
@@ -67,6 +77,10 @@ export function ProjectSearchPage({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useBodyScrollLock(mobileFiltersOpen);
+
+  useEffect(() => {
+    setSelectedScopes(scopesFromParam(scope));
+  }, [scope]);
 
   const projectTypes = useMemo(
     () => Array.from(new Set(projects.map((p) => p.projectType))),

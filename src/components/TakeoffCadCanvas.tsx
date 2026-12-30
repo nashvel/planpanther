@@ -39,14 +39,14 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       <rect x="14" y="14" width="700" height="492" fill="url(#sheetGrid)" />
 
       {/* Sheet Border Zone Reference Ticks */}
-      <g fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#465463" textAnchor="middle">
+      <g fontFamily="Geist, sans-serif" fontSize="7" fill="#465463" textAnchor="middle">
         <text x="120" y="12">4</text><text x="295" y="12">3</text><text x="470" y="12">2</text><text x="645" y="12">1</text>
         <text x="120" y="512">4</text><text x="295" y="512">3</text><text x="470" y="512">2</text><text x="645" y="512">1</text>
         <text x="10" y="135">C</text><text x="10" y="260">B</text><text x="10" y="385">A</text>
       </g>
 
       {/* Structural Column Grid Lines */}
-      <g fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="600" fill="#0B121A" textAnchor="middle">
+      <g fontFamily="Geist, sans-serif" fontSize="9.5" fontWeight="600" fill="#0B121A" textAnchor="middle">
         {[
           { label: 'A', x: 78 },
           { label: 'B', x: 258 },
@@ -76,7 +76,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       </g>
 
       {/* Architectural Dimension Strings */}
-      <g stroke="#465463" strokeWidth="0.75" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#465463" textAnchor="middle">
+      <g stroke="#465463" strokeWidth="0.75" fontFamily="Geist, sans-serif" fontSize="8.5" fill="#465463" textAnchor="middle">
         <line x1="78" y1="62" x2="686" y2="62" />
         <line x1="74" y1="66" x2="82" y2="58" /><line x1="682" y1="66" x2="690" y2="58" />
         <rect x="356" y="55" width="52" height="12" fill="#FFFFFF" stroke="none" />
@@ -278,7 +278,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       </g>
 
       {/* Room Callout Tags */}
-      <g fontFamily="IBM Plex Mono, monospace" fill="#0B121A" pointerEvents="none">
+      <g fontFamily="Geist, sans-serif" fill="#0B121A" pointerEvents="none">
         {[
           { x: 132, y: 160, w: 122, title: 'EPX-1 · 24,800 SF', sub: '101 PACKAGING + BAY' },
           { x: 432, y: 160, w: 118, title: 'UC-1 · 11,400 SF', sub: '104 WASHDOWN + COLD' },
@@ -297,11 +297,11 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
 
       {/* Graphic Scale Bar & North Arrow */}
       <g transform="translate(78, 464)">
-        <text x="0" y="0" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="600" fill="#0B121A">1 // CA FLOOR COATINGS PLAN</text>
+        <text x="0" y="0" fontFamily="Geist, sans-serif" fontSize="9.5" fontWeight="600" fill="#0B121A">1 // CA FLOOR COATINGS PLAN</text>
         <rect x="0" y="8" width="36" height="5" fill="#0B121A" />
         <rect x="36" y="8" width="36" height="5" fill="#FFFFFF" stroke="#0B121A" strokeWidth="0.85" />
         <rect x="72" y="8" width="72" height="5" fill="#0B121A" />
-        <g fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#465463">
+        <g fontFamily="Geist, sans-serif" fontSize="8" fill="#465463">
           <text x="0" y="24">0</text>
           <text x="36" y="24" textAnchor="middle">8&apos;</text>
           <text x="72" y="24" textAnchor="middle">16&apos;</text>
@@ -312,11 +312,11 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       <g transform="translate(668, 474)">
         <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#0B121A" strokeWidth="1.1" />
         <polygon points="0,-10 4,3 0,0.5 -4,3" fill="#0071B6" />
-        <text x="0" y="11" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="7.5" fontWeight="600" fill="#0B121A">N</text>
+        <text x="0" y="11" textAnchor="middle" fontFamily="Geist, sans-serif" fontSize="7.5" fontWeight="600" fill="#0B121A">N</text>
       </g>
 
       {/* VERTICAL ARCHITECTURAL TITLE BLOCK */}
-      <g fontFamily="IBM Plex Mono, monospace">
+      <g fontFamily="Geist, sans-serif">
         <rect x="714" y="14" width="132" height="492" fill="#F8FAFD" stroke="#0B121A" strokeWidth="1" />
         <text x="722" y="32" fontSize="8" fontWeight="600" fill="#0B121A">GENERAL NOTES</text>
         <line x1="714" y1="38" x2="846" y2="38" stroke="#0B121A" strokeWidth="0.75" />

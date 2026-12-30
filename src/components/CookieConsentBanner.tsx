@@ -104,8 +104,8 @@ export function CookieConsentBanner({ onNavigate }: CookieConsentBannerProps) {
       {!stored && !modalOpen && (
         <aside
           aria-label={copy.title}
-          style={{ position: 'fixed', right: '20px', bottom: '20px', zIndex: 55 }}
-          className="w-[calc(100vw-40px)] max-w-md rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-5 shadow-[0_18px_42px_-12px_rgba(7,16,26,0.28)]"
+          style={{ position: 'fixed', right: '12px', bottom: '12px', zIndex: 55 }}
+          className="w-[calc(100vw-24px)] max-w-md rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-4 sm:p-5 shadow-[0_18px_42px_-12px_rgba(7,16,26,0.28)]"
         >
           <div className="flex items-start justify-between gap-3 mb-2">
             <h2 className="text-sm font-bold text-foreground">{copy.title}</h2>

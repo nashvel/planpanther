@@ -7,6 +7,7 @@ interface ProjectSearchBarProps {
   initialLocation?: string;
   onSearch: (query: string, location: string) => void;
   submitLabel?: string;
+  stacked?: boolean;
 }
 
 export function ProjectSearchBar({
@@ -14,6 +15,7 @@ export function ProjectSearchBar({
   initialLocation = '',
   onSearch,
   submitLabel,
+  stacked = false,
 }: ProjectSearchBarProps) {
   const { data } = useLanguage();
   const { searchBar } = data.hero;
@@ -72,7 +74,9 @@ export function ProjectSearchBar({
       onSubmit={handleSubmit}
       role="search"
       aria-label="Search commercial flooring projects"
-      className="w-full max-w-2xl bg-card border border-border rounded-lg p-1.5 shadow-sheet flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5"
+      className={`w-full max-w-2xl bg-card border border-border rounded-lg p-1.5 shadow-sheet flex items-stretch gap-1.5 ${
+        stacked ? 'flex-col' : 'flex-col sm:flex-row sm:items-center'
+      }`}
     >
       {/* Keyword Input */}
       <label className="flex-1 min-w-0 flex items-center gap-2.5 px-3.5 h-12 rounded-md border border-border bg-background/60 focus-within:border-primary focus-within:bg-card transition-colors">
@@ -88,7 +92,7 @@ export function ProjectSearchBar({
       </label>
 
       {/* Location Dropdown */}
-      <div ref={dropdownRef} className="relative sm:w-52 shrink-0">
+      <div ref={dropdownRef} className={`relative shrink-0 ${stacked ? 'w-full' : 'sm:w-52'}`}>
         <button
           type="button"
           onClick={() => setDropdownOpen((prev) => !prev)}

@@ -164,8 +164,8 @@ export function MacOsDock({ activeApp, windowState, onOpenApp }: MacOsDockProps)
           >
             <rect width="36" height="36" rx="8" fill="#FFFFFF" />
             <path d="M0 8C0 3.58 3.58 0 8 0H28C32.42 0 36 3.58 36 8V12H0V8Z" fill="#FF3B30" />
-            <text x="18" y="9.2" textAnchor="middle" fontFamily="Barlow, sans-serif" fontSize="6.5" fontWeight="700" fill="#FFFFFF">TUE</text>
-            <text x="18" y="28" textAnchor="middle" fontFamily="Barlow, sans-serif" fontSize="16" fontWeight="700" fill="#1C1C1E">19</text>
+            <text x="18" y="9.2" textAnchor="middle" fontFamily="Geist, sans-serif" fontSize="6.5" fontWeight="700" fill="#FFFFFF">TUE</text>
+            <text x="18" y="28" textAnchor="middle" fontFamily="Geist, sans-serif" fontSize="16" fontWeight="700" fill="#1C1C1E">19</text>
           </svg>
           <span
             className={`size-[3px] rounded-full mt-0.5 ${

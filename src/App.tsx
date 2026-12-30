@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import ClickSpark from './components/ClickSpark';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
@@ -11,6 +12,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { PricingSnapshot } from './components/PricingSnapshot';
 import { BRAND } from './config/brand';
 import { initScrollDepthTracking, trackPageView } from './lib/analytics';
 
@@ -23,8 +25,8 @@ const ProjectDetailPage = lazy(() =>
 const PricingPage = lazy(() =>
   import('./components/PricingPage').then((m) => ({ default: m.PricingPage }))
 );
-const SignInPage = lazy(() =>
-  import('./components/SignInPage').then((m) => ({ default: m.SignInPage }))
+const SignInModal = lazy(() =>
+  import('./components/SignInModal').then((m) => ({ default: m.SignInModal }))
 );
 const ProjectIntakePage = lazy(() =>
   import('./components/ProjectIntakePage').then((m) => ({ default: m.ProjectIntakePage }))
@@ -280,6 +282,7 @@ interface RouteState {
   projectCode?: string;
   query: string;
   location: string;
+  scope: string;
   mode: 'sourcing' | 'project' | 'saved-search' | 'services';
   projectTitle: string;
 }
@@ -321,6 +324,7 @@ function parseRouteFromWindow(): RouteState {
     projectCode,
     query: params.get('q') ?? '',
     location: params.get('location') ?? '',
+    scope: params.get('scope') ?? '',
     mode,
     projectTitle: params.get('project') ?? '',
   };
@@ -328,6 +332,7 @@ function parseRouteFromWindow(): RouteState {
 
 export default function App() {
   const [route, setRoute] = useState<RouteState>(parseRouteFromWindow);
+  const [signInOpen, setSignInOpen] = useState(() => parseRouteFromWindow().pathname === '/signin');
 
   const appendLangParam = useCallback((target: string) => {
     const currentLang = new URLSearchParams(window.location.search).get('lang');
@@ -341,7 +346,9 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setRoute(parseRouteFromWindow());
+      const nextRoute = parseRouteFromWindow();
+      setRoute(nextRoute);
+      setSignInOpen(nextRoute.pathname === '/signin');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -350,6 +357,7 @@ export default function App() {
   const navigate = useCallback(
     (href: string) => {
       if (href.startsWith('#')) {
+        setSignInOpen(false);
         const targetId = href.slice(1);
         if (window.location.pathname !== '/') {
           window.history.pushState({}, '', appendLangParam(`/${href}`));
@@ -363,6 +371,12 @@ export default function App() {
         return;
       }
 
+      if (href === '/signin' || href.startsWith('/signin?')) {
+        setSignInOpen(true);
+        return;
+      }
+
+      setSignInOpen(false);
       window.history.pushState({}, '', appendLangParam(href));
       setRoute(parseRouteFromWindow());
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -392,6 +406,7 @@ export default function App() {
   );
 
   return (
+    <ThemeProvider>
     <LanguageProvider>
       <RouteSeoManager pathname={route.pathname} projectCode={route.projectCode} />
       <ClickSpark
@@ -423,14 +438,6 @@ export default function App() {
                   onBackHome={() => navigate('/')}
                 />
               </Suspense>
-            ) : route.pathname === '/signin' ? (
-              <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
-                <SignInPage
-                  onBrowseProjects={() => navigate('/projects')}
-                  onViewPricing={() => navigate('/pricing')}
-                  onBackHome={() => navigate('/')}
-                />
-              </Suspense>
             ) : route.pathname === '/projects/:code' && route.projectCode ? (
               <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
                 <ProjectDetailPage
@@ -445,6 +452,7 @@ export default function App() {
                 <ProjectSearchPage
                   query={route.query}
                   location={route.location}
+                  scope={route.scope}
                   onSearch={handleSearchProjects}
                   onBackHome={() => navigate('/')}
                   onRequestProject={(projectTitle, mode) =>
@@ -485,27 +493,30 @@ export default function App() {
             ) : (
               <>
                 <Hero
-                  onSearchProjects={handleSearchProjects}
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                   onViewPricing={() => navigate('/pricing')}
-                />
-                <ServicesSection
+                  onOpenProject={(code) => navigate(`/projects/${code}`)}
                   onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
-                <ProcessAndFinishes
-                  onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
+                  onNavigate={navigate}
                 />
                 <DeliverablePreview
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                   onViewPricing={() => navigate('/pricing')}
                 />
+                <ProcessAndFinishes
+                  onBrowseProjects={() => navigate('/projects')}
+                  onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
+                />
+                <PricingSnapshot onViewPricing={() => navigate('/pricing')} />
+                <ServicesSection
+                  onBrowseProjects={() => navigate('/projects')}
+                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
+                />
                 <CoverageAndPartner />
                 <TestimonialsSection />
                 <FinalCtaFooter
                   onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
+                  onViewPricing={() => navigate('/pricing')}
                 />
                 <ScrollToTopButton />
               </>
@@ -514,8 +525,19 @@ export default function App() {
 
           <SiteFooter onNavigate={navigate} />
           <CookieConsentBanner onNavigate={navigate} />
+          <Suspense fallback={null}>
+            <SignInModal
+              open={signInOpen || route.pathname === '/signin'}
+              onClose={() => {
+                setSignInOpen(false);
+                if (route.pathname === '/signin') navigate('/');
+              }}
+              onNavigate={navigate}
+            />
+          </Suspense>
         </div>
       </ClickSpark>
     </LanguageProvider>
+    </ThemeProvider>
   );
 }

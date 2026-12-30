@@ -169,7 +169,7 @@ export function ServiceHoverShowcase({
                   strokeWidth="1.5"
                   className="animate-showcase-zone-3"
                 />
-                <g fontFamily="IBM Plex Mono, monospace" fontSize="8" fontWeight="600" fill="#0B121A" textAnchor="middle">
+                <g fontFamily="Geist Mono, monospace" fontSize="8" fontWeight="600" fill="#0B121A" textAnchor="middle">
                   <text x="64" y="35">EPX-1</text>
                   <text x="166" y="35">UC-1</text>
                   <text x="56" y="83">PC-1</text>

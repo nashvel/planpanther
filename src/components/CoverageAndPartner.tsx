@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { MapPinIcon, PlusIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { ServiceHub } from '../data/planpantherData';
@@ -9,10 +8,6 @@ import type { ServiceHub } from '../data/planpantherData';
 export function CoverageAndPartner() {
   const { lang, data } = useLanguage();
   const { serviceAreaSection, faqSection } = data;
-  const serviceAreaHighlights =
-    lang === 'es'
-      ? ['Norte de California, el Valle Central y el Sur de California', 'mínimo de 75 millas']
-      : ['Northern California, the Central Valley, and Southern California', 'minimum 75-mile radius'];
   const hubs = serviceAreaSection.hubs as ServiceHub[];
   const faqItems = faqSection.items;
   const [selectedHubName, setSelectedHubName] = useState<string>('Sacramento');
@@ -34,13 +29,13 @@ export function CoverageAndPartner() {
         className="bg-background py-16 lg:py-24 border-b border-border scroll-mt-16"
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <AnimatedContent
               distance={50}
               duration={0.75}
               stagger={0.08}
               threshold={0.12}
-              className="col-span-12 lg:col-span-5 flex flex-col gap-6"
+              className="lg:col-span-5 flex flex-col gap-6"
             >
               <div>
                 <span className="eyebrow text-primary block mb-2">
@@ -52,11 +47,9 @@ export function CoverageAndPartner() {
                 >
                   <RisingInk text={serviceAreaSection.headline} maxLift={10} radius={130} />
                 </h2>
-                <BlurHighlight
-                  text={serviceAreaSection.description}
-                  highlights={serviceAreaHighlights}
-                  className="text-lg text-muted-foreground leading-relaxed text-pretty"
-                />
+                <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+                  {serviceAreaSection.description}
+                </p>
               </div>
 
               {/* 3-Region Statewide California Summary Strip */}
@@ -116,7 +109,7 @@ export function CoverageAndPartner() {
               duration={0.85}
               delay={0.1}
               threshold={0.12}
-              className="col-span-12 lg:col-span-7"
+              className="lg:col-span-7"
             >
               <div className="relative pt-24 sm:pt-28 pb-16 lg:pb-0 lg:pr-36">
                 <div className="bg-card border border-border rounded-lg p-4 sm:p-5 shadow-sheet">
@@ -175,7 +168,7 @@ export function CoverageAndPartner() {
                         <text
                           x="96"
                           y="316"
-                          fontFamily="'IBM Plex Mono', monospace"
+                          fontFamily="'Geist Mono', monospace"
                           fontSize="9.5"
                           letterSpacing="0.18em"
                           fill="#64748B"
@@ -222,7 +215,7 @@ export function CoverageAndPartner() {
                         </g>
 
                         {/* Region Labels */}
-                        <g fontFamily="'IBM Plex Mono', monospace" fontSize="9" fontWeight="600" fill="#465463" letterSpacing="0.08em" pointerEvents="none">
+                        <g fontFamily="'Geist Mono', monospace" fontSize="9" fontWeight="600" fill="#465463" letterSpacing="0.08em" pointerEvents="none">
                           <text x="242" y="88">NORCAL</text>
                           <text x="304" y="210">CENTRAL VALLEY</text>
                           <text x="394" y="308">SOCAL</text>
@@ -268,7 +261,7 @@ export function CoverageAndPartner() {
                             x="0"
                             y="3"
                             textAnchor="middle"
-                            fontFamily="'IBM Plex Mono', monospace"
+                            fontFamily="'Geist Mono', monospace"
                             fontSize="10"
                             fontWeight="600"
                             fill="#0071B6"
@@ -278,7 +271,7 @@ export function CoverageAndPartner() {
                         </g>
 
                         {/* Interactive Hub Pins on Statewide California */}
-                        <g fontFamily="'IBM Plex Mono', monospace" fontSize="10.5">
+                        <g fontFamily="'Geist Mono', monospace" fontSize="10.5">
                           {hubs.map((hub) => {
                             const active = hub.name === selectedHub.name;
                             return (
@@ -417,7 +410,7 @@ export function CoverageAndPartner() {
                         <text
                           x="682"
                           y="233"
-                          fontFamily="'IBM Plex Mono', monospace"
+                          fontFamily="'Geist Mono', monospace"
                           fontSize="11"
                           fontWeight="500"
                           fill="#465463"
@@ -452,7 +445,7 @@ export function CoverageAndPartner() {
                         <text
                           x="36"
                           y="532"
-                          fontFamily="'IBM Plex Mono', monospace"
+                          fontFamily="'Geist Mono', monospace"
                           fontSize="11"
                           fontWeight="500"
                           fill="#465463"
@@ -491,13 +484,13 @@ export function CoverageAndPartner() {
         className="bg-card py-16 lg:py-24 border-b border-border scroll-mt-16"
       >
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <AnimatedContent
               distance={48}
               duration={0.75}
               stagger={0.07}
               threshold={0.12}
-              className="col-span-12 lg:col-span-5"
+              className="lg:col-span-5"
             >
               <span className="eyebrow text-primary block mb-2">{faqSection.eyebrow}</span>
               <h2
@@ -516,7 +509,7 @@ export function CoverageAndPartner() {
               duration={0.8}
               delay={0.08}
               threshold={0.12}
-              className="col-span-12 lg:col-span-7 min-h-[460px] sm:min-h-[440px] lg:min-h-[430px]"
+              className="lg:col-span-7 min-h-[460px] sm:min-h-[440px] lg:min-h-[430px]"
             >
               <div className="border-t border-b border-border divide-y divide-border">
                 {faqItems.map((item, idx) => {
