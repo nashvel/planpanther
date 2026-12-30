@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { BRAND } from '../config/brand';
 import { reportClientError } from '../lib/analytics';
 
 interface ErrorBoundaryProps {
@@ -25,12 +26,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8 shadow-sheet text-center">
-            <span className="eyebrow text-primary block mb-2">PLANPANTHER</span>
+            <span className="eyebrow text-primary block mb-2">{BRAND.nameUpper}</span>
             <h1 className="display text-3xl text-foreground mb-3">SOMETHING WENT WRONG.</h1>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
               An unexpected display error occurred. Reload the page or call our estimating desk at{' '}
-              <a href="tel:+19162497668" className="text-primary font-semibold hover:underline">
-                (916) 249-7668
+              <a href={BRAND.phoneHref} className="text-primary font-semibold hover:underline">
+                {BRAND.phoneDisplay}
               </a>
               .
             </p>

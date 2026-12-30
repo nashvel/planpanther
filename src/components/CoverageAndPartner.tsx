@@ -11,14 +11,19 @@ export function CoverageAndPartner() {
   const { serviceAreaSection, faqSection } = data;
   const serviceAreaHighlights =
     lang === 'es'
-      ? ['Norte y Centro de California', 'radio que cubren tus cuadrillas']
-      : ['Northern and Central California', 'driving radius your crews actually cover'];
+      ? ['Norte de California, el Valle Central y el Sur de California', 'mínimo de 75 millas']
+      : ['Northern California, the Central Valley, and Southern California', 'minimum 75-mile radius'];
   const hubs = serviceAreaSection.hubs as ServiceHub[];
   const faqItems = faqSection.items;
-  const [selectedHubName, setSelectedHubName] = useState<string>('Tri-Valley');
+  const [selectedHubName, setSelectedHubName] = useState<string>('Sacramento');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const selectedHub = hubs.find((h) => h.name === selectedHubName) ?? hubs[0];
+  const regions = [
+    { key: 'NorCal', label: lang === 'es' ? 'Norte de CA' : 'NorCal', cities: 'Bay Area · Sacramento · Tri-Valley' },
+    { key: 'Central Valley', label: lang === 'es' ? 'Valle Central' : 'Central Valley', cities: 'Stockton · Fresno · Modesto' },
+    { key: 'SoCal', label: lang === 'es' ? 'Sur de CA' : 'SoCal', cities: 'LA / OC · Inland Empire · San Diego' },
+  ];
 
   return (
     <>
@@ -52,6 +57,30 @@ export function CoverageAndPartner() {
                   highlights={serviceAreaHighlights}
                   className="text-lg text-muted-foreground leading-relaxed text-pretty"
                 />
+              </div>
+
+              {/* 3-Region Statewide California Summary Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {regions.map((reg) => {
+                  const isActiveRegion = selectedHub.region === reg.key;
+                  return (
+                    <div
+                      key={reg.key}
+                      className={`rounded-lg border px-3 py-2.5 transition-colors ${
+                        isActiveRegion
+                          ? 'border-primary bg-accent/50'
+                          : 'border-border bg-card'
+                      }`}
+                    >
+                      <div className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
+                        {reg.label}
+                      </div>
+                      <div className="text-[11.5px] text-muted-foreground leading-snug mt-0.5">
+                        {reg.cities}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
               <div>
@@ -105,7 +134,7 @@ export function CoverageAndPartner() {
                       viewBox="0 0 640 430"
                       className="w-full h-auto block select-none overflow-visible"
                       role="img"
-                      aria-label="Real Northern California map with hand-drawn 100-mile coverage circle centered on Livermore Tri-Valley shop location and outside hand-drawn callout notes"
+                      aria-label="California floor-coatings coverage map illustrating statewide NorCal, Central Valley, and SoCal regions with a minimum 75-mile saved-search radius"
                     >
                       <defs>
                         {/* Organic hand-drawn pen wobble filter */}
@@ -126,72 +155,109 @@ export function CoverageAndPartner() {
                           />
                         </filter>
 
-                        {/* Clip ONLY the map image & rings to the crisp 640x430 rectangle */}
+                        {/* Clip ONLY the architectural CA map & rings to the crisp 640x430 rectangle */}
                         <clipPath id="mapClip">
                           <rect x="0" y="0" width="640" height="430" rx="4" />
                         </clipPath>
+
+                        <pattern id="caDraftGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#CBD5E1" strokeWidth="0.6" strokeOpacity="0.45" />
+                        </pattern>
                       </defs>
 
-                      {/* Crisp, clear Real Northern & Central California Map */}
+                      {/* Custom Architectural Statewide California SVG Map */}
                       <g clipPath="url(#mapClip)">
-                        <image
-                          href={serviceAreaSection.mapImage}
-                          x="0"
-                          y="0"
-                          width="640"
-                          height="430"
-                          preserveAspectRatio="xMidYMid slice"
+                        {/* Drafting paper canvas + grid */}
+                        <rect x="0" y="0" width="640" height="430" fill="#F4F8FC" />
+                        <rect x="0" y="0" width="640" height="430" fill="url(#caDraftGrid)" />
+
+                        {/* Subtle Pacific Ocean label */}
+                        <text
+                          x="96"
+                          y="316"
+                          fontFamily="'IBM Plex Mono', monospace"
+                          fontSize="9.5"
+                          letterSpacing="0.18em"
+                          fill="#64748B"
+                          fillOpacity="0.55"
+                          transform="rotate(-24 96 316)"
+                        >
+                          PACIFIC OCEAN
+                        </text>
+
+                        {/* Statewide California Silhouette */}
+                        <path
+                          d="M 214 26 L 340 26 L 340 132 L 490 318 L 486 356 L 474 398 L 414 402 L 398 370 L 380 342 L 344 334 L 316 322 L 296 292 L 270 256 L 238 220 L 216 184 L 204 148 L 194 106 L 198 62 Z"
+                          fill="#FFFFFF"
+                          stroke="#07101A"
+                          strokeWidth="1.8"
+                          strokeLinejoin="round"
                         />
 
-                        {/* Hand-drawn 100-mile & 50-mile marker circles centered on Livermore/Tri-Valley (330.4, 210.2) */}
+                        {/* Subtle Regional Tints (NorCal / Central Valley / SoCal) */}
+                        <path
+                          d="M 214 26 L 340 26 L 340 132 L 368 168 L 222 204 L 204 148 L 194 106 L 198 62 Z"
+                          fill="#0071B6"
+                          fillOpacity={selectedHub.region === 'NorCal' ? '0.12' : '0.05'}
+                          pointerEvents="none"
+                        />
+                        <path
+                          d="M 222 204 L 368 168 L 434 250 L 296 292 L 270 256 L 238 220 Z"
+                          fill="#4BAEED"
+                          fillOpacity={selectedHub.region === 'Central Valley' ? '0.16' : '0.06'}
+                          pointerEvents="none"
+                        />
+                        <path
+                          d="M 296 292 L 434 250 L 490 318 L 486 356 L 474 398 L 414 402 L 398 370 L 380 342 L 344 334 L 316 322 Z"
+                          fill="#F4C430"
+                          fillOpacity={selectedHub.region === 'SoCal' ? '0.18' : '0.07'}
+                          pointerEvents="none"
+                        />
+
+                        {/* Architectural Corridor Lines (I-5 / US-101 / I-80) */}
+                        <g fill="none" stroke="#94A3B8" strokeWidth="1.1" strokeDasharray="4 4" pointerEvents="none">
+                          <path d="M 268 42 L 274 142 L 286 174 L 334 236 L 392 334 L 424 384" />
+                          <path d="M 218 176 L 244 202 L 314 294 L 392 334" />
+                          <path d="M 218 176 L 274 142 L 340 120" />
+                        </g>
+
+                        {/* Region Labels */}
+                        <g fontFamily="'IBM Plex Mono', monospace" fontSize="9" fontWeight="600" fill="#465463" letterSpacing="0.08em" pointerEvents="none">
+                          <text x="242" y="88">NORCAL</text>
+                          <text x="304" y="210">CENTRAL VALLEY</text>
+                          <text x="394" y="308">SOCAL</text>
+                        </g>
+
+                        {/* Dynamic Hand-Drawn 75+ MI Saved-Search Radius Ring centered on Selected Hub */}
                         <g filter="url(#handDrawn)" pointerEvents="none">
-                          {/* Ultra-light tint so map text stays crystal clear */}
                           <circle
-                            cx="330.4"
-                            cy="210.2"
-                            r="166"
+                            cx={selectedHub.x}
+                            cy={selectedHub.y}
+                            r="68"
                             fill="#0071B6"
-                            fillOpacity="0.05"
+                            fillOpacity="0.08"
+                            stroke="#0071B6"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
                           />
-
-                          {/* Subtle inner 50-mile dashed ring */}
                           <circle
-                            cx="330.4"
-                            cy="210.2"
-                            r="83"
+                            cx={selectedHub.x}
+                            cy={selectedHub.y}
+                            r="36"
                             fill="none"
                             stroke="#0071B6"
-                            strokeWidth="1.35"
-                            strokeOpacity="0.4"
-                            strokeDasharray="6 6"
-                            strokeLinecap="round"
-                          />
-
-                          {/* Primary 100-mile hand-drawn felt-tip marker loop */}
-                          <path
-                            d="M 338 44 C 434 48 498 118 496 212 C 494 308 420 378 326 376 C 232 374 162 302 164 208 C 166 114 238 42 336 44 C 356 44.5 374 47 388 52"
-                            fill="none"
-                            stroke="#0071B6"
-                            strokeWidth="4.4"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d="M 326 45 C 234 47 166 118 165 210 C 164 300 236 373 330 375 C 424 377 495 304 495 210 C 495 122 430 50 340 45"
-                            fill="none"
-                            stroke="#005B94"
-                            strokeWidth="1.5"
-                            strokeOpacity="0.4"
-                            strokeLinecap="round"
+                            strokeWidth="1.2"
+                            strokeOpacity="0.45"
+                            strokeDasharray="5 5"
                           />
                         </g>
 
-                        {/* 100 MI tag on top of circle */}
-                        <g transform="translate(330, 44)" pointerEvents="none">
+                        {/* 75+ MI minimum radius tag anchored above active hub ring */}
+                        <g transform={`translate(${selectedHub.x}, ${Math.max(24, selectedHub.y - 68)})`} pointerEvents="none">
                           <rect
-                            x="-30"
+                            x="-32"
                             y="-10"
-                            width="60"
+                            width="64"
                             height="19"
                             rx="2"
                             fill="#FFFFFF"
@@ -207,15 +273,14 @@ export function CoverageAndPartner() {
                             fontWeight="600"
                             fill="#0071B6"
                           >
-                            100 MI
+                            75+ MI
                           </text>
                         </g>
 
-                        {/* Interactive Hub Pins on Real Geographic Locations */}
+                        {/* Interactive Hub Pins on Statewide California */}
                         <g fontFamily="'IBM Plex Mono', monospace" fontSize="10.5">
                           {hubs.map((hub) => {
                             const active = hub.name === selectedHub.name;
-                            const isShop = hub.name === 'Tri-Valley';
                             return (
                               <g
                                 key={hub.name}
@@ -230,50 +295,38 @@ export function CoverageAndPartner() {
                                 }
                                 className="cursor-pointer"
                               >
-                                {active && (
-                                  <path
-                                    filter="url(#handDrawn)"
-                                    d="M -14 -2 C -14 -12 0 -15 9 -11 C 16 -7 16 7 8 12 C -2 16 -14 10 -14 -2 Z"
-                                    fill="#0071B6"
-                                    fillOpacity="0.16"
-                                    stroke="#0071B6"
-                                    strokeWidth="2.2"
-                                    strokeLinecap="round"
-                                  />
-                                )}
-
-                                {isShop ? (
+                                {active ? (
                                   <>
                                     <circle
-                                      r="8.5"
+                                      r="8"
                                       fill="#0071B6"
                                       stroke="#FFFFFF"
-                                      strokeWidth="2.5"
+                                      strokeWidth="2.4"
                                     />
-                                    <circle r="3" fill="#FFFFFF" />
+                                    <circle r="2.8" fill="#FEF08A" />
                                   </>
                                 ) : (
                                   <circle
-                                    r={active ? 6.5 : 4.5}
-                                    fill={active ? '#0071B6' : '#FFFFFF'}
-                                    stroke={active ? '#FFFFFF' : '#0071B6'}
+                                    r="4.5"
+                                    fill="#FFFFFF"
+                                    stroke="#0071B6"
                                     strokeWidth="2"
                                   />
                                 )}
 
-                                {active && !isShop && (
-                                  <g transform={`translate(${hub.labelX}, ${hub.labelY - 14})`}>
+                                {active && (
+                                  <g transform={`translate(${hub.labelX}, ${hub.labelY - 12})`}>
                                     <rect
-                                      x={hub.textAnchor === 'end' ? -112 : 0}
+                                      x={hub.textAnchor === 'end' ? -116 : 0}
                                       y="-10"
-                                      width="112"
+                                      width="116"
                                       height="20"
                                       rx="3"
                                       fill="#07101A"
                                       fillOpacity="0.92"
                                     />
                                     <text
-                                      x={hub.textAnchor === 'end' ? -56 : 56}
+                                      x={hub.textAnchor === 'end' ? -58 : 58}
                                       y="3.5"
                                       textAnchor="middle"
                                       fill="#F2F6F9"

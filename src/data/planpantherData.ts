@@ -22,6 +22,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   footer: string;
+  subscriberOnly?: boolean;
 }
 
 export interface FinishChipItem {
@@ -41,7 +42,7 @@ export interface ProcessStep {
 
 export interface DeliverableCard {
   eyebrow: string;
-  iconName: 'FileSpreadsheet' | 'Map' | 'Building2';
+  iconName: 'FileSpreadsheet' | 'Map' | 'Building2' | 'FileText' | 'Layers' | 'Ruler';
   title: string;
   description: string;
   format: string;
@@ -50,6 +51,7 @@ export interface DeliverableCard {
 
 export interface ServiceHub {
   name: string;
+  region: 'NorCal' | 'Central Valley' | 'SoCal';
   distance: string;
   x: number;
   y: number;
@@ -75,17 +77,40 @@ export interface TestimonialItem {
   initials: string;
 }
 
+export type CoatingScopeCode = 'EPX' | 'UC' | 'PC' | 'SC';
+export type WageType = 'Private' | 'Prevailing wage' | 'Davis-Bacon' | 'Union';
+export type CashTier = 'Small' | 'Medium' | 'Large';
+
 export interface CommercialProjectItem {
   id: string;
   title: string;
   city: string;
-  hub: string;
+  county: string;
+  state: string;
+  region: 'NorCal' | 'Central Valley' | 'SoCal';
+  zip: string;
+  projectType: string;
   sector: string;
   estimatedSf: number;
   bidDue: string;
+  bidDueIso: string;
+  postedAtIso: string;
+  walkthroughDate: string;
+  daysUntilDue: number;
+  wageType: WageType;
   gcCount: number;
-  finishes: string[];
+  finishes: CoatingScopeCode[];
+  processed: boolean;
+  cashTier: CashTier;
+  cashPrice: 150 | 200 | 275;
   status: string;
+  deliverableSummary: {
+    measuredRooms: number;
+    coveBaseLf: number;
+    jointFillLf: number;
+    specPagesReviewed: number;
+    documentCount: number;
+  };
 }
 
 export const SITE_DATA = siteDataJson;

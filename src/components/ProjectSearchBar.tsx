@@ -51,6 +51,9 @@ export function ProjectSearchBar({
 
   const locationOptions = [
     { value: '', label: searchBar.locationAllLabel },
+    { value: 'NorCal', label: 'NorCal (Region)' },
+    { value: 'Central Valley', label: 'Central Valley (Region)' },
+    { value: 'SoCal', label: 'SoCal (Region)' },
     ...hubs.map((hub) => ({ value: hub.name, label: `${hub.name}, CA` })),
   ];
 

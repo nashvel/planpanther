@@ -1,6 +1,7 @@
 import { ArrowLeftIcon } from './Icons';
 import { useLanguage } from '../context/LanguageContext';
 import { openCookieSettings } from '../lib/consent';
+import { BRAND } from '../config/brand';
 
 export type LegalPageType = 'privacy' | 'terms' | 'cookies';
 
@@ -18,117 +19,141 @@ export function LegalPages({ page, onBackHome, onNavigate }: LegalPagesProps) {
     privacy: {
       eyebrow: isEs ? 'LEGAL · PRIVACIDAD' : 'LEGAL · PRIVACY',
       title: isEs ? 'POLÍTICA DE PRIVACIDAD' : 'PRIVACY POLICY',
-      updated: isEs ? 'Última actualización: 22 de diciembre de 2026' : 'Last updated: December 22, 2026',
+      updated: isEs ? 'Última actualización: 28 de diciembre de 2026' : 'Last updated: December 28, 2026',
       sections: isEs
         ? [
             {
               heading: '1. Información que recopilamos',
-              body: 'Cuando envías una hoja de ingreso de proyecto, recopilamos tu nombre, empresa, correo laboral, teléfono, alcances de División 09 seleccionados y los archivos de planos que decidas adjuntar. No vendemos datos personales.',
+              body: `Cuando guardas una búsqueda o utilizas ${BRAND.name} (${BRAND.domain}), recopilamos tu correo electrónico, preferencias de territorio (código postal/ciudad y radio mínimo de 75 millas), alcances de recubrimientos seleccionados y, en servicios de suscriptor, los planos o fotos que adjuntes. No vendemos datos personales.`,
             },
             {
               heading: '2. Cómo usamos la información',
-              body: 'Utilizamos tus datos únicamente para preparar cuantificaciones comerciales de División 09, verificar alcances de licitación, responder a tu solicitud y coordinar entregas con tu equipo de estimación.',
+              body: 'Utilizamos tus datos para entregar resúmenes semanales de leads en California (lunes 7 AM PT), procesar desbloqueos de paquetes, gestionar tu biblioteca permanente Mis Proyectos y brindar soporte de estimación.',
             },
             {
-              heading: '3. Cookies y analítica opcional',
-              body: 'El sitio utiliza almacenamiento local estrictamente necesario para guardar tu idioma (EN/ES) y tus preferencias de privacidad. Las herramientas opcionales de analítica o marketing solo se cargan si otorgas consentimiento explícito.',
+              heading: '3. [BORRADOR — PENDIENTE DE REVISIÓN LEGAL] Política de Datos y Compartición de Documentos',
+              body: `Los documentos de proyecto (planos arquitectónicos, especificaciones y adendas) solo se incluyen para descarga cuando ${BRAND.name} tiene derecho a compartirlos. Esta sección es un borrador pendiente de revisión legal formal para definir derechos de distribución, licencias de terceros y procedimientos de retiro de documentos.`,
             },
             {
-              heading: '4. Tus derechos de privacidad',
-              body: 'Respetamos los derechos de acceso, rectificación, eliminación y retiro de consentimiento conforme a la Ley de Privacidad del Consumidor de California (CCPA/CPRA), la Ley de Privacidad de Datos de Filipinas (RA 10173) y el RGPD. Puedes retirar el consentimiento de cookies en cualquier momento o llamar al (916) 249-7668.',
+              heading: '4. Cookies y analítica opcional',
+              body: 'El sitio utiliza almacenamiento local estrictamente necesario (planpanther_lang y planpanther_cookie_consent_v1). Las herramientas opcionales de analítica o marketing solo se cargan si otorgas consentimiento explícito.',
+            },
+            {
+              heading: '5. Tus derechos de privacidad',
+              body: `Respetamos los derechos de acceso, rectificación, eliminación y retiro de consentimiento conforme a la Ley de Privacidad del Consumidor de California (CCPA/CPRA), la Ley de Privacidad de Datos de Filipinas (RA 10173) y el RGPD. Puedes retirar el consentimiento de cookies abajo o llamar al ${BRAND.phoneDisplay}.`,
             },
           ]
         : [
             {
               heading: '1. Information We Collect',
-              body: 'When you submit a project intake sheet, we collect your full name, company name, work email, phone number, selected Division 09 finish scopes, and any architectural plan files you choose to attach. We do not sell personal information.',
+              body: `When you save a search or use ${BRAND.name} (${BRAND.domain}), we collect your email address, territory preferences (California ZIP/city and minimum 75-mile radius), selected floor-coating scopes, and—for subscriber services—any plans, specs, or job-walk photos you upload. We do not sell personal information.`,
             },
             {
               heading: '2. How We Use Information',
-              body: 'We use submitted information strictly to review commercial flooring bid scopes, prepare Division 09 quantity takeoffs and specification cutsheets, confirm turnaround times, and communicate with your estimating team.',
+              body: 'We use submitted information strictly to deliver Monday 7 AM Pacific weekly lead suggestions, fulfill unlocked floor-coatings packages, maintain permanent My Projects access, and support your estimating team.',
             },
             {
-              heading: '3. Cookies & Optional Analytics',
-              body: 'We use strictly necessary browser storage to remember your language preference (EN/ES) and cookie consent choice. Optional analytics or marketing scripts are never loaded unless you explicitly opt in.',
+              heading: '3. [DRAFT — PENDING LEGAL REVIEW] Document Sharing & Data Policy',
+              body: `Original project documents (architectural plans, specifications, and addenda) are included for download only where ${BRAND.name} has the right to share them. This placeholder section is pending formal legal counsel review to lock plan/spec sharing rights, third-party copyright terms, and takedown procedures before Phase 2 launch.`,
             },
             {
-              heading: '4. Your Privacy Rights',
-              body: 'We honor rights to access, correct, delete, or withdraw consent for your personal data in accordance with the California Consumer Privacy Act (CCPA/CPRA), the Philippine Data Privacy Act (Republic Act No. 10173), and GDPR principles. You can update or withdraw cookie consent anytime below or call our desk at (916) 249-7668.',
+              heading: '4. Cookies & Optional Analytics',
+              body: 'We use strictly necessary browser storage (planpanther_lang and planpanther_cookie_consent_v1) for core site functionality. Optional analytics or marketing scripts are never loaded unless you explicitly opt in.',
+            },
+            {
+              heading: '5. Your Privacy Rights',
+              body: `We honor rights to access, correct, delete, or withdraw consent for your personal data in accordance with the California Consumer Privacy Act (CCPA/CPRA), the Philippine Data Privacy Act (Republic Act No. 10173), and GDPR principles. You can update or withdraw cookie consent anytime below or call our desk at ${BRAND.phoneDisplay}.`,
             },
           ],
     },
     terms: {
       eyebrow: isEs ? 'LEGAL · TÉRMINOS' : 'LEGAL · TERMS',
       title: isEs ? 'TÉRMINOS Y CONDICIONES' : 'TERMS & CONDITIONS',
-      updated: isEs ? 'Última actualización: 22 de diciembre de 2026' : 'Last updated: December 22, 2026',
+      updated: isEs ? 'Última actualización: 28 de diciembre de 2026' : 'Last updated: December 28, 2026',
       sections: isEs
         ? [
             {
-              heading: '1. Alcance del servicio',
-              body: 'PlanPanther ofrece soporte de estimación de pisos comerciales, búsqueda de proyectos, hojas técnicas de División 09, cuantificaciones a color y listas de contratistas generales para contratistas comerciales.',
+              heading: '1. Alcance del Marketplace',
+              body: `${BRAND.name} opera una tienda de licitaciones de recubrimientos de pisos en California (epóxico, cemento uretano, concreto pulido y concreto sellado), ofreciendo listados básicos gratuitos, paquetes de alcance medidos y servicios exclusivos para suscriptores.`,
             },
             {
-              heading: '2. Verificación en campo y precios finales',
-              body: 'Las cuantificaciones se basan en los planos y adendas suministrados al momento de la solicitud. El contratista es responsable de verificar dimensiones en obra, precios unitarios, desperdicios y condiciones contractuales finales.',
+              heading: '2. [BORRADOR — PENDIENTE DE REVISIÓN LEGAL] Suscripciones de 3 Meses, Facturación y Créditos',
+              body: 'Las suscripciones (Nivel 1: $300/mes · 2 créditos; Nivel 2: $500/mes · 4 créditos; Nivel 3: $800/mes · 8 créditos) tienen plazos de 3 meses no cancelables una vez iniciados. El primer mes completo se cobra al registrarse (sin prorrateo) y los siguientes meses el día 1 de cada mes. La renovación puede cancelarse hasta 30 días antes de la fecha de renovación. Los créditos mensuales vencen a las 11:59 PM hora del Pacífico al final del mes; si te registras en los últimos 10 días del mes, hasta 3 créditos sin usar pasan al mes 2. Los créditos extra ($130/$115/$100) son solo para suscriptores, vencen 1 mes después de la compra y siempre se consume primero el crédito más próximo a vencer.',
             },
             {
-              heading: '3. Confidencialidad de planos',
-              body: 'Los planos arquitectónicos y documentos de licitación enviados se tratan de forma confidencial y se utilizan únicamente para preparar tu paquete de estimación.',
+              heading: '3. [BORRADOR — PENDIENTE DE REVISIÓN LEGAL] Tiempos de Entrega, Corte de 2 Días y Compartición de Documentos',
+              body: `Los paquetes procesados se descargan de inmediato. Los proyectos sin procesar se entregan en un plazo de 48 horas y nunca después de 2 días antes de la fecha límite (los proyectos sin procesar dentro de 2 días del cierre aparecen como No disponibles). Los documentos originales se comparten únicamente donde ${BRAND.name} tiene derecho a hacerlo (sujeto a nuestra Política de Datos y Compartición de Documentos en revisión legal).`,
             },
             {
-              heading: '4. Contacto',
-              body: 'Para consultas sobre estos términos o solicitudes de proyectos, comunícate con nuestra mesa de estimación al (916) 249-7668 (lunes a viernes, 7:00 AM – 5:30 PM PT).',
+              heading: '4. Verificación en campo y precios finales',
+              body: 'Las cuantificaciones se basan en los planos y adendas suministrados. El contratista sigue siendo responsable de verificar medidas en obra, precios unitarios, desperdicios y condiciones contractuales finales.',
+            },
+            {
+              heading: '5. Contacto',
+              body: `Para consultas sobre estos términos, comunícate al ${BRAND.phoneDisplay} (lunes a viernes, 7:00 AM – 5:30 PM PT).`,
             },
           ]
         : [
             {
-              heading: '1. Scope of Services',
-              body: 'PlanPanther provides commercial flooring project sourcing, CSI Division 09 specification cutsheets, color-coded quantity takeoffs, and verified general contractor bidder lists for commercial flooring contractors.',
+              heading: '1. Marketplace Scope',
+              body: `${BRAND.name} operates a California floor-coatings bid marketplace (epoxy, urethane cement, polished concrete, and sealed concrete), providing free basic project listings, paid measured scope packages, and subscriber-only custom services.`,
             },
             {
-              heading: '2. Field Verification & Final Pricing',
-              body: 'Quantity takeoffs reflect the architectural drawings and addenda provided at the time of intake. Contractors remain responsible for field dimension verification, waste factors, unit pricing, labor rates, and final bid submission terms.',
+              heading: '2. [DRAFT — PENDING LEGAL REVIEW] 3-Month Subscription Terms, Billing & Credit Rules',
+              body: 'Subscriptions (Level 1: $300/mo · 2 credits; Level 2: $500/mo · 4 credits; Level 3: $800/mo · 8 credits) run in 3-month non-cancellable terms once started. Your first full month is charged at sign-up (non-prorated), then billed automatically on the 1st of each month. Renewals may be cancelled up to 30 days before the renewal date. Monthly credits expire at 11:59 PM Pacific at month end, except mid-month sign-ups in the last 10 days of the month roll over up to 3 unused credits into month 2. Extra credits ($130/$115/$100) are subscribers-only, expire 1 month after purchase, and the closest-to-expiring credit is always consumed first.',
             },
             {
-              heading: '3. Plan Confidentiality',
-              body: 'Architectural plans, finish schedules, and project invitations shared with PlanPanther are handled confidentially and used solely to prepare your requested Division 09 bid package.',
+              heading: '3. [DRAFT — PENDING LEGAL REVIEW] Turnaround, 2-Day Bid Cutoff & Document Sharing Rights',
+              body: `Processed packages download immediately. Unprocessed projects are delivered within 48 hours and never later than 2 days before bid due (unprocessed projects inside 2 days of bid due are marked Unavailable). Original project plans, specs, and addenda are included only where ${BRAND.name} has the right to share them, governed by our Document Sharing & Data Policy pending final legal review.`,
             },
             {
-              heading: '4. Contact',
-              body: 'Questions regarding these terms can be directed to our estimating desk at (916) 249-7668 (Mon–Fri, 7:00 AM – 5:30 PM PT).',
+              heading: '4. Field Verification & Final Pricing',
+              body: 'Quantity takeoffs reflect the drawings and addenda available at processing time. Contractors remain responsible for field verification, waste factors, unit pricing, labor rates, and final bid submission terms.',
+            },
+            {
+              heading: '5. Contact',
+              body: `Questions regarding these terms can be directed to our support desk at ${BRAND.phoneDisplay} (Mon–Fri, 7:00 AM – 5:30 PM PT).`,
             },
           ],
     },
     cookies: {
       eyebrow: isEs ? 'LEGAL · COOKIES' : 'LEGAL · COOKIES',
       title: isEs ? 'POLÍTICA DE COOKIES' : 'COOKIE POLICY',
-      updated: isEs ? 'Última actualización: 22 de diciembre de 2026' : 'Last updated: December 22, 2026',
+      updated: isEs ? 'Última actualización: 28 de diciembre de 2026' : 'Last updated: December 28, 2026',
       sections: isEs
         ? [
             {
               heading: '1. Cookies y almacenamiento estrictamente necesario',
-              body: 'Guardamos planpanther_lang (idioma elegido) y planpanther_cookie_consent_v1 (tu decisión de consentimiento) localmente en tu navegador para que el sitio funcione correctamente.',
+              body: `En ${BRAND.domain}, guardamos planpanther_lang (idioma elegido) y planpanther_cookie_consent_v1 (tu decisión de consentimiento) localmente en tu navegador para que el sitio funcione correctamente.`,
             },
             {
-              heading: '2. Cookies opcionales de analítica y marketing',
-              body: 'Si aceptas las categorías opcionales y los IDs están configurados, podemos cargar herramientas como Google Analytics 4, Microsoft Clarity, Meta Pixel o LinkedIn Insight Tag para medir rendimiento y conversiones.',
+              heading: '2. [BORRADOR — PENDIENTE DE REVISIÓN LEGAL] Sesiones de cuenta y pagos (Fase 2)',
+              body: 'Al activarse las cuentas en vivo y los pagos con Stripe en la Fase 2, se utilizarán cookies seguras HttpOnly estrictamente necesarias para autenticación, saldo de créditos y prevención de fraude.',
             },
             {
-              heading: '3. Cómo cambiar o retirar tu consentimiento',
+              heading: '3. Cookies opcionales de analítica y marketing',
+              body: 'Si aceptas las categorías opcionales y los IDs están configurados, podemos cargar Google Analytics 4, Microsoft Clarity, Meta Pixel o LinkedIn Insight Tag para medir rendimiento y conversiones.',
+            },
+            {
+              heading: '4. Cómo cambiar o retirar tu consentimiento',
               body: 'Puedes modificar tus preferencias o rechazar cookies opcionales en cualquier momento usando el botón "Gestionar preferencias de cookies" abajo o desde el pie de página.',
             },
           ]
         : [
             {
               heading: '1. Strictly Necessary Storage',
-              body: 'We store planpanther_lang (your EN/ES language choice) and planpanther_cookie_consent_v1 (your privacy preference) in local browser storage so core site behavior works reliably.',
+              body: `On ${BRAND.domain}, we store planpanther_lang (your EN/ES language choice) and planpanther_cookie_consent_v1 (your privacy preference) in local browser storage so core site behavior works reliably.`,
             },
             {
-              heading: '2. Optional Analytics & Marketing Cookies',
+              heading: '2. [DRAFT — PENDING LEGAL REVIEW] Account Session & Payment Cookies (Phase 2)',
+              body: 'When live accounts and Stripe checkout launch in Phase 2, strictly necessary HttpOnly session cookies and payment-processor fraud-prevention cookies will be documented here following legal review.',
+            },
+            {
+              heading: '3. Optional Analytics & Marketing Cookies',
               body: 'Only when you explicitly opt in—and only if configured in our production environment—optional scripts such as Google Analytics 4, Microsoft Clarity, Meta Pixel, or LinkedIn Insight Tag may be loaded to measure site performance and conversion flows.',
             },
             {
-              heading: '3. Managing or Withdrawing Consent',
+              heading: '4. Managing or Withdrawing Consent',
               body: 'You can change or withdraw your cookie preferences at any time using the "Manage Cookie Preferences" button below or the Cookie Settings link in the site footer.',
             },
           ],

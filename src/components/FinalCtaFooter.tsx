@@ -6,6 +6,7 @@ import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import { openCookieSettings } from '../lib/consent';
+import { BRAND } from '../config/brand';
 
 interface FinalCtaFooterProps {
   onBrowseProjects: () => void;
@@ -17,8 +18,8 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
   const { startSection, site } = data;
   const startHighlights =
     lang === 'es'
-      ? ['cuantificación rápida de División 09', 'licitaciones comerciales calificadas']
-      : ['fast Division 09 takeoff', 'qualified commercial bids'];
+      ? ['búsqueda guardada gratuita', 'lunes 7 AM Pacífico', 'solo para suscriptores']
+      : ['free California floor-coatings saved search', 'Monday 7 AM Pacific', 'subscriber-only'];
 
   return (
     <section
@@ -84,10 +85,10 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
                 </span>
               </div>
               <a
-                href={site.phoneHref}
+                href={BRAND.phoneHref}
                 className="display text-4xl sm:text-5xl text-primary hover:text-foreground transition-colors tabular-nums"
               >
-                {site.phoneDisplay}
+                {BRAND.phoneDisplay}
               </a>
               <p className="text-sm text-muted-foreground">{site.deskHours}</p>
             </div>
@@ -108,7 +109,7 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
               height={startSection.spokesperson.height}
               loading="lazy"
               decoding="async"
-              className="w-full max-w-[320px] h-auto block select-none -scale-x-100"
+              className="w-full max-w-[340px] h-auto block select-none"
             />
           </AnimatedContent>
         </div>
@@ -139,7 +140,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             <a
               href="/"
               onClick={(e) => handleClick(e, '/')}
-              aria-label={`${site.name} Top`}
+              aria-label={`${BRAND.name} Top`}
               className="shrink-0"
             >
               <BrandLogo variant="dark" size="footer" />
@@ -164,15 +165,15 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
           </nav>
 
           <a
-            href={site.phoneHref}
+            href={BRAND.phoneHref}
             className="text-sm font-semibold text-primary-bright hover:text-ink-foreground transition-colors tabular-nums whitespace-nowrap shrink-0"
           >
-            {site.phoneDisplay}
+            {BRAND.phoneDisplay}
           </a>
         </div>
 
         <div className="pt-5 border-t border-ink-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">
-          <span>© {new Date().getFullYear()} {site.name}. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
+          <span>© {new Date().getFullYear()} {BRAND.name}. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
           <div className="flex flex-wrap items-center gap-5">
             <a
               href="/privacy"

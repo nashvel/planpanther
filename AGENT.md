@@ -1,6 +1,6 @@
 # AGENT.md — PlanPanther Engineering & Design Rules
 
-> Mandatory operating manual for AI coding agents working on **PlanPanther (`planpanther.pro`)** — a commercial flooring estimating & CSI Division 09 quantity takeoff web application. Follow every rule below so all future changes remain visually and architecturally consistent.
+> Mandatory operating manual for AI coding agents working on **PlanPanther (`planpanther.pro`)** — a commercial floor-coatings & Division 09 bid marketplace (CA launch: epoxy, urethane cement, polished concrete, sealed concrete; architected to expand to additional Division 09 trades). Follow every rule below so all future changes remain visually and architecturally consistent.
 
 ---
 
@@ -14,7 +14,9 @@
   - Interactive 3D Glass Folder → `Folder.jsx` + `Folder.css` (Deliverables package showcase)
   - CSS Keyframes → `src/index.css` (floating Services backdrop shapes + 5-second interactive hover mini-showcases)
 - **Icons:** **Zero external icon packages.** Never install or import `lucide-react`, Heroicons, or FontAwesome. All icons live as custom solid-filled SVGs (`fill="currentColor"`) in `src/components/Icons.tsx`.
-- **Routing:** Lightweight native History API routing in `src/App.tsx` (`/`, `/projects`, `/start`). Do not add a router package unless explicitly requested.
+- **Routing:** Native History API routing in `src/App.tsx` for Phase 1 (`/`, `/pricing`, `/projects`, `/projects/:code`, `/start`, `/signin`, `/privacy`, `/terms`, `/cookies`, `/404`). Router package migration is deferred to Phase 2 (authenticated portal/helper/admin routes).
+- **Brand Config:** Centralize brand name, domain, phone, logos, and launch flags in `src/config/brand.ts` (`BRAND`, `LAUNCH_FLAGS`).
+- **Mobile Scroll Lock:** Keep `src/hooks/use-body-scroll-lock.ts` and use it for mobile drawers (including the `/projects` filter drawer).
 
 ### Verification Commands (Required Before Finishing Any Edit)
 ```powershell
@@ -58,7 +60,11 @@ npm run build   # vite build (must succeed cleanly)
   - English data: `src/data/data.json`
   - Spanish data: `src/data/data.es.json`
   - Shared UI chrome strings & provider: `src/context/LanguageContext.tsx` (`useLanguage()`)
-- **Strict EN/ES parity:** Whenever you add or edit copy in `src/data/data.json`, you **must** update `src/data/data.es.json` (and `UI_LABELS` in `LanguageContext.tsx`, plus bilingual highlight arrays for any `<BlurHighlight />` usage).
+- **Launch Trade & Geography Scope (`docs/MARKETPLACE_SPEC.md`):**
+  - **Trades:** California floor coatings in v1 (**Epoxy**, **Urethane Cement**, **Polished Concrete**, **Sealed Concrete**), architected to expand to additional CSI Division 09 trades later.
+  - **Geography:** Statewide California coverage (NorCal, Central Valley, SoCal); saved searches enforce a **minimum 75-mile radius** from a ZIP code or city.
+  - **TMC Invites:** Internal sourcing channel only — never branded publicly.
+- **Strict EN/ES parity on public storefront; EN-first on future portal/admin:** Whenever you add or edit public storefront copy (`/`, `/pricing`, `/projects`, `/projects/:code`, `/start`, `/signin`, legal pages) in `src/data/data.json`, you **must** update `src/data/data.es.json` (and `UI_LABELS` in `LanguageContext.tsx`, plus bilingual highlight arrays for any `<BlurHighlight />` usage). Authenticated portal, helper, and admin routes (Phase 2+) are EN-first.
 - **Real local assets (never use external authenticated CDN URLs):**
   - Brand logo: `public/assets/aistudio/planpanther-logo-transparent.png` (preserve aspect ratio; never recolor).
   - Spokesperson cutouts: true RGBA transparent PNGs in `public/assets/spokesperson/` (`spokesperson_hero.png`, `spokesperson_steps.png`, `spokesperson_contact.png`). Never use opaque JPEGs with CSS mask hacks.

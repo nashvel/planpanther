@@ -1,491 +1,713 @@
 {
   "site": {
     "name": "PlanPanther",
-    "tagline": "ESTIMACIÓN DE PISOS COMERCIALES",
+    "tagline": "MERCADO DE LICITACIONES DE RECUBRIMIENTOS EN CALIFORNIA",
     "phoneDisplay": "(916) 249-7668",
     "phoneHref": "tel:+19162497668",
-    "deskHours": "Mesa de estimadores · Lun–Vie 7:00 AM – 5:30 PM PT",
-    "headerCta": "Iniciar proyecto",
+    "deskHours": "Mesa de soporte de estimación · Lun–Vie 7:00 AM – 5:30 PM PT",
+    "headerCta": "Explorar proyectos",
+    "signInLabel": "Iniciar sesión",
+    "signUpCta": "Regístrate gratis",
     "navLinks": [
       { "label": "Proyectos", "href": "/projects" },
+      { "label": "Precios", "href": "/pricing" },
       { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
-      { "label": "Qué recibes", "href": "#deliverables" },
       { "label": "Preguntas", "href": "#faq" }
     ],
     "footerLinks": [
       { "label": "Proyectos", "href": "/projects" },
+      { "label": "Precios", "href": "/pricing" },
       { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
-      { "label": "Qué recibes", "href": "#deliverables" },
       { "label": "Preguntas", "href": "#faq" }
     ]
   },
   "hero": {
-    "eyebrow": "DIVISIÓN 09 · ESTIMACIÓN DE PISOS COMERCIALES",
+    "eyebrow": "MERCADO DE RECUBRIMIENTOS DE PISOS EN CALIFORNIA",
     "headlineLines": [
-      { "text": "MÁS OPORTUNIDADES.", "highlight": false },
-      { "text": "MENOS TRABAJO PREVIO.", "highlight": false },
-      { "text": "OFERTAS MÁS INTELIGENTES.", "highlight": true }
+      { "text": "LEADS GRATIS EN CA.", "highlight": false },
+      { "text": "PAQUETES MEDIDOS.", "highlight": false },
+      { "text": "COTIZA MÁS RÁPIDO.", "highlight": true }
     ],
-    "description": "Buscamos licitaciones de pisos comerciales, extraemos especificaciones de División 09 y entregamos cuantificaciones a color para que tus estimadores coticen más obra.",
+    "description": "Explora gratis licitaciones de epóxico, cemento uretano, concreto pulido y concreto sellado en California—luego desbloquea paquetes medidos con 1 crédito de suscriptor o pago por proyecto.",
     "checks": [
-      "Especificaciones CSI División 09 de pisos, zócalos y control de humedad",
-      "Planos codificados por color, fichas técnicas y lista verificada de contratistas",
-      "Entrega en 24–48 horas en la mayoría de juegos de planos comerciales"
+      "Leads gratuitos de recubrimientos en California — desbloquea solo lo que cotizas",
+      "Desbloqueos de 1 crédito para suscriptores o pago de $150 / $200 / $275",
+      "Listo ahora o procesado en 48 horas (nunca después de 2 días antes del cierre)"
     ],
-    "primaryCta": "Cuéntanos qué licitas",
+    "primaryCta": "Ver proyectos en CA",
     "searchBar": {
-      "keywordPlaceholder": "Buscar proyecto, alcance o acabado...",
-      "locationAllLabel": "Cualquier ubicación",
-      "submitLabel": "Buscar ahora",
-      "secondaryPrompt": "¿Ya tienes planos?",
-      "secondaryCta": "Solicitar cuantificación División 09"
+      "keywordPlaceholder": "Buscar proyecto, código (ej. 260001) o alcance...",
+      "locationAllLabel": "Todo California",
+      "submitLabel": "Buscar Tienda",
+      "secondaryPrompt": "¿Comparar planes de créditos?",
+      "secondaryCta": "Ver suscripciones y precios en efectivo"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_hero.webp?v=2",
-      "alt": "Estimador comercial de PlanPanther sosteniendo planos arquitectónicos enrollados y una tableta con plano codificado por color de División 09",
-      "width": 846,
-      "height": 1111
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
+      "width": 744,
+      "height": 711
     }
   },
   "bottleneck": {
-    "eyebrow": "EL CUELLO DE BOTELLA",
-    "headline": "LAS BUENAS OFERTAS MUEREN EN LA SALA DE PLANOS.",
-    "description": "Tus estimadores sénior deberían negociar precios con proveedores y afinar márgenes de mano de obra, no pasar 14 horas revisando adendas de División 09 y midiendo pasillos. Entregamos todo el trabajo previo en un juego de planos claro y codificado por color."
+    "eyebrow": "LA DIFERENCIA DEL MARKETPLACE",
+    "headline": "DEJA DE PAGAR POR LISTADOS SIN MEDIR.",
+    "description": "Las plataformas de listados te entregan PDFs de 400 páginas sin medir y lo llaman lead. Publicamos leads gratuitos de recubrimientos en California—y al desbloquear un paquete recibes planos medidos, reporte PDF, resumen técnico, postores confirmados y documentos listos para cotizar."
   },
   "takeoffSheet": {
-    "sheetCode": "Plano de Muestra",
-    "title": "Plano de Oficina — Cuantificación de Pisos",
-    "scale": "6 zonas de piso",
+    "sheetCode": "260001",
+    "title": "Valley Cold Storage — Cuantificación de Recubrimientos CA",
+    "scale": "4 alcances + LF",
     "zones": [
       {
-        "code": "CPT-1",
-        "name": "Alfombra Modular",
-        "spec": "Oficina Abierta y Conferencias",
-        "areaSf": 21400,
+        "code": "EPX-1",
+        "name": "Recubrimiento Epóxico",
+        "spec": "3 Capas Broadcast · 1/8\" Alto Espesor",
+        "areaSf": 24800,
         "baseLf": 1840,
         "colorVar": "var(--finish-1)"
       },
       {
-        "code": "LVT-1",
-        "name": "Vinilo de Lujo (LVT)",
-        "spec": "Pasillo y Área de Descanso",
-        "areaSf": 9850,
+        "code": "UC-1",
+        "name": "Cemento Uretano",
+        "spec": "1/4\" Choque Térmico · Zócalo 6\"",
+        "areaSf": 11400,
         "baseLf": 1120,
-        "colorVar": "var(--finish-2)"
+        "colorVar": "var(--finish-4)"
       },
       {
-        "code": "PT-1",
-        "name": "Porcelanato",
-        "spec": "Recepción y Baños",
-        "areaSf": 4620,
+        "code": "PC-1",
+        "name": "Concreto Pulido",
+        "spec": "Grano 800 Sal y Pimienta · Densificado",
+        "areaSf": 6200,
         "baseLf": 640,
         "colorVar": "var(--finish-3)"
       },
       {
-        "code": "SV-1",
-        "name": "Vinilo en Rollo",
-        "spec": "Laboratorio y Preparación",
-        "areaSf": 3180,
+        "code": "SC-1",
+        "name": "Concreto Sellado",
+        "spec": "Densificador de Silicato y Sellador",
+        "areaSf": 5600,
         "baseLf": 520,
-        "colorVar": "var(--finish-4)"
+        "colorVar": "var(--finish-2)"
       },
       {
-        "code": "RF-1",
-        "name": "Piso de Caucho",
-        "spec": "Escaleras y Gimnasio",
-        "areaSf": 2110,
-        "baseLf": 310,
+        "code": "CB-1",
+        "name": "Zócalo Integral",
+        "spec": "Zócalo Sanitario 6\" Epóxico / Uretano",
+        "areaSf": 0,
+        "baseLf": 1180,
         "colorVar": "var(--finish-5)"
       },
       {
-        "code": "EP-1",
-        "name": "Recubrimiento Epóxico",
-        "spec": "Cuarto Técnico y Almacén",
-        "areaSf": 1400,
-        "baseLf": 170,
+        "code": "JF-1",
+        "name": "Relleno de Juntas Poliurea",
+        "spec": "Juntas de Control y Construcción",
+        "areaSf": 0,
+        "baseLf": 1940,
         "colorVar": "var(--finish-6)"
       }
     ]
   },
   "servicesSection": {
-    "eyebrow": "SERVICIOS",
-    "headline": "TODO ANTES DEL PRECIO UNITARIO.",
+    "eyebrow": "TIENDA Y SERVICIOS DE SUSCRIPTOR",
+    "headline": "PAQUETES MEDIDOS. NO LISTADOS CRUDOS.",
+    "comparisonEyebrow": "POR QUÉ CAMBIAN LOS CONTRATISTAS",
+    "comparisonHeadline": "PLATAFORMAS DE LISTADOS VS. PLANPANTHER",
+    "comparisonCompetitors": "PlanHub · ConstructConnect · BuildingConnected",
+    "comparisonCompetitorTag": "Solo listados",
+    "comparisonCompetitorPoints": [
+      "Pagas licencias anuales solo para ver fechas de licitación",
+      "Planos crudos de 400 páginas sin mediciones SF/LF",
+      "Búsqueda manual de especificaciones, zócalos y adendas"
+    ],
+    "comparisonUsTag": "Leads gratis + paquetes medidos y resumidos",
+    "comparisonUsPoints": [
+      "Explora gratis leads de recubrimientos en California y fechas límite",
+      "Planos medidos, reporte PDF, resumen técnico y lista de postores",
+      "Acceso permanente en Mis Proyectos con adendas y postores gratis"
+    ],
     "services": [
       {
         "index": "01",
         "iconName": "Radar",
         "image": "/assets/services/service_sourcing.webp",
         "accentBg": "#6EB8F5",
-        "title": "Búsqueda de proyectos",
-        "description": "Monitoreamos salas de planos regionales, licitaciones públicas e invitaciones privadas según tu radio y pies cuadrados mínimos.",
-        "footer": "BARRIDO DIARIO DE PLANOS"
+        "title": "Leads gratis en CA",
+        "description": "Explora oportunidades de recubrimientos en California gratis por alcance, condado, radio ZIP, tipo de salario y fecha límite—con alertas los lunes 7 AM PT.",
+        "footer": "ACCESO GRATUITO A TIENDA"
       },
       {
         "index": "02",
-        "iconName": "FileText",
-        "image": "/assets/services/service_specs.webp",
-        "accentBg": "#F4D35E",
-        "title": "Especificaciones",
-        "description": "Extracción completa de División 09: fabricantes, adhesivos, límites de humedad y cambios en adendas.",
-        "footer": "CSI 09 65 00 – 09 68 00"
-      },
-      {
-        "index": "03",
         "iconName": "Ruler",
         "image": "/assets/services/service_takeoffs.webp",
         "accentBg": "#4CD4C0",
-        "title": "Cuantificaciones",
-        "description": "Mediciones ambiente por ambiente en SF y LF desglosadas por código de acabado, zócalo, transiciones y escaleras.",
-        "footer": "SF + LF + TRANSICIONES"
+        "title": "Paquetes medidos",
+        "description": "Desbloquea paquetes procesados con SF por sala, LF de zócalo, LF de juntas, reporte PDF de recubrimientos y planos marcados.",
+        "footer": "1 CRÉDITO O $150–$275"
+      },
+      {
+        "index": "03",
+        "iconName": "FileText",
+        "image": "/assets/services/service_specs.webp",
+        "accentBg": "#F4D35E",
+        "title": "Resumen técnico y documentos",
+        "description": "Leyenda de acabados, requisitos generales, notas por alcance, exclusiones, salario prevaleciente y planos/specs originales cuando se pueden compartir.",
+        "footer": "RESUMEN + ADENDAS"
       },
       {
         "index": "04",
         "iconName": "Users",
         "image": "/assets/services/service_gc_contacts.webp",
         "accentBg": "#C9B6F2",
-        "title": "Contactos de GC",
-        "description": "Contratistas generales verificados con correos directos de estimadores, teléfonos y hora límite de oferta.",
-        "footer": "ESTIMADORES VERIFICADOS"
+        "title": "Postores confirmados",
+        "description": "Contratistas generales confirmados con empresa y contacto disponible, más actualizaciones gratuitas al sumarse nuevos postores.",
+        "footer": "GCS CONFIRMADOS"
       },
       {
         "index": "05",
         "iconName": "Layers",
         "image": "/assets/services/service_cutsheets.webp",
         "accentBg": "#F59A73",
-        "title": "Fichas de proyecto",
-        "description": "Resumen ejecutivo de una página con riesgos de alcance, salario prevaleciente, fases y alternos.",
-        "footer": "RESUMEN EN 1 PÁGINA"
+        "title": "Procesar mi proyecto",
+        "description": "Envía tu propia invitación, planos y especificaciones para recibir el paquete completo de 6 entregables en 48 horas (1 crédito estándar; 2 si es extremadamente grande).",
+        "footer": "SOLO SUSCRIPTORES · 1 CRÉDITO",
+        "subscriberOnly": true
       },
       {
         "index": "06",
         "iconName": "Calculator",
         "image": "/assets/services/service_assistance.webp",
         "accentBg": "#6EDB8E",
-        "title": "Apoyo de estimación",
-        "description": "Capacidad adicional bajo demanda cuando se acumulan las semanas de licitación, integrada a tu flujo actual.",
-        "footer": "BANCO BAJO DEMANDA"
+        "title": "Plano y propuesta de visita",
+        "description": "Sube fotos de bocetos a mano, fotos de obra y notas de recorrido—recibe un plano digital limpio más una plantilla de propuesta prellenada.",
+        "footer": "SOLO SUSCRIPTORES · 1 CRÉDITO",
+        "subscriberOnly": true
       }
     ],
-    "finishesEyebrow": "ALCANCES DE MATERIALES DIVISIÓN 09",
-    "finishesHeadline": "CADA ACABADO DE PISO COMERCIAL.",
+    "finishesEyebrow": "ALCANCE DE LANZAMIENTO V1 — CALIFORNIA",
+    "finishesHeadline": "CUATRO ALCANCES DE RECUBRIMIENTOS.",
+    "finishesExpansionNote": "Lanzando primero con recubrimientos de pisos en California—diseñado para expandir a más oficios de División 09 próximamente.",
     "supportedFinishes": [
-      { "label": "Alfombra modular", "code": "CPT-1", "csiCode": "09 68 13", "description": "Losetas modulares 24×24 en cuarto de vuelta o monolítico para oficinas y pasillos.", "colorVar": "var(--finish-1)", "image": "/assets/finishes/finish_carpet_tile.jpg" },
-      { "label": "Vinilo de lujo (LVT)", "code": "LVT-1", "csiCode": "09 65 19", "description": "Duelas y losetas comerciales de 5mm con capa de desgaste de 20 mil para alto tráfico.", "colorVar": "var(--finish-2)", "image": "/assets/finishes/finish_lvt.jpg" },
-      { "label": "Vinilo en rollo y zócalo", "code": "SV-1", "csiCode": "09 65 16", "description": "Piso termosellado para salud y laboratorios con zócalo sanitario integral de 6\".", "colorVar": "var(--finish-4)", "image": "/assets/finishes/finish_sheet_vinyl.jpg" },
-      { "label": "Porcelanato y cerámica", "code": "PT-1", "csiCode": "09 30 13", "description": "Porcelanato rectificado para vestíbulos y baños con boquilla epóxica e impermeabilización.", "colorVar": "var(--finish-3)", "image": "/assets/finishes/finish_porcelain.jpg" },
-      { "label": "Epóxico y resinoso", "code": "EP-1", "csiCode": "09 67 23", "description": "Recubrimientos de cuarzo 2 componentes y zócalo sanitario para cuartos técnicos y cocinas.", "colorVar": "var(--finish-6)", "image": "/assets/finishes/finish_epoxy.jpg" },
-      { "label": "Caucho y huellas", "code": "RF-1", "csiCode": "09 65 13", "description": "Losetas deportivas vulcanizadas, descansos con relieve y huellas de escalera.", "colorVar": "var(--finish-5)", "image": "/assets/finishes/finish_rubber.jpg" },
-      { "label": "Madera comercial", "code": "WD-1", "csiCode": "09 64 00", "description": "Duelas de roble de ingeniería, base acústica y perfiles reductores al ras.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_hardwood.jpg" },
-      { "label": "Terrazo", "code": "TZ-1", "csiCode": "09 66 23", "description": "Terrazo epóxico y cementicio colado en sitio con flejes de zinc y escalones prefabricados.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_terrazzo.jpg" },
-      { "label": "Zócalos y transiciones", "code": "RB-1", "csiCode": "09 65 13", "description": "Zócalo de caucho de 4\" y 6\", perfiles Schluter y mitigación de humedad en losa.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_wall_base.jpg" }
+      {
+        "label": "Epóxico",
+        "code": "EPX",
+        "csiCode": "09 67 23",
+        "description": "Sistemas epóxicos de alto espesor, cuarzo, metálicos, ESD y contención secundaria con zócalo integral.",
+        "colorVar": "var(--finish-1)",
+        "image": "/assets/finishes/finish_epoxy.jpg"
+      },
+      {
+        "label": "Cemento Uretano",
+        "code": "UC",
+        "csiCode": "09 67 23",
+        "description": "Sistemas de 3/16\"–3/8\" resistentes a choque térmico para cocinas comerciales, cervecerías y cuartos fríos.",
+        "colorVar": "var(--finish-4)",
+        "image": "/assets/finishes/finish_sheet_vinyl.jpg"
+      },
+      {
+        "label": "Concreto Pulido",
+        "code": "PC",
+        "csiCode": "03 35 43",
+        "description": "Losas desbastadas, densificadas y pulidas mecánicamente (grano 400–3000) con juntas y tintes.",
+        "colorVar": "var(--finish-3)",
+        "image": "/assets/finishes/finish_terrazzo.jpg"
+      },
+      {
+        "label": "Concreto Sellado",
+        "code": "SC",
+        "csiCode": "03 35 00",
+        "description": "Densificadores de silicato, endurecedores de litio y selladores transparentes para bodegas e industria.",
+        "colorVar": "var(--finish-2)",
+        "image": "/assets/finishes/finish_porcelain.jpg"
+      }
     ]
   },
   "processSection": {
     "eyebrow": "CÓMO FUNCIONA",
-    "headline": "CUATRO PASOS DE LA INVITACIÓN A LA OFERTA.",
-    "primaryCta": "Cuéntanos qué licitas",
+    "headline": "CUATRO PASOS DEL LEAD GRATIS A LA OFERTA.",
+    "primaryCta": "Ver leads gratis en CA",
+    "searchBar": {
+      "keywordPlaceholder": "Buscar proyecto, código o recubrimiento...",
+      "locationAllLabel": "Todo California",
+      "submitLabel": "Buscar Tienda",
+      "secondaryPrompt": "¿Comparar planes?",
+      "secondaryCta": "Ver suscripciones y precios"
+    },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_steps.webp",
-      "alt": "Estimador de PlanPanther sosteniendo un escalímetro arquitectónico y una carpeta de especificaciones División 09",
-      "width": 750,
-      "height": 1076
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
+      "width": 744,
+      "height": 711
     },
     "steps": [
       {
         "number": "01",
-        "title": "Cuéntanos qué licitas",
-        "description": "Comparte tu radio de cobertura, especialidades de División 09 y pies cuadrados mínimos, o sube planos que ya tengas."
+        "title": "Explora leads gratis en CA",
+        "description": "Filtra proyectos de recubrimientos en California por alcance, condado, radio ZIP, tipo de salario y fecha límite—o guarda una búsqueda (mín. 75 millas) para alertas los lunes 7 AM PT."
       },
       {
         "number": "02",
-        "title": "Encontramos tus proyectos",
-        "description": "Revisamos salas de planos a diario, verificamos contratistas generales activos y filtramos obras fuera de alcance."
+        "title": "Desbloquea con 1 crédito o pago directo",
+        "description": "Suscriptores desbloquean cualquier proyecto elegible por 1 crédito ($100–$150 efectivo). No suscriptores pagan tarifa publicada ($150 Pequeño, $200 Mediano, $275 Grande)."
       },
       {
         "number": "03",
-        "title": "Preparamos tu paquete",
-        "description": "Nuestros estimadores extraen especificaciones División 09, colorean cada zona del plano y tabulan SF/LF y adendas."
+        "title": "Descarga inmediata o entrega en 48 h",
+        "description": "Los paquetes procesados se descargan al instante. Los no procesados se completan en 48 horas—y nunca después de 2 días antes del cierre."
       },
       {
         "number": "04",
-        "title": "Tú cotizas y licitas",
-        "description": "Tu equipo abre un paquete limpio listo para cotizar en 24–48 horas para aplicar precios de material, mano de obra y margen."
+        "title": "Cotiza y recibe adendas gratis",
+        "description": "Los paquetes desbloqueados quedan permanentemente en Mis Proyectos como 1 PDF combinado + archivos originales, con adendas, cambios de fecha y nuevos postores gratis."
       }
     ]
   },
   "deliverablesSection": {
-    "eyebrow": "QUÉ RECIBES",
-    "headline": "UN PAQUETE. LISTO PARA COTIZAR.",
+    "eyebrow": "LO QUE DESBLOQUEAS",
+    "headline": "SEIS ENTREGABLES. ACCESO PERMANENTE.",
+    "permanentNote": "Cada proyecto desbloqueado permanece permanentemente en Mis Proyectos—descargable como 1 PDF combinado + archivos originales, con adendas, cambios de fecha y nuevos postores sin costo.",
     "cards": [
       {
-        "eyebrow": "01 / ESPECIFICACIONES",
-        "iconName": "FileSpreadsheet",
-        "title": "Ficha Técnica Div. 09",
-        "description": "Cada código de acabado, fabricante, diseño, respaldo, adhesivo y detalle de transición resumido en un documento claro.",
-        "format": "FORMATO: PDF + XLSX",
-        "badge": "TABLA DE SPECS"
-      },
-      {
-        "eyebrow": "02 / CUANTIFICACIÓN",
+        "eyebrow": "01 / MEDIDAS",
         "iconName": "Map",
-        "title": "Planos a Color",
-        "description": "Planos arquitectónicos marcados con zonas de acabado transparentes, ejes estructurales y tablas de cantidades SF/LF.",
-        "format": "FORMATO: PDF ANOTADO",
-        "badge": "PLANO A-101+"
+        "title": "Planos medidos",
+        "description": "Áreas por tipo de recubrimiento y sala, LF de zócalo / juntas / transiciones e imágenes de planos marcados a color.",
+        "format": "PDF ANOTADO + IMÁGENES",
+        "badge": "MARCAS SF + LF"
       },
       {
-        "eyebrow": "03 / LICITANTES",
+        "eyebrow": "02 / CANTIDADES",
+        "iconName": "FileSpreadsheet",
+        "title": "Reporte de recubrimientos (PDF)",
+        "description": "Cantidades por alcance con factor de desperdicio, notas de sistema de material y estimado de relleno de juntas en LF.",
+        "format": "FORMATO: REPORTE PDF",
+        "badge": "DESPERDICIO + JUNTAS"
+      },
+      {
+        "eyebrow": "03 / SPECS",
+        "iconName": "FileText",
+        "title": "Resumen técnico",
+        "description": "Fuente de especificaciones, tabla de acabados, requisitos generales, notas por alcance, exclusiones y estatus de salario prevaleciente.",
+        "format": "FORMATO: RESUMEN PDF",
+        "badge": "SALARIO PREVALECIENTE"
+      },
+      {
+        "eyebrow": "04 / POSTORES",
         "iconName": "Building2",
-        "title": "Lista Verificada de GC",
-        "description": "Contactos directos de estimadores para cada contratista general que licita la obra, con fecha límite y envío.",
-        "format": "FORMATO: CSV + DIRECTORIO",
-        "badge": "FECHAS LÍMITE"
+        "title": "Lista de postores",
+        "description": "Contratistas generales confirmados con empresa y contacto disponible. Nota: Otros contratistas generales también pueden estar licitando.",
+        "format": "CSV + HOJA DE CONTACTOS",
+        "badge": "GCS CONFIRMADOS"
+      },
+      {
+        "eyebrow": "05 / LOGÍSTICA",
+        "iconName": "Ruler",
+        "title": "Detalles del proyecto",
+        "description": "Dirección completa, propietario y arquitecto, detalles de visita de obra e instrucciones exactas de entrega de oferta.",
+        "format": "HOJA DE RESUMEN",
+        "badge": "DIRECCIÓN COMPLETA"
+      },
+      {
+        "eyebrow": "06 / DOCUMENTOS",
+        "iconName": "Layers",
+        "title": "Documentos del proyecto",
+        "description": "Planos arquitectónicos originales, especificaciones y adendas emitidas donde PlanPanther tiene derecho a compartirlos.",
+        "format": "1 PDF COMBINADO + ORIGINALES",
+        "badge": "MIS PROYECTOS"
       }
     ],
     "overflowBanner": {
-      "eyebrow": "SOCIO DE ESTIMACIÓN DE APOYO",
-      "headline": "¿YA TIENES EQUIPO DE ESTIMACIÓN?",
-      "description": "Usa PlanPanther como tu banco de apoyo bajo demanda durante semanas pico de licitación. Sin contratos largos ni cuotas fijas.",
-      "ctaLabel": "Enviar proyecto de apoyo"
+      "eyebrow": "SERVICIOS SOLO PARA SUSCRIPTORES",
+      "headline": "¿TIENES TU PROPIA INVITACIÓN O BOCETO DE VISITA?",
+      "description": "Suscriptores pueden usar 1 crédito (2 créditos si es extremadamente grande) en Procesar mi proyecto o Plano y propuesta de visita—con hasta 2 rondas de corrección en 7 días.",
+      "ctaLabel": "Explorar planes de suscripción"
     }
   },
   "serviceAreaSection": {
-    "eyebrow": "ÁREA DE SERVICIO",
-    "headline": "TU RADIO. TU TERRITORIO.",
-    "description": "Monitoreamos salas de planos comerciales en el Norte y Centro de California para que solo veas proyectos dentro del radio que cubren tus cuadrillas.",
-    "hubsEyebrow": "CENTROS ACTIVOS (HAZ CLIC PARA RESALTAR)",
-    "mapHeaderLabel": "COBERTURA DE 100 MILLAS",
-    "mapFooterLeft": "EJEMPLO: RADIO DE 100 MILLAS DESDE LIVERMORE, CA",
-    "mapFooterRight": "HAZ CLIC EN CUALQUIER PIN O CIUDAD",
-    "mapImage": "/assets/maps/norcal-map.webp",
-    "radiusNoteLine1": "Encontramos obras dentro",
-    "radiusNoteLine2": "de tu círculo de distancia",
-    "shopNoteLine1": "Ubicación de",
-    "shopNoteLine2": "tu taller",
-    "shopNoteSub": "ej. LIVERMORE, CA",
+    "eyebrow": "COBERTURA ESTATAL",
+    "headline": "TODO CALIFORNIA. TU RADIO.",
+    "description": "Monitoreamos licitaciones comerciales de recubrimientos en todo el Norte de California, Valle Central y Sur de California. Las búsquedas guardadas requieren un radio mínimo de 75 millas desde tu código postal o ciudad para mantener tu resumen de lunes lleno de oportunidades.",
+    "hubsEyebrow": "REGIONES Y POLOS DE LICITACIÓN EN CALIFORNIA",
+    "mapHeaderLabel": "CALIFORNIA COMPLETO · RADIO MÍNIMO 75 MILLAS",
+    "mapFooterLeft": "COBERTURA ESTATAL: NORCAL · VALLE CENTRAL · SOCAL",
+    "mapFooterRight": "BÚSQUEDAS GUARDADAS REQUIEREN RADIO ≥ 75 MILLAS",
+    "radiusNoteLine1": "Búsquedas guardadas con",
+    "radiusNoteLine2": "radio mínimo de 75+ mi",
+    "shopNoteLine1": "Tu código postal",
+    "shopNoteLine2": "o ciudad",
+    "shopNoteSub": "TODO CALIFORNIA",
     "hubs": [
-      { "name": "Tri-Valley", "distance": "0 MI · TALLER", "x": 330.4, "y": 210.2, "labelX": 14, "labelY": 4, "textAnchor": "start" },
-      { "name": "San Francisco", "distance": "34 MI", "x": 271.1, "y": 199.5, "labelX": -12, "labelY": 4, "textAnchor": "end" },
-      { "name": "Oakland", "distance": "24 MI", "x": 284.6, "y": 196.1, "labelX": 0, "labelY": -14, "textAnchor": "start" },
-      { "name": "San Jose", "distance": "38 MI", "x": 319.6, "y": 249.7, "labelX": -12, "labelY": 16, "textAnchor": "end" },
-      { "name": "Sacramento", "distance": "74 MI", "x": 355.3, "y": 106.1, "labelX": 12, "labelY": -4, "textAnchor": "start" },
-      { "name": "Stockton", "distance": "46 MI", "x": 373.8, "y": 178.4, "labelX": 12, "labelY": 4, "textAnchor": "start" },
-      { "name": "Santa Rosa", "distance": "68 MI", "x": 244.3, "y": 122.5, "labelX": -12, "labelY": -4, "textAnchor": "end" },
-      { "name": "Monterey", "distance": "92 MI", "x": 318.9, "y": 333.7, "labelX": -12, "labelY": 4, "textAnchor": "end" },
-      { "name": "Fresno", "distance": "142 MI", "x": 510.7, "y": 318.1, "labelX": 12, "labelY": 4, "textAnchor": "start" }
+      { "name": "Sacramento", "region": "NorCal", "distance": "Región Capital", "x": 274, "y": 142, "labelX": 14, "labelY": -4, "textAnchor": "start" },
+      { "name": "San Francisco", "region": "NorCal", "distance": "Área de la Bahía", "x": 218, "y": 176, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "Oakland", "region": "NorCal", "distance": "East Bay", "x": 236, "y": 172, "labelX": 12, "labelY": -12, "textAnchor": "start" },
+      { "name": "Tri-Valley", "region": "NorCal", "distance": "Polo NorCal", "x": 252, "y": 182, "labelX": 14, "labelY": 4, "textAnchor": "start" },
+      { "name": "San Jose", "region": "NorCal", "distance": "South Bay", "x": 244, "y": 202, "labelX": -12, "labelY": 16, "textAnchor": "end" },
+      { "name": "Stockton", "region": "Central Valley", "distance": "Valle Central", "x": 286, "y": 174, "labelX": 12, "labelY": 4, "textAnchor": "start" },
+      { "name": "Fresno", "region": "Central Valley", "distance": "Valle Central", "x": 334, "y": 236, "labelX": 12, "labelY": 4, "textAnchor": "start" },
+      { "name": "Los Angeles / OC", "region": "SoCal", "distance": "Metro SoCal", "x": 392, "y": 334, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "San Diego", "region": "SoCal", "distance": "Sur SoCal", "x": 424, "y": 384, "labelX": 12, "labelY": 4, "textAnchor": "start" }
     ]
   },
   "faqSection": {
     "eyebrow": "PREGUNTAS FRECUENTES",
-    "headline": "RESPUESTAS CLARAS ANTES DE LICITAR.",
-    "description": "Todo lo que los contratistas de pisos comerciales preguntan antes de enviar su primer juego de planos.",
+    "headline": "RESPUESTAS CLARAS SOBRE CRÉDITOS Y TÉRMINOS.",
+    "description": "Todo lo que preguntan los contratistas de recubrimientos sobre leads gratis, créditos, plazos de 3 meses, precios en efectivo y corte de 2 días.",
     "phoneCtaPrefix": "¿Preguntas? Llama al",
     "items": [
       {
-        "question": "¿Qué tan rápida es la entrega de una cuantificación División 09?",
-        "answer": "Los proyectos comerciales estándar menores a 50,000 SF se entregan en 24 a 48 horas. Los campus más grandes o licitaciones urgentes se programan para cumplir tu fecha interna de cotización."
+        "question": "¿Cómo funcionan los créditos de suscripción y el plazo de 3 meses?",
+        "answer": "Las suscripciones funcionan en plazos no cancelables de 3 meses: Nivel 1 ($300/mes, 2 créditos), Nivel 2 ($500/mes, 4 créditos) y Nivel 3 ($800/mes, 8 créditos). El primer mes se cobra al registrarse y luego automáticamente el día 1 de cada mes. Los créditos vencen a las 11:59 PM PT al fin de mes, salvo registros en los últimos 10 días del mes que transfieren hasta 3 créditos sin usar al mes 2. Puedes cancelar la renovación hasta 30 días antes de la fecha de renovación."
       },
       {
-        "question": "¿Qué formatos de archivo recibimos en cada paquete?",
-        "answer": "Cada paquete incluye planos PDF codificados por color, tabla de acabados y ficha División 09 en Excel/CSV y PDF, más la hoja de contactos verificados de contratistas generales."
+        "question": "¿Puedo comprar un proyecto individual sin suscribirme?",
+        "answer": "Sí. Los no suscriptores pueden desbloquear proyectos elegibles en California pagando tarifa publicada: Pequeño ($150, hasta 20,000 SF), Mediano ($200, más de 20,000 SF + múltiples alcances) y Grande ($275, más de 100,000 SF + múltiples alcances). Si un proyecto cumple solo una condición de un nivel, cae al nivel inferior. Los créditos extra ($100–$130) y servicios personalizados son solo para suscriptores."
       },
       {
-        "question": "¿Pueden buscar proyectos locales si aún no tenemos planos?",
-        "answer": "Sí. Selecciona \"Buscar proyectos para mí\" con tu territorio y acabados. Monitoreamos salas de planos regionales, filtramos obras residenciales y te enviamos licitaciones comerciales calificadas."
+        "question": "¿Cómo funciona la entrega de 48 horas y el corte de 2 días?",
+        "answer": "Los paquetes ya procesados se descargan al instante—incluso a menos de 2 días del cierre. Los no procesados toman hasta 48 horas y nunca se entregan después de 2 días antes de la fecha límite, por lo que los proyectos sin procesar dentro de 2 días aparecen como No disponibles."
       },
       {
-        "question": "¿Cómo manejan las adendas o revisiones de último minuto?",
-        "answer": "Registramos todas las adendas emitidas contra la tabla original de División 09 y actualizamos las cantidades SF/LF afectadas para que tu oferta final refleje la última revisión."
+        "question": "¿Qué son Procesar mi proyecto y Plano y propuesta de visita?",
+        "answer": "Son servicios exclusivos para suscriptores de 1 crédito estándar (2 créditos si es extremadamente grande: >100,000 SF, múltiples edificios, muchas salas separadas y múltiples alcances), con hasta 2 rondas de corrección en 7 días. Procesar mi proyecto convierte tus propios planos en un paquete completo de 6 entregables; Plano y propuesta de visita convierte bocetos a mano, fotos y notas en un plano digital limpio y plantilla de propuesta prellenada."
       }
     ]
   },
   "startSection": {
-    "eyebrow": "INICIAR UN PROYECTO",
-    "headline": "CUÉNTANOS QUÉ LICITAS.",
-    "description": "Sube un juego de planos arquitectónicos para una cuantificación rápida de División 09, o indícanos tu territorio y buscaremos licitaciones comerciales calificadas.",
+    "eyebrow": "BÚSQUEDAS GUARDADAS Y SERVICIOS DE SUSCRIPTOR",
+    "headline": "RECIBE LEADS LOS LUNES 7 AM O ACTIVA SERVICIOS.",
+    "description": "Crea una búsqueda guardada gratis de recubrimientos en California (radio mínimo de 75 millas) para sugerencias cada lunes 7 AM PT—o explora los servicios exclusivos para suscriptores.",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_contact.webp?v=2",
-      "alt": "Estimador de PlanPanther sosteniendo un teléfono y señalando el formulario de ingreso de proyectos",
-      "width": 864,
-      "height": 966
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
+      "width": 744,
+      "height": 711
     },
     "phoneCard": {
-      "eyebrow": "¿PREFIERES HABLAR?",
-      "badge": "MESA DIRECTA"
+      "eyebrow": "¿NECESITAS AYUDA?",
+      "badge": "MESA DE SOPORTE"
     }
   },
   "quoteForm": {
-    "sheetLabel": "HOJA DE INGRESO DE PROYECTO",
-    "divisionTag": "DIV 09 // COMERCIAL",
+    "sheetLabel": "HOJA DE CONFIGURACIÓN",
+    "divisionTag": "RECUBRIMIENTOS CA",
     "modes": {
       "sourcing": {
-        "title": "Buscar proyectos para mí",
-        "description": "Encontrar licitaciones comerciales en mi territorio."
+        "title": "Guardar búsqueda (Gratis)",
+        "description": "Resumen semanal lunes 7 AM PT de recubrimientos en CA."
       },
       "project": {
-        "title": "Ya tengo un proyecto",
-        "description": "Enviar planos para cuantificación División 09."
+        "title": "Servicios de suscriptor",
+        "description": "Procesar mi proyecto o Plano y propuesta de visita."
       }
     },
-    "scopeLabel": "ALCANCE DE ACABADOS (SELECCIONA TODOS LOS APLICABLES)",
-    "defaultScopes": ["CPT-1 Alfombra Modular", "LVT-1 Vinilo de Lujo"],
+    "scopeLabel": "ALCANCES DE RECUBRIMIENTOS (SELECCIONA TODOS LOS QUE APLIQUEN)",
+    "defaultScopes": ["Epóxico", "Cemento Uretano"],
     "scopeOptions": [
-      "CPT-1 Alfombra Modular",
-      "LVT-1 Vinilo de Lujo",
-      "PT-1 Porcelanato",
-      "SV-1 Vinilo en Rollo",
-      "RF-1 Caucho",
-      "EP-1 Epóxico",
-      "Zócalos",
-      "Control de Humedad"
+      "Epóxico",
+      "Cemento Uretano",
+      "Concreto Pulido",
+      "Concreto Sellado"
     ],
-    "uploadPrompt": "Arrastra planos arquitectónicos (PDF o ZIP) o haz clic para subir",
-    "uploadHint": "MÁX 250 MB // PLANO A-101, TABLAS DE ACABADOS, SPECS",
-    "submitLabel": "Solicitar Cuantificación División 09",
-    "sendingLabel": "Enviando…",
-    "successMessage": "Solicitud recibida. Un estimador de PlanPanther confirmará el alcance y tiempo de entrega en menos de 2 horas hábiles."
+    "uploadPrompt": "Arrastra planos arquitectónicos (PDF o ZIP) o haz clic",
+    "uploadHint": "MÁX. 250 MB // PLANOS, SPECS O FOTOS DE BOCETOS DE OBRA",
+    "submitLabel": "Guardar preferencias de búsqueda",
+    "sendingLabel": "Guardando…",
+    "successMessage": "¡Guardado! Tus preferencias de recubrimientos en California quedaron registradas para alertas de lunes 7 AM PT."
   },
   "projectSearchPage": {
-    "eyebrow": "SALA DE PLANOS ACTIVA // DIVISIÓN 09",
-    "headline": "BUSCA PROYECTOS DE PISOS COMERCIALES.",
-    "description": "Filtra oportunidades activas de pisos comerciales en el Norte y Centro de California por alcance, código de acabado o ciudad y solicita un paquete listo para cotizar.",
-    "demoNotice": "MUESTRA DE LICITACIONES ACTIVAS — INVITACIONES REALES ENTREGADAS A DIARIO",
+    "eyebrow": "TIENDA DE RECUBRIMIENTOS CALIFORNIA // VISTA PREVIA",
+    "headline": "EXPLORA PROYECTOS DE RECUBRIMIENTOS EN CA.",
+    "description": "Información básica gratuita en el Norte de California, Valle Central y Sur de California. Desbloquea cualquier paquete elegible con 1 crédito o pago por proyecto.",
+    "demoNotice": "DATOS DE VISTA PREVIA — 8 PROYECTOS DE MUESTRA EN CALIFORNIA (CÓDIGOS 260001–260008)",
     "projects": [
       {
-        "id": "PP-2601",
-        "title": "Pacific Medical Plaza — Mejora de Inquilino Nivel 02",
-        "city": "Sacramento, CA",
-        "hub": "Sacramento",
-        "sector": "Salud",
-        "estimatedSf": 42560,
-        "bidDue": "08 Ene 2027",
+        "id": "260001",
+        "title": "Valley Cold Storage & Logistics — Expansión Refrigerada",
+        "city": "Sacramento",
+        "county": "Sacramento County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "95814",
+        "projectType": "Obra Nueva",
+        "sector": "Cuartos Fríos / Industrial",
+        "estimatedSf": 48000,
+        "bidDue": "11 Ene 2027",
+        "bidDueIso": "2027-01-11",
+        "postedAtIso": "2026-12-26",
+        "walkthroughDate": "04 Ene 2027 · 9:00 AM",
+        "daysUntilDue": 14,
+        "wageType": "Prevailing wage",
         "gcCount": 5,
-        "finishes": ["CPT-1", "LVT-1", "SV-1", "PT-1"],
-        "status": "ADENDA 02"
+        "finishes": ["EPX", "UC", "SC"],
+        "processed": true,
+        "cashTier": "Medium",
+        "cashPrice": 200,
+        "status": "PROCESADO — LISTO AHORA",
+        "deliverableSummary": {
+          "measuredRooms": 14,
+          "coveBaseLf": 1840,
+          "jointFillLf": 3120,
+          "specPagesReviewed": 38,
+          "documentCount": 6
+        }
       },
       {
-        "id": "PP-2602",
-        "title": "Tri-Valley Innovation Campus — Edificio B Core & Shell",
-        "city": "Livermore, CA",
-        "hub": "Tri-Valley",
-        "sector": "Oficina Comercial",
-        "estimatedSf": 31800,
-        "bidDue": "12 Ene 2027",
+        "id": "260002",
+        "title": "Tri-Valley Craft Brewery & Packaging Hall — Fase 2",
+        "city": "Livermore",
+        "county": "Alameda County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "94550",
+        "projectType": "Adecuación TI",
+        "sector": "Alimentos y Bebidas",
+        "estimatedSf": 16800,
+        "bidDue": "15 Ene 2027",
+        "bidDueIso": "2027-01-15",
+        "postedAtIso": "2026-12-25",
+        "walkthroughDate": "06 Ene 2027 · 10:30 AM",
+        "daysUntilDue": 18,
+        "wageType": "Private",
         "gcCount": 7,
-        "finishes": ["CPT-1", "LVT-1", "RF-1"],
-        "status": "LICITACIÓN ABIERTA"
+        "finishes": ["UC", "EPX"],
+        "processed": true,
+        "cashTier": "Small",
+        "cashPrice": 150,
+        "status": "PROCESADO — LISTO AHORA",
+        "deliverableSummary": {
+          "measuredRooms": 9,
+          "coveBaseLf": 1120,
+          "jointFillLf": 940,
+          "specPagesReviewed": 24,
+          "documentCount": 4
+        }
       },
       {
-        "id": "PP-2603",
-        "title": "Bayview Regional Surgery Center — Renovación Ala Estéril",
-        "city": "San Francisco, CA",
-        "hub": "San Francisco",
-        "sector": "Salud",
-        "estimatedSf": 18400,
-        "bidDue": "14 Ene 2027",
+        "id": "260003",
+        "title": "Bayview Regional Surgery Center — Ala Estéril Central",
+        "city": "San Francisco",
+        "county": "San Francisco County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "94107",
+        "projectType": "Renovación",
+        "sector": "Salud / Laboratorio",
+        "estimatedSf": 14200,
+        "bidDue": "29 Dic 2026",
+        "bidDueIso": "2026-12-29",
+        "postedAtIso": "2026-12-20",
+        "walkthroughDate": "Completada",
+        "daysUntilDue": 1,
+        "wageType": "Union",
         "gcCount": 4,
-        "finishes": ["SV-1", "EP-1", "RF-1"],
-        "status": "LICITACIÓN URGENTE"
+        "finishes": ["EPX", "SC"],
+        "processed": false,
+        "cashTier": "Small",
+        "cashPrice": 150,
+        "status": "NO DISPONIBLE (DENTRO DE 2 DÍAS)",
+        "deliverableSummary": {
+          "measuredRooms": 11,
+          "coveBaseLf": 890,
+          "jointFillLf": 460,
+          "specPagesReviewed": 29,
+          "documentCount": 5
+        }
       },
       {
-        "id": "PP-2604",
-        "title": "Silicon Valley Logistics Hub — Oficinas y Comedor",
-        "city": "San Jose, CA",
-        "hub": "San Jose",
-        "sector": "Industrial / Oficina",
-        "estimatedSf": 26900,
-        "bidDue": "16 Ene 2027",
+        "id": "260004",
+        "title": "Silicon Valley EV Service & Fleet Maintenance Facility",
+        "city": "San Jose",
+        "county": "Santa Clara County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "95112",
+        "projectType": "Adecuación TI",
+        "sector": "Automotriz / Flota",
+        "estimatedSf": 28400,
+        "bidDue": "29 Dic 2026",
+        "bidDueIso": "2026-12-29",
+        "postedAtIso": "2026-12-21",
+        "walkthroughDate": "Completada",
+        "daysUntilDue": 1,
+        "wageType": "Private",
         "gcCount": 6,
-        "finishes": ["LVT-1", "EP-1", "PT-1"],
-        "status": "LICITACIÓN ABIERTA"
+        "finishes": ["EPX", "PC"],
+        "processed": true,
+        "cashTier": "Medium",
+        "cashPrice": 200,
+        "status": "PROCESADO — LISTO AHORA",
+        "deliverableSummary": {
+          "measuredRooms": 12,
+          "coveBaseLf": 960,
+          "jointFillLf": 2480,
+          "specPagesReviewed": 31,
+          "documentCount": 5
+        }
       },
       {
-        "id": "PP-2605",
-        "title": "Port of Oakland Maritime Terminal — Remodelación de Vestíbulo",
-        "city": "Oakland, CA",
-        "hub": "Oakland",
-        "sector": "Público / Tránsito",
-        "estimatedSf": 54200,
-        "bidDue": "19 Ene 2027",
+        "id": "260005",
+        "title": "Central Valley Produce Distribution Hub — Muelles A y B",
+        "city": "Fresno",
+        "county": "Fresno County",
+        "state": "CA",
+        "region": "Central Valley",
+        "zip": "93725",
+        "projectType": "Obra Nueva",
+        "sector": "Distribución / Bodega",
+        "estimatedSf": 118500,
+        "bidDue": "18 Ene 2027",
+        "bidDueIso": "2027-01-18",
+        "postedAtIso": "2026-12-27",
+        "walkthroughDate": "07 Ene 2027 · 8:30 AM",
+        "daysUntilDue": 21,
+        "wageType": "Davis-Bacon",
         "gcCount": 8,
-        "finishes": ["PT-1", "RF-1", "CPT-1"],
-        "status": "SALARIO PREVALECIENTE"
+        "finishes": ["PC", "UC", "SC"],
+        "processed": true,
+        "cashTier": "Large",
+        "cashPrice": 275,
+        "status": "PROCESADO — LISTO AHORA",
+        "deliverableSummary": {
+          "measuredRooms": 19,
+          "coveBaseLf": 2410,
+          "jointFillLf": 8900,
+          "specPagesReviewed": 52,
+          "documentCount": 8
+        }
       },
       {
-        "id": "PP-2606",
-        "title": "Central Valley Unified High School — Ala STEM",
-        "city": "Stockton, CA",
-        "hub": "Stockton",
-        "sector": "Educación",
-        "estimatedSf": 38600,
+        "id": "260006",
+        "title": "San Joaquin Unified CTE — Cocina Industrial y Taller",
+        "city": "Stockton",
+        "county": "San Joaquin County",
+        "state": "CA",
+        "region": "Central Valley",
+        "zip": "95205",
+        "projectType": "Obra Nueva",
+        "sector": "Educación / Obra Pública",
+        "estimatedSf": 34600,
         "bidDue": "22 Ene 2027",
+        "bidDueIso": "2027-01-22",
+        "postedAtIso": "2026-12-28",
+        "walkthroughDate": "11 Ene 2027 · 1:00 PM",
+        "daysUntilDue": 25,
+        "wageType": "Prevailing wage",
         "gcCount": 9,
-        "finishes": ["LVT-1", "SV-1", "RF-1", "EP-1"],
-        "status": "APROBADO DSA"
+        "finishes": ["EPX", "PC"],
+        "processed": false,
+        "cashTier": "Medium",
+        "cashPrice": 200,
+        "status": "AÚN NO PROCESADO",
+        "deliverableSummary": {
+          "measuredRooms": 16,
+          "coveBaseLf": 1340,
+          "jointFillLf": 2150,
+          "specPagesReviewed": 44,
+          "documentCount": 6
+        }
       },
       {
-        "id": "PP-2607",
-        "title": "Sonoma County Civic Annex — Vestíbulo Público y Cortes",
-        "city": "Santa Rosa, CA",
-        "hub": "Santa Rosa",
-        "sector": "Cívico / Municipal",
-        "estimatedSf": 22450,
+        "id": "260007",
+        "title": "Orange County Aviation Hangar & Concourse Annex",
+        "city": "Anaheim",
+        "county": "Orange County",
+        "state": "CA",
+        "region": "SoCal",
+        "zip": "92806",
+        "projectType": "Renovación",
+        "sector": "Aviación / Comercial",
+        "estimatedSf": 112000,
         "bidDue": "25 Ene 2027",
-        "gcCount": 5,
-        "finishes": ["PT-1", "CPT-1", "LVT-1"],
-        "status": "LICITACIÓN ABIERTA"
+        "bidDueIso": "2027-01-25",
+        "postedAtIso": "2026-12-27",
+        "walkthroughDate": "12 Ene 2027 · 9:30 AM",
+        "daysUntilDue": 28,
+        "wageType": "Private",
+        "gcCount": 6,
+        "finishes": ["PC", "EPX", "SC"],
+        "processed": true,
+        "cashTier": "Large",
+        "cashPrice": 275,
+        "status": "PROCESADO — LISTO AHORA",
+        "deliverableSummary": {
+          "measuredRooms": 15,
+          "coveBaseLf": 1620,
+          "jointFillLf": 7650,
+          "specPagesReviewed": 47,
+          "documentCount": 7
+        }
       },
       {
-        "id": "PP-2608",
-        "title": "Monterey Bay Hospitality Conference Center — Salón y Foyer",
-        "city": "Monterey, CA",
-        "hub": "Monterey",
-        "sector": "Hotelería",
-        "estimatedSf": 29100,
+        "id": "260008",
+        "title": "Sorrento Valley Biotech Cleanroom & Vivarium Suite",
+        "city": "San Diego",
+        "county": "San Diego County",
+        "state": "CA",
+        "region": "SoCal",
+        "zip": "92121",
+        "projectType": "Adecuación TI",
+        "sector": "Biotecnología / Lab",
+        "estimatedSf": 18900,
         "bidDue": "29 Ene 2027",
+        "bidDueIso": "2027-01-29",
+        "postedAtIso": "2026-12-28",
+        "walkthroughDate": "15 Ene 2027 · 11:00 AM",
+        "daysUntilDue": 32,
+        "wageType": "Prevailing wage",
         "gcCount": 4,
-        "finishes": ["CPT-1", "PT-1"],
-        "status": "LICITACIÓN ABIERTA"
+        "finishes": ["UC", "EPX"],
+        "processed": false,
+        "cashTier": "Small",
+        "cashPrice": 150,
+        "status": "AÚN NO PROCESADO",
+        "deliverableSummary": {
+          "measuredRooms": 10,
+          "coveBaseLf": 1050,
+          "jointFillLf": 820,
+          "specPagesReviewed": 33,
+          "documentCount": 5
+        }
       }
     ]
   },
   "testimonialsSection": {
     "eyebrow": "OPINIONES DE CONTRATISTAS",
     "headline": "HECHO PARA MESAS DE ESTIMACIÓN REALES.",
-    "description": "Cómo estimadores y directores de pisos comerciales en el Norte de California usan PlanPanther para cotizar más obras sin aumentar nómina.",
+    "description": "Cómo estimadores de recubrimientos de pisos en California usan PlanPanther para cotizar más obras sin aumentar nómina.",
     "items": [
       {
-        "quote": "Nuestro estimador principal perdía un martes entero rastreando adendas de División 09 y midiendo pasillos. Ahora abrimos la Hoja A-101 a color y el resumen en Excel en 36 horas y pasamos directo a cotizar con proveedores.",
+        "quote": "Nuestro estimador principal perdía un martes entero rastreando adendas y midiendo losas. Ahora desbloqueamos un paquete medido y pasamos directo a cotizar material.",
         "name": "David Morales",
         "role": "Estimador Principal",
-        "company": "Valley Commercial Interiors",
+        "company": "Valley Commercial Coatings",
         "location": "Sacramento, CA",
-        "scopeTag": "CPT-1 · LVT-1",
-        "projectMetric": "42,500 SF · Clínica TI",
+        "scopeTag": "EPX · UC",
+        "projectMetric": "42,500 SF · Cuarto Frío",
         "colorVar": "var(--finish-1)",
         "initials": "DM"
       },
       {
-        "quote": "Detectaron un requisito de zócalo sanitario de 6 pulgadas oculto en la Adenda 02 de una renovación quirúrgica. Ese solo hallazgo cubrió todo un trimestre de cuantificaciones.",
+        "quote": "Detectaron un requisito de zócalo de uretano de 6 pulgadas oculto en la Adenda 02 en una planta de alimentos. Ese solo hallazgo cubrió todo un trimestre de créditos.",
         "name": "Rachel Lindholm",
         "role": "VP de Estimación",
-        "company": "Bayline Flooring Systems",
+        "company": "Bayline Surface Systems",
         "location": "Tri-Valley, CA",
-        "scopeTag": "SV-1 · Zócalo Sanitario",
-        "projectMetric": "18,400 SF · Salud",
+        "scopeTag": "UC · Zócalo",
+        "projectMetric": "16,800 SF · Alimentos",
         "colorVar": "var(--finish-4)",
         "initials": "RL"
       },
       {
-        "quote": "Recibir correos verificados de estimadores de contratistas generales y fechas límite en cada paquete duplicó nuestro volumen mensual de licitaciones sin contratar otro estimador.",
+        "quote": "Tener contactos confirmados de contratistas generales y adendas gratis permanentes en Mis Proyectos duplicó nuestro volumen mensual de licitaciones.",
         "name": "Carlos Mendoza",
         "role": "Director de Operaciones",
-        "company": "Pacific Coast Surface Group",
+        "company": "Pacific Coast Concrete Group",
         "location": "San Jose, CA",
-        "scopeTag": "PT-1 · RF-1",
-        "projectMetric": "54,200 SF · Tránsito Público",
+        "scopeTag": "PC · SC",
+        "projectMetric": "118,500 SF · Distribución",
         "colorVar": "var(--finish-2)",
         "initials": "CM"
       }

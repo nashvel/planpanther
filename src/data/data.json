@@ -1,498 +1,713 @@
 {
   "site": {
     "name": "PlanPanther",
-    "tagline": "COMMERCIAL FLOORING ESTIMATING",
+    "tagline": "CALIFORNIA FLOOR-COATINGS BID MARKETPLACE",
     "phoneDisplay": "(916) 249-7668",
     "phoneHref": "tel:+19162497668",
-    "deskHours": "Direct estimator desk · Mon–Fri 7:00 AM – 5:30 PM PT",
-    "headerCta": "Start a project",
+    "deskHours": "Estimator support desk · Mon–Fri 7:00 AM – 5:30 PM PT",
+    "headerCta": "Browse projects",
+    "signInLabel": "Sign in",
+    "signUpCta": "Sign up free",
     "navLinks": [
       { "label": "Projects", "href": "/projects" },
+      { "label": "Pricing", "href": "/pricing" },
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
-      { "label": "What you get", "href": "#deliverables" },
       { "label": "FAQ", "href": "#faq" }
     ],
     "footerLinks": [
       { "label": "Projects", "href": "/projects" },
+      { "label": "Pricing", "href": "/pricing" },
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
-      { "label": "What you get", "href": "#deliverables" },
       { "label": "FAQ", "href": "#faq" }
     ]
   },
   "hero": {
-    "eyebrow": "DIVISION 09 · COMMERCIAL FLOORING ESTIMATING",
+    "eyebrow": "CALIFORNIA FLOOR-COATINGS BID MARKETPLACE",
     "headlineLines": [
-      { "text": "MORE OPPORTUNITIES.", "highlight": false },
-      { "text": "LESS GROUNDWORK.", "highlight": false },
-      { "text": "SMARTER BIDS.", "highlight": true }
+      { "text": "FREE CA LEADS.", "highlight": false },
+      { "text": "MEASURED PACKAGES.", "highlight": false },
+      { "text": "FASTER BIDS.", "highlight": true }
     ],
-    "description": "We source commercial flooring bids, extract Division 09 specs, and deliver color-coded takeoffs—so your estimators price more work instead of digging through plan rooms.",
+    "description": "Browse California epoxy, urethane cement, polished concrete, and sealed concrete bid leads for free—then unlock measured scope packages with 1 subscriber credit or pay-per-project cash pricing.",
     "checks": [
-      "CSI Division 09 flooring, wall base & moisture prep extracted",
-      "Color-coded floorplans, cutsheets & verified GC bidder lists",
-      "24–48 hour turnaround on most commercial plan sets"
+      "Free California floor-coatings leads — unlock only the jobs you bid",
+      "1-credit subscriber unlocks or $150 / $200 / $275 cash tiers",
+      "Ready now or processed in 48 hours (never later than 2 days before bid due)"
     ],
-    "primaryCta": "Tell us what you bid",
+    "primaryCta": "Browse CA projects",
     "searchBar": {
-      "keywordPlaceholder": "Search project, scope, or finish...",
-      "locationAllLabel": "Any location",
-      "submitLabel": "Search Now",
-      "secondaryPrompt": "Have plans ready?",
-      "secondaryCta": "Request a Division 09 takeoff"
+      "keywordPlaceholder": "Search project, code (e.g. 260001), or scope...",
+      "locationAllLabel": "All California",
+      "submitLabel": "Search Store",
+      "secondaryPrompt": "Compare credit plans?",
+      "secondaryCta": "View subscription & cash pricing"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_hero.webp?v=2",
-      "alt": "PlanPanther commercial flooring estimator holding rolled architectural blueprints and a tablet with a color-coded Division 09 floorplan",
-      "width": 846,
-      "height": 1111
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
+      "width": 744,
+      "height": 711
     }
   },
   "bottleneck": {
-    "eyebrow": "THE BOTTLENECK",
-    "headline": "GOOD BIDS DIE IN THE PLAN ROOM.",
-    "description": "Your senior estimators should be negotiating supplier pricing and refining labor margins—not spending 14 hours hunting down Division 09 addenda, cross-checking finish schedules, and measuring corridors. We deliver the complete groundwork as a clean, color-coded drawing set."
+    "eyebrow": "THE MARKETPLACE DIFFERENCE",
+    "headline": "STOP PAYING FOR UNMEASURED LISTINGS.",
+    "description": "Listings-only plan rooms dump 400-page PDFs on your desk and call it a lead. We publish free California floor-coatings leads up front—and when you unlock a package, you get measured floorplans, a coatings report PDF, spec summary, confirmed bidders, and project documents ready to price."
   },
   "takeoffSheet": {
-    "sheetCode": "Sample Plan",
-    "title": "Office Floorplan — Flooring Takeoff",
-    "scale": "6 flooring zones",
+    "sheetCode": "260001",
+    "title": "Valley Cold Storage — CA Floor Coatings Takeoff",
+    "scale": "4 coating scopes + LF",
     "zones": [
       {
-        "code": "CPT-1",
-        "name": "Carpet Tile",
-        "spec": "Open Office & Conference",
-        "areaSf": 21400,
+        "code": "EPX-1",
+        "name": "Epoxy Coating",
+        "spec": "3-Coat Broadcast · 1/8\" High-Build",
+        "areaSf": 24800,
         "baseLf": 1840,
         "colorVar": "var(--finish-1)"
       },
       {
-        "code": "LVT-1",
-        "name": "Luxury Vinyl Tile",
-        "spec": "Hallway & Break Area",
-        "areaSf": 9850,
+        "code": "UC-1",
+        "name": "Urethane Cement",
+        "spec": "1/4\" Thermal-Shock · 6\" Cove Base",
+        "areaSf": 11400,
         "baseLf": 1120,
-        "colorVar": "var(--finish-2)"
+        "colorVar": "var(--finish-4)"
       },
       {
-        "code": "PT-1",
-        "name": "Porcelain Tile",
-        "spec": "Lobby & Restrooms",
-        "areaSf": 4620,
+        "code": "PC-1",
+        "name": "Polished Concrete",
+        "spec": "800-Grit Salt & Pepper · Densified",
+        "areaSf": 6200,
         "baseLf": 640,
         "colorVar": "var(--finish-3)"
       },
       {
-        "code": "SV-1",
-        "name": "Sheet Vinyl",
-        "spec": "Lab & Prep Room",
-        "areaSf": 3180,
+        "code": "SC-1",
+        "name": "Sealed Concrete",
+        "spec": "Clear Silicate Densifier & Sealer",
+        "areaSf": 5600,
         "baseLf": 520,
-        "colorVar": "var(--finish-4)"
+        "colorVar": "var(--finish-2)"
       },
       {
-        "code": "RF-1",
-        "name": "Rubber Flooring",
-        "spec": "Stairs & Fitness",
-        "areaSf": 2110,
-        "baseLf": 310,
+        "code": "CB-1",
+        "name": "Integral Cove Base",
+        "spec": "6\" Epoxy / Urethane Cant Cove",
+        "areaSf": 0,
+        "baseLf": 1180,
         "colorVar": "var(--finish-5)"
       },
       {
-        "code": "EP-1",
-        "name": "Epoxy Coating",
-        "spec": "Utility & Storage",
-        "areaSf": 1400,
-        "baseLf": 170,
+        "code": "JF-1",
+        "name": "Polyurea Joint Fill",
+        "spec": "Saw-Cut Control & Construction Joints",
+        "areaSf": 0,
+        "baseLf": 1940,
         "colorVar": "var(--finish-6)"
       }
     ]
   },
   "servicesSection": {
-    "eyebrow": "SERVICES",
-    "headline": "EVERYTHING BEFORE THE UNIT PRICE.",
+    "eyebrow": "STORE & SUBSCRIBER SERVICES",
+    "headline": "MEASURED PACKAGES. NOT RAW LISTINGS.",
+    "comparisonEyebrow": "WHY CONTRACTORS SWITCH",
+    "comparisonHeadline": "LISTINGS-ONLY PLATFORMS VS. PLANPANTHER",
+    "comparisonCompetitors": "PlanHub · ConstructConnect · BuildingConnected",
+    "comparisonCompetitorTag": "Listings only",
+    "comparisonCompetitorPoints": [
+      "Pay annual seat fees just to see basic bid dates",
+      "Raw 400-page drawings with zero SF/LF measurements",
+      "Manual hunting for spec sections, cove base & addenda"
+    ],
+    "comparisonUsTag": "Free leads + measured, summarized scope packages",
+    "comparisonUsPoints": [
+      "Browse California floor-coatings leads & bid dates free",
+      "Measured plans, coatings report PDF, spec summary & bidder list",
+      "Permanent My Projects access with free addenda & bidder updates"
+    ],
     "services": [
       {
         "index": "01",
         "iconName": "Radar",
         "image": "/assets/services/service_sourcing.webp",
         "accentBg": "#6EB8F5",
-        "title": "Project sourcing",
-        "description": "We monitor regional plan rooms, public bids, and private TI invitations matching your territory and minimum SF threshold.",
-        "footer": "DAILY PLAN-ROOM SWEEP"
+        "title": "Free CA bid leads",
+        "description": "Browse California floor-coatings opportunities free by scope, county, ZIP radius, wage type, and due date—with Monday 7 AM Pacific saved-search alerts.",
+        "footer": "FREE STOREFRONT ACCESS"
       },
       {
         "index": "02",
-        "iconName": "FileText",
-        "image": "/assets/services/service_specs.webp",
-        "accentBg": "#F4D35E",
-        "title": "Specifications",
-        "description": "Complete Division 09 spec extraction—manufacturers, dye lots, adhesive requirements, moisture limits, and addendum changes.",
-        "footer": "CSI 09 65 00 – 09 68 00"
-      },
-      {
-        "index": "03",
         "iconName": "Ruler",
         "image": "/assets/services/service_takeoffs.webp",
         "accentBg": "#4CD4C0",
-        "title": "Quantity takeoffs",
-        "description": "Room-by-room SF and LF measurements broken down by finish code, wall base, transitions, and stair nosing.",
-        "footer": "SF + LF + TRANSITIONS"
+        "title": "Measured takeoff packages",
+        "description": "Unlock processed floor-coatings packages with room-by-room SF, cove base LF, joint fill LF, coatings report PDF, and marked-up plans.",
+        "footer": "1 CREDIT OR $150–$275 CASH"
+      },
+      {
+        "index": "03",
+        "iconName": "FileText",
+        "image": "/assets/services/service_specs.webp",
+        "accentBg": "#F4D35E",
+        "title": "Spec summary & documents",
+        "description": "Distilled finish legends, general requirements, per-scope notes, exclusions, prevailing wage status, and source plans/specs where shareable.",
+        "footer": "SPEC BRIEF + ADDENDA"
       },
       {
         "index": "04",
         "iconName": "Users",
         "image": "/assets/services/service_gc_contacts.webp",
         "accentBg": "#C9B6F2",
-        "title": "GC contacts",
-        "description": "Verified bidding general contractors with direct estimator emails, phone numbers, and bid-due timestamps.",
-        "footer": "VERIFIED GC ESTIMATORS"
+        "title": "Confirmed bidder lists",
+        "description": "Verified bidding general contractors with company and contact info as available, plus automatic free updates as new bidders appear.",
+        "footer": "CONFIRMED GC CONTACTS"
       },
       {
         "index": "05",
         "iconName": "Layers",
         "image": "/assets/services/service_cutsheets.webp",
         "accentBg": "#F59A73",
-        "title": "Project cutsheets",
-        "description": "One-page executive bid summary highlighting scope risks, prevailing wage flags, phasing, and alternates.",
-        "footer": "1-PAGE SCOPE BRIEF"
+        "title": "Process my project",
+        "description": "Send your own invite, plans, and specs to receive the full 6-part PlanPanther bid package in 48 hours (1 credit standard; 2 credits if extremely large).",
+        "footer": "SUBSCRIBERS ONLY · 1 CREDIT",
+        "subscriberOnly": true
       },
       {
         "index": "06",
         "iconName": "Calculator",
         "image": "/assets/services/service_assistance.webp",
         "accentBg": "#6EDB8E",
-        "title": "Estimator assistance",
-        "description": "On-demand overflow capacity when bid calendars stack up—plugging directly into your existing estimating workflow.",
-        "footer": "ON-DEMAND BENCH"
+        "title": "Job-walk plan & proposal",
+        "description": "Upload hand-drawn sketch photos, site photos, and scope notes from a walkthrough—get a clean digital plan drawing plus a pre-filled proposal template.",
+        "footer": "SUBSCRIBERS ONLY · 1 CREDIT",
+        "subscriberOnly": true
       }
     ],
-    "finishesEyebrow": "DIVISION 09 MATERIAL SCOPES",
-    "finishesHeadline": "EVERY COMMERCIAL FLOORING FINISH.",
+    "finishesEyebrow": "V1 LAUNCH TRADE SCOPE — CALIFORNIA",
+    "finishesHeadline": "FOUR CORE FLOOR-COATING SCOPES.",
+    "finishesExpansionNote": "Launching with California floor coatings first—architected to roll out additional CSI Division 09 flooring trades next.",
     "supportedFinishes": [
-      { "label": "Carpet tile", "code": "CPT-1", "csiCode": "09 68 13", "description": "24×24 modular tiles, quarter-turn & monolithic layouts for offices and corridors.", "colorVar": "var(--finish-1)", "image": "/assets/finishes/finish_carpet_tile.jpg" },
-      { "label": "Luxury vinyl tile (LVT)", "code": "LVT-1", "csiCode": "09 65 19", "description": "5mm commercial planks & tiles with 20 mil wear layers for high-traffic suites.", "colorVar": "var(--finish-2)", "image": "/assets/finishes/finish_lvt.jpg" },
-      { "label": "Sheet vinyl & flash cove", "code": "SV-1", "csiCode": "09 65 16", "description": "Heat-welded seamless healthcare & lab flooring with 6\" integral flash cove.", "colorVar": "var(--finish-4)", "image": "/assets/finishes/finish_sheet_vinyl.jpg" },
-      { "label": "Porcelain & ceramic tile", "code": "PT-1", "csiCode": "09 30 13", "description": "Rectified lobby, restroom & wet-area porcelain with epoxy grout and waterproofing.", "colorVar": "var(--finish-3)", "image": "/assets/finishes/finish_porcelain.jpg" },
-      { "label": "Epoxy & resinous", "code": "EP-1", "csiCode": "09 67 23", "description": "2-part quartz broadcast coatings and integral cove base for mechanical & kitchen zones.", "colorVar": "var(--finish-6)", "image": "/assets/finishes/finish_epoxy.jpg" },
-      { "label": "Rubber flooring & treads", "code": "RF-1", "csiCode": "09 65 13", "description": "Vulcanized athletic tiles, raised-disc landings, and one-piece stair treads.", "colorVar": "var(--finish-5)", "image": "/assets/finishes/finish_rubber.jpg" },
-      { "label": "Commercial hardwood", "code": "WD-1", "csiCode": "09 64 00", "description": "Engineered white-oak strips, acoustic underlayment, and flush reducer details.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_hardwood.jpg" },
-      { "label": "Terrazzo", "code": "TZ-1", "csiCode": "09 66 23", "description": "Epoxy & cementitious poured terrazzo with zinc divider strips and precast treads.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_terrazzo.jpg" },
-      { "label": "Wall base & transitions", "code": "RB-1", "csiCode": "09 65 13", "description": "4\" & 6\" rubber cove base, Schluter profiles, and subfloor moisture mitigation.", "colorVar": "var(--primary)", "image": "/assets/finishes/finish_wall_base.jpg" }
+      {
+        "label": "Epoxy",
+        "code": "EPX",
+        "csiCode": "09 67 23",
+        "description": "High-build, quartz broadcast, metallic, ESD, and secondary-containment epoxy systems with integral cove base.",
+        "colorVar": "var(--finish-1)",
+        "image": "/assets/finishes/finish_epoxy.jpg"
+      },
+      {
+        "label": "Urethane Cement",
+        "code": "UC",
+        "csiCode": "09 67 23",
+        "description": "Thermal-shock-resistant 3/16\"–3/8\" slurry and trowel systems for commercial kitchens, breweries, and cold storage.",
+        "colorVar": "var(--finish-4)",
+        "image": "/assets/finishes/finish_sheet_vinyl.jpg"
+      },
+      {
+        "label": "Polished Concrete",
+        "code": "PC",
+        "csiCode": "03 35 43",
+        "description": "Multi-step mechanically ground, densified, and burnished slabs (400–3000 grit) with joint-fill and dye callouts.",
+        "colorVar": "var(--finish-3)",
+        "image": "/assets/finishes/finish_terrazzo.jpg"
+      },
+      {
+        "label": "Sealed Concrete",
+        "code": "SC",
+        "csiCode": "03 35 00",
+        "description": "Penetrating silicate densifiers, lithium hardeners, and clear polyurethane/acrylic slab sealers for warehouses.",
+        "colorVar": "var(--finish-2)",
+        "image": "/assets/finishes/finish_porcelain.jpg"
+      }
     ]
   },
   "processSection": {
     "eyebrow": "HOW IT WORKS",
-    "headline": "FOUR STEPS FROM INVITE TO BID.",
-    "primaryCta": "Tell us what you bid",
+    "headline": "FOUR STEPS FROM FREE LEAD TO BID.",
+    "primaryCta": "Browse free CA leads",
     "searchBar": {
-      "keywordPlaceholder": "Search project, scope, or finish...",
-      "locationAllLabel": "Any location",
-      "submitLabel": "Search Now",
-      "secondaryPrompt": "Have plans ready?",
-      "secondaryCta": "Request a Division 09 takeoff"
+      "keywordPlaceholder": "Search project, code, or coating scope...",
+      "locationAllLabel": "All California",
+      "submitLabel": "Search Store",
+      "secondaryPrompt": "Compare plans?",
+      "secondaryCta": "See subscription & cash pricing"
     },
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_steps.webp",
-      "alt": "PlanPanther estimator holding an architectural scale ruler and Division 09 specification binder",
-      "width": 750,
-      "height": 1076
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
+      "width": 744,
+      "height": 711
     },
     "steps": [
       {
         "number": "01",
-        "title": "Tell us what you bid",
-        "description": "Share your driving radius, Division 09 finish specialties, and minimum SF threshold—or upload a set of drawings you already have."
+        "title": "Browse free CA leads",
+        "description": "Search California floor-coatings projects by scope, county, ZIP radius, wage type, and due date—or save a search (min 75-mile radius) for Monday 7 AM Pacific alerts."
       },
       {
         "number": "02",
-        "title": "We find your projects",
-        "description": "We sweep regional plan rooms daily, verify active bidding general contractors, and filter out out-of-scope or residential jobs."
+        "title": "Unlock with 1 credit or cash",
+        "description": "Subscribers unlock any eligible project for 1 credit ($100–$150 effective). Non-subscribers pay posted cash tiers ($150 Small, $200 Medium, $275 Large)."
       },
       {
         "number": "03",
-        "title": "We prepare your package",
-        "description": "Our estimators extract Division 09 specs, color-code every floorplan zone, and tabulate room-by-room SF/LF quantities and addenda."
+        "title": "Instant download or 48-hr turnaround",
+        "description": "Processed packages download immediately. Unprocessed jobs are completed within 48 hours—and never later than 2 days before the bid due date."
       },
       {
         "number": "04",
-        "title": "You price and bid",
-        "description": "Your estimating team opens a clean, bid-ready package within 24–48 hours—ready to apply material pricing, labor, and margin."
+        "title": "Price, bid & get free addenda updates",
+        "description": "Unlocked packages stay permanently in My Projects as 1 combined PDF plus original files—with free addenda, due-date changes, and new bidder updates."
       }
     ]
   },
   "deliverablesSection": {
-    "eyebrow": "WHAT YOU GET",
-    "headline": "ONE PACKAGE. READY TO PRICE.",
+    "eyebrow": "WHAT YOU UNLOCK",
+    "headline": "SIX DELIVERABLES. PERMANENT ACCESS.",
+    "permanentNote": "Every unlocked project stays permanently in My Projects—downloadable as 1 combined PDF + original-format files, with free addenda, due-date changes, and new bidder updates.",
     "cards": [
       {
-        "eyebrow": "01 / SPECS",
-        "iconName": "FileSpreadsheet",
-        "title": "Division 09 Cutsheet",
-        "description": "Every finish code, manufacturer, pattern, backing, adhesive, and transition detail extracted into a single scannable spec summary.",
-        "format": "FORMAT: PDF + XLSX",
-        "badge": "SPEC SCHEDULE"
-      },
-      {
-        "eyebrow": "02 / TAKEOFFS",
+        "eyebrow": "01 / TAKEOFF",
         "iconName": "Map",
-        "title": "Color-Coded Plans",
-        "description": "Marked-up architectural drawings with transparent finish zones, column grid callouts, and room-by-room SF/LF quantity schedules.",
-        "format": "FORMAT: ANNOTATED PDF",
-        "badge": "SHEET A-101+"
+        "title": "Measured plans",
+        "description": "Floor areas by coating type and room, cove base / joints / transitions in LF, and color-coded marked-up plan images.",
+        "format": "ANNOTATED PDF + IMAGES",
+        "badge": "SF + LF MARKUPS"
       },
       {
-        "eyebrow": "03 / BIDDERS",
+        "eyebrow": "02 / QUANTITIES",
+        "iconName": "FileSpreadsheet",
+        "title": "Coatings report (PDF)",
+        "description": "Quantities per scope with waste factor applied, material system notes, and saw-cut joint-fill linear footage estimate.",
+        "format": "FORMAT: PDF REPORT",
+        "badge": "WASTE + JOINT FILL"
+      },
+      {
+        "eyebrow": "03 / SPECS",
+        "iconName": "FileText",
+        "title": "Spec summary",
+        "description": "Spec source, finish legend/schedule, general requirements, per-scope technical notes, exclusions, and prevailing wage status.",
+        "format": "FORMAT: PDF BRIEF",
+        "badge": "PREVAILING WAGE"
+      },
+      {
+        "eyebrow": "04 / BIDDERS",
         "iconName": "Building2",
-        "title": "Verified GC List",
-        "description": "Direct estimator contacts for every general contractor bidding the job, complete with bid due dates and submission instructions.",
-        "format": "FORMAT: CSV + CONTACT SHEET",
-        "badge": "BID-DUE DATES"
+        "title": "Bidder list",
+        "description": "Confirmed general contractors with company and estimator contact info as available. Note: Other GCs may also be bidding.",
+        "format": "CSV + CONTACT SHEET",
+        "badge": "CONFIRMED GCS"
+      },
+      {
+        "eyebrow": "05 / LOGISTICS",
+        "iconName": "Ruler",
+        "title": "Project details",
+        "description": "Full street address, project owner & architect, mandatory/optional job-walk details, and exact bid submission instructions.",
+        "format": "PROJECT SUMMARY SHEET",
+        "badge": "FULL ADDRESS"
+      },
+      {
+        "eyebrow": "06 / SOURCE FILES",
+        "iconName": "Layers",
+        "title": "Project documents",
+        "description": "Original architectural plans, specifications, and issued addenda included wherever PlanPanther has the right to share them.",
+        "format": "1 COMBINED PDF + ORIGINALS",
+        "badge": "MY PROJECTS"
       }
     ],
     "overflowBanner": {
-      "eyebrow": "OVERFLOW ESTIMATING PARTNER",
-      "headline": "ALREADY HAVE AN ESTIMATING TEAM?",
-      "description": "Use PlanPanther strictly as your on-demand overflow bench during peak bid weeks. No retainers, no long-term contracts.",
-      "ctaLabel": "Send an overflow project"
+      "eyebrow": "SUBSCRIBER-ONLY SERVICES",
+      "headline": "HAVE YOUR OWN INVITE OR JOB-WALK SKETCH?",
+      "description": "Subscribers can spend 1 credit (2 credits if extremely large) on Process my project or Job-walk plan & proposal—including up to 2 correction rounds within 7 days.",
+      "ctaLabel": "Explore subscriber plans"
     }
   },
   "serviceAreaSection": {
-    "eyebrow": "SERVICE AREA",
-    "headline": "YOUR RADIUS. YOUR TERRITORY.",
-    "description": "We track commercial plan rooms across Northern and Central California—so you only see projects inside the driving radius your crews actually cover.",
-    "hubsEyebrow": "ACTIVE BID HUBS (CLICK TO HIGHLIGHT)",
-    "mapHeaderLabel": "100-MILE COVERAGE",
-    "mapFooterLeft": "EXAMPLE: 100-MILE RADIUS AROUND LIVERMORE, CA",
-    "mapFooterRight": "CLICK ANY HUB PIN OR CHIP TO INSPECT",
-    "mapImage": "/assets/maps/norcal-map.webp",
-    "radiusNoteLine1": "We find work within",
-    "radiusNoteLine2": "your distance circle",
-    "shopNoteLine1": "Your shop",
-    "shopNoteLine2": "location",
-    "shopNoteSub": "e.g. LIVERMORE, CA",
+    "eyebrow": "STATEWIDE COVERAGE",
+    "headline": "ALL OF CALIFORNIA. YOUR RADIUS.",
+    "description": "We track commercial floor-coatings bids statewide across Northern California, the Central Valley, and Southern California. Saved searches enforce a minimum 75-mile radius from your ZIP code or city so your Monday digest stays full of actionable leads.",
+    "hubsEyebrow": "CALIFORNIA REGIONS & MAJOR BID HUBS",
+    "mapHeaderLabel": "STATEWIDE CA · MIN 75-MILE SAVED SEARCH",
+    "mapFooterLeft": "STATEWIDE COVERAGE: NORCAL · CENTRAL VALLEY · SOCAL",
+    "mapFooterRight": "SAVED SEARCHES ENFORCE ≥ 75-MILE RADIUS",
+    "radiusNoteLine1": "Saved searches enforce",
+    "radiusNoteLine2": "75+ mile CA radius",
+    "shopNoteLine1": "Your ZIP or",
+    "shopNoteLine2": "city center",
+    "shopNoteSub": "ANYWHERE IN CA",
     "hubs": [
-      { "name": "Tri-Valley", "distance": "0 MI · SHOP", "x": 330.4, "y": 210.2, "labelX": 14, "labelY": 4, "textAnchor": "start" },
-      { "name": "San Francisco", "distance": "34 MI", "x": 271.1, "y": 199.5, "labelX": -12, "labelY": 4, "textAnchor": "end" },
-      { "name": "Oakland", "distance": "24 MI", "x": 284.6, "y": 196.1, "labelX": 0, "labelY": -14, "textAnchor": "start" },
-      { "name": "San Jose", "distance": "38 MI", "x": 319.6, "y": 249.7, "labelX": -12, "labelY": 16, "textAnchor": "end" },
-      { "name": "Sacramento", "distance": "74 MI", "x": 355.3, "y": 106.1, "labelX": 12, "labelY": -4, "textAnchor": "start" },
-      { "name": "Stockton", "distance": "46 MI", "x": 373.8, "y": 178.4, "labelX": 12, "labelY": 4, "textAnchor": "start" },
-      { "name": "Santa Rosa", "distance": "68 MI", "x": 244.3, "y": 122.5, "labelX": -12, "labelY": -4, "textAnchor": "end" },
-      { "name": "Monterey", "distance": "92 MI", "x": 318.9, "y": 333.7, "labelX": -12, "labelY": 4, "textAnchor": "end" },
-      { "name": "Fresno", "distance": "142 MI", "x": 510.7, "y": 318.1, "labelX": 12, "labelY": 4, "textAnchor": "start" }
+      { "name": "Sacramento", "region": "NorCal", "distance": "NorCal Capital", "x": 274, "y": 142, "labelX": 14, "labelY": -4, "textAnchor": "start" },
+      { "name": "San Francisco", "region": "NorCal", "distance": "Bay Area", "x": 218, "y": 176, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "Oakland", "region": "NorCal", "distance": "East Bay", "x": 236, "y": 172, "labelX": 12, "labelY": -12, "textAnchor": "start" },
+      { "name": "Tri-Valley", "region": "NorCal", "distance": "NorCal Hub", "x": 252, "y": 182, "labelX": 14, "labelY": 4, "textAnchor": "start" },
+      { "name": "San Jose", "region": "NorCal", "distance": "South Bay", "x": 244, "y": 202, "labelX": -12, "labelY": 16, "textAnchor": "end" },
+      { "name": "Stockton", "region": "Central Valley", "distance": "Central Valley", "x": 286, "y": 174, "labelX": 12, "labelY": 4, "textAnchor": "start" },
+      { "name": "Fresno", "region": "Central Valley", "distance": "Central Valley", "x": 334, "y": 236, "labelX": 12, "labelY": 4, "textAnchor": "start" },
+      { "name": "Los Angeles / OC", "region": "SoCal", "distance": "SoCal Metro", "x": 392, "y": 334, "labelX": -12, "labelY": 4, "textAnchor": "end" },
+      { "name": "San Diego", "region": "SoCal", "distance": "SoCal South", "x": 424, "y": 384, "labelX": 12, "labelY": 4, "textAnchor": "start" }
     ]
   },
   "faqSection": {
     "eyebrow": "FAQ",
-    "headline": "STRAIGHT ANSWERS BEFORE YOU BID.",
-    "description": "Everything commercial flooring contractors ask before sending their first set of plans.",
+    "headline": "STRAIGHT ANSWERS ON CREDITS & TERMS.",
+    "description": "Everything commercial floor-coatings contractors ask about free leads, credits, 3-month subscription terms, cash tiers, and the 2-day bid cutoff.",
     "phoneCtaPrefix": "Questions? Call",
     "items": [
       {
-        "question": "How fast is turnaround on a commercial Division 09 takeoff?",
-        "answer": "Standard commercial projects under 50,000 SF are delivered within 24 to 48 hours. Larger multi-building campuses or urgent bid-week rush sets are scheduled to hit your internal pricing deadline."
+        "question": "How do subscription credits and 3-month terms work?",
+        "answer": "Subscriptions run in 3-month non-cancellable terms: Level 1 ($300/mo, 2 credits), Level 2 ($500/mo, 4 credits), and Level 3 ($800/mo, 8 credits). Your first month is billed at sign-up, then automatically on the 1st of each month. Monthly credits expire at 11:59 PM Pacific at month end, except mid-month sign-ups in the last 10 days of the month roll over up to 3 unused credits into month 2. Renewals can be cancelled up to 30 days before the renewal date."
       },
       {
-        "question": "What file formats do we receive in each package?",
-        "answer": "Every package includes color-coded floorplan PDFs, a Division 09 finish schedule & cutsheet in Excel/CSV and PDF, and a verified GC bidder contact sheet ready for your CRM or bid log."
+        "question": "Can I buy a single project without subscribing?",
+        "answer": "Yes. Non-subscribers can unlock any eligible California project using posted cash tiers: Small ($150, up to 20,000 SF), Medium ($200, over 20,000 SF + multiple scopes), and Large ($275, over 100,000 SF + multiple scopes). Projects meeting only one condition of a tier drop to the tier below. Extra credits ($100–$130) and custom services require an active subscription."
       },
       {
-        "question": "Can you source local projects if we don't have plans yet?",
-        "answer": "Yes. Select \"Find projects for me\" below with your target territory and finish scope. We monitor regional plan rooms, filter out residential or out-of-scope work, and send you qualified commercial bids."
+        "question": "What is the 48-hour turnaround and 2-day bid cutoff rule?",
+        "answer": "Processed packages download instantly—even inside 2 days of bid due. Unprocessed projects take up to 48 hours and are never delivered later than 2 days before bid due, so unprocessed projects within 2 days of bid due show as Unavailable to protect bid quality."
       },
       {
-        "question": "How do you handle addenda or last-minute spec revisions?",
-        "answer": "We log all issued addenda against the original Division 09 finish schedule and update affected SF/LF quantities so your final bid reflects the latest architectural revision."
+        "question": "What are Process my project and Job-walk plan & proposal?",
+        "answer": "Both are subscriber-only services costing 1 credit standard (2 credits if extremely large: >100,000 SF, multiple buildings, many separate rooms, multiple scopes), including up to 2 correction rounds within 7 days. Process my project turns your own invite/plans into a full 6-part package; Job-walk plan & proposal converts hand-drawn sketch photos, site photos, and notes into a clean digital plan drawing and pre-filled proposal template."
       }
     ]
   },
   "startSection": {
-    "eyebrow": "START A PROJECT",
-    "headline": "TELL US WHAT YOU BID.",
-    "description": "Upload a set of architectural plans for a fast Division 09 takeoff, or tell us your territory and let us source qualified commercial bids for your bench.",
+    "eyebrow": "SAVED SEARCHES & SUBSCRIBER SERVICES",
+    "headline": "GET MONDAY 7 AM LEADS OR UNLOCK SERVICES.",
+    "description": "Create a free California floor-coatings saved search (minimum 75-mile radius) for weekly Monday 7 AM Pacific email suggestions—or preview subscriber-only custom takeoff and job-walk services.",
     "spokesperson": {
-      "src": "/assets/spokesperson/spokesperson_contact.webp?v=2",
-      "alt": "PlanPanther estimator holding a phone and gesturing toward the project intake form",
-      "width": 864,
-      "height": 966
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
+      "width": 744,
+      "height": 711
     },
     "phoneCard": {
-      "eyebrow": "PREFER TO TALK?",
-      "badge": "DIRECT DESK"
+      "eyebrow": "NEED HELP?",
+      "badge": "SUPPORT DESK"
     }
   },
   "quoteForm": {
     "sheetLabel": "PROJECT INTAKE SHEET",
-    "divisionTag": "DIV 09 // COMMERCIAL",
+    "divisionTag": "CA FLOOR COATINGS",
     "modes": {
       "sourcing": {
-        "title": "Find projects for me",
-        "description": "Source local commercial bids in my territory."
+        "title": "Save search (Free)",
+        "description": "Weekly Monday 7 AM PT California floor-coatings digest."
       },
       "project": {
-        "title": "I have a project",
-        "description": "Send drawings for a Division 09 takeoff."
+        "title": "Subscriber services",
+        "description": "Process my project or Job-walk plan & proposal."
       }
     },
-    "scopeLabel": "FINISH SCOPE (SELECT ALL THAT APPLY)",
-    "defaultScopes": ["CPT-1 Carpet Tile", "LVT-1 Luxury Vinyl"],
+    "scopeLabel": "FLOOR-COATING SCOPES (SELECT ALL THAT APPLY)",
+    "defaultScopes": ["Epoxy", "Urethane Cement"],
     "scopeOptions": [
-      "CPT-1 Carpet Tile",
-      "LVT-1 Luxury Vinyl",
-      "PT-1 Porcelain Tile",
-      "SV-1 Sheet Vinyl",
-      "RF-1 Rubber",
-      "EP-1 Epoxy",
-      "Wall Base",
-      "Moisture Prep"
+      "Epoxy",
+      "Urethane Cement",
+      "Polished Concrete",
+      "Sealed Concrete"
     ],
     "uploadPrompt": "Drop architectural plans (PDF or ZIP) or click to browse",
-    "uploadHint": "MAX 250 MB // SHEET A-101, FINISH SCHEDULES, SPECS",
-    "submitLabel": "Request Division 09 Takeoff",
-    "sendingLabel": "Sending…",
-    "successMessage": "Intake received. A PlanPanther estimator will confirm scope and turnaround within 2 business hours."
+    "uploadHint": "MAX 250 MB // PLANS, SPECS, OR JOB-WALK SKETCH PHOTOS",
+    "submitLabel": "Save search preferences",
+    "sendingLabel": "Saving…",
+    "successMessage": "Saved! Your California floor-coatings preferences are recorded for Monday 7 AM Pacific alerts."
   },
   "projectSearchPage": {
-    "eyebrow": "ACTIVE PLAN ROOM // DIVISION 09",
-    "headline": "SEARCH COMMERCIAL FLOORING PROJECTS.",
-    "description": "Filter active commercial flooring opportunities across Northern and Central California by scope, finish code, or hub—then request a bid-ready takeoff package.",
-    "demoNotice": "SAMPLE ACTIVE PLAN-ROOM FEED — LIVE INVITATIONS DELIVERED DAILY VIA INTAKE",
+    "eyebrow": "CALIFORNIA FLOOR-COATINGS STORE // PREVIEW",
+    "headline": "BROWSE CALIFORNIA COATINGS PROJECTS.",
+    "description": "Free basic project info across Northern California, the Central Valley, and Southern California. Unlock any eligible package with 1 credit or posted cash pricing.",
+    "demoNotice": "PREVIEW STORE DATA — 8 SAMPLE CALIFORNIA FLOOR-COATINGS LISTINGS (CODES 260001–260008)",
     "projects": [
       {
-        "id": "PP-2601",
-        "title": "Pacific Medical Plaza — Level 02 Tenant Improvement",
-        "city": "Sacramento, CA",
-        "hub": "Sacramento",
-        "sector": "Healthcare",
-        "estimatedSf": 42560,
-        "bidDue": "Jan 08, 2027",
+        "id": "260001",
+        "title": "Valley Cold Storage & Logistics — Refrigerated Expansion",
+        "city": "Sacramento",
+        "county": "Sacramento County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "95814",
+        "projectType": "New Construction",
+        "sector": "Cold Storage / Industrial",
+        "estimatedSf": 48000,
+        "bidDue": "Jan 11, 2027",
+        "bidDueIso": "2027-01-11",
+        "postedAtIso": "2026-12-26",
+        "walkthroughDate": "Jan 04, 2027 · 9:00 AM",
+        "daysUntilDue": 14,
+        "wageType": "Prevailing wage",
         "gcCount": 5,
-        "finishes": ["CPT-1", "LVT-1", "SV-1", "PT-1"],
-        "status": "ADDENDUM 02"
+        "finishes": ["EPX", "UC", "SC"],
+        "processed": true,
+        "cashTier": "Medium",
+        "cashPrice": 200,
+        "status": "PROCESSED — READY NOW",
+        "deliverableSummary": {
+          "measuredRooms": 14,
+          "coveBaseLf": 1840,
+          "jointFillLf": 3120,
+          "specPagesReviewed": 38,
+          "documentCount": 6
+        }
       },
       {
-        "id": "PP-2602",
-        "title": "Tri-Valley Innovation Campus — Building B Core & Shell",
-        "city": "Livermore, CA",
-        "hub": "Tri-Valley",
-        "sector": "Commercial Office",
-        "estimatedSf": 31800,
-        "bidDue": "Jan 12, 2027",
+        "id": "260002",
+        "title": "Tri-Valley Craft Brewery & Packaging Hall — Phase 2",
+        "city": "Livermore",
+        "county": "Alameda County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "94550",
+        "projectType": "Tenant Improvement",
+        "sector": "Food & Beverage",
+        "estimatedSf": 16800,
+        "bidDue": "Jan 15, 2027",
+        "bidDueIso": "2027-01-15",
+        "postedAtIso": "2026-12-25",
+        "walkthroughDate": "Jan 06, 2027 · 10:30 AM",
+        "daysUntilDue": 18,
+        "wageType": "Private",
         "gcCount": 7,
-        "finishes": ["CPT-1", "LVT-1", "RF-1"],
-        "status": "OPEN FOR BID"
+        "finishes": ["UC", "EPX"],
+        "processed": true,
+        "cashTier": "Small",
+        "cashPrice": 150,
+        "status": "PROCESSED — READY NOW",
+        "deliverableSummary": {
+          "measuredRooms": 9,
+          "coveBaseLf": 1120,
+          "jointFillLf": 940,
+          "specPagesReviewed": 24,
+          "documentCount": 4
+        }
       },
       {
-        "id": "PP-2603",
-        "title": "Bayview Regional Surgery Center — Sterile Wing Renovation",
-        "city": "San Francisco, CA",
-        "hub": "San Francisco",
-        "sector": "Healthcare",
-        "estimatedSf": 18400,
-        "bidDue": "Jan 14, 2027",
+        "id": "260003",
+        "title": "Bayview Regional Surgery Center — Central Sterile Wing",
+        "city": "San Francisco",
+        "county": "San Francisco County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "94107",
+        "projectType": "Renovation",
+        "sector": "Healthcare / Lab",
+        "estimatedSf": 14200,
+        "bidDue": "Dec 29, 2026",
+        "bidDueIso": "2026-12-29",
+        "postedAtIso": "2026-12-20",
+        "walkthroughDate": "Completed",
+        "daysUntilDue": 1,
+        "wageType": "Union",
         "gcCount": 4,
-        "finishes": ["SV-1", "EP-1", "RF-1"],
-        "status": "RUSH BID"
+        "finishes": ["EPX", "SC"],
+        "processed": false,
+        "cashTier": "Small",
+        "cashPrice": 150,
+        "status": "UNAVAILABLE (WITHIN 2 DAYS)",
+        "deliverableSummary": {
+          "measuredRooms": 11,
+          "coveBaseLf": 890,
+          "jointFillLf": 460,
+          "specPagesReviewed": 29,
+          "documentCount": 5
+        }
       },
       {
-        "id": "PP-2604",
-        "title": "Silicon Valley Logistics Hub — Admin & Breakroom Suite",
-        "city": "San Jose, CA",
-        "hub": "San Jose",
-        "sector": "Industrial / Office",
-        "estimatedSf": 26900,
-        "bidDue": "Jan 16, 2027",
+        "id": "260004",
+        "title": "Silicon Valley EV Service & Fleet Maintenance Facility",
+        "city": "San Jose",
+        "county": "Santa Clara County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "95112",
+        "projectType": "Tenant Improvement",
+        "sector": "Automotive / Fleet",
+        "estimatedSf": 28400,
+        "bidDue": "Dec 29, 2026",
+        "bidDueIso": "2026-12-29",
+        "postedAtIso": "2026-12-21",
+        "walkthroughDate": "Completed",
+        "daysUntilDue": 1,
+        "wageType": "Private",
         "gcCount": 6,
-        "finishes": ["LVT-1", "EP-1", "PT-1"],
-        "status": "OPEN FOR BID"
+        "finishes": ["EPX", "PC"],
+        "processed": true,
+        "cashTier": "Medium",
+        "cashPrice": 200,
+        "status": "PROCESSED — READY NOW",
+        "deliverableSummary": {
+          "measuredRooms": 12,
+          "coveBaseLf": 960,
+          "jointFillLf": 2480,
+          "specPagesReviewed": 31,
+          "documentCount": 5
+        }
       },
       {
-        "id": "PP-2605",
-        "title": "Port of Oakland Maritime Terminal — Concourse Refresh",
-        "city": "Oakland, CA",
-        "hub": "Oakland",
-        "sector": "Public / Transit",
-        "estimatedSf": 54200,
-        "bidDue": "Jan 19, 2027",
+        "id": "260005",
+        "title": "Central Valley Produce Distribution Hub — Cold Dock A & B",
+        "city": "Fresno",
+        "county": "Fresno County",
+        "state": "CA",
+        "region": "Central Valley",
+        "zip": "93725",
+        "projectType": "New Construction",
+        "sector": "Distribution / Warehouse",
+        "estimatedSf": 118500,
+        "bidDue": "Jan 18, 2027",
+        "bidDueIso": "2027-01-18",
+        "postedAtIso": "2026-12-27",
+        "walkthroughDate": "Jan 07, 2027 · 8:30 AM",
+        "daysUntilDue": 21,
+        "wageType": "Davis-Bacon",
         "gcCount": 8,
-        "finishes": ["PT-1", "RF-1", "CPT-1"],
-        "status": "PREVAILING WAGE"
+        "finishes": ["PC", "UC", "SC"],
+        "processed": true,
+        "cashTier": "Large",
+        "cashPrice": 275,
+        "status": "PROCESSED — READY NOW",
+        "deliverableSummary": {
+          "measuredRooms": 19,
+          "coveBaseLf": 2410,
+          "jointFillLf": 8900,
+          "specPagesReviewed": 52,
+          "documentCount": 8
+        }
       },
       {
-        "id": "PP-2606",
-        "title": "Central Valley Unified High School — STEM Wing",
-        "city": "Stockton, CA",
-        "hub": "Stockton",
-        "sector": "Education",
-        "estimatedSf": 38600,
+        "id": "260006",
+        "title": "San Joaquin Unified CTE Culinary & Auto Shop Building",
+        "city": "Stockton",
+        "county": "San Joaquin County",
+        "state": "CA",
+        "region": "Central Valley",
+        "zip": "95205",
+        "projectType": "New Construction",
+        "sector": "Education / Public Works",
+        "estimatedSf": 34600,
         "bidDue": "Jan 22, 2027",
+        "bidDueIso": "2027-01-22",
+        "postedAtIso": "2026-12-28",
+        "walkthroughDate": "Jan 11, 2027 · 1:00 PM",
+        "daysUntilDue": 25,
+        "wageType": "Prevailing wage",
         "gcCount": 9,
-        "finishes": ["LVT-1", "SV-1", "RF-1", "EP-1"],
-        "status": "DSA APPROVED"
+        "finishes": ["EPX", "PC"],
+        "processed": false,
+        "cashTier": "Medium",
+        "cashPrice": 200,
+        "status": "NOT YET PROCESSED",
+        "deliverableSummary": {
+          "measuredRooms": 16,
+          "coveBaseLf": 1340,
+          "jointFillLf": 2150,
+          "specPagesReviewed": 44,
+          "documentCount": 6
+        }
       },
       {
-        "id": "PP-2607",
-        "title": "Sonoma County Civic Annex — Public Lobby & Courts",
-        "city": "Santa Rosa, CA",
-        "hub": "Santa Rosa",
-        "sector": "Civic / Municipal",
-        "estimatedSf": 22450,
+        "id": "260007",
+        "title": "Orange County Aviation Hangar & Concourse Annex",
+        "city": "Anaheim",
+        "county": "Orange County",
+        "state": "CA",
+        "region": "SoCal",
+        "zip": "92806",
+        "projectType": "Renovation",
+        "sector": "Aviation / Commercial",
+        "estimatedSf": 112000,
         "bidDue": "Jan 25, 2027",
-        "gcCount": 5,
-        "finishes": ["PT-1", "CPT-1", "LVT-1"],
-        "status": "OPEN FOR BID"
+        "bidDueIso": "2027-01-25",
+        "postedAtIso": "2026-12-27",
+        "walkthroughDate": "Jan 12, 2027 · 9:30 AM",
+        "daysUntilDue": 28,
+        "wageType": "Private",
+        "gcCount": 6,
+        "finishes": ["PC", "EPX", "SC"],
+        "processed": true,
+        "cashTier": "Large",
+        "cashPrice": 275,
+        "status": "PROCESSED — READY NOW",
+        "deliverableSummary": {
+          "measuredRooms": 15,
+          "coveBaseLf": 1620,
+          "jointFillLf": 7650,
+          "specPagesReviewed": 47,
+          "documentCount": 7
+        }
       },
       {
-        "id": "PP-2608",
-        "title": "Monterey Bay Hospitality Conference Center — Ballroom & Foyer",
-        "city": "Monterey, CA",
-        "hub": "Monterey",
-        "sector": "Hospitality",
-        "estimatedSf": 29100,
+        "id": "260008",
+        "title": "Sorrento Valley Biotech Cleanroom & Vivarium Suite",
+        "city": "San Diego",
+        "county": "San Diego County",
+        "state": "CA",
+        "region": "SoCal",
+        "zip": "92121",
+        "projectType": "Tenant Improvement",
+        "sector": "Life Sciences / Lab",
+        "estimatedSf": 18900,
         "bidDue": "Jan 29, 2027",
+        "bidDueIso": "2027-01-29",
+        "postedAtIso": "2026-12-28",
+        "walkthroughDate": "Jan 15, 2027 · 11:00 AM",
+        "daysUntilDue": 32,
+        "wageType": "Prevailing wage",
         "gcCount": 4,
-        "finishes": ["CPT-1", "PT-1"],
-        "status": "OPEN FOR BID"
+        "finishes": ["UC", "EPX"],
+        "processed": false,
+        "cashTier": "Small",
+        "cashPrice": 150,
+        "status": "NOT YET PROCESSED",
+        "deliverableSummary": {
+          "measuredRooms": 10,
+          "coveBaseLf": 1050,
+          "jointFillLf": 820,
+          "specPagesReviewed": 33,
+          "documentCount": 5
+        }
       }
     ]
   },
   "testimonialsSection": {
     "eyebrow": "CONTRACTOR FEEDBACK",
     "headline": "BUILT FOR REAL ESTIMATING BENCHES.",
-    "description": "How commercial flooring estimators and principals across Northern California use PlanPanther to turn around more bids without adding headcount.",
+    "description": "How commercial floor-coatings estimators across California use PlanPanther to turn around more bids without adding headcount.",
     "items": [
       {
-        "quote": "Our senior estimator used to lose an entire Tuesday just chasing Division 09 addenda and measuring corridors. Now we open a color-coded Sheet A-101 and Excel cutsheet in 36 hours and go straight to supplier pricing.",
+        "quote": "Our senior estimator used to lose an entire Tuesday just chasing spec addenda and measuring slabs. Now we unlock a measured floor-coatings package and go straight to material pricing.",
         "name": "David Morales",
         "role": "Chief Estimator",
-        "company": "Valley Commercial Interiors",
+        "company": "Valley Commercial Coatings",
         "location": "Sacramento, CA",
-        "scopeTag": "CPT-1 · LVT-1",
-        "projectMetric": "42,500 SF · Medical TI",
+        "scopeTag": "EPX · UC",
+        "projectMetric": "42,500 SF · Cold Storage",
         "colorVar": "var(--finish-1)",
         "initials": "DM"
       },
       {
-        "quote": "They caught a 6-inch integral flash cove requirement buried in Addendum 02 on a surgical suite renovation. That single spec catch paid for an entire quarter of overflow takeoffs.",
+        "quote": "They caught a 6-inch integral urethane cove base requirement buried in Addendum 02 on a food-processing suite. That single catch paid for an entire quarter of credits.",
         "name": "Rachel Lindholm",
         "role": "VP of Estimating",
-        "company": "Bayline Flooring Systems",
+        "company": "Bayline Surface Systems",
         "location": "Tri-Valley, CA",
-        "scopeTag": "SV-1 · Flash Cove",
-        "projectMetric": "18,400 SF · Healthcare",
+        "scopeTag": "UC · Cove Base",
+        "projectMetric": "16,800 SF · Food & Bev",
         "colorVar": "var(--finish-4)",
         "initials": "RL"
       },
       {
-        "quote": "Having verified GC estimator emails and bid-due timestamps attached to every takeoff package doubled our monthly bid volume—without hiring a second full-time estimator.",
+        "quote": "Having confirmed GC contacts and permanent My Projects addenda updates attached to every unlocked job doubled our monthly bid volume.",
         "name": "Carlos Mendoza",
         "role": "Operations Principal",
-        "company": "Pacific Coast Surface Group",
+        "company": "Pacific Coast Concrete Group",
         "location": "San Jose, CA",
-        "scopeTag": "PT-1 · RF-1",
-        "projectMetric": "54,200 SF · Public Transit",
+        "scopeTag": "PC · SC",
+        "projectMetric": "118,500 SF · Distribution",
         "colorVar": "var(--finish-2)",
         "initials": "CM"
       }

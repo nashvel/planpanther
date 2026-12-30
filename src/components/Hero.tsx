@@ -5,34 +5,26 @@ import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
-import type { PortalRect } from './PortalTransitionOverlay';
-import type { VrZoneCode } from '../vr/vrZonesConfig';
 
 interface HeroProps {
   onSearchProjects: (query: string, location: string) => void;
   onStartProject: (mode?: 'sourcing' | 'project') => void;
-  initialLockedZone?: VrZoneCode | null;
-  onEnterVr?: (zoneCode: VrZoneCode, originRect: PortalRect | null) => void;
+  onViewPricing?: () => void;
 }
 
-export function Hero({
-  onSearchProjects,
-  onStartProject,
-  initialLockedZone,
-  onEnterVr,
-}: HeroProps) {
+export function Hero({ onSearchProjects, onStartProject, onViewPricing }: HeroProps) {
   const { lang, data } = useLanguage();
   const { hero, bottleneck } = data;
 
   const heroHighlights =
     lang === 'es'
-      ? ['especificaciones de División 09', 'cuantificaciones a color', 'coticen más obra']
-      : ['Division 09 specs', 'color-coded takeoffs', 'price more work'];
+      ? ['epóxico, cemento uretano, concreto pulido y concreto sellado', 'paquetes medidos', '1 crédito de suscriptor']
+      : ['epoxy, urethane cement, polished concrete, and sealed concrete', 'measured scope packages', '1 subscriber credit'];
 
   const bottleneckHighlights =
     lang === 'es'
-      ? ['negociar precios con proveedores', '14 horas revisando adendas de División 09', 'codificado por color']
-      : ['negotiating supplier pricing', '14 hours hunting down Division 09 addenda', 'color-coded drawing set'];
+      ? ['PDFs de 400 páginas sin medir', 'leads gratuitos de recubrimientos en California', 'planos medidos, reporte PDF, resumen técnico']
+      : ['400-page PDFs', 'free California floor-coatings leads', 'measured floorplans, a coatings report PDF, spec summary'];
 
   return (
     <>
@@ -81,10 +73,10 @@ export function Hero({
                 <ProjectSearchBar onSearch={onSearchProjects} />
               </div>
 
-              {/* Single quiet direct-intake link (phone lives in sticky header) */}
+              {/* Single quiet direct link to /pricing */}
               <button
                 type="button"
-                onClick={() => onStartProject('project')}
+                onClick={() => (onViewPricing ? onViewPricing() : onStartProject('project'))}
                 className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary hover:underline cursor-pointer"
               >
                 <span className="text-muted-foreground font-normal">
@@ -95,13 +87,13 @@ export function Hero({
               </button>
             </AnimatedContent>
 
-            {/* Right Cutout Spokesperson Column (5 cols — tucked slightly behind the 3D foreground spec ledge) */}
+            {/* Right Column (5 cols — Editorial Studio "Under Construction" Image) */}
             <AnimatedContent
               trigger="mount"
               distance={50}
               duration={0.85}
               delay={0.14}
-              className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end self-end relative z-10 -mb-2 lg:-mb-4"
+              className="col-span-12 lg:col-span-5 pb-6 lg:pb-10 flex justify-center lg:justify-end self-end relative z-10"
             >
               <img
                 src={hero.spokesperson.src}
@@ -111,7 +103,7 @@ export function Hero({
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="w-full max-w-[400px] lg:w-[460px] xl:w-[510px] lg:max-w-none h-auto block select-none"
+                className="w-full max-w-[400px] lg:w-[460px] xl:w-[500px] lg:max-w-none h-auto block select-none"
               />
             </AnimatedContent>
           </div>
@@ -173,7 +165,7 @@ export function Hero({
           </AnimatedContent>
 
           <AnimatedContent distance={70} duration={0.85} threshold={0.1}>
-            <TakeoffWorkspace initialLockedZone={initialLockedZone} onEnterVr={onEnterVr} />
+            <TakeoffWorkspace />
           </AnimatedContent>
         </div>
       </section>

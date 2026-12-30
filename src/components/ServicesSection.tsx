@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRightIcon,
+  CheckCircleIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from './Icons';
@@ -8,6 +9,7 @@ import { ServiceHoverShowcase } from './ServiceHoverShowcase';
 import AnimatedContent from './AnimatedContent';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
+import { BRAND } from '../config/brand';
 import type { FinishChipItem, ServiceItem } from '../data/planpantherData';
 
 interface ServicesSectionProps {
@@ -19,13 +21,14 @@ export function ServicesSection({
   onBrowseProjects,
   onStartProject,
 }: ServicesSectionProps) {
-  const { data, ui } = useLanguage();
+  const { lang, data, ui } = useLanguage();
   const { servicesSection } = data;
   const services = servicesSection.services as ServiceItem[];
   const supportedFinishes = servicesSection.supportedFinishes as FinishChipItem[];
-  const [activeIndex, setActiveIndex] = useState(2); // Center on Quantity Takeoffs
+  const [activeIndex, setActiveIndex] = useState(1);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const total = services.length;
+  const isEs = lang === 'es';
 
   const step = (dir: -1 | 1) => {
     setActiveIndex((prev) => (prev + dir + total) % total);
@@ -39,10 +42,10 @@ export function ServicesSection({
   };
 
   const handleCardAction = (service: ServiceItem) => {
-    if (service.iconName === 'Radar') {
-      onBrowseProjects?.();
-    } else {
+    if (service.subscriberOnly) {
       onStartProject?.('project');
+    } else {
+      onBrowseProjects?.();
     }
   };
 
@@ -80,12 +83,55 @@ export function ServicesSection({
         </h2>
       </AnimatedContent>
 
+      {/* Competitor Wedge Comparison Strip: Listings-only platforms vs PlanPanther */}
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 mb-12 lg:mb-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sheet">
+          <div className="rounded-xl border border-border bg-background/70 p-5 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                {servicesSection.comparisonCompetitors}
+              </span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                {servicesSection.comparisonCompetitorTag}
+              </span>
+            </div>
+            <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+              {servicesSection.comparisonCompetitorPoints.map((pt) => (
+                <li key={pt} className="flex items-start gap-2">
+                  <span className="mt-1.5 size-1.5 rounded-full bg-muted-foreground/50 shrink-0" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-primary/35 bg-accent/35 p-5 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-primary">
+                {BRAND.name}
+              </span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary text-primary-foreground font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                {servicesSection.comparisonUsTag}
+              </span>
+            </div>
+            <ul className="flex flex-col gap-2 text-sm text-foreground font-medium">
+              {servicesSection.comparisonUsPoints.map((pt) => (
+                <li key={pt} className="flex items-start gap-2">
+                  <CheckCircleIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
       {/* FULL-BLEED Desktop Fanned 5-Card Showcase */}
       <div
         className="hidden md:block relative w-full h-[540px] xl:h-[575px] select-none z-10"
         role="region"
         aria-roledescription="carousel"
-        aria-label="PlanPanther estimating services"
+        aria-label={`${BRAND.name} marketplace and subscriber services`}
       >
         {services.map((service, idx) => {
           const offset = getSignedOffset(idx);
@@ -137,6 +183,11 @@ export function ServicesSection({
               {/* Clean, Uncluttered Card Copy */}
               <div className="relative z-10 px-1.5 pb-1.5 flex-1 flex flex-col justify-between gap-4">
                 <div>
+                  {service.subscriberOnly && (
+                    <span className="inline-flex items-center px-2 py-0.5 mb-2 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
+                      {isEs ? 'Solo Suscriptores' : 'Subscribers Only'}
+                    </span>
+                  )}
                   <h3 className="display text-[28px] leading-[1.05] text-foreground mb-2">
                     {service.title}
                   </h3>
@@ -154,7 +205,7 @@ export function ServicesSection({
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-primary transition-colors self-start cursor-pointer"
                 >
                   <span>
-                    {service.iconName === 'Radar' ? ui.browseBids : ui.tryItNow}
+                    {service.subscriberOnly ? ui.tryItNow : ui.browseBids}
                   </span>
                   <ArrowRightIcon className="size-3.5 text-primary" aria-hidden="true" />
                 </button>
@@ -193,6 +244,11 @@ export function ServicesSection({
               </div>
               <div className="relative z-10 px-1 flex-1 flex flex-col justify-between gap-4">
                 <div>
+                  {service.subscriberOnly && (
+                    <span className="inline-flex items-center px-2 py-0.5 mb-2 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
+                      {isEs ? 'Solo Suscriptores' : 'Subscribers Only'}
+                    </span>
+                  )}
                   <h3 className="display text-2xl text-foreground mb-1.5">
                     {service.title}
                   </h3>
@@ -209,7 +265,7 @@ export function ServicesSection({
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-primary self-start cursor-pointer"
                 >
                   <span>
-                    {service.iconName === 'Radar' ? ui.browseBids : ui.tryItNow}
+                    {service.subscriberOnly ? ui.tryItNow : ui.browseBids}
                   </span>
                   <ArrowRightIcon className="size-3.5 text-primary" aria-hidden="true" />
                 </button>
@@ -240,7 +296,7 @@ export function ServicesSection({
         </button>
       </div>
 
-      {/* Supported Division 09 Finishes — Cohesive Editorial Material Swatch Cards */}
+      {/* Launch Trade Scope — 4 California Floor-Coating Scopes */}
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 mt-16 pt-14 border-t border-border relative z-10">
         <AnimatedContent
           distance={40}
@@ -259,13 +315,16 @@ export function ServicesSection({
                 {servicesSection.finishesHeadline.split(' ').slice(-2).join(' ')}
               </span>
             </h3>
+            <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
+              {servicesSection.finishesExpansionNote}
+            </p>
           </div>
           <button
             type="button"
-            onClick={() => onStartProject?.('project')}
+            onClick={() => onBrowseProjects?.()}
             className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline self-start md:self-auto cursor-pointer"
           >
-            <span>{ui.openIntakeSheet}</span>
+            <span>{ui.browseActiveProjects}</span>
             <ArrowRightIcon className="size-3.5" aria-hidden="true" />
           </button>
         </AnimatedContent>
@@ -275,50 +334,49 @@ export function ServicesSection({
           duration={0.75}
           stagger={0.04}
           threshold={0.1}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {supportedFinishes.map((chip) => (
             <button
               key={chip.label}
               type="button"
-              onClick={() => onStartProject?.('project')}
-              className="group text-left bg-card border border-border rounded-[22px] p-3.5 flex items-center gap-4 hover:border-primary hover:shadow-sheet transition-all cursor-pointer"
+              onClick={() => onBrowseProjects?.()}
+              className="group text-left bg-card border border-border rounded-[22px] p-4 flex flex-col gap-3 hover:border-primary hover:shadow-sheet transition-all cursor-pointer"
             >
-              <div className="relative size-20 sm:size-22 shrink-0 rounded-[14px] overflow-hidden bg-muted border border-border/60">
-                <img
-                  src={chip.image}
-                  alt={chip.label}
-                  width={240}
-                  height={240}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300"
-                />
-                <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-ink/88 text-ink-foreground font-mono text-[9px] font-semibold">
-                  {chip.colorVar && (
-                    <span
-                      className="size-1.5 rounded-full shrink-0"
-                      style={{ backgroundColor: chip.colorVar }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span>{chip.code}</span>
-                </span>
-              </div>
-
-              <div className="min-w-0 flex-1 flex flex-col gap-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="display text-xl leading-none text-foreground group-hover:text-primary transition-colors truncate">
+              <div className="flex items-center gap-3.5">
+                <div className="relative size-16 shrink-0 rounded-[14px] overflow-hidden bg-muted border border-border/60">
+                  <img
+                    src={chip.image}
+                    alt={chip.label}
+                    width={240}
+                    height={240}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="absolute bottom-1 left-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-ink/88 text-ink-foreground font-mono text-[9px] font-semibold">
+                    {chip.colorVar && (
+                      <span
+                        className="size-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: chip.colorVar }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{chip.code}</span>
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <span className="display text-xl leading-none text-foreground group-hover:text-primary transition-colors block">
                     {chip.label}
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground shrink-0">
+                  <span className="font-mono text-[10px] text-muted-foreground">
                     CSI {chip.csiCode}
                   </span>
                 </div>
-                <p className="text-[13px] text-muted-foreground leading-snug line-clamp-2">
-                  {chip.description}
-                </p>
               </div>
+              <p className="text-[13px] text-muted-foreground leading-snug">
+                {chip.description}
+              </p>
             </button>
           ))}
         </AnimatedContent>

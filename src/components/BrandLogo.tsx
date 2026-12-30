@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BRAND } from '../config/brand';
 
 interface BrandLogoProps {
   variant?: 'light' | 'dark';
@@ -9,11 +10,7 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
   const [imgError, setImgError] = useState(false);
   const isNav = size === 'nav';
   const heightClass = isNav ? 'h-7 sm:h-8 w-auto' : 'h-12 w-auto';
-  const logoSrc = isNav
-    ? '/assets/aistudio/planpanther-logo-inline.webp'
-    : '/assets/aistudio/planpanther-logo-transparent.png';
-  const logoWidth = isNav ? 941 : 493;
-  const logoHeight = isNav ? 146 : 248;
+  const logo = isNav ? BRAND.logos.inline : BRAND.logos.stacked;
 
   if (imgError) {
     const isLight = variant === 'light';
@@ -23,7 +20,7 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
           isLight ? 'text-foreground' : 'text-ink-foreground'
         }`}
       >
-        PLAN<span className={isLight ? 'text-primary' : 'text-primary-bright'}>PANTHER</span>
+        {BRAND.nameUpper}
       </span>
     );
   }
@@ -31,10 +28,10 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
   return (
     <span className="inline-flex items-center shrink-0 select-none">
       <img
-        src={logoSrc}
-        alt="PlanPanther"
-        width={logoWidth}
-        height={logoHeight}
+        src={logo.src}
+        alt={BRAND.name}
+        width={logo.width}
+        height={logo.height}
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
         className={`${heightClass} object-contain block ${

@@ -2,14 +2,16 @@ import { ArrowRightIcon, PhoneCallIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
+import { BRAND } from '../config/brand';
 
 interface ProcessAndFinishesProps {
   onStartProject?: (mode?: 'sourcing' | 'project') => void;
+  onBrowseProjects?: () => void;
 }
 
-export function ProcessAndFinishes({ onStartProject }: ProcessAndFinishesProps) {
+export function ProcessAndFinishes({ onStartProject, onBrowseProjects }: ProcessAndFinishesProps) {
   const { data } = useLanguage();
-  const { processSection, site } = data;
+  const { processSection } = data;
 
   return (
     <section
@@ -78,7 +80,7 @@ export function ProcessAndFinishes({ onStartProject }: ProcessAndFinishesProps) 
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => onStartProject?.('sourcing')}
+                onClick={() => (onBrowseProjects ? onBrowseProjects() : onStartProject?.('sourcing'))}
                 className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>{processSection.primaryCta}</span>
@@ -86,11 +88,11 @@ export function ProcessAndFinishes({ onStartProject }: ProcessAndFinishesProps) 
               </button>
 
               <a
-                href={site.phoneHref}
+                href={BRAND.phoneHref}
                 className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-card text-foreground font-mono text-[13px] hover:border-primary transition-colors tabular-nums whitespace-nowrap"
               >
                 <PhoneCallIcon className="size-4 text-primary" aria-hidden="true" />
-                <span>{site.phoneDisplay}</span>
+                <span>{BRAND.phoneDisplay}</span>
               </a>
             </div>
           </AnimatedContent>

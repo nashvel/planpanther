@@ -1,5 +1,13 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { ArrowUpRightIcon, BuildingIcon, FileSpreadsheetIcon, MapIcon } from './Icons';
+import {
+  ArrowUpRightIcon,
+  BuildingIcon,
+  FileSpreadsheetIcon,
+  FileTextIcon,
+  LayersIcon,
+  MapIcon,
+  RulerIcon,
+} from './Icons';
 import AnimatedContent from './AnimatedContent';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,22 +17,26 @@ const Folder = lazy(() => import('./Folder'));
 
 interface DeliverablePreviewProps {
   onStartProject?: (mode?: 'sourcing' | 'project') => void;
+  onViewPricing?: () => void;
 }
 
 const DELIVERABLE_ICONS: Record<DeliverableCard['iconName'], typeof FileSpreadsheetIcon> = {
   FileSpreadsheet: FileSpreadsheetIcon,
   Map: MapIcon,
   Building2: BuildingIcon,
+  FileText: FileTextIcon,
+  Layers: LayersIcon,
+  Ruler: RulerIcon,
 };
 
-export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) {
+export function DeliverablePreview({ onStartProject, onViewPricing }: DeliverablePreviewProps) {
   const { lang, data } = useLanguage();
   const { deliverablesSection } = data;
   const cards = deliverablesSection.cards as DeliverableCard[];
   const { overflowBanner } = deliverablesSection;
 
   const [folderOpen, setFolderOpen] = useState(false);
-  const [activeCardIdx, setActiveCardIdx] = useState<number>(1);
+  const [activeCardIdx, setActiveCardIdx] = useState<number>(0);
 
   const folderItems = useMemo(
     () => [
@@ -32,37 +44,37 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
         content: (
           <div className="h-full w-full bg-[#F8FAFD] p-3 flex flex-col justify-between text-[#0B121A]">
             <div className="flex items-center justify-between border-b border-[#D3DCE4] pb-1.5">
-              <span className="font-mono text-[8px] font-semibold text-[#0071B6]">01 / SPECS</span>
-              <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#07101A] text-white">XLSX</span>
+              <span className="font-mono text-[8px] font-semibold text-[#0071B6]">260001 // REPORT</span>
+              <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#07101A] text-white">PDF</span>
             </div>
             <div className="my-auto flex flex-col gap-1.5 font-mono text-[8px]">
               <div className="p-1.5 rounded bg-white border border-[#D3DCE4]">
-                <div className="text-[#0071B6] font-semibold">CPT-1 · 21,400 SF</div>
-                <div className="text-[#465463] text-[7px]">24x24 Modular</div>
+                <div className="text-[#0071B6] font-semibold">EPX-1 · 21,400 SF</div>
+                <div className="text-[#465463] text-[7px]">3-Coat Broadcast + 10% waste</div>
               </div>
               <div className="p-1.5 rounded bg-white border border-[#D3DCE4]">
-                <div className="text-[#16BBBC] font-semibold">LVT-1 · 9,850 SF</div>
-                <div className="text-[#465463] text-[7px]">5mm · 20 mil</div>
+                <div className="text-[#E87045] font-semibold">UC-1 · 9,850 SF</div>
+                <div className="text-[#465463] text-[7px]">1/4&quot; Urethane + 6&quot; Cove</div>
               </div>
             </div>
-            <div className="font-mono text-[7px] text-[#465463] uppercase">DIV 09 CUTSHEET</div>
+            <div className="font-mono text-[7px] text-[#465463] uppercase">COATINGS REPORT PDF</div>
           </div>
         ),
       },
       {
         image: '/assets/services/service_takeoffs.webp',
-        title: cards[1]?.title ?? 'Color-Coded Plans',
-        alt: 'Color-coded Division 09 floorplan takeoff sheet A-101',
+        title: cards[0]?.title ?? 'Measured Plans',
+        alt: 'Color-coded California floor-coatings takeoff sheet 260001',
       },
       {
         content: (
           <div className="h-full w-full bg-[#F8FAFD] p-3 flex flex-col justify-between text-[#0B121A]">
             <div className="flex items-center justify-between border-b border-[#D3DCE4] pb-1.5">
-              <span className="font-mono text-[8px] font-semibold text-[#0071B6]">03 / BIDDERS</span>
+              <span className="font-mono text-[8px] font-semibold text-[#0071B6]">04 / BIDDERS</span>
               <span className="font-mono text-[7px] px-1 py-0.5 rounded bg-[#0071B6] text-white">CSV</span>
             </div>
             <div className="my-auto flex flex-col gap-1.5 text-[8px]">
-              {['Turner Commercial', 'Webcor Builders', 'DPR Construction'].map((gc) => (
+              {['Pacific Industrial GC', 'Central Valley Builders', 'Sierra Commercial Co.'].map((gc) => (
                 <div
                   key={gc}
                   className="px-1.5 py-1 rounded bg-white border border-[#D3DCE4] flex items-center justify-between"
@@ -72,7 +84,7 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
                 </div>
               ))}
             </div>
-            <div className="font-mono text-[7px] text-[#465463] uppercase">VERIFIED GC LIST</div>
+            <div className="font-mono text-[7px] text-[#465463] uppercase">CONFIRMED GC LIST</div>
           </div>
         ),
       },
@@ -90,8 +102,8 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
       ? 'Cerrar paquete'
       : 'Close package'
     : lang === 'es'
-      ? 'Abrir paquete Div. 09'
-      : 'Open Div 09 package';
+      ? 'Abrir paquete 260001'
+      : 'Open 260001 package';
 
   return (
     <section
@@ -136,7 +148,7 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
                     layout="spread"
                     color="#0071B6"
                     paperColor="#F8FAFD"
-                    label="DIV 09 PKG"
+                    label="260001 PKG"
                     tabPosition="left"
                     size={1.65}
                     frost={0.28}
@@ -164,13 +176,13 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
             </div>
           </AnimatedContent>
 
-          {/* Right: 3 Deliverable Detail Cards (synced with Folder) */}
+          {/* Right: 6 Marketplace Deliverable Cards (2-col grid synced with Folder) */}
           <AnimatedContent
             distance={55}
             duration={0.8}
-            stagger={0.09}
+            stagger={0.07}
             threshold={0.12}
-            className="col-span-12 lg:col-span-7 flex flex-col gap-4"
+            className="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {cards.map((card, idx) => {
               const Icon = DELIVERABLE_ICONS[card.iconName];
@@ -182,25 +194,25 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
                     setActiveCardIdx(idx);
                     setFolderOpen(true);
                   }}
-                  className={`bg-ink-surface border rounded-lg p-6 sm:p-7 flex flex-col gap-3 transition-colors cursor-pointer ${
+                  className={`bg-ink-surface border rounded-lg p-5 flex flex-col gap-2.5 transition-colors cursor-pointer ${
                     isSelected
                       ? 'border-primary-bright shadow-sheet'
                       : 'border-ink-border hover:border-primary-bright/50'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <Icon className="size-6 text-primary-bright shrink-0" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <Icon className="size-5 text-primary-bright shrink-0" aria-hidden="true" />
                       <span className="eyebrow text-primary-bright">{card.eyebrow}</span>
                     </div>
-                    <span className="eyebrow text-ink-muted">{card.format}</span>
+                    <span className="font-mono text-[10px] text-ink-muted uppercase">{card.format}</span>
                   </div>
 
                   <div>
-                    <h3 className="display text-[26px] leading-[1.05] text-ink-foreground mb-1.5">
+                    <h3 className="display text-[22px] leading-[1.08] text-ink-foreground mb-1">
                       {card.title}
                     </h3>
-                    <p className="text-[15px] text-ink-muted leading-relaxed">
+                    <p className="text-[13.5px] text-ink-muted leading-relaxed">
                       {card.description}
                     </p>
                   </div>
@@ -210,7 +222,15 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
           </AnimatedContent>
         </div>
 
-        {/* Full-Width Blue Overflow-Partner Callout Band */}
+        {/* Permanent My Projects Access Note */}
+        <div className="mb-8 rounded-lg border border-ink-border bg-ink-surface/80 px-5 py-3.5 text-sm text-ink-foreground/90 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
+            {lang === 'es' ? 'Mis Proyectos' : 'My Projects'}
+          </span>
+          <span className="text-ink-muted">{deliverablesSection.permanentNote}</span>
+        </div>
+
+        {/* Full-Width Blue Subscriber-Services Callout Band */}
         <AnimatedContent
           distance={50}
           duration={0.8}
@@ -230,7 +250,7 @@ export function DeliverablePreview({ onStartProject }: DeliverablePreviewProps) 
           </div>
           <button
             type="button"
-            onClick={() => onStartProject?.('project')}
+            onClick={() => (onViewPricing ? onViewPricing() : onStartProject?.('project'))}
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-card text-foreground border border-border text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors shrink-0 whitespace-nowrap cursor-pointer"
           >
             <span>{overflowBanner.ctaLabel}</span>

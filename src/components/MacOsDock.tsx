@@ -1,3 +1,4 @@
+import { BRAND } from '../config/brand';
 import type { MacAppId } from './MacOsMiniApps';
 
 interface MacOsDockProps {
@@ -209,15 +210,15 @@ export function MacOsDock({ activeApp, windowState, onOpenApp }: MacOsDockProps)
         <button
           type="button"
           onClick={() => onOpenApp('planpanther')}
-          aria-label="Open PlanPanther"
+          aria-label={`Open ${BRAND.name}`}
           className="group/dock relative flex flex-col items-center cursor-pointer"
         >
           <span className="pointer-events-none opacity-0 group-hover/dock:opacity-100 transition-opacity absolute -top-6 px-1.5 py-0.5 rounded bg-ink/85 text-white text-[9px] font-medium whitespace-nowrap">
-            PlanPanther
+            {BRAND.name}
           </span>
           <div className="size-6 rounded-[6px] bg-white shadow-[0_2px_5px_rgba(0,0,0,0.28)] flex items-center justify-center p-0.5 overflow-hidden transition-transform duration-150 group-hover/dock:-translate-y-1.5 group-hover/dock:scale-115">
             <img
-              src="/assets/aistudio/planpanther-logo-transparent.png"
+              src={BRAND.logos.stacked.src}
               alt=""
               width={24}
               height={24}

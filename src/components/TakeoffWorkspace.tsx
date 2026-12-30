@@ -1,66 +1,33 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowUpRightIcon, RotateCcwIcon } from './Icons';
+import { lazy, Suspense, useState } from 'react';
+import { RotateCcwIcon } from './Icons';
 import { FloorplanCadSvg } from './TakeoffCadCanvas';
 import { MacOsDock } from './MacOsDock';
 import type { MacAppId } from './MacOsMiniApps';
+import { BRAND } from '../config/brand';
 import { useLanguage } from '../context/LanguageContext';
 import { TOTAL_TAKEOFF_SF, type TakeoffZoneItem } from '../data/planpantherData';
-import type { PortalRect } from './PortalTransitionOverlay';
-import { isValidVrZoneCode, type VrZoneCode } from '../vr/vrZonesConfig';
-import {
-  VrLiquidGlassLayers,
-  handleGlassPointerLeave,
-  handleGlassPointerMove,
-} from '../vr/VrLiquidGlass';
 
 const MacOsMiniAppBody = lazy(() =>
   import('./MacOsMiniApps').then((m) => ({ default: m.MacOsMiniAppBody }))
 );
 
 const APP_TITLES: Record<MacAppId, { menu: string; bar: string }> = {
-  planpanther: { menu: 'PlanPanther', bar: 'planpanther.pro/takeoff' },
-  finder: { menu: 'Finder', bar: 'DIV 09 Package — 4 items' },
-  messages: { menu: 'Messages', bar: 'PlanPanther Estimating Desk' },
-  mail: { menu: 'Mail', bar: 'Inbox — Bid Package Ready' },
-  calendar: { menu: 'Calendar', bar: 'Bid Schedule — Northern California' },
+  planpanther: { menu: BRAND.name, bar: `${BRAND.domain}/takeoff/260001` },
+  finder: { menu: 'Finder', bar: '260001 Package — 7 items' },
+  messages: { menu: 'Messages', bar: `${BRAND.name} Updates` },
+  mail: { menu: 'Mail', bar: 'Inbox — 260001 Package Unlocked' },
+  calendar: { menu: 'Calendar', bar: 'Bid Schedule — California' },
   notes: { menu: 'Notes', bar: 'Estimator Takeoff Notes' },
 };
 
-interface TakeoffWorkspaceProps {
-  initialLockedZone?: VrZoneCode | null;
-  onEnterVr?: (zoneCode: VrZoneCode, originRect: PortalRect | null) => void;
-}
-
-export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorkspaceProps) {
+export function TakeoffWorkspace() {
   const { lang, data, ui } = useLanguage();
   const { takeoffSheet } = data;
   const zones = takeoffSheet.zones as TakeoffZoneItem[];
-  const [lockedCode, setLockedCode] = useState<string | null>(initialLockedZone ?? null);
+  const [lockedCode, setLockedCode] = useState<string | null>(null);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
   const [activeApp, setActiveApp] = useState<MacAppId>('planpanther');
   const [windowState, setWindowState] = useState<'open' | 'minimized' | 'closed' | 'maximized'>('open');
-  const desktopScreenRef = useRef<HTMLDivElement>(null);
-  const mobileScreenRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (initialLockedZone) {
-      setLockedCode(initialLockedZone);
-      setActiveApp('planpanther');
-      setWindowState('open');
-    }
-  }, [initialLockedZone]);
-
-  const handleLaunchVr = (isMobile = false) => {
-    if (!onEnterVr || !isValidVrZoneCode(lockedCode)) return;
-    const screenEl = isMobile ? mobileScreenRef.current : desktopScreenRef.current;
-    const rect = screenEl ? screenEl.getBoundingClientRect() : null;
-    onEnterVr(
-      lockedCode,
-      rect
-        ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
-        : null
-    );
-  };
 
   const openApp = (app: MacAppId) => {
     if (activeApp === app && windowState === 'open') {
@@ -72,7 +39,8 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
   };
 
   const sqFtLabel = lang === 'es' ? 'pies²' : 'sq ft';
-  const baseLabel = lang === 'es' ? 'ft zócalo' : 'ft base';
+  const lfLabel = 'LF';
+  const linearOnlyLabel = lang === 'es' ? 'Alcance lineal' : 'Linear scope';
 
   const activeCode = lockedCode ?? hoveredCode;
   const activeZone = activeCode
@@ -122,7 +90,6 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
 
         {/* Exact Pixel-Mapped Retina Screen Viewport */}
         <div
-          ref={desktopScreenRef}
           className="absolute overflow-hidden flex flex-col justify-between bg-cover bg-center"
           style={{
             left: '14.95%',
@@ -241,7 +208,9 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
                         aria-live="polite"
                       >
                         {activeZone
-                          ? `${activeZone.name} · ${activeZone.areaSf.toLocaleString()} ${sqFtLabel}`
+                          ? activeZone.areaSf > 0
+                            ? `${activeZone.code} · ${activeZone.areaSf.toLocaleString()} ${sqFtLabel}`
+                            : `${activeZone.code} · ${activeZone.baseLf.toLocaleString()} ${lfLabel}`
                           : `${TOTAL_TAKEOFF_SF.toLocaleString()} ${sqFtLabel}`}
                       </span>
                       <button
@@ -262,38 +231,12 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
                   {/* Live Interactive 2-Column Takeoff Content */}
                   <div className="flex-1 min-h-0 grid grid-cols-12">
                     {/* Interactive Architectural CAD Floorplan (8 cols) */}
-                    <div className="relative col-span-8 p-2.5 bg-card border-r border-border flex items-center justify-center min-h-0 overflow-hidden">
+                    <div className="col-span-8 p-2.5 bg-card border-r border-border flex items-center justify-center min-h-0 overflow-hidden">
                       <FloorplanCadSvg
                         activeCode={activeCode}
                         onHover={setHoveredCode}
                         onToggle={toggleLock}
                       />
-
-                      {/* Contextual Floating Liquid Glass Enter 3D VR Trigger */}
-                      {onEnterVr && lockedCode && activeZone && isValidVrZoneCode(lockedCode) && (
-                        <button
-                          type="button"
-                          onClick={() => handleLaunchVr(false)}
-                          onPointerMove={handleGlassPointerMove}
-                          onPointerLeave={handleGlassPointerLeave}
-                          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 rounded-full vr-liquid-glass hover:scale-[1.03] active:scale-[0.98] px-3.5 py-1.5 text-[10.5px] font-semibold tracking-tight text-white whitespace-nowrap cursor-pointer vr-lg-text-shadow"
-                        >
-                          <VrLiquidGlassLayers variant="pill" />
-                          <span className="relative z-10 inline-flex items-center gap-1.5">
-                            <span
-                              className="size-2 rounded-full shrink-0 ring-1 ring-white/60"
-                              style={{ backgroundColor: activeZone.colorVar }}
-                              aria-hidden="true"
-                            />
-                            <span>
-                              {lang === 'es'
-                                ? `Entrar en 3D VR · ${activeZone.code}`
-                                : `Enter 3D VR · ${activeZone.code}`}
-                            </span>
-                            <ArrowUpRightIcon className="size-3 text-[#7DD3FC] shrink-0" aria-hidden="true" />
-                          </span>
-                        </button>
-                      )}
                     </div>
 
                     {/* Interactive Flooring Breakdown Sidebar (4 cols) */}
@@ -343,15 +286,31 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
                                   </div>
                                 </div>
                                 <div className="text-right tabular-nums shrink-0 leading-tight">
-                                  <div className="text-[11px] font-semibold text-foreground">
-                                    {zone.areaSf.toLocaleString()}{' '}
-                                    <span className="text-[9px] font-normal text-muted-foreground">
-                                      {sqFtLabel}
-                                    </span>
-                                  </div>
-                                  <div className="text-[9px] text-muted-foreground">
-                                    {zone.baseLf.toLocaleString()} {baseLabel}
-                                  </div>
+                                  {zone.areaSf > 0 ? (
+                                    <>
+                                      <div className="text-[11px] font-semibold text-foreground">
+                                        {zone.areaSf.toLocaleString()}{' '}
+                                        <span className="text-[9px] font-normal text-muted-foreground">
+                                          {sqFtLabel}
+                                        </span>
+                                      </div>
+                                      <div className="text-[9px] text-muted-foreground">
+                                        {zone.baseLf.toLocaleString()} {lfLabel}
+                                      </div>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <div className="text-[11px] font-semibold text-foreground">
+                                        {zone.baseLf.toLocaleString()}{' '}
+                                        <span className="text-[9px] font-normal text-muted-foreground">
+                                          {lfLabel}
+                                        </span>
+                                      </div>
+                                      <div className="text-[9px] text-muted-foreground">
+                                        {linearOnlyLabel}
+                                      </div>
+                                    </>
+                                  )}
                                 </div>
                               </button>
                             );
@@ -400,10 +359,7 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
       </div>
 
       {/* MOBILE (< md): Full-Width Interactive macOS Window */}
-      <div
-        ref={mobileScreenRef}
-        className="md:hidden relative z-10 rounded-[18px] bg-card border border-border shadow-sheet overflow-hidden"
-      >
+      <div className="md:hidden relative z-10 rounded-[18px] bg-card border border-border shadow-sheet overflow-hidden">
         <div className="h-8 px-3 bg-[#F1F4F8] border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-[#FF5F56]" />
@@ -411,7 +367,7 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
             <span className="size-2.5 rounded-full bg-[#27C93F]" />
           </div>
           <span className="text-[11px] font-medium text-muted-foreground">
-            planpanther.pro/takeoff
+            {BRAND.domain}/takeoff
           </span>
           <button
             type="button"
@@ -429,7 +385,9 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
             </span>
             <span className="text-xs font-semibold text-primary tabular-nums" aria-live="polite">
               {activeZone
-                ? `${activeZone.name} · ${activeZone.areaSf.toLocaleString()} ${sqFtLabel}`
+                ? activeZone.areaSf > 0
+                  ? `${activeZone.code} · ${activeZone.areaSf.toLocaleString()} ${sqFtLabel}`
+                  : `${activeZone.code} · ${activeZone.baseLf.toLocaleString()} ${lfLabel}`
                 : ui.allZonesActive}
             </span>
           </div>
@@ -438,30 +396,6 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
             onHover={setHoveredCode}
             onToggle={toggleLock}
           />
-          {onEnterVr && lockedCode && activeZone && isValidVrZoneCode(lockedCode) && (
-            <button
-              type="button"
-              onClick={() => handleLaunchVr(true)}
-              onPointerMove={handleGlassPointerMove}
-              onPointerLeave={handleGlassPointerLeave}
-              className="mt-3 w-full rounded-full vr-liquid-glass px-4 py-2.5 text-xs font-semibold text-white cursor-pointer vr-lg-text-shadow"
-            >
-              <VrLiquidGlassLayers variant="pill" />
-              <span className="relative z-10 inline-flex items-center justify-center gap-2">
-                <span
-                  className="size-2.5 rounded-full shrink-0 ring-1 ring-white/60"
-                  style={{ backgroundColor: activeZone.colorVar }}
-                  aria-hidden="true"
-                />
-                <span>
-                  {lang === 'es'
-                    ? `Entrar en 3D VR · ${activeZone.code} ${activeZone.name}`
-                    : `Enter 3D VR · ${activeZone.code} ${activeZone.name}`}
-                </span>
-                <ArrowUpRightIcon className="size-3.5 text-[#7DD3FC] shrink-0" aria-hidden="true" />
-              </span>
-            </button>
-          )}
         </div>
 
         <div className="divide-y divide-border bg-background">
@@ -493,12 +427,25 @@ export function TakeoffWorkspace({ initialLockedZone, onEnterVr }: TakeoffWorksp
                   </div>
                 </div>
                 <div className="text-right tabular-nums shrink-0">
-                  <div className="text-sm font-semibold text-foreground">
-                    {zone.areaSf.toLocaleString()} {sqFtLabel}
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    {zone.baseLf.toLocaleString()} {baseLabel}
-                  </div>
+                  {zone.areaSf > 0 ? (
+                    <>
+                      <div className="text-sm font-semibold text-foreground">
+                        {zone.areaSf.toLocaleString()} {sqFtLabel}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {zone.baseLf.toLocaleString()} {lfLabel}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-sm font-semibold text-foreground">
+                        {zone.baseLf.toLocaleString()} {lfLabel}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {linearOnlyLabel}
+                      </div>
+                    </>
+                  )}
                 </div>
               </button>
             );

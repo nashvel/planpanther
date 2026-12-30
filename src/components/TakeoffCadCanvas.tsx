@@ -1,4 +1,5 @@
 import { TOTAL_TAKEOFF_LF, TOTAL_TAKEOFF_SF } from '../data/planpantherData';
+import { BRAND } from '../config/brand';
 
 export interface FloorplanCadSvgProps {
   activeCode: string | null;
@@ -20,7 +21,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       className="w-full h-full max-h-full block select-none"
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="Interactive Division 09 commercial floorplan takeoff Sheet A-101"
+      aria-label="Interactive California floor-coatings takeoff Sheet 260001"
     >
       <defs>
         <pattern id="sheetGrid" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -99,104 +100,104 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       <rect
         role="button"
         tabIndex={0}
-        aria-label="CPT-1 Carpet Tile, 21,400 SF"
+        aria-label="EPX-1 Epoxy Coating, 24,800 SF"
         x="78"
         y="96"
         width="340"
         height="156"
         fill="#1F86CD"
-        fillOpacity={getZoneOpacity('CPT-1')}
+        fillOpacity={getZoneOpacity('EPX-1')}
         stroke="#1F86CD"
-        strokeWidth={getZoneStrokeWidth('CPT-1')}
-        onMouseEnter={() => onHover('CPT-1')}
+        strokeWidth={getZoneStrokeWidth('EPX-1')}
+        onMouseEnter={() => onHover('EPX-1')}
         onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('CPT-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('CPT-1'))}
+        onClick={() => onToggle('EPX-1')}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('EPX-1'))}
         className="cursor-pointer transition-all duration-150"
       />
       <rect
         role="button"
         tabIndex={0}
-        aria-label="SV-1 Sheet Vinyl Flash Cove, 3,180 SF"
+        aria-label="UC-1 Urethane Cement, 11,400 SF"
         x="418"
         y="96"
         width="148"
         height="156"
         fill="#E87045"
-        fillOpacity={getZoneOpacity('SV-1')}
+        fillOpacity={getZoneOpacity('UC-1')}
         stroke="#E87045"
-        strokeWidth={getZoneStrokeWidth('SV-1')}
-        onMouseEnter={() => onHover('SV-1')}
+        strokeWidth={getZoneStrokeWidth('UC-1')}
+        onMouseEnter={() => onHover('UC-1')}
         onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('SV-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('SV-1'))}
+        onClick={() => onToggle('UC-1')}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('UC-1'))}
         className="cursor-pointer transition-all duration-150"
       />
       <rect
         role="button"
         tabIndex={0}
-        aria-label="RF-1 Rubber Flooring, 2,110 SF"
+        aria-label="CB-1 Integral Cove Base, 1,180 LF"
         x="566"
         y="96"
         width="120"
         height="156"
         fill="#9F7ED6"
-        fillOpacity={getZoneOpacity('RF-1')}
+        fillOpacity={getZoneOpacity('CB-1')}
         stroke="#9F7ED6"
-        strokeWidth={getZoneStrokeWidth('RF-1')}
-        onMouseEnter={() => onHover('RF-1')}
+        strokeWidth={getZoneStrokeWidth('CB-1')}
+        onMouseEnter={() => onHover('CB-1')}
         onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('RF-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('RF-1'))}
+        onClick={() => onToggle('CB-1')}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('CB-1'))}
         className="cursor-pointer transition-all duration-150"
       />
       <path
         role="button"
         tabIndex={0}
-        aria-label="LVT-1 Luxury Vinyl Tile, 9,850 SF"
+        aria-label="SC-1 Sealed Concrete, 5,600 SF"
         d="M 78 252 H 566 V 312 H 258 V 428 H 78 Z"
         fill="#16BBBC"
-        fillOpacity={getZoneOpacity('LVT-1')}
+        fillOpacity={getZoneOpacity('SC-1')}
         stroke="#16BBBC"
-        strokeWidth={getZoneStrokeWidth('LVT-1')}
-        onMouseEnter={() => onHover('LVT-1')}
+        strokeWidth={getZoneStrokeWidth('SC-1')}
+        onMouseEnter={() => onHover('SC-1')}
         onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('LVT-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('LVT-1'))}
+        onClick={() => onToggle('SC-1')}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('SC-1'))}
         className="cursor-pointer transition-all duration-150"
       />
       <path
         role="button"
         tabIndex={0}
-        aria-label="PT-1 Porcelain Tile, 4,620 SF"
+        aria-label="PC-1 Polished Concrete, 6,200 SF"
         d="M 258 312 H 512 V 428 H 436 V 444 H 334 V 428 H 258 Z"
         fill="#E7B643"
-        fillOpacity={getZoneOpacity('PT-1')}
+        fillOpacity={getZoneOpacity('PC-1')}
         stroke="#E7B643"
-        strokeWidth={getZoneStrokeWidth('PT-1')}
-        onMouseEnter={() => onHover('PT-1')}
+        strokeWidth={getZoneStrokeWidth('PC-1')}
+        onMouseEnter={() => onHover('PC-1')}
         onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('PT-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('PT-1'))}
+        onClick={() => onToggle('PC-1')}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('PC-1'))}
         className="cursor-pointer transition-all duration-150"
       />
       <path d="M 258 312 H 512 V 428 H 436 V 444 H 334 V 428 H 258 Z" fill="url(#tileGrid)" pointerEvents="none" />
       <rect
         role="button"
         tabIndex={0}
-        aria-label="EP-1 Epoxy Coating, 1,400 SF"
+        aria-label="JF-1 Polyurea Joint Fill, 1,940 LF"
         x="512"
         y="252"
         width="174"
         height="176"
         fill="#53BE70"
-        fillOpacity={getZoneOpacity('EP-1')}
+        fillOpacity={getZoneOpacity('JF-1')}
         stroke="#53BE70"
-        strokeWidth={getZoneStrokeWidth('EP-1')}
-        onMouseEnter={() => onHover('EP-1')}
+        strokeWidth={getZoneStrokeWidth('JF-1')}
+        onMouseEnter={() => onHover('JF-1')}
         onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('EP-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('EP-1'))}
+        onClick={() => onToggle('JF-1')}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('JF-1'))}
         className="cursor-pointer transition-all duration-150"
       />
 
@@ -279,12 +280,12 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       {/* Room Callout Tags */}
       <g fontFamily="IBM Plex Mono, monospace" fill="#0B121A" pointerEvents="none">
         {[
-          { x: 132, y: 160, w: 118, title: 'CPT-1 · 21,400 SF', sub: '201 OPEN OFFICE / CONF' },
-          { x: 434, y: 160, w: 114, title: 'SV-1 · 3,180 SF', sub: '204 LAB + FLASH COVE' },
-          { x: 576, y: 196, w: 102, title: 'RF-1 · 2,110 SF', sub: '205 STAIR / FITNESS' },
-          { x: 118, y: 330, w: 122, title: 'LVT-1 · 9,850 SF', sub: '206 CORRIDOR + BREAK' },
-          { x: 304, y: 376, w: 116, title: 'PT-1 · 4,620 SF', sub: '207 LOBBY + RESTROOMS' },
-          { x: 526, y: 334, w: 116, title: 'EP-1 · 1,400 SF', sub: '210 MECH + JANITOR' },
+          { x: 132, y: 160, w: 122, title: 'EPX-1 · 24,800 SF', sub: '101 PACKAGING + BAY' },
+          { x: 432, y: 160, w: 118, title: 'UC-1 · 11,400 SF', sub: '104 WASHDOWN + COLD' },
+          { x: 576, y: 196, w: 102, title: 'CB-1 · 1,180 LF', sub: '105 6" COVE BASE' },
+          { x: 118, y: 330, w: 122, title: 'SC-1 · 5,600 SF', sub: '106 DRY STORAGE' },
+          { x: 304, y: 376, w: 116, title: 'PC-1 · 6,200 SF', sub: '107 SHOWROOM + LOBBY' },
+          { x: 526, y: 334, w: 118, title: 'JF-1 · 1,940 LF', sub: '110 CONTROL JOINTS' },
         ].map((tag) => (
           <g key={tag.title}>
             <rect x={tag.x} y={tag.y} width={tag.w} height="32" rx="2" fill="#FFFFFF" fillOpacity="0.94" stroke="#0B121A" strokeWidth="0.9" />
@@ -296,7 +297,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
 
       {/* Graphic Scale Bar & North Arrow */}
       <g transform="translate(78, 464)">
-        <text x="0" y="0" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="600" fill="#0B121A">1 // LEVEL 02 FINISH PLAN</text>
+        <text x="0" y="0" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="600" fill="#0B121A">1 // CA FLOOR COATINGS PLAN</text>
         <rect x="0" y="8" width="36" height="5" fill="#0B121A" />
         <rect x="36" y="8" width="36" height="5" fill="#FFFFFF" stroke="#0B121A" strokeWidth="0.85" />
         <rect x="72" y="8" width="72" height="5" fill="#0B121A" />
@@ -320,42 +321,42 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
         <text x="722" y="32" fontSize="8" fontWeight="600" fill="#0B121A">GENERAL NOTES</text>
         <line x1="714" y1="38" x2="846" y2="38" stroke="#0B121A" strokeWidth="0.75" />
         <g fontSize="6.8" fill="#465463">
-          <text x="722" y="52">1. VERIFY ALL FIELD DIMS</text>
-          <text x="722" y="62">   PRIOR TO ORDERING.</text>
-          <text x="722" y="76">2. HEAT-WELD ALL SEAMS</text>
-          <text x="722" y="86">   IN SV-1 LAB ZONES.</text>
-          <text x="722" y="100">3. INCLUDE 4&quot; COVE BASE</text>
-          <text x="722" y="110">   AT ALL PARTITIONS.</text>
-          <text x="722" y="124">4. SCHLUTER TRANSITIONS</text>
-          <text x="722" y="134">   AT FINISH CHANGES.</text>
+          <text x="722" y="52">1. VERIFY SLAB MOISTURE</text>
+          <text x="722" y="62">   PER ASTM F2170 / MVE.</text>
+          <text x="722" y="76">2. SHOT-BLAST CSP 3–4</text>
+          <text x="722" y="86">   BEFORE EPX &amp; UC.</text>
+          <text x="722" y="100">3. INCLUDE 6&quot; CANT COVE</text>
+          <text x="722" y="110">   IN WASHDOWN ROOMS.</text>
+          <text x="722" y="124">4. POLYUREA JOINT FILL</text>
+          <text x="722" y="134">   AT SAW-CUT JOINTS.</text>
         </g>
         <line x1="714" y1="150" x2="846" y2="150" stroke="#0B121A" strokeWidth="0.85" />
         <text x="722" y="164" fontSize="8" fontWeight="600" fill="#0B121A">REVISIONS</text>
         <line x1="714" y1="170" x2="846" y2="170" stroke="#0B121A" strokeWidth="0.75" />
         <g fontSize="7" fill="#465463">
-          <text x="722" y="183">01  11/28  ISSUED FOR BID</text>
-          <text x="722" y="196" fill="#0071B6" fontWeight="600">02  12/18  ADDENDUM 02</text>
+          <text x="722" y="183">01  12/19  ISSUED FOR BID</text>
+          <text x="722" y="196" fill="#0071B6" fontWeight="600">02  12/26  ADDENDUM 01</text>
         </g>
         <line x1="714" y1="212" x2="846" y2="212" stroke="#0B121A" strokeWidth="0.85" />
-        <text x="722" y="226" fontSize="8" fontWeight="600" fill="#0B121A">DIV 09 TAKEOFF</text>
+        <text x="722" y="226" fontSize="8" fontWeight="600" fill="#0B121A">COATINGS TAKEOFF</text>
         <line x1="714" y1="232" x2="846" y2="232" stroke="#0B121A" strokeWidth="0.75" />
-        <text x="722" y="248" fontSize="7.5" fill="#465463">NET AREA:</text>
+        <text x="722" y="248" fontSize="7.5" fill="#465463">COATED AREA:</text>
         <text x="722" y="261" fontSize="10" fontWeight="600" fill="#0071B6">{TOTAL_TAKEOFF_SF.toLocaleString()} SF</text>
-        <text x="722" y="278" fontSize="7.5" fill="#465463">BASE / COVE:</text>
+        <text x="722" y="278" fontSize="7.5" fill="#465463">COVE + JOINTS:</text>
         <text x="722" y="291" fontSize="10" fontWeight="600" fill="#0B121A">{TOTAL_TAKEOFF_LF.toLocaleString()} LF</text>
         <line x1="714" y1="310" x2="846" y2="310" stroke="#0B121A" strokeWidth="0.85" />
         <text x="722" y="324" fontSize="7" fill="#465463">PROJECT</text>
-        <text x="722" y="336" fontSize="8" fontWeight="600" fill="#0B121A">PACIFIC MED PLAZA</text>
-        <text x="722" y="347" fontSize="7.5" fill="#465463">SUITE 200 TI</text>
+        <text x="722" y="336" fontSize="8" fontWeight="600" fill="#0B121A">VALLEY COLD STORAGE</text>
+        <text x="722" y="347" fontSize="7.5" fill="#465463">SACRAMENTO, CA</text>
         <line x1="714" y1="360" x2="846" y2="360" stroke="#0B121A" strokeWidth="0.75" />
         <text x="722" y="374" fontSize="7" fill="#465463">SCALE: 1/8&quot; = 1&apos;-0&quot;</text>
-        <text x="722" y="388" fontSize="7" fill="#465463">DRAWN: PP-EST</text>
+        <text x="722" y="388" fontSize="7" fill="#465463">BY: {BRAND.name.toUpperCase()}</text>
         <text x="722" y="402" fontSize="7" fill="#465463">CHECKED: J.R.</text>
-        <text x="722" y="416" fontSize="7" fill="#465463">DATE: 12/18/26</text>
+        <text x="722" y="416" fontSize="7" fill="#465463">DATE: 12/26/26</text>
         <rect x="714" y="432" width="132" height="74" fill="#07101A" />
-        <text x="780" y="448" textAnchor="middle" fontSize="7.5" fill="#A1B0BD">SHEET NO.</text>
-        <text x="780" y="476" textAnchor="middle" fontSize="24" fontWeight="700" fill="#FFFFFF">A-101</text>
-        <text x="780" y="494" textAnchor="middle" fontSize="7" fill="#4BAEED">FLOOR FINISH PLAN</text>
+        <text x="780" y="448" textAnchor="middle" fontSize="7.5" fill="#A1B0BD">PROJECT CODE</text>
+        <text x="780" y="476" textAnchor="middle" fontSize="22" fontWeight="700" fill="#FFFFFF">260001</text>
+        <text x="780" y="494" textAnchor="middle" fontSize="7" fill="#4BAEED">CA FLOOR COATINGS</text>
       </g>
     </svg>
   );

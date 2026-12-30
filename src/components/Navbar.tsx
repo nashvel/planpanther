@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRightIcon, CloseIcon, GlobeIcon, MenuIcon, PhoneIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
 import { useLanguage } from '../context/LanguageContext';
+import { BRAND } from '../config/brand';
 
 interface NavbarProps {
   currentPath: string;
@@ -112,7 +113,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <a
           href="/"
           onClick={(e) => handleNavClick(e, '/')}
-          aria-label={`${site.name} Home`}
+          aria-label={`${BRAND.name} Home`}
           className="shrink-0"
         >
           <BrandLogo variant="light" size="nav" />
@@ -123,7 +124,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-7 xl:gap-8 text-[14px] font-semibold uppercase tracking-[0.06em] text-foreground/80"
         >
           {site.navLinks.map((link) => {
-            const isActive = link.href === currentPath;
+            const isActive =
+              link.href === currentPath ||
+              (link.href === '/projects' && currentPath.startsWith('/projects/'));
             return (
               <a
                 key={link.href}
@@ -142,17 +145,29 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-4 shrink-0">
+        <div className="hidden sm:flex items-center gap-3.5 shrink-0">
           <a
-            href={site.phoneHref}
-            className="hidden xl:inline-flex items-center gap-2 tabular-nums text-sm font-semibold text-foreground/85 hover:text-primary transition-colors whitespace-nowrap"
+            href={BRAND.phoneHref}
+            className="hidden xl:inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-foreground/80 hover:text-primary transition-colors whitespace-nowrap"
           >
-            <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
-            {site.phoneDisplay}
+            <PhoneIcon className="size-3.5 text-primary" aria-hidden="true" />
+            {BRAND.phoneDisplay}
           </a>
           <a
-            href="/start?mode=project"
-            onClick={(e) => handleNavClick(e, '/start?mode=project')}
+            href="/signin"
+            onClick={(e) => handleNavClick(e, '/signin')}
+            aria-current={currentPath === '/signin' ? 'page' : undefined}
+            className={`text-xs font-semibold uppercase tracking-[0.06em] transition-colors whitespace-nowrap px-2 py-1.5 ${
+              currentPath === '/signin'
+                ? 'text-primary'
+                : 'text-foreground/85 hover:text-primary'
+            }`}
+          >
+            {site.signInLabel}
+          </a>
+          <a
+            href="/projects"
+            onClick={(e) => handleNavClick(e, '/projects')}
             className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-[0.06em] hover:opacity-92 transition-opacity whitespace-nowrap"
           >
             {site.headerCta}
@@ -201,8 +216,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
         <div className="flex items-center gap-1 lg:hidden">
           <a
-            href={site.phoneHref}
-            aria-label={`Call ${site.name} at ${site.phoneDisplay}`}
+            href={BRAND.phoneHref}
+            aria-label={`Call ${BRAND.name} at ${BRAND.phoneDisplay}`}
             className="sm:hidden inline-flex items-center justify-center size-10 text-primary hover:bg-accent rounded-md transition-colors"
           >
             <PhoneIcon className="size-5" aria-hidden="true" />
@@ -273,15 +288,22 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               </div>
             </div>
             <a
-              href={site.phoneHref}
+              href={BRAND.phoneHref}
               className="h-11 inline-flex items-center justify-center gap-2 px-4 border border-border rounded-md tabular-nums text-sm font-semibold text-foreground hover:bg-accent transition-colors"
             >
               <PhoneIcon className="size-4 text-primary" aria-hidden="true" />
-              {site.phoneDisplay}
+              {BRAND.phoneDisplay}
             </a>
             <a
-              href="/start?mode=project"
-              onClick={(e) => handleNavClick(e, '/start?mode=project')}
+              href="/signin"
+              onClick={(e) => handleNavClick(e, '/signin')}
+              className="h-11 inline-flex items-center justify-center gap-2 px-4 border border-border rounded-md text-xs font-semibold uppercase tracking-[0.06em] text-foreground hover:border-primary hover:text-primary transition-colors"
+            >
+              {site.signInLabel}
+            </a>
+            <a
+              href="/projects"
+              onClick={(e) => handleNavClick(e, '/projects')}
               className="h-11 inline-flex items-center justify-center gap-2 px-4 bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-[0.06em] rounded-md"
             >
               {site.headerCta}

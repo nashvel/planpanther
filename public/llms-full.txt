@@ -78,6 +78,5 @@ All CSI Division 09 flooring scopes: modular carpet tile, broadloom, commercial 
 - **Homepage:** https://planpanther.pro/
 - **Active Commercial Projects Search:** https://planpanther.pro/projects
 - **Project Intake & Plan Upload:** https://planpanther.pro/start
-- **Interactive 3D VR Sheet A-101 Walkthrough:** https://planpanther.pro/takeoff-vr
 - **Spanish Edition:** https://planpanther.pro/?lang=es
 - **Sitemap:** https://planpanther.pro/sitemap.xml

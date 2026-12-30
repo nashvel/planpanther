@@ -1,5 +1,6 @@
 import type { ServiceItem } from '../data/planpantherData';
 import { CheckCircleIcon, SearchIcon } from './Icons';
+import { BRAND } from '../config/brand';
 
 interface ServiceHoverShowcaseProps {
   iconName: ServiceItem['iconName'];
@@ -61,28 +62,28 @@ export function ServiceHoverShowcase({
           <>
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
               <span className="font-mono text-[10px] font-semibold text-muted-foreground">
-                NORCAL · 100 MI
+                CA · 75+ MI RADIUS
               </span>
-              <ActionTriggerButton label="Sweep Bids" />
+              <ActionTriggerButton label="Browse Store" />
             </div>
             <div className="flex flex-col gap-2 my-auto pt-2">
               <div className="animate-showcase-step-1 bg-background border border-border rounded-md px-2.5 py-2 flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-semibold text-foreground">Pacific Med Plaza</div>
-                  <div className="font-mono text-[9px] text-muted-foreground">Sacramento · Div 09</div>
+                  <div className="text-[11px] font-semibold text-foreground">Valley Cold Storage</div>
+                  <div className="font-mono text-[9px] text-muted-foreground">260001 · Fresno · UC + EPX</div>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-primary">42.5k SF</span>
+                <span className="font-mono text-[10px] font-semibold text-primary">1 CREDIT</span>
               </div>
               <div className="animate-showcase-step-2 bg-background border border-border rounded-md px-2.5 py-2 flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-semibold text-foreground">Tri-Valley Campus</div>
-                  <div className="font-mono text-[9px] text-muted-foreground">Livermore · 7 GCs</div>
+                  <div className="text-[11px] font-semibold text-foreground">Inland Logistics Hub</div>
+                  <div className="font-mono text-[9px] text-muted-foreground">260002 · Ontario · PC + SC</div>
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-primary">31.8k SF</span>
+                <span className="font-mono text-[10px] font-semibold text-primary">READY NOW</span>
               </div>
               <div className="animate-showcase-step-3 bg-accent/60 border border-primary/30 rounded-md px-2.5 py-1.5 flex items-center justify-between">
                 <span className="font-mono text-[9px] font-semibold text-primary">
-                  3 QUALIFIED BIDS MATCHED
+                  MON 7 AM PT ALERTS ACTIVE
                 </span>
                 <CheckCircleIcon className="size-3.5 text-primary" />
               </div>
@@ -94,21 +95,21 @@ export function ServiceHoverShowcase({
           <>
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
               <span className="font-mono text-[10px] font-semibold text-muted-foreground">
-                CSI 09 65 00
+                CSI 09 67 23
               </span>
-              <ActionTriggerButton label="Extract Specs" />
+              <ActionTriggerButton label="Spec Summary" />
             </div>
             <div className="flex flex-col gap-2 my-auto pt-2 font-mono">
               <div className="animate-showcase-step-1 bg-background border border-border rounded-md px-2.5 py-2">
-                <div className="text-[9px] text-primary font-semibold">LVT-1 // LUXURY VINYL</div>
-                <div className="text-[10px] text-foreground">5mm · 20 mil wear layer</div>
+                <div className="text-[9px] text-primary font-semibold">UC-1 // URETHANE CEMENT</div>
+                <div className="text-[10px] text-foreground">1/4&quot; thermal-shock · 6&quot; cove base</div>
               </div>
               <div className="animate-showcase-step-2 bg-background border border-border rounded-md px-2.5 py-2">
-                <div className="text-[9px] text-primary font-semibold">MOISTURE PREP</div>
-                <div className="text-[10px] text-foreground">95% RH · ASTM F2170</div>
+                <div className="text-[9px] text-primary font-semibold">WAGE &amp; EXCLUSIONS</div>
+                <div className="text-[10px] text-foreground">Prevailing wage · MVE flagged</div>
               </div>
               <div className="animate-showcase-step-3 bg-ink text-ink-foreground rounded-md px-2.5 py-1.5 flex items-center justify-between">
-                <span className="text-[9px] text-primary-bright">ADDENDUM 02 SYNCED</span>
+                <span className="text-[9px] text-primary-bright">FREE ADDENDA UPDATES</span>
                 <CheckCircleIcon className="size-3.5 text-primary-bright" />
               </div>
             </div>
@@ -119,9 +120,9 @@ export function ServiceHoverShowcase({
           <>
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
               <span className="font-mono text-[10px] font-semibold text-muted-foreground">
-                SHEET A-101
+                CODE 260001
               </span>
-              <ActionTriggerButton label="Run Takeoff" />
+              <ActionTriggerButton label="Measured Plans" />
             </div>
             <div className="flex flex-col gap-2 my-auto pt-2">
               <svg
@@ -169,15 +170,15 @@ export function ServiceHoverShowcase({
                   className="animate-showcase-zone-3"
                 />
                 <g fontFamily="IBM Plex Mono, monospace" fontSize="8" fontWeight="600" fill="#0B121A" textAnchor="middle">
-                  <text x="64" y="35">CPT-1</text>
-                  <text x="166" y="35">SV-1</text>
-                  <text x="56" y="83">LVT-1</text>
-                  <text x="158" y="83">PT-1</text>
+                  <text x="64" y="35">EPX-1</text>
+                  <text x="166" y="35">UC-1</text>
+                  <text x="56" y="83">PC-1</text>
+                  <text x="158" y="83">SC-1</text>
                 </g>
               </svg>
               <div className="animate-showcase-step-3 bg-ink text-ink-foreground rounded-md px-2.5 py-1.5 flex items-center justify-between font-mono text-[10px]">
-                <span className="text-ink-muted">NET TOTAL</span>
-                <span className="text-primary-bright font-semibold">42,560 SF / 4,600 LF</span>
+                <span className="text-ink-muted">COATINGS + LF</span>
+                <span className="text-primary-bright font-semibold">48,000 SF / 7,240 LF</span>
               </div>
             </div>
           </>
@@ -187,27 +188,27 @@ export function ServiceHoverShowcase({
           <>
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
               <span className="font-mono text-[10px] font-semibold text-muted-foreground">
-                GC BIDDERS
+                CONFIRMED GCS
               </span>
-              <ActionTriggerButton label="Verify List" />
+              <ActionTriggerButton label="Bidder List" />
             </div>
             <div className="flex flex-col gap-2 my-auto pt-2">
               <div className="animate-showcase-step-1 bg-background border border-border rounded-md px-2.5 py-2 flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-foreground">Turner Commercial</span>
+                <span className="text-[11px] font-semibold text-foreground">Pacific Industrial GC</span>
                 <span className="inline-flex items-center gap-1 font-mono text-[9px] text-primary font-semibold">
-                  <CheckCircleIcon className="size-3" /> VERIFIED
+                  <CheckCircleIcon className="size-3" /> CONFIRMED
                 </span>
               </div>
               <div className="animate-showcase-step-2 bg-background border border-border rounded-md px-2.5 py-2 flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-foreground">Webcor Builders</span>
+                <span className="text-[11px] font-semibold text-foreground">Central Valley Builders</span>
                 <span className="inline-flex items-center gap-1 font-mono text-[9px] text-primary font-semibold">
                   <CheckCircleIcon className="size-3" /> DUE 2:00 PM
                 </span>
               </div>
               <div className="animate-showcase-step-3 bg-background border border-border rounded-md px-2.5 py-2 flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-foreground">DPR Construction</span>
+                <span className="text-[11px] font-semibold text-foreground">Sierra Commercial Co.</span>
                 <span className="inline-flex items-center gap-1 font-mono text-[9px] text-primary font-semibold">
-                  <CheckCircleIcon className="size-3" /> DIRECT EMAIL
+                  <CheckCircleIcon className="size-3" /> CONTACT
                 </span>
               </div>
             </div>
@@ -218,26 +219,26 @@ export function ServiceHoverShowcase({
           <>
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
               <span className="font-mono text-[10px] font-semibold text-muted-foreground">
-                SCOPE BRIEF
+                PROCESS MY PROJECT
               </span>
-              <ActionTriggerButton label="Build Cutsheet" />
+              <ActionTriggerButton label="1 Credit" />
             </div>
             <div className="flex flex-col gap-2 my-auto pt-2">
               <div className="animate-showcase-step-1 grid grid-cols-2 gap-2 font-mono">
                 <div className="bg-background border border-border rounded-md p-2">
-                  <div className="text-[8px] text-muted-foreground">WAGE</div>
-                  <div className="text-[10px] font-semibold text-foreground">PREVAILING</div>
+                  <div className="text-[8px] text-muted-foreground">INPUT</div>
+                  <div className="text-[10px] font-semibold text-foreground">YOUR PLANS</div>
                 </div>
                 <div className="bg-background border border-border rounded-md p-2">
-                  <div className="text-[8px] text-muted-foreground">PHASING</div>
-                  <div className="text-[10px] font-semibold text-foreground">2 PHASES</div>
+                  <div className="text-[8px] text-muted-foreground">TURNAROUND</div>
+                  <div className="text-[10px] font-semibold text-foreground">48 HOURS</div>
                 </div>
               </div>
               <div className="animate-showcase-step-2 bg-background border border-border rounded-md px-2.5 py-2 font-mono text-[10px] text-foreground">
-                + 3 Alternates · Night install flagged
+                Full 6-part {BRAND.name} bid package
               </div>
               <div className="animate-showcase-step-3 bg-accent/60 border border-primary/30 rounded-md px-2.5 py-1.5 flex items-center justify-between font-mono text-[9px] font-semibold text-primary">
-                <span>1-PAGE PDF READY</span>
+                <span>2 FREE REVISIONS / 7 DAYS</span>
                 <CheckCircleIcon className="size-3.5" />
               </div>
             </div>
@@ -248,15 +249,15 @@ export function ServiceHoverShowcase({
           <>
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
               <span className="font-mono text-[10px] font-semibold text-muted-foreground">
-                BID WEEK
+                JOB-WALK PLAN
               </span>
-              <ActionTriggerButton label="Assign Bench" />
+              <ActionTriggerButton label="1 Credit" />
             </div>
             <div className="flex flex-col gap-2.5 my-auto pt-2 font-mono">
               <div className="animate-showcase-step-1 flex flex-col gap-1">
                 <div className="flex justify-between text-[9px]">
-                  <span className="text-muted-foreground">PLANS ASSIGNED</span>
-                  <span className="text-primary font-semibold">100%</span>
+                  <span className="text-muted-foreground">SKETCH + SITE PHOTOS</span>
+                  <span className="text-primary font-semibold">UPLOADED</span>
                 </div>
                 <div className="h-2 rounded-xs bg-muted overflow-hidden">
                   <div className="h-full w-full bg-primary animate-showcase-bar" />
@@ -264,15 +265,15 @@ export function ServiceHoverShowcase({
               </div>
               <div className="animate-showcase-step-2 flex flex-col gap-1">
                 <div className="flex justify-between text-[9px]">
-                  <span className="text-muted-foreground">DIV 09 TAKEOFF</span>
-                  <span className="text-primary font-semibold">24–48 HR</span>
+                  <span className="text-muted-foreground">DIGITAL PLAN + PROPOSAL</span>
+                  <span className="text-primary font-semibold">48 HR</span>
                 </div>
                 <div className="h-2 rounded-xs bg-muted overflow-hidden">
                   <div className="h-full w-full bg-primary animate-showcase-bar" />
                 </div>
               </div>
               <div className="animate-showcase-step-3 bg-ink text-ink-foreground rounded-md px-2.5 py-1.5 flex items-center justify-between text-[9px]">
-                <span className="text-primary-bright font-semibold">READY TO PRICE</span>
+                <span className="text-primary-bright font-semibold">READY TO SEND</span>
                 <CheckCircleIcon className="size-3.5 text-primary-bright" />
               </div>
             </div>

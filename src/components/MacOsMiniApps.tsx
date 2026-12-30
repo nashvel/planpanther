@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { TOTAL_TAKEOFF_LF, TOTAL_TAKEOFF_SF } from '../data/planpantherData';
+import { BRAND } from '../config/brand';
 
 export type MacAppId = 'planpanther' | 'finder' | 'messages' | 'mail' | 'calendar' | 'notes';
 
@@ -18,18 +19,18 @@ interface FinderFile {
 }
 
 const FINDER_FILES: FinderFile[] = [
-  { name: 'Sheet_A-101_Color_Takeoff.pdf', modified: 'Today, 9:38 AM', size: '4.2 MB', kind: 'PDF Document', tag: '#1F86CD', folder: 'package' },
-  { name: 'Div09_Finish_Schedule.xlsx', modified: 'Today, 9:35 AM', size: '318 KB', kind: 'Excel Workbook', tag: '#16BBBC', folder: 'package' },
-  { name: 'Pacific_Med_Cutsheet.pdf', modified: 'Today, 9:32 AM', size: '1.1 MB', kind: 'PDF Summary', tag: '#E7B643', folder: 'package' },
-  { name: 'Verified_GC_Bidders.csv', modified: 'Yesterday, 4:18 PM', size: '46 KB', kind: 'CSV Contacts', tag: '#9F7ED6', folder: 'package' },
-  { name: 'Addendum_02_Moisture_Spec.pdf', modified: 'Yesterday, 2:05 PM', size: '842 KB', kind: 'PDF Document', tag: '#E87045', folder: 'package' },
-  { name: 'Wall_Base_Transitions.xlsx', modified: 'Dec 17, 11:20 AM', size: '214 KB', kind: 'Excel Workbook', tag: '#53BE70', folder: 'package' },
-  { name: 'Lab_204_Flash_Cove_Detail.pdf', modified: 'Dec 16, 3:44 PM', size: '1.8 MB', kind: 'CAD Detail', tag: '#E87045', folder: 'package' },
-  { name: 'UC_Davis_Wing_Takeoff.pdf', modified: 'Today, 8:50 AM', size: '5.4 MB', kind: 'PDF Document', tag: '#1F86CD', folder: 'bids' },
-  { name: 'Folsom_Tech_Campus_Div09.xlsx', modified: 'Yesterday, 5:12 PM', size: '412 KB', kind: 'Excel Workbook', tag: '#16BBBC', folder: 'bids' },
-  { name: 'TriValley_Innovation_Bid.pdf', modified: 'Dec 17, 1:15 PM', size: '3.6 MB', kind: 'PDF Document', tag: '#E7B643', folder: 'bids' },
-  { name: 'Pacific_Med_Full_Set.zip', modified: 'Today, 9:40 AM', size: '24.8 MB', kind: 'ZIP Archive', tag: '#0071B6', folder: 'downloads' },
-  { name: 'CSI_09_65_00_Checklist.pdf', modified: 'Dec 15, 10:05 AM', size: '620 KB', kind: 'PDF Document', tag: '#9F7ED6', folder: 'downloads' },
+  { name: '260001_Measured_Plans.pdf', modified: 'Today, 9:38 AM', size: '4.2 MB', kind: 'PDF Document', tag: '#1F86CD', folder: 'package' },
+  { name: '260001_Coatings_Report.pdf', modified: 'Today, 9:35 AM', size: '1.1 MB', kind: 'PDF Report', tag: '#16BBBC', folder: 'package' },
+  { name: '260001_Spec_Summary.pdf', modified: 'Today, 9:32 AM', size: '640 KB', kind: 'PDF Summary', tag: '#E7B643', folder: 'package' },
+  { name: '260001_Bidder_List.csv', modified: 'Yesterday, 4:18 PM', size: '46 KB', kind: 'CSV Contacts', tag: '#9F7ED6', folder: 'package' },
+  { name: '260001_Addendum_01_MVE.pdf', modified: 'Yesterday, 2:05 PM', size: '842 KB', kind: 'PDF Document', tag: '#E87045', folder: 'package' },
+  { name: '260001_Cove_Joint_Schedule.xlsx', modified: 'Dec 26, 11:20 AM', size: '214 KB', kind: 'Excel Workbook', tag: '#53BE70', folder: 'package' },
+  { name: '260001_Combined_Package.pdf', modified: 'Today, 9:40 AM', size: '8.4 MB', kind: 'Combined PDF', tag: '#0071B6', folder: 'package' },
+  { name: '260002_TriValley_Brewery_UC.pdf', modified: 'Today, 8:50 AM', size: '5.4 MB', kind: 'PDF Document', tag: '#1F86CD', folder: 'bids' },
+  { name: '260004_Inland_Logistics_PC.xlsx', modified: 'Yesterday, 5:12 PM', size: '412 KB', kind: 'Excel Workbook', tag: '#16BBBC', folder: 'bids' },
+  { name: '260005_Bay_Biotech_Epoxy.pdf', modified: 'Dec 25, 1:15 PM', size: '3.6 MB', kind: 'PDF Document', tag: '#E7B643', folder: 'bids' },
+  { name: '260001_Original_Documents.zip', modified: 'Today, 9:40 AM', size: '24.8 MB', kind: 'ZIP Archive', tag: '#0071B6', folder: 'downloads' },
+  { name: 'CSI_09_67_23_Coatings_Notes.pdf', modified: 'Dec 24, 10:05 AM', size: '620 KB', kind: 'PDF Document', tag: '#9F7ED6', folder: 'downloads' },
 ];
 
 function MacSidebarIcon({
@@ -108,11 +109,11 @@ function TreeChevron({ open = false, active = false }: { open?: boolean; active?
 
 export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) {
   const [activeFolder, setActiveFolder] = useState<'package' | 'bids' | 'downloads'>('package');
-  const [selectedFileName, setSelectedFileName] = useState('Sheet_A-101_Color_Takeoff.pdf');
+  const [selectedFileName, setSelectedFileName] = useState('260001_Measured_Plans.pdf');
   const [searchQuery, setSearchQuery] = useState('');
   const [chatSent, setChatSent] = useState(false);
   const [noteText, setNoteText] = useState(
-    'Pacific Med Plaza — Suite 200\n• Verify moisture limit on LVT-1 corridor\n• Confirm 6" flash cove in Lab 204 (SV-1)\n• Send unit pricing to Turner & Swinerton by Thu 2:00 PM'
+    'Project 260001 — Valley Cold Storage (Sacramento, CA)\n• Confirm ASTM F2170 moisture barrier under EPX-1\n• Include 6" integral urethane cant cove in Washdown 104\n• Price polyurea joint fill (1,460 LF) + submit by Jan 11'
   );
 
   if (app === 'finder') {
@@ -128,9 +129,9 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
       visibleFiles.find((f) => f.name === selectedFileName) ?? visibleFiles[0] ?? null;
     const folderTitle =
       activeFolder === 'package'
-        ? 'DIV 09 Package'
+        ? '260001 Package'
         : activeFolder === 'bids'
-          ? 'Active Bids'
+          ? 'My Projects'
           : 'Downloads';
 
     return (
@@ -210,7 +211,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
                 <div className="px-1 py-0.5 flex items-center gap-1">
                   <TreeChevron open />
                   <MacSidebarIcon kind="folder" />
-                  <span className="truncate">Pacific Med</span>
+                  <span className="truncate">Valley Cold</span>
                 </div>
 
                 <div className="pl-2.5 flex flex-col gap-0.5">
@@ -227,7 +228,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
                     }`}
                   >
                     <MacSidebarIcon kind="folder" active={activeFolder === 'package'} />
-                    <span className="truncate">DIV 09 Package</span>
+                    <span className="truncate">260001 Package</span>
                   </button>
 
                   <div className="px-1 py-0.5 flex items-center gap-1 text-[#334155]">
@@ -361,11 +362,11 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
         {/* Authentic macOS Finder Bottom Breadcrumb & Status Bar */}
         <div className="h-[22px] px-2.5 border-t border-black/10 bg-[#F3F6FA] flex items-center justify-between text-[9px] text-[#64748B] shrink-0 select-none">
           <div className="flex items-center gap-1 truncate">
-            <span>PlanPanther</span>
+            <span>{BRAND.name}</span>
             <span>›</span>
-            <span>Documents</span>
+            <span>My Projects</span>
             <span>›</span>
-            <span>Pacific Med Plaza</span>
+            <span>260001 Valley Cold Storage</span>
             <span>›</span>
             <span className="font-semibold text-[#0F172A]">{folderTitle}</span>
           </div>
@@ -384,26 +385,26 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
       <div className="flex-1 min-h-0 grid grid-cols-12 bg-card text-foreground">
         <div className="col-span-4 border-r border-border bg-[#F4F6FA] p-2.5 flex flex-col gap-1.5">
           <div className="p-2 rounded-md bg-primary text-primary-foreground">
-            <div className="text-[11px] font-bold">PlanPanther Desk</div>
-            <div className="text-[9.5px] opacity-85 truncate">Sheet A-101 takeoff is ready</div>
+            <div className="text-[11px] font-bold">{BRAND.name} Updates</div>
+            <div className="text-[9.5px] opacity-85 truncate">260001 package unlocked</div>
           </div>
           <div className="p-2 rounded-md bg-white/70 border border-border/60">
-            <div className="text-[11px] font-semibold">Swinerton Estimator</div>
-            <div className="text-[9.5px] text-muted-foreground truncate">Addendum 02 posted</div>
+            <div className="text-[11px] font-semibold">Saved Search Alert</div>
+            <div className="text-[9.5px] text-muted-foreground truncate">Mon 7 AM PT · 4 CA leads</div>
           </div>
         </div>
         <div className="col-span-8 p-3 flex flex-col justify-between gap-2 min-h-0">
           <div className="flex flex-col gap-2 overflow-y-auto text-[11px]">
             <div className="self-start max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary px-3 py-2 text-foreground">
-              Your color-coded Division 09 takeoff for <strong>Pacific Med Plaza</strong> is ready —{' '}
-              {TOTAL_TAKEOFF_SF.toLocaleString()} sq ft + {TOTAL_TAKEOFF_LF.toLocaleString()} ft base.
+              Your unlocked floor-coatings package for <strong>260001 · Valley Cold Storage</strong> is ready —{' '}
+              {TOTAL_TAKEOFF_SF.toLocaleString()} sq ft + {TOTAL_TAKEOFF_LF.toLocaleString()} LF cove &amp; joints.
             </div>
             <div className="self-start max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary px-3 py-2 text-foreground">
-              Addendum 02 moisture limits are flagged on the cutsheet.
+              Free update: Addendum 01 and 1 new confirmed GC bidder added to My Projects.
             </div>
             {chatSent && (
               <div className="self-end max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-primary-foreground">
-                Got it—opening Sheet A-101 now to finalize our unit prices!
+                Got it—opening 260001 measured plans now to price the epoxy &amp; urethane cement!
               </div>
             )}
           </div>
@@ -420,7 +421,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
               onClick={onOpenTakeoff}
               className="px-2.5 py-1 rounded-full bg-primary text-primary-foreground text-[10.5px] font-semibold hover:opacity-90 cursor-pointer"
             >
-              View Sheet A-101
+              View Plan 260001
             </button>
           </div>
         </div>
@@ -435,30 +436,30 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-border">
             <div>
               <div className="text-[12.5px] font-bold">
-                Bid Package Ready — Pacific Med Plaza Suite 200
+                Package Unlocked — 260001 Valley Cold Storage (CA)
               </div>
               <div className="text-[10.5px] text-muted-foreground">
-                From: PlanPanther Estimating Desk &lt;estimating@planpanther.pro&gt;
+                From: {BRAND.name} Marketplace &lt;updates@{BRAND.domain}&gt;
               </div>
             </div>
             <span className="text-[10px] text-muted-foreground tabular-nums">9:38 AM</span>
           </div>
           <p className="text-[11.5px] text-foreground/85 leading-relaxed mt-3">
-            Hi team, attached is your completed Division 09 flooring package covering all 6 finish
-            zones ({TOTAL_TAKEOFF_SF.toLocaleString()} sq ft total), wall base linear footage, and
-            4 verified bidding general contractors.
+            Your 6-part floor-coatings package is permanently saved in My Projects: measured plans (
+            {TOTAL_TAKEOFF_SF.toLocaleString()} sq ft), coatings report PDF, spec summary, 5
+            confirmed GC bidders, project details, and source documents.
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-background border border-border">
           <span className="text-[11px] font-semibold text-foreground">
-            📎 Sheet_A-101_Color_Takeoff.pdf (4.2 MB)
+            📎 260001_Combined_Package.pdf (8.4 MB)
           </span>
           <button
             type="button"
             onClick={onOpenTakeoff}
             className="px-3 py-1 rounded-md bg-primary text-primary-foreground text-[10.5px] font-semibold hover:opacity-90 cursor-pointer"
           >
-            Open in PlanPanther
+            Open in {BRAND.name}
           </button>
         </div>
       </div>
@@ -467,14 +468,14 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
 
   if (app === 'calendar') {
     const bids = [
-      { day: 'TUE 19', title: 'Pacific Med Plaza — Suite 200', sf: '42,560 sq ft', color: '#0071B6' },
-      { day: 'THU 21', title: 'UC Davis Health Clinic Wing', sf: '28,400 sq ft', color: '#16BBBC' },
-      { day: 'MON 25', title: 'Folsom Tech Campus TI', sf: '61,200 sq ft', color: '#E87045' },
+      { day: 'JAN 11', title: '260001 · Valley Cold Storage (Sacramento)', sf: '48,000 SF · EPX/UC/SC', color: '#0071B6' },
+      { day: 'JAN 14', title: '260002 · Tri-Valley Brewery (Livermore)', sf: '18,200 SF · UC/EPX', color: '#16BBBC' },
+      { day: 'JAN 19', title: '260004 · Inland Logistics Hub (Ontario)', sf: '118,000 SF · PC/SC', color: '#E87045' },
     ];
     return (
       <div className="flex-1 min-h-0 p-4 bg-card text-foreground flex flex-col justify-between gap-2">
         <div>
-          <div className="text-[12px] font-bold mb-2.5">Upcoming Division 09 Bid Deadlines</div>
+          <div className="text-[12px] font-bold mb-2.5">Upcoming California Floor-Coatings Deadlines</div>
           <div className="flex flex-col gap-2">
             {bids.map((b) => (
               <button

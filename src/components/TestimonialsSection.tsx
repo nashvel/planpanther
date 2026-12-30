@@ -3,10 +3,12 @@ import AnimatedContent from './AnimatedContent';
 import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
+import { LAUNCH_FLAGS } from '../config/brand';
 import type { TestimonialItem } from '../data/planpantherData';
 
 export function TestimonialsSection() {
   const { lang, data } = useLanguage();
+  if (!LAUNCH_FLAGS.showTestimonials) return null;
   const { testimonialsSection } = data;
   const items = testimonialsSection.items as TestimonialItem[];
 
