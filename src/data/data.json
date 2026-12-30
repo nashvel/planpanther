@@ -281,6 +281,7 @@
     "description": "Measured plans, coatings report, spec summary, bidder list, project details, and documents for one California floor-coatings lead.",
     "cta": "View sample package",
     "mascotAlt": "Cute PlanPanther mascot peeking over the sample package preview",
+    "mascotAction": "Play with the PlanPanther mascot",
     "specPagesLabel": "Spec pages reviewed",
     "wageLabel": "Prevailing wage status",
     "biddersLabel": "confirmed general contractors",

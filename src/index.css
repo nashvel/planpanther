@@ -620,8 +620,23 @@ html[data-theme="dark"] .liquid-glass-card::before {
   }
 }
 
+@keyframes pantherHop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.06); }
+  70% { transform: translateY(2px) scale(0.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.animate-panther-hop {
+  animation: pantherHop 0.42s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-panther-hop {
+    animation: none;
   }
 }

@@ -34,6 +34,7 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
   const zones = data.takeoffSheet.zones as TakeoffZoneItem[];
   const project = data.projectSearchPage.projects[0];
   const [activeId, setActiveId] = useState(showcase.rail[0]?.id ?? 'plans');
+  const [mascotHop, setMascotHop] = useState(0);
   const activeCard = data.deliverablesSection.cards.find((_, index) => showcase.rail[index]?.id === activeId);
   const summary = project.deliverableSummary;
   const areaZones = zones.filter((zone) => zone.areaSf > 0);
@@ -44,20 +45,28 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
     <section
       id="takeoff"
       aria-labelledby="takeoff-heading"
-      className="bg-background overflow-x-clip px-5 sm:px-8 xl:px-20 pt-40 pb-16 lg:pt-44 lg:pb-24"
+      className="bg-background overflow-x-clip px-5 sm:px-8 xl:px-20 pt-32 pb-16 lg:pt-36 lg:pb-24"
     >
       <div className="mx-auto w-full max-w-[1760px]">
         <AnimatedContent distance={36} duration={0.75} threshold={0.08} className="w-full">
           <div className="relative mx-auto w-full">
-            <img
-              src="/assets/mascot/panther_peek.png"
-              alt={showcase.mascotAlt}
-              width={587}
-              height={577}
-              className="pointer-events-none absolute left-[4%] top-0 z-20 w-[108px] -translate-y-[72%] select-none sm:left-[9%] sm:w-[142px] lg:w-[168px]"
-            />
+            <button
+              type="button"
+              aria-label={showcase.mascotAction}
+              onClick={() => setMascotHop((count) => count + 1)}
+              className="absolute left-[4%] top-0 z-20 w-[72px] -translate-y-[72%] cursor-pointer border-0 bg-transparent p-0 sm:left-[9%] sm:w-[88px] lg:w-[104px]"
+            >
+              <img
+                key={mascotHop}
+                src="/assets/mascot/panther_peek.png"
+                alt={showcase.mascotAlt}
+                width={587}
+                height={577}
+                className={`block h-auto w-full select-none ${mascotHop > 0 ? 'animate-panther-hop' : ''}`}
+              />
+            </button>
           <div className="relative mx-auto w-full overflow-hidden rounded-[28px] bg-showcase xl:rounded-[48px] lg:h-[880px]">
-            <p className="px-5 pt-10 text-center text-[13px] font-medium text-foreground/70 sm:pt-5 lg:pt-6">
+            <p className="px-5 pt-8 text-center text-[13px] font-medium text-foreground/70 sm:pt-5 lg:pt-6">
               {showcase.tryLabel}
             </p>
 
