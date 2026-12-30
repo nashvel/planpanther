@@ -54,7 +54,7 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
               type="button"
               aria-label={showcase.mascotAction}
               onClick={() => setMascotHop((count) => count + 1)}
-              className="absolute left-[4%] top-0 z-20 w-[72px] -translate-y-full cursor-pointer border-0 bg-transparent p-0 sm:left-[9%] sm:w-[88px] lg:w-[104px]"
+              className="absolute left-[4%] top-0 z-0 w-[72px] -translate-y-[89.6%] cursor-pointer border-0 bg-transparent p-0 sm:left-[9%] sm:w-[88px] lg:w-[104px]"
             >
               <img
                 key={mascotHop}
@@ -65,7 +65,7 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
                 className={`block h-auto w-full select-none ${mascotHop > 0 ? 'animate-panther-hop' : ''}`}
               />
             </button>
-          <div className="relative mx-auto w-full overflow-hidden rounded-[28px] bg-showcase xl:rounded-[48px] lg:h-[880px]">
+          <div className="relative z-10 mx-auto w-full overflow-hidden rounded-[28px] bg-showcase xl:rounded-[48px] lg:h-[880px]">
             <p className="px-5 pt-8 text-center text-[13px] font-medium text-foreground/70 sm:pt-5 lg:pt-6">
               {showcase.tryLabel}
             </p>
