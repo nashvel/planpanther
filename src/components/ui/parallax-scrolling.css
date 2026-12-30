@@ -30,6 +30,7 @@
 
 .parallax__layer-img {
   pointer-events: none;
+  display: block;
   width: 100%;
   max-width: none;
   height: 117.5%;
@@ -40,6 +41,7 @@
 
 .parallax__layer-img.is-background {
   object-fit: cover;
+  background: #0b121a;
 }
 
 .parallax__layer-img.is-cutout {

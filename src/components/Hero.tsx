@@ -48,7 +48,7 @@ export function Hero({
       >
         <ParallaxScrolling
           title={hero.parallax.title}
-          backgroundSrc="/assets/hero/parallax-bg.jpg"
+          backgroundSrc="/assets/hero/parallax-bg.mp4"
           midSrc="/assets/hero/parallax-mid.png"
           foregroundSrc="/assets/hero/parallax-fg.png"
           backgroundAlt={hero.parallax.backgroundAlt}
