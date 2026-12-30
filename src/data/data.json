@@ -229,10 +229,6 @@
       { "id": "sample", "label": "View sample package" },
       { "id": "pricing", "label": "View pricing" }
     ],
-    "video": {
-      "src": "/assets/hero/planpanther-hero.mp4",
-      "label": "PlanPanther intro: free California floor-coating leads and measured packages ready to bid"
-    },
     "whatsNew": {
       "label": "What's new",
       "items": [
