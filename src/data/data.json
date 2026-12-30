@@ -11,14 +11,12 @@
     "navLinks": [
       { "label": "Projects", "href": "/projects" },
       { "label": "Pricing", "href": "/pricing" },
-      { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
       { "label": "FAQ", "href": "#faq" }
     ],
     "footerLinks": [
       { "label": "Projects", "href": "/projects" },
       { "label": "Pricing", "href": "/pricing" },
-      { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
       { "label": "FAQ", "href": "#faq" }
     ]
@@ -112,8 +110,6 @@
     ]
   },
   "servicesSection": {
-    "eyebrow": "STORE & SUBSCRIBER SERVICES",
-    "headline": "MEASURED PACKAGES. NOT RAW LISTINGS.",
     "comparisonEyebrow": "WHY CONTRACTORS SWITCH",
     "comparisonHeadline": "LISTINGS-ONLY PLATFORMS VS. PLANPANTHER",
     "comparisonCompetitors": "PlanHub · ConstructConnect · BuildingConnected",
@@ -129,67 +125,8 @@
       "Measured plans, coatings report PDF, spec summary & bidder list",
       "Permanent My Projects access with free addenda & bidder updates"
     ],
-    "services": [
-      {
-        "index": "01",
-        "iconName": "Radar",
-        "image": "/assets/services/service_sourcing.webp",
-        "accentBg": "#6EB8F5",
-        "title": "Free CA bid leads",
-        "description": "Browse California floor-coatings opportunities free by scope, county, ZIP radius, wage type, and due date—with Monday 7 AM Pacific saved-search alerts.",
-        "footer": "FREE STOREFRONT ACCESS"
-      },
-      {
-        "index": "02",
-        "iconName": "Ruler",
-        "image": "/assets/services/service_takeoffs.webp",
-        "accentBg": "#4CD4C0",
-        "title": "Measured takeoff packages",
-        "description": "Unlock processed floor-coatings packages with room-by-room SF, cove base LF, joint fill LF, coatings report PDF, and marked-up plans.",
-        "footer": "1 CREDIT OR $150–$275 CASH"
-      },
-      {
-        "index": "03",
-        "iconName": "FileText",
-        "image": "/assets/services/service_specs.webp",
-        "accentBg": "#F4D35E",
-        "title": "Spec summary & documents",
-        "description": "Distilled finish legends, general requirements, per-scope notes, exclusions, prevailing wage status, and source plans/specs where shareable.",
-        "footer": "SPEC BRIEF + ADDENDA"
-      },
-      {
-        "index": "04",
-        "iconName": "Users",
-        "image": "/assets/services/service_gc_contacts.webp",
-        "accentBg": "#C9B6F2",
-        "title": "Confirmed bidder lists",
-        "description": "Verified bidding general contractors with company and contact info as available, plus automatic free updates as new bidders appear.",
-        "footer": "CONFIRMED GC CONTACTS"
-      },
-      {
-        "index": "05",
-        "iconName": "Layers",
-        "image": "/assets/services/service_cutsheets.webp",
-        "accentBg": "#F59A73",
-        "title": "Process my project",
-        "description": "Send your own invite, plans, and specs to receive the full 6-part PlanPanther bid package in 48 hours (1 credit standard; 2 credits if extremely large).",
-        "footer": "SUBSCRIBERS ONLY · 1 CREDIT",
-        "subscriberOnly": true
-      },
-      {
-        "index": "06",
-        "iconName": "Calculator",
-        "image": "/assets/services/service_assistance.webp",
-        "accentBg": "#6EDB8E",
-        "title": "Job-walk plan & proposal",
-        "description": "Upload hand-drawn sketch photos, site photos, and scope notes from a walkthrough—get a clean digital plan drawing plus a pre-filled proposal template.",
-        "footer": "SUBSCRIBERS ONLY · 1 CREDIT",
-        "subscriberOnly": true
-      }
-    ],
     "finishesEyebrow": "V1 LAUNCH TRADE SCOPE — CALIFORNIA",
     "finishesHeadline": "FOUR CORE FLOOR-COATING SCOPES.",
-    "finishesExpansionNote": "Launching with California floor coatings first—architected to roll out additional CSI Division 09 flooring trades next.",
     "supportedFinishes": [
       {
         "label": "Epoxy",
@@ -318,27 +255,9 @@
         "format": "1 COMBINED PDF + ORIGINALS",
         "badge": "MY PROJECTS"
       }
-    ],
-    "overflowBanner": {
-      "eyebrow": "SUBSCRIBER-ONLY SERVICES",
-      "headline": "HAVE YOUR OWN INVITE OR JOB-WALK SKETCH?",
-      "description": "Subscribers can spend 1 credit (2 credits if extremely large) on Process my project or Job-walk plan & proposal—including up to 2 correction rounds within 7 days.",
-      "ctaLabel": "Explore subscriber plans"
-    }
+    ]
   },
   "serviceAreaSection": {
-    "eyebrow": "STATEWIDE COVERAGE",
-    "headline": "ALL OF CALIFORNIA. YOUR RADIUS.",
-    "description": "We track commercial floor-coatings bids statewide across Northern California, the Central Valley, and Southern California. Saved searches enforce a minimum 75-mile radius from your ZIP code or city so your Monday digest stays full of actionable leads.",
-    "hubsEyebrow": "CALIFORNIA REGIONS & MAJOR BID HUBS",
-    "mapHeaderLabel": "STATEWIDE CA · MIN 75-MILE SAVED SEARCH",
-    "mapFooterLeft": "STATEWIDE COVERAGE: NORCAL · CENTRAL VALLEY · SOCAL",
-    "mapFooterRight": "SAVED SEARCHES ENFORCE ≥ 75-MILE RADIUS",
-    "radiusNoteLine1": "Saved searches enforce",
-    "radiusNoteLine2": "75+ mile CA radius",
-    "shopNoteLine1": "Your ZIP or",
-    "shopNoteLine2": "city center",
-    "shopNoteSub": "ANYWHERE IN CA",
     "hubs": [
       { "name": "Sacramento", "region": "NorCal", "distance": "NorCal Capital", "x": 274, "y": 142, "labelX": 14, "labelY": -4, "textAnchor": "start" },
       { "name": "San Francisco", "region": "NorCal", "distance": "Bay Area", "x": 218, "y": 176, "labelX": -12, "labelY": 4, "textAnchor": "end" },
@@ -356,6 +275,7 @@
     "headline": "STRAIGHT ANSWERS ON CREDITS & TERMS.",
     "description": "Everything commercial floor-coatings contractors ask about free leads, credits, 3-month subscription terms, cash tiers, and the 2-day bid cutoff.",
     "phoneCtaPrefix": "Questions? Call",
+    "coverageNote": "Statewide California coverage. Saved searches use a minimum 75-mile radius.",
     "items": [
       {
         "question": "How do subscription credits and 3-month terms work?",
@@ -368,10 +288,6 @@
       {
         "question": "What is the 48-hour turnaround and 2-day bid cutoff rule?",
         "answer": "Processed packages download instantly—even inside 2 days of bid due. Unprocessed projects take up to 48 hours and are never delivered later than 2 days before bid due, so unprocessed projects within 2 days of bid due show as Unavailable to protect bid quality."
-      },
-      {
-        "question": "What are Process my project and Job-walk plan & proposal?",
-        "answer": "Both are subscriber-only services costing 1 credit standard (2 credits if extremely large: >100,000 SF, multiple buildings, many separate rooms, multiple scopes), including up to 2 correction rounds within 7 days. Process my project turns your own invite/plans into a full 6-part package; Job-walk plan & proposal converts hand-drawn sketch photos, site photos, and notes into a clean digital plan drawing and pre-filled proposal template."
       }
     ]
   },
@@ -712,5 +628,21 @@
         "initials": "CM"
       }
     ]
+  },
+  "browseCtaSection": {
+    "eyebrow": "FREE CALIFORNIA LEADS",
+    "headline": "BROWSE CA PROJECTS.",
+    "description": "Search free California epoxy, urethane cement, polished concrete, and sealed concrete leads, then unlock a measured package when you are ready to bid.",
+    "ctaLabel": "Browse CA projects",
+    "spokesperson": {
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Editorial studio Under Construction sign with rolled architectural blueprints, aluminum scale ruler, and floor-coating sample chips",
+      "width": 744,
+      "height": 711
+    },
+    "phoneCard": {
+      "eyebrow": "NEED HELP?",
+      "badge": "SUPPORT DESK"
+    }
   }
 }

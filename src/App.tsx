@@ -489,24 +489,15 @@ export default function App() {
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                   onViewPricing={() => navigate('/pricing')}
                 />
-                <ServicesSection
-                  onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
+                <ServicesSection onBrowseProjects={() => navigate('/projects')} />
+                <DeliverablePreview />
                 <ProcessAndFinishes
                   onBrowseProjects={() => navigate('/projects')}
                   onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
                 />
-                <DeliverablePreview
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                  onViewPricing={() => navigate('/pricing')}
-                />
                 <CoverageAndPartner />
                 <TestimonialsSection />
-                <FinalCtaFooter
-                  onBrowseProjects={() => navigate('/projects')}
-                  onStartProject={(mode) => handleStartProject(mode ?? 'project')}
-                />
+                <FinalCtaFooter onBrowseProjects={() => navigate('/projects')} />
                 <ScrollToTopButton />
               </>
             )}
