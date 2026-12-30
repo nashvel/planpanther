@@ -4,6 +4,91 @@
 
 ---
 
+## Public Storefront Product Rules
+
+Scan this section before editing public storefront copy, filters, or pricing display. Live strings live in `src/data/data.json` / `src/data/data.es.json`. Phase 0 locks live in `docs/MARKETPLACE_SPEC.md`. Keep brand strings in `src/config/brand.ts`.
+
+### Before editing landing copy
+1. CA floor coatings only: epoxy, urethane cement, polished concrete, sealed concrete.
+2. No TMC branding or mentions on public pages.
+3. Free vs locked fields: public views stay on the free-field list; package contents stay locked.
+4. Exact prices: subscription, cash, and extra-credit amounts match the tables below.
+5. 48h / 2-day cutoff: unprocessed work finishes in 48 hours and never later than 2 days before bid due.
+6. EN/ES parity: update `data.json` and `data.es.json` together.
+
+### Product model
+- **Must** treat leads as free to browse. PlanPanther sells processed packages, not raw listings.
+- **Must** differentiate vs PlanHub / ConstructConnect / BuildingConnected as measured, summarized scope packages.
+- **Must** launch as CA floor coatings only, with models that can add more trades and regions later.
+- **Must not** brand or mention TMC on public pages. TMC is an internal source only.
+
+### Visitor path
+- **Must** let visitors browse and filter for free, then prompt sign-up to unlock.
+- **Must** keep sign-in as a Phase 2 preview modal.
+- **Must** keep public pages EN/ES and usable on phones and tablets (contractors check leads in the field).
+- Brand and domain may still change. **Must** keep those strings in `src/config/brand.ts`.
+
+### Free public project fields
+| Show on free public views | Never show on free public views |
+|---|---|
+| Name; 6-digit `YY####` code; city/county/state; project type; scopes; bid due; walkthrough; wage type; confirmed GC **count only**; processed status; price as `1 credit` or cash | Street address; GC names; processed package contents |
+
+### Locked package preview
+The locked preview **must** list these 6 deliverables:
+
+| # | Deliverable |
+|---|---|
+| 1 | Measured plans |
+| 2 | Coatings report PDF |
+| 3 | Spec summary |
+| 4 | Bidder list |
+| 5 | Project details |
+| 6 | Project documents |
+
+After unlock, landing copy **may** state: permanent My Projects access; free addenda, due-date, and bidder updates; download as 1 PDF plus originals.
+
+### Pricing (public pages must keep exact)
+| Level | Credits | Monthly | 3-mo term | Per project | Extra credit |
+|---|---|---|---|---|---|
+| Level 1 | 2 | $300/mo | $900 | $150 | $130 |
+| Level 2 | 4 | $500/mo | $1,500 | $125 | $115 |
+| Level 3 | 8 | $800/mo | $2,400 | $100 | $100 |
+
+| Cash tier | Price | Condition |
+|---|---|---|
+| Small | $150 | Up to 20,000 sq ft |
+| Medium | $200 | Over 20,000 sq ft **and** multiple scopes |
+| Large | $275 | Over 100,000 sq ft **and** multiple scopes |
+
+- **Must** price 1 credit as unlocking any eligible size.
+- A project that meets only one condition of a cash tier **must** drop a tier.
+- **Must** keep 3-month non-cancellable terms; first month billed in full.
+- Monthly credits **must** expire at 11:59 PM PT.
+- A last-10-days signup **may** roll up to 3 credits into month 2.
+
+### Fulfillment
+- Processed packages **must** unlock instantly.
+- Unprocessed orders **must** take up to 48 hours and never later than 2 days before bid due.
+- Unprocessed projects inside 2 days of bid due **must** show Unavailable.
+
+### Preview-only landing copy
+Landing **may** preview these; do not implement them as live v1 product:
+
+| Item | Landing may say |
+|---|---|
+| Subscriber services | Process my project; Job-walk plan and proposal; 1 credit standard, 2 if extremely large; up to 2 correction rounds within 7 days |
+| Saved search / weekly email | Min 75-mile radius; Monday 7 AM Pacific |
+
+### Future landing-adoptable notes (preview-only, not v1 promises)
+- More Division 09 trades and regions later.
+- Quarterly credit rollover is **not v1**. **Must not** advertise it on the landing or pricing page.
+- Real accounts, checkout, My Projects, notifications, and saved-search emails are Phase 2+. Landing **may** describe them and **must** send users to the Phase 2 sign-in preview.
+
+### Out of scope for this storefront workstream
+Do not build: admin, helper tools, CRM/Relationships, draft/publish queues, duplicate-merge rules, data-import API, CSV import, Stripe, credit ledger internals, email-template settings, ownership/hosting accounts.
+
+---
+
 ## 1. Tech Stack & Commands
 
 - **Framework:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`)
