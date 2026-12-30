@@ -114,19 +114,21 @@ export function Hero({
           </AnimatedContent>
         </div>
 
-        <div className="relative w-full bg-[#0b3d6e]">
-          <video
-            ref={videoRef}
-            className="block aspect-video w-full object-contain"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label={hero.video.label}
-          >
-            <source src={hero.video.src} type="video/mp4" />
-          </video>
+        <div className="mx-auto w-full max-w-6xl px-5 pt-6 sm:px-8 lg:pt-8">
+          <div className="overflow-hidden rounded-[28px] bg-[#0b3d6e]">
+            <video
+              ref={videoRef}
+              className="block aspect-video w-full object-contain"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={hero.video.label}
+            >
+              <source src={hero.video.src} type="video/mp4" />
+            </video>
+          </div>
         </div>
 
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 py-8 lg:py-10">
