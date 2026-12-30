@@ -229,6 +229,10 @@
       { "id": "sample", "label": "Ver paquete de muestra" },
       { "id": "pricing", "label": "Ver precios" }
     ],
+    "video": {
+      "src": "/assets/hero/planpanther-hero.mp4",
+      "label": "Introducción de PlanPanther: leads gratis de recubrimientos en California y paquetes medidos listos para cotizar"
+    },
     "whatsNew": {
       "label": "Novedades",
       "items": [

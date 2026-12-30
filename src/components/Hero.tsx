@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRightIcon, FileTextIcon, SearchIcon } from './Icons';
 import { ProductShowcase } from './ProductShowcase';
 import { UnlockPreviewCard } from './UnlockPreviewCard';
@@ -22,6 +23,27 @@ export function Hero({
 }: HeroProps) {
   const { data } = useLanguage();
   const { hero, bottleneck } = data;
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPlayback = () => {
+      if (media.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+        return;
+      }
+      video.muted = true;
+      void video.play().catch(() => {
+        // Autoplay can be blocked; the poster frame still shows.
+      });
+    };
+    syncPlayback();
+    media.addEventListener('change', syncPlayback);
+    return () => media.removeEventListener('change', syncPlayback);
+  }, []);
 
   const runAction = (id: string) => {
     if (id === 'browse') {
@@ -45,76 +67,83 @@ export function Hero({
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-16 pb-16 lg:pt-24 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <AnimatedContent
-              trigger="mount"
-              distance={28}
-              duration={0.7}
-              stagger={0.06}
-              className="lg:col-span-8 flex flex-col items-start gap-6"
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 pb-8 lg:pt-16 lg:pb-10">
+          <AnimatedContent
+            trigger="mount"
+            distance={28}
+            duration={0.7}
+            stagger={0.06}
+            className="mx-auto flex max-w-4xl flex-col items-center gap-5 text-center"
+          >
+            <h1
+              id="hero-heading"
+              className="font-sans text-[40px] sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-[-0.035em] text-foreground text-balance"
             >
-              <h1
-                id="hero-heading"
-                className="font-sans text-[40px] sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-[-0.035em] text-foreground text-balance max-w-3xl"
-              >
-                {hero.headline}
-              </h1>
+              {hero.headline}
+            </h1>
 
-              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">
-                {hero.description}
-              </p>
+            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">
+              {hero.description}
+            </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                {hero.actions.map((action, index) => (
-                  <button
-                    key={action.id}
-                    type="button"
-                    onClick={() => runAction(action.id)}
-                    className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-[15px] font-semibold transition-colors cursor-pointer ${
-                      index === 0
-                        ? 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground'
-                        : 'border border-border bg-card text-foreground hover:border-primary hover:text-primary'
-                    }`}
-                  >
-                    {action.id === 'browse' ? (
-                      <SearchIcon className="size-4" aria-hidden="true" />
-                    ) : action.id === 'sample' ? (
-                      <FileTextIcon className="size-4" aria-hidden="true" />
-                    ) : (
-                      <ArrowRightIcon className="size-4" aria-hidden="true" />
-                    )}
-                    <span>{action.label}</span>
-                  </button>
-                ))}
-              </div>
-            </AnimatedContent>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              {hero.actions.map((action, index) => (
+                <button
+                  key={action.id}
+                  type="button"
+                  onClick={() => runAction(action.id)}
+                  className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-[15px] font-semibold transition-colors cursor-pointer ${
+                    index === 0
+                      ? 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground'
+                      : 'border border-border bg-card text-foreground hover:border-primary hover:text-primary'
+                  }`}
+                >
+                  {action.id === 'browse' ? (
+                    <SearchIcon className="size-4" aria-hidden="true" />
+                  ) : action.id === 'sample' ? (
+                    <FileTextIcon className="size-4" aria-hidden="true" />
+                  ) : (
+                    <ArrowRightIcon className="size-4" aria-hidden="true" />
+                  )}
+                  <span>{action.label}</span>
+                </button>
+              ))}
+            </div>
+          </AnimatedContent>
+        </div>
 
-            <AnimatedContent
-              trigger="mount"
-              distance={28}
-              duration={0.7}
-              delay={0.1}
-              className="lg:col-span-4 lg:pt-2"
-            >
-              <p className="text-[13px] font-semibold tracking-[0.08em] uppercase text-muted-foreground mb-4">
-                {hero.whatsNew.label}
-              </p>
-              <ul className="border-t border-border">
-                {hero.whatsNew.items.map((item) => (
-                  <li key={item.label} className="border-b border-border">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(item.href)}
-                      className="w-full py-3.5 text-left text-[15px] leading-snug text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </AnimatedContent>
-          </div>
+        <div className="relative w-full bg-[#0b3d6e]">
+          <video
+            ref={videoRef}
+            className="block aspect-video w-full object-contain"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={hero.video.label}
+          >
+            <source src={hero.video.src} type="video/mp4" />
+          </video>
+        </div>
+
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 py-8 lg:py-10">
+          <p className="text-[13px] font-semibold tracking-[0.08em] uppercase text-muted-foreground mb-4">
+            {hero.whatsNew.label}
+          </p>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {hero.whatsNew.items.map((item) => (
+              <li key={item.label}>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(item.href)}
+                  className="h-full w-full rounded-2xl border border-border bg-card px-4 py-3.5 text-left text-[15px] leading-snug text-muted-foreground hover:border-primary hover:text-foreground transition-colors cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
