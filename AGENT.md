@@ -172,11 +172,15 @@ npm run build   # vite build (must succeed cleanly)
 3. **`ProcessAndFinishes.tsx`:** Spokesperson Pose 2 + 4 numbered steps.
 4. **`DeliverablePreview.tsx`:** Dark ink section featuring the interactive 3D glass `<Folder />` (`color="#0071B6"`, `variant="glass"`, `mode="flap"`, `label="DIV 09 PKG"`) synced with the 3 deliverable detail cards + full-width blue overflow-partner callout band.
 5. **`CoverageAndPartner.tsx`:** Real Northern California map with hand-drawn ink callouts floating **outside** the map card + fixed-height FAQ accordion (`min-h-[430px+]` so expanding/collapsing never shifts the page; no phone link under the FAQ intro).
-6. **`FinalCtaFooter.tsx`:** Compact dark ink CTA band with `<RisingInk />`, `<BlurHighlight tone="dark" />`, buttons to `/projects` and `/start`, spokesperson Pose 3, and phone card, plus shared `SiteFooter`.
+6. **`TestimonialsSection.tsx`:** Optional 3-column lifted-sheet quote cards with finish tags. Renders only when `LAUNCH_FLAGS.showTestimonials` is true (currently `false`).
+7. **`FinalCtaFooter.tsx`:** Compact dark ink CTA band with `<RisingInk />`, `<BlurHighlight tone="dark" />`, buttons to `/projects` and `/start`, spokesperson Pose 3, and phone card, plus shared `SiteFooter`.
 
 ### Dedicated Pages
+- **`/pricing` (`PricingPage.tsx`):** Subscription credit plans (Levels 1–3), cash tiers (Small / Medium / Large), and a jobs-per-month savings calculator.
 - **`/projects` (`ProjectSearchPage.tsx`):** Live searchable & filterable commercial flooring bid directory (pre-populated from Hero search params).
+- **`/projects/:code` (`ProjectDetailPage.tsx`):** Public detail for a 6-digit `YY####` project code: free fields plus the locked 6-part package preview.
 - **`/start` (`ProjectIntakePage.tsx`):** Dedicated dark-ink page housing the lifted white `BidRequestModal` Project Intake Sheet.
+- **`/signin` (`SignInPage.tsx`):** Dedicated Phase 2 preview route for sign-in / create a free account. The router mounts `SignInPage` as a full page. Live auth is not active.
 
 ---
 
