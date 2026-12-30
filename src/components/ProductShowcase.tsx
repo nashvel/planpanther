@@ -54,7 +54,7 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
               type="button"
               aria-label={showcase.mascotAction}
               onClick={() => setMascotHop((count) => count + 1)}
-              className="absolute left-[4%] top-0 z-0 w-[72px] -translate-y-[89.6%] cursor-pointer border-0 bg-transparent p-0 sm:left-[9%] sm:w-[88px] lg:w-[104px]"
+              className="absolute left-[4%] top-0 z-20 w-[72px] -translate-y-[89.6%] cursor-pointer border-0 bg-transparent p-0 sm:left-[9%] sm:w-[88px] lg:w-[104px]"
             >
               <img
                 key={mascotHop}
