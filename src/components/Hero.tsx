@@ -3,6 +3,7 @@ import { ProductShowcase } from './ProductShowcase';
 import { UnlockPreviewCard } from './UnlockPreviewCard';
 import AnimatedContent from './AnimatedContent';
 import RisingInk from './RisingInk';
+import { ParallaxScrolling } from './ui/parallax-scrolling';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
@@ -45,6 +46,15 @@ export function Hero({
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip"
       >
+        <ParallaxScrolling
+          title={hero.parallax.title}
+          backgroundSrc="/assets/hero/parallax-bg.jpg"
+          midSrc="/assets/hero/parallax-mid.png"
+          foregroundSrc="/assets/hero/parallax-fg.png"
+          backgroundAlt={hero.parallax.backgroundAlt}
+          midAlt={hero.parallax.midAlt}
+          foregroundAlt={hero.parallax.foregroundAlt}
+        />
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-16 pb-16 lg:pt-24 lg:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <AnimatedContent
