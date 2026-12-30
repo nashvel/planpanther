@@ -67,7 +67,10 @@ export function Hero({
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 pb-8 lg:pt-16 lg:pb-10">
+        <h1 id="hero-heading" className="sr-only">
+          {hero.headline}
+        </h1>
+        <div className="hidden mx-auto w-full max-w-7xl px-5 sm:px-8 pt-12 pb-8 lg:pt-16 lg:pb-10">
           <AnimatedContent
             trigger="mount"
             distance={28}
@@ -75,12 +78,11 @@ export function Hero({
             stagger={0.06}
             className="mx-auto flex max-w-4xl flex-col items-center gap-5 text-center"
           >
-            <h1
-              id="hero-heading"
+            <p
               className="font-sans text-[40px] sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-[-0.035em] text-foreground text-balance"
             >
               {hero.headline}
-            </h1>
+            </p>
 
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">
               {hero.description}
