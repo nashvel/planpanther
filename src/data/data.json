@@ -222,14 +222,8 @@
     }
   },
   "hero": {
-    "parallax": {
-      "title": "PlanPanther",
-      "backgroundAlt": "California commercial interior with a polished concrete floor and a measured floor-plan overlay",
-      "midAlt": "Measured commercial floor plan with epoxy, polished concrete, and sealed concrete zones",
-      "foregroundAlt": "Epoxy flake sample, polished concrete chips, sealed concrete tile, rolled drawings, and a scale ruler"
-    },
     "copyVideo": {
-      "src": "/assets/hero/parallax-bg.mp4",
+      "src": "/assets/hero/estimator-desk.mp4",
       "label": "Estimator reviewing floor plans and coating samples at a desk"
     },
     "headline": "Browse free California floor-coating leads",

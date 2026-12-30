@@ -222,14 +222,8 @@
     }
   },
   "hero": {
-    "parallax": {
-      "title": "PlanPanther",
-      "backgroundAlt": "Interior comercial en California con piso de concreto pulido y un plano de piso medido superpuesto",
-      "midAlt": "Plano comercial medido con zonas de epóxico, concreto pulido y concreto sellado",
-      "foregroundAlt": "Muestra de epóxico con hojuelas, piezas de concreto pulido, loseta sellada, planos enrollados y una regla"
-    },
     "copyVideo": {
-      "src": "/assets/hero/parallax-bg.mp4",
+      "src": "/assets/hero/estimator-desk.mp4",
       "label": "Estimador revisando planos de piso y muestras de recubrimiento en un escritorio"
     },
     "headline": "Explora gratis leads de recubrimientos en California",
