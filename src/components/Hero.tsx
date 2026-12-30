@@ -69,20 +69,22 @@ export function Hero({
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip -mt-[4.5rem]"
       >
-        <div className="relative overflow-hidden lg:min-h-[calc(56.25vw+4.5rem)]">
-          <video
-            ref={copyVideoRef}
-            className="block aspect-video w-full object-cover object-center lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label={hero.copyVideo.label}
-          >
-            <source src={hero.copyVideo.src} type="video/mp4" />
-          </video>
-          <div className="pointer-events-none absolute inset-x-0 top-0 aspect-video bg-background/58 lg:inset-0 lg:aspect-auto" />
+        <div className="relative lg:min-h-[calc(56.25vw+4.5rem)]">
+          <div className="relative overflow-hidden rounded-b-[28px] lg:absolute lg:inset-0 lg:rounded-b-[48px]">
+            <video
+              ref={copyVideoRef}
+              className="block aspect-video w-full object-cover object-center lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={hero.copyVideo.label}
+            >
+              <source src={hero.copyVideo.src} type="video/mp4" />
+            </video>
+            <div className="pointer-events-none absolute inset-0 bg-background/58" />
+          </div>
           <div className="relative mx-auto flex w-full max-w-7xl items-center px-5 py-16 sm:px-8 lg:min-h-[calc(56.25vw+4.5rem)] lg:pt-[calc(4.5rem+5rem)] lg:pb-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <AnimatedContent
