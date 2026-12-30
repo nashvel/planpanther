@@ -14,17 +14,6 @@ export interface TakeoffZoneItem {
   colorVar: string;
 }
 
-export interface ServiceItem {
-  index: string;
-  iconName: 'Radar' | 'FileText' | 'Ruler' | 'Users' | 'Layers' | 'Calculator';
-  image: string;
-  accentBg: string;
-  title: string;
-  description: string;
-  footer: string;
-  subscriberOnly?: boolean;
-}
-
 export interface FinishChipItem {
   label: string;
   code: string;
@@ -119,7 +108,6 @@ export const TAKEOFF_ZONES = siteDataJson.takeoffSheet.zones as TakeoffZoneItem[
 export const TOTAL_TAKEOFF_SF = TAKEOFF_ZONES.reduce((sum, z) => sum + z.areaSf, 0);
 export const TOTAL_TAKEOFF_LF = TAKEOFF_ZONES.reduce((sum, z) => sum + z.baseLf, 0);
 
-export const SERVICES = siteDataJson.servicesSection.services as ServiceItem[];
 export const SUPPORTED_FINISH_CHIPS = siteDataJson.servicesSection
   .supportedFinishes as FinishChipItem[];
 export const FORM_SCOPE_OPTIONS = siteDataJson.quoteForm.scopeOptions as string[];

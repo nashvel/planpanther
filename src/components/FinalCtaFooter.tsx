@@ -1,8 +1,7 @@
 import type { MouseEvent } from 'react';
-import { ArrowRightIcon, SearchIcon } from './Icons';
+import { SearchIcon } from './Icons';
 import { BrandLogo } from './BrandLogo';
 import AnimatedContent from './AnimatedContent';
-import BlurHighlight from './BlurHighlight';
 import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import { openCookieSettings } from '../lib/consent';
@@ -10,26 +9,20 @@ import { BRAND } from '../config/brand';
 
 interface FinalCtaFooterProps {
   onBrowseProjects: () => void;
-  onStartProject: (mode?: 'sourcing' | 'project') => void;
 }
 
-export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFooterProps) {
-  const { lang, data, ui } = useLanguage();
-  const { startSection, site } = data;
-  const startHighlights =
-    lang === 'es'
-      ? ['búsqueda guardada gratuita', 'lunes 7 AM Pacífico', 'solo para suscriptores']
-      : ['free California floor-coatings saved search', 'Monday 7 AM Pacific', 'subscriber-only'];
+export function FinalCtaFooter({ onBrowseProjects }: FinalCtaFooterProps) {
+  const { lang, data } = useLanguage();
+  const { browseCtaSection, site } = data;
 
   return (
     <section
-      id="start"
-      aria-labelledby="start-heading"
+      id="browse"
+      aria-labelledby="browse-heading"
       className="bg-card text-foreground border-t border-border py-16 lg:py-20 scroll-mt-16"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Copy + Dual Page CTAs + Phone Card */}
           <AnimatedContent
             distance={50}
             duration={0.75}
@@ -39,19 +32,17 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
           >
             <div>
               <span className="eyebrow text-primary block mb-2">
-                {startSection.eyebrow}
+                {browseCtaSection.eyebrow}
               </span>
               <h2
-                id="start-heading"
+                id="browse-heading"
                 className="display text-4xl sm:text-5xl md:text-[56px] text-foreground mb-4"
               >
-                <RisingInk text={startSection.headline} maxLift={11} radius={135} />
+                <RisingInk text={browseCtaSection.headline} maxLift={11} radius={135} />
               </h2>
-              <BlurHighlight
-                text={startSection.description}
-                highlights={startHighlights}
-                className="text-lg text-muted-foreground leading-relaxed max-w-2xl text-pretty"
-              />
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl text-pretty">
+                {browseCtaSection.description}
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -61,27 +52,17 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
                 className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap cursor-pointer"
               >
                 <SearchIcon className="size-4" aria-hidden="true" />
-                <span>{ui.browseActiveProjects}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onStartProject('project')}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-background text-foreground text-[15px] font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <span>{ui.openIntakeSheet}</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
+                <span>{browseCtaSection.ctaLabel}</span>
               </button>
             </div>
 
-            {/* Bordered "Prefer to talk?" Phone Card */}
             <div className="bg-background border border-border border-t-2 border-t-primary rounded-lg p-6 sm:p-7 max-w-md flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-muted-foreground">
-                  {startSection.phoneCard.eyebrow}
+                  {browseCtaSection.phoneCard.eyebrow}
                 </span>
                 <span className="eyebrow text-primary">
-                  {startSection.phoneCard.badge}
+                  {browseCtaSection.phoneCard.badge}
                 </span>
               </div>
               <a
@@ -94,7 +75,6 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
             </div>
           </AnimatedContent>
 
-          {/* Right Column: Cutout Estimator Model (Pose 3 on white surface) */}
           <AnimatedContent
             distance={60}
             duration={0.85}
@@ -103,10 +83,10 @@ export function FinalCtaFooter({ onBrowseProjects, onStartProject }: FinalCtaFoo
             className="col-span-12 lg:col-span-5 flex justify-center lg:justify-end"
           >
             <img
-              src={startSection.spokesperson.src}
-              alt={startSection.spokesperson.alt}
-              width={startSection.spokesperson.width}
-              height={startSection.spokesperson.height}
+              src={browseCtaSection.spokesperson.src}
+              alt={browseCtaSection.spokesperson.alt}
+              width={browseCtaSection.spokesperson.width}
+              height={browseCtaSection.spokesperson.height}
               loading="lazy"
               decoding="async"
               className="w-full max-w-[340px] h-auto block select-none"

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import {
-  ArrowUpRightIcon,
   BuildingIcon,
   FileSpreadsheetIcon,
   FileTextIcon,
@@ -15,11 +14,6 @@ import type { DeliverableCard } from '../data/planpantherData';
 
 const Folder = lazy(() => import('./Folder'));
 
-interface DeliverablePreviewProps {
-  onStartProject?: (mode?: 'sourcing' | 'project') => void;
-  onViewPricing?: () => void;
-}
-
 const DELIVERABLE_ICONS: Record<DeliverableCard['iconName'], typeof FileSpreadsheetIcon> = {
   FileSpreadsheet: FileSpreadsheetIcon,
   Map: MapIcon,
@@ -29,11 +23,10 @@ const DELIVERABLE_ICONS: Record<DeliverableCard['iconName'], typeof FileSpreadsh
   Ruler: RulerIcon,
 };
 
-export function DeliverablePreview({ onStartProject, onViewPricing }: DeliverablePreviewProps) {
+export function DeliverablePreview() {
   const { lang, data } = useLanguage();
   const { deliverablesSection } = data;
   const cards = deliverablesSection.cards as DeliverableCard[];
-  const { overflowBanner } = deliverablesSection;
 
   const [folderOpen, setFolderOpen] = useState(false);
   const [activeCardIdx, setActiveCardIdx] = useState<number>(0);
@@ -223,40 +216,12 @@ export function DeliverablePreview({ onStartProject, onViewPricing }: Deliverabl
         </div>
 
         {/* Permanent My Projects Access Note */}
-        <div className="mb-8 rounded-lg border border-ink-border bg-ink-surface/80 px-5 py-3.5 text-sm text-ink-foreground/90 flex flex-wrap items-center gap-2">
+        <div className="rounded-lg border border-ink-border bg-ink-surface/80 px-5 py-3.5 text-sm text-ink-foreground/90 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
             {lang === 'es' ? 'Mis Proyectos' : 'My Projects'}
           </span>
           <span className="text-ink-muted">{deliverablesSection.permanentNote}</span>
         </div>
-
-        {/* Full-Width Blue Subscriber-Services Callout Band */}
-        <AnimatedContent
-          distance={50}
-          duration={0.8}
-          threshold={0.12}
-          className="bg-primary border border-primary-bright/40 rounded-lg p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-        >
-          <div>
-            <span className="eyebrow text-primary-foreground block mb-1">
-              {overflowBanner.eyebrow}
-            </span>
-            <h3 className="display text-[28px] leading-[1.05] text-primary-foreground mb-1">
-              {overflowBanner.headline}
-            </h3>
-            <p className="text-base text-primary-foreground/95 leading-relaxed">
-              {overflowBanner.description}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => (onViewPricing ? onViewPricing() : onStartProject?.('project'))}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-card text-foreground border border-border text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors shrink-0 whitespace-nowrap cursor-pointer"
-          >
-            <span>{overflowBanner.ctaLabel}</span>
-            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
-          </button>
-        </AnimatedContent>
       </div>
     </section>
   );

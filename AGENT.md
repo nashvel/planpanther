@@ -167,12 +167,17 @@ npm run build   # vite build (must succeed cleanly)
 - Action order on desktop: phone link → **Start a project** primary CTA → **`EN | ES` language switcher pinned at the far right edge**.
 
 ### Landing Page (`/`)
-1. **`Hero.tsx`:** Uncluttered 55/45 split with `<RisingInk />` H1, `<BlurHighlight />` lead copy, `ProjectSearchBar`, single quiet direct-intake link, spokesperson cutout, and full-width 3-column bottom spec strip, followed by **The Bottleneck** + interactive MacBook Pro `TakeoffWorkspace`.
-2. **`ServicesSection.tsx`:** Full-bleed fanned 5-card carousel over animated **Blue (left) + Drafting Yellow (right)** floating backdrop shapes. Hovering any card plays a 5-second interactive cursor-driven mini-showcase (`ServiceHoverShowcase.tsx`, no zoom animation). Below it sits the **Division 09 Material Scopes** 3×3 editorial swatch card grid with CSI codes and tactile material photos.
-3. **`ProcessAndFinishes.tsx`:** Spokesperson Pose 2 + 4 numbered steps.
-4. **`DeliverablePreview.tsx`:** Dark ink section featuring the interactive 3D glass `<Folder />` (`color="#0071B6"`, `variant="glass"`, `mode="flap"`, `label="DIV 09 PKG"`) synced with the 3 deliverable detail cards + full-width blue overflow-partner callout band.
-5. **`CoverageAndPartner.tsx`:** Real Northern California map with hand-drawn ink callouts floating **outside** the map card + fixed-height FAQ accordion (`min-h-[430px+]` so expanding/collapsing never shifts the page; no phone link under the FAQ intro).
-6. **`FinalCtaFooter.tsx`:** Compact dark ink CTA band with `<RisingInk />`, `<BlurHighlight tone="dark" />`, buttons to `/projects` and `/start`, spokesperson Pose 3, and phone card, plus shared `SiteFooter`.
+The landing path is free California floor-coatings leads, then unlock a measured package. Keep this order:
+
+1. **`Hero.tsx`:** Uncluttered 55/45 split with `<RisingInk />` H1, `<BlurHighlight />` lead copy, `ProjectSearchBar` (search goes to `/projects`), single quiet pricing link, spokesperson cutout, and full-width 3-column bottom spec strip, followed by **The Bottleneck** + interactive MacBook Pro `TakeoffWorkspace`.
+2. **`ServicesSection.tsx`:** One competitor comparison (PlanHub / ConstructConnect / BuildingConnected vs PlanPanther), then the four launch scopes (epoxy, urethane cement, polished concrete, sealed concrete). Do not restore the services carousel, hover mini-showcases, or a "more Division 09 trades next" expansion note.
+3. **`DeliverablePreview.tsx`:** Dark ink section featuring the interactive 3D glass `<Folder />` (`color="#0071B6"`, `variant="glass"`, `mode="flap"`) synced with the six deliverable cards. Do not restore the subscriber-services banner.
+4. **`ProcessAndFinishes.tsx`:** How it works — spokesperson + 4 numbered steps.
+5. **`CoverageAndPartner.tsx`:** FAQ on credits, cash tiers, and the 48-hour / 2-day cutoff. If coverage is mentioned, one short line is enough: statewide California, saved searches use a minimum 75-mile radius. Do not restore the coverage map, hubs, or hand-drawn callouts. Process my project and Job-walk stay on `/pricing`, not in this FAQ.
+6. **`TestimonialsSection.tsx`:** Remains hidden while `LAUNCH_FLAGS.showTestimonials` is false.
+7. **`FinalCtaFooter.tsx`:** One browse action to `/projects`. A phone contact may stay. Do not re-pitch saved search or subscriber services. Shared `SiteFooter` follows.
+
+Nav and footer keep Projects, Pricing, How it works, and FAQ. Do not restore a Services link to `#services`.
 
 ### Dedicated Pages
 - **`/projects` (`ProjectSearchPage.tsx`):** Live searchable & filterable commercial flooring bid directory (pre-populated from Hero search params).

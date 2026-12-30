@@ -11,14 +11,12 @@
     "navLinks": [
       { "label": "Proyectos", "href": "/projects" },
       { "label": "Precios", "href": "/pricing" },
-      { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
       { "label": "Preguntas", "href": "#faq" }
     ],
     "footerLinks": [
       { "label": "Proyectos", "href": "/projects" },
       { "label": "Precios", "href": "/pricing" },
-      { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
       { "label": "Preguntas", "href": "#faq" }
     ]
@@ -112,8 +110,6 @@
     ]
   },
   "servicesSection": {
-    "eyebrow": "TIENDA Y SERVICIOS DE SUSCRIPTOR",
-    "headline": "PAQUETES MEDIDOS. NO LISTADOS CRUDOS.",
     "comparisonEyebrow": "POR QUÉ CAMBIAN LOS CONTRATISTAS",
     "comparisonHeadline": "PLATAFORMAS DE LISTADOS VS. PLANPANTHER",
     "comparisonCompetitors": "PlanHub · ConstructConnect · BuildingConnected",
@@ -129,67 +125,8 @@
       "Planos medidos, reporte PDF, resumen técnico y lista de postores",
       "Acceso permanente en Mis Proyectos con adendas y postores gratis"
     ],
-    "services": [
-      {
-        "index": "01",
-        "iconName": "Radar",
-        "image": "/assets/services/service_sourcing.webp",
-        "accentBg": "#6EB8F5",
-        "title": "Leads gratis en CA",
-        "description": "Explora oportunidades de recubrimientos en California gratis por alcance, condado, radio ZIP, tipo de salario y fecha límite—con alertas los lunes 7 AM PT.",
-        "footer": "ACCESO GRATUITO A TIENDA"
-      },
-      {
-        "index": "02",
-        "iconName": "Ruler",
-        "image": "/assets/services/service_takeoffs.webp",
-        "accentBg": "#4CD4C0",
-        "title": "Paquetes medidos",
-        "description": "Desbloquea paquetes procesados con SF por sala, LF de zócalo, LF de juntas, reporte PDF de recubrimientos y planos marcados.",
-        "footer": "1 CRÉDITO O $150–$275"
-      },
-      {
-        "index": "03",
-        "iconName": "FileText",
-        "image": "/assets/services/service_specs.webp",
-        "accentBg": "#F4D35E",
-        "title": "Resumen técnico y documentos",
-        "description": "Leyenda de acabados, requisitos generales, notas por alcance, exclusiones, salario prevaleciente y planos/specs originales cuando se pueden compartir.",
-        "footer": "RESUMEN + ADENDAS"
-      },
-      {
-        "index": "04",
-        "iconName": "Users",
-        "image": "/assets/services/service_gc_contacts.webp",
-        "accentBg": "#C9B6F2",
-        "title": "Postores confirmados",
-        "description": "Contratistas generales confirmados con empresa y contacto disponible, más actualizaciones gratuitas al sumarse nuevos postores.",
-        "footer": "GCS CONFIRMADOS"
-      },
-      {
-        "index": "05",
-        "iconName": "Layers",
-        "image": "/assets/services/service_cutsheets.webp",
-        "accentBg": "#F59A73",
-        "title": "Procesar mi proyecto",
-        "description": "Envía tu propia invitación, planos y especificaciones para recibir el paquete completo de 6 entregables en 48 horas (1 crédito estándar; 2 si es extremadamente grande).",
-        "footer": "SOLO SUSCRIPTORES · 1 CRÉDITO",
-        "subscriberOnly": true
-      },
-      {
-        "index": "06",
-        "iconName": "Calculator",
-        "image": "/assets/services/service_assistance.webp",
-        "accentBg": "#6EDB8E",
-        "title": "Plano y propuesta de visita",
-        "description": "Sube fotos de bocetos a mano, fotos de obra y notas de recorrido—recibe un plano digital limpio más una plantilla de propuesta prellenada.",
-        "footer": "SOLO SUSCRIPTORES · 1 CRÉDITO",
-        "subscriberOnly": true
-      }
-    ],
     "finishesEyebrow": "ALCANCE DE LANZAMIENTO V1 — CALIFORNIA",
     "finishesHeadline": "CUATRO ALCANCES DE RECUBRIMIENTOS.",
-    "finishesExpansionNote": "Lanzando primero con recubrimientos de pisos en California—diseñado para expandir a más oficios de División 09 próximamente.",
     "supportedFinishes": [
       {
         "label": "Epóxico",
@@ -318,27 +255,9 @@
         "format": "1 PDF COMBINADO + ORIGINALES",
         "badge": "MIS PROYECTOS"
       }
-    ],
-    "overflowBanner": {
-      "eyebrow": "SERVICIOS SOLO PARA SUSCRIPTORES",
-      "headline": "¿TIENES TU PROPIA INVITACIÓN O BOCETO DE VISITA?",
-      "description": "Suscriptores pueden usar 1 crédito (2 créditos si es extremadamente grande) en Procesar mi proyecto o Plano y propuesta de visita—con hasta 2 rondas de corrección en 7 días.",
-      "ctaLabel": "Explorar planes de suscripción"
-    }
+    ]
   },
   "serviceAreaSection": {
-    "eyebrow": "COBERTURA ESTATAL",
-    "headline": "TODO CALIFORNIA. TU RADIO.",
-    "description": "Monitoreamos licitaciones comerciales de recubrimientos en todo el Norte de California, Valle Central y Sur de California. Las búsquedas guardadas requieren un radio mínimo de 75 millas desde tu código postal o ciudad para mantener tu resumen de lunes lleno de oportunidades.",
-    "hubsEyebrow": "REGIONES Y POLOS DE LICITACIÓN EN CALIFORNIA",
-    "mapHeaderLabel": "CALIFORNIA COMPLETO · RADIO MÍNIMO 75 MILLAS",
-    "mapFooterLeft": "COBERTURA ESTATAL: NORCAL · VALLE CENTRAL · SOCAL",
-    "mapFooterRight": "BÚSQUEDAS GUARDADAS REQUIEREN RADIO ≥ 75 MILLAS",
-    "radiusNoteLine1": "Búsquedas guardadas con",
-    "radiusNoteLine2": "radio mínimo de 75+ mi",
-    "shopNoteLine1": "Tu código postal",
-    "shopNoteLine2": "o ciudad",
-    "shopNoteSub": "TODO CALIFORNIA",
     "hubs": [
       { "name": "Sacramento", "region": "NorCal", "distance": "Región Capital", "x": 274, "y": 142, "labelX": 14, "labelY": -4, "textAnchor": "start" },
       { "name": "San Francisco", "region": "NorCal", "distance": "Área de la Bahía", "x": 218, "y": 176, "labelX": -12, "labelY": 4, "textAnchor": "end" },
@@ -356,6 +275,7 @@
     "headline": "RESPUESTAS CLARAS SOBRE CRÉDITOS Y TÉRMINOS.",
     "description": "Todo lo que preguntan los contratistas de recubrimientos sobre leads gratis, créditos, plazos de 3 meses, precios en efectivo y corte de 2 días.",
     "phoneCtaPrefix": "¿Preguntas? Llama al",
+    "coverageNote": "Cobertura en todo California. Las búsquedas guardadas usan un radio mínimo de 75 millas.",
     "items": [
       {
         "question": "¿Cómo funcionan los créditos de suscripción y el plazo de 3 meses?",
@@ -368,10 +288,6 @@
       {
         "question": "¿Cómo funciona la entrega de 48 horas y el corte de 2 días?",
         "answer": "Los paquetes ya procesados se descargan al instante—incluso a menos de 2 días del cierre. Los no procesados toman hasta 48 horas y nunca se entregan después de 2 días antes de la fecha límite, por lo que los proyectos sin procesar dentro de 2 días aparecen como No disponibles."
-      },
-      {
-        "question": "¿Qué son Procesar mi proyecto y Plano y propuesta de visita?",
-        "answer": "Son servicios exclusivos para suscriptores de 1 crédito estándar (2 créditos si es extremadamente grande: >100,000 SF, múltiples edificios, muchas salas separadas y múltiples alcances), con hasta 2 rondas de corrección en 7 días. Procesar mi proyecto convierte tus propios planos en un paquete completo de 6 entregables; Plano y propuesta de visita convierte bocetos a mano, fotos y notas en un plano digital limpio y plantilla de propuesta prellenada."
       }
     ]
   },
@@ -712,5 +628,21 @@
         "initials": "CM"
       }
     ]
+  },
+  "browseCtaSection": {
+    "eyebrow": "LEADS GRATIS EN CALIFORNIA",
+    "headline": "EXPLORA PROYECTOS EN CA.",
+    "description": "Busca leads gratis de epóxico, cemento uretano, concreto pulido y concreto sellado en California, luego desbloquea un paquete medido cuando estés listo para cotizar.",
+    "ctaLabel": "Ver proyectos en CA",
+    "spokesperson": {
+      "src": "/assets/hero/under-construction.webp?v=2",
+      "alt": "Señal de estudio en construcción con planos arquitectónicos enrollados, escalímetro y muestras de recubrimiento epóxico",
+      "width": 744,
+      "height": 711
+    },
+    "phoneCard": {
+      "eyebrow": "¿NECESITAS AYUDA?",
+      "badge": "MESA DE SOPORTE"
+    }
   }
 }
