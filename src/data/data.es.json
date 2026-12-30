@@ -696,6 +696,76 @@
       "cta": "Ver niveles de suscripción"
     }
   },
+  "pricingPage": {
+    "levelsHeadline": "Niveles de suscripción",
+    "levelsNote": "Plazos de 3 meses. 1 crédito desbloquea cualquier tamaño de proyecto elegible.",
+    "perMonth": "/ mes",
+    "creditsLabel": "créditos al mes",
+    "perProjectLabel": "por proyecto",
+    "termLabel": "por plazo de 3 meses",
+    "selectPlan": "Elegir plan (Fase 2)",
+    "levels": [
+      {
+        "id": "level1",
+        "name": "Nivel 1",
+        "creditsPerMonth": 2,
+        "monthlyPrice": 300,
+        "termTotal": 900,
+        "perProject": 150,
+        "extraCreditPrice": 130,
+        "featured": false,
+        "features": [
+          "Créditos extra a $130 c/u, vencen 1 mes después de la compra",
+          "1 crédito desbloquea un paquete completo, cualquier tamaño elegible",
+          "Procesar mi proyecto y Plano y propuesta de visita",
+          "Acceso permanente en Mis Proyectos y adendas gratis"
+        ]
+      },
+      {
+        "id": "level2",
+        "name": "Nivel 2",
+        "creditsPerMonth": 4,
+        "monthlyPrice": 500,
+        "termTotal": 1500,
+        "perProject": 125,
+        "extraCreditPrice": 115,
+        "featured": true,
+        "features": [
+          "Créditos extra a $115 c/u, vencen 1 mes después de la compra",
+          "1 crédito desbloquea un paquete completo, cualquier tamaño elegible",
+          "Procesar mi proyecto y Plano y propuesta de visita",
+          "Acceso permanente en Mis Proyectos y adendas gratis"
+        ]
+      },
+      {
+        "id": "level3",
+        "name": "Nivel 3",
+        "creditsPerMonth": 8,
+        "monthlyPrice": 800,
+        "termTotal": 2400,
+        "perProject": 100,
+        "extraCreditPrice": 100,
+        "featured": false,
+        "features": [
+          "Créditos extra a $100 c/u, vencen 1 mes después de la compra",
+          "1 crédito desbloquea un paquete completo, cualquier tamaño elegible",
+          "Procesar mi proyecto y Plano y propuesta de visita",
+          "Acceso permanente en Mis Proyectos y adendas gratis"
+        ]
+      }
+    ],
+    "billingTitle": "Reglas de plazo y facturación",
+    "billingItems": [
+      "Los plazos de 3 meses no se pueden cancelar una vez iniciados. La renovación se puede cancelar hasta 30 días antes de la fecha de renovación.",
+      "Primer cobro al registrarte (mes completo, sin prorrateo), luego cobro automático el día 1 de cada mes.",
+      "Los créditos mensuales vencen a las 11:59 PM hora del Pacífico al final del mes. Si te registras en los últimos 10 días del mes, hasta 3 créditos sin usar pasan al mes 2."
+    ],
+    "creditsTitle": "Créditos extra y servicios a pedido",
+    "creditsItems": [
+      "Los créditos extra ($130 / $115 / $100 según nivel) son solo para suscriptores, vencen 1 mes después de la compra y siempre se usa primero el crédito más próximo a vencer.",
+      "Procesar mi proyecto y Plano y propuesta de visita: solo suscriptores, 1 crédito estándar, 2 créditos si es extremadamente grande (más de 100,000 pies², varios edificios, muchas salas separadas, varios alcances), hasta 2 rondas de corrección en 7 días."
+    ]
+  },
   "startSection": {
     "eyebrow": "BÚSQUEDAS GUARDADAS Y SERVICIOS DE SUSCRIPTOR",
     "headline": "RECIBE LEADS LOS LUNES 7 AM O ACTIVA SERVICIOS.",

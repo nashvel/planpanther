@@ -12,52 +12,6 @@ interface PricingPageProps {
 
 type CalcSize = 'small' | 'medium' | 'large' | 'mixed';
 
-interface SubscriptionTier {
-  id: 'level1' | 'level2' | 'level3';
-  nameEn: string;
-  nameEs: string;
-  creditsPerMonth: number;
-  monthlyPrice: number;
-  termTotal: number;
-  perProject: number;
-  extraCreditPrice: number;
-  popular?: boolean;
-}
-
-const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
-  {
-    id: 'level1',
-    nameEn: 'Level 1',
-    nameEs: 'Nivel 1',
-    creditsPerMonth: 2,
-    monthlyPrice: 300,
-    termTotal: 900,
-    perProject: 150,
-    extraCreditPrice: 130,
-  },
-  {
-    id: 'level2',
-    nameEn: 'Level 2',
-    nameEs: 'Nivel 2',
-    creditsPerMonth: 4,
-    monthlyPrice: 500,
-    termTotal: 1500,
-    perProject: 125,
-    extraCreditPrice: 115,
-    popular: true,
-  },
-  {
-    id: 'level3',
-    nameEn: 'Level 3',
-    nameEs: 'Nivel 3',
-    creditsPerMonth: 8,
-    monthlyPrice: 800,
-    termTotal: 2400,
-    perProject: 100,
-    extraCreditPrice: 100,
-  },
-];
-
 const CASH_UNIT_PRICE: Record<CalcSize, number> = {
   small: 150,
   medium: 200,
@@ -74,6 +28,8 @@ export function PricingPage({
   const { lang, ui, data } = useLanguage();
   const isEs = lang === 'es';
   const snapshot = data.pricingSnapshot;
+  const pricing = data.pricingPage;
+  const subscriptionTiers = pricing.levels;
 
   const [jobsPerMonth, setJobsPerMonth] = useState<number>(4);
   const [typicalSize, setTypicalSize] = useState<CalcSize>('medium');
@@ -81,7 +37,7 @@ export function PricingPage({
   const calc = useMemo(() => {
     const cashMonthly = jobsPerMonth * CASH_UNIT_PRICE[typicalSize];
 
-    const tierOptions = SUBSCRIPTION_TIERS.map((tier) => {
+    const tierOptions = subscriptionTiers.map((tier) => {
       const extraNeeded = Math.max(0, jobsPerMonth - tier.creditsPerMonth);
       const subMonthly = tier.monthlyPrice + extraNeeded * tier.extraCreditPrice;
       return { tier, extraNeeded, subMonthly };
@@ -102,7 +58,7 @@ export function PricingPage({
       termSavings,
       isSmallParity,
     };
-  }, [jobsPerMonth, typicalSize]);
+  }, [jobsPerMonth, typicalSize, subscriptionTiers]);
 
   return (
     <div className="bg-background min-h-[80vh] pb-16 lg:pb-24">
@@ -175,158 +131,82 @@ export function PricingPage({
       </section>
 
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 pt-10 lg:pt-14 flex flex-col gap-14">
-        {/* 1. 3 Subscription Levels */}
+        {/* 1. PDF subscription levels */}
         <section id="subscription-levels" aria-labelledby="sub-tiers-heading">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-            <div>
-              <span className="eyebrow text-primary block mb-1.5">
-                {isEs ? 'PLANES DE SUSCRIPCIÓN (PLAZO DE 3 MESES)' : 'SUBSCRIPTION LEVELS (3-MONTH TERMS)'}
-              </span>
-              <h2 id="sub-tiers-heading" className="display text-3xl sm:text-4xl text-foreground">
-                {isEs ? '1 CRÉDITO DESBLOQUEA CUALQUIER PROYECTO ELEGIBLE.' : '1 CREDIT UNLOCKS ANY ELIGIBLE PROJECT.'}
-              </h2>
-            </div>
-            <span className="font-mono text-xs text-muted-foreground">
-              {isEs
-                ? 'Sin importar el tamaño · Acceso a servicios de suscriptor'
-                : 'Any project size · Unlocks subscriber-only services'}
-            </span>
+          <div className="mx-auto mb-10 max-w-[920px] text-center">
+            <h2
+              id="sub-tiers-heading"
+              className="text-[36px] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px]"
+            >
+              {pricing.levelsHeadline}
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{pricing.levelsNote}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SUBSCRIPTION_TIERS.map((tier) => (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {subscriptionTiers.map((tier) => (
               <article
                 key={tier.id}
-                className={`rounded-[28px] border-2 p-6 sm:p-8 flex flex-col justify-between gap-6 ${
-                  tier.popular ? 'border-primary bg-card' : 'border-transparent bg-muted'
+                className={`flex min-h-[460px] flex-col rounded-[28px] px-7 py-8 sm:px-8 ${
+                  tier.featured ? 'border-2 border-primary bg-card' : 'bg-muted'
                 }`}
               >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="display text-3xl text-foreground">
-                      {isEs ? tier.nameEs : tier.nameEn}
-                    </span>
-                    {tier.popular && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
-                        {isEs ? 'Más popular' : 'Most Popular'}
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <div className="flex items-baseline gap-1.5 tabular-nums">
-                      <span className="display text-5xl text-foreground">${tier.monthlyPrice}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {isEs ? '/ mes' : '/ mo'}
-                      </span>
-                    </div>
-                    <p className="font-mono text-xs text-primary font-semibold mt-1 tabular-nums">
-                      {tier.creditsPerMonth} {isEs ? 'créditos/mes' : 'credits/mo'} · ${tier.perProject}/
-                      {isEs ? 'proyecto' : 'project'}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1 tabular-nums">
-                      ${tier.termTotal.toLocaleString()}{' '}
-                      {isEs ? 'por plazo de 3 meses' : 'per 3-month term'}
-                    </p>
-                  </div>
-
-                  <ul className="pt-4 border-t border-border flex flex-col gap-2.5 text-sm text-foreground/90">
-                    <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        {isEs
-                          ? `Créditos extra: $${tier.extraCreditPrice} c/u (expiran en 1 mes)`
-                          : `Extra credits: $${tier.extraCreditPrice} each (expire 1 month after purchase)`}
-                      </span>
+                <p className="text-[18px] font-semibold text-foreground">{tier.name}</p>
+                <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-[52px] font-semibold leading-none tracking-[-0.04em] text-foreground tabular-nums">
+                    ${tier.monthlyPrice}
+                  </span>
+                  <span className="text-[15px] text-muted-foreground">{pricing.perMonth}</span>
+                </p>
+                <p className="mt-3 text-[15px] text-muted-foreground tabular-nums">
+                  {tier.creditsPerMonth} {pricing.creditsLabel} · ${tier.perProject} {pricing.perProjectLabel}
+                </p>
+                <p className="mt-1 text-[15px] text-muted-foreground tabular-nums">
+                  ${tier.termTotal.toLocaleString()} {pricing.termLabel}
+                </p>
+                <ul className="mt-8 flex flex-col gap-3.5">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-[15px] leading-snug text-foreground">
+                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#22c55e]" aria-hidden="true" />
+                      <span>{feature}</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        {isEs
-                          ? 'Desbloquea proyectos Pequeños, Medianos o Grandes por 1 crédito'
-                          : 'Unlock Small, Medium, or Large store projects for 1 credit'}
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        {isEs
-                          ? 'Incluye acceso a Procesar mi proyecto y Plano y propuesta de visita'
-                          : 'Unlocks Process my project & Job-walk plan and proposal'}
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckIcon className="size-4 text-[#22c55e] mt-0.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        {isEs
-                          ? 'Acceso permanente en Mis Proyectos + adendas y postores gratis'
-                          : 'Permanent My Projects access + free addenda & bidder updates'}
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-
+                  ))}
+                </ul>
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className={`h-12 w-full rounded-full text-[15px] font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer ${
-                    tier.popular
+                  className={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full text-[15px] font-semibold transition-colors cursor-pointer ${
+                    tier.featured
                       ? 'bg-primary text-primary-foreground hover:opacity-92'
                       : 'bg-card text-foreground shadow-sm hover:bg-background'
                   }`}
                 >
-                  <span>{isEs ? 'Elegir plan (Fase 2)' : 'Select plan (Phase 2)'}</span>
-                  <ArrowRightIcon className="size-4" aria-hidden="true" />
+                  {pricing.selectPlan}
                 </button>
               </article>
             ))}
           </div>
 
-          {/* Billing, Rollover & Extra Credits Rules */}
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="rounded-xl border border-border bg-card p-5 flex flex-col gap-2">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
-                {isEs ? 'REGLAS DE PLAZO Y FACTURACIÓN' : '3-MONTH TERM & BILLING RULES'}
+                {pricing.billingTitle}
               </span>
               <ul className="text-sm text-muted-foreground flex flex-col gap-1.5 leading-relaxed">
-                <li>
-                  •{' '}
-                  {isEs
-                    ? 'Plazos de 3 meses no cancelables una vez iniciados. Renovación cancelable hasta 30 días antes de la fecha de renovación.'
-                    : '3-month terms are non-cancellable once started. Renewal can be cancelled up to 30 days before the renewal date.'}
-                </li>
-                <li>
-                  •{' '}
-                  {isEs
-                    ? 'Primer cobro al registrarte (mes completo, sin prorrateo), luego cobro automático el día 1 de cada mes.'
-                    : 'First charge at sign-up (full first month, non-prorated), then billed automatically on the 1st of each month.'}
-                </li>
-                <li>
-                  •{' '}
-                  {isEs
-                    ? 'Los créditos mensuales vencen a las 11:59 PM hora del Pacífico al final del mes. Si te registras en los últimos 10 días del mes, hasta 3 créditos sin usar pasan al mes 2.'
-                    : 'Monthly credits expire at 11:59 PM Pacific at month end. If you sign up in the last 10 days of the month, up to 3 unused credits roll over into month 2.'}
-                </li>
+                {pricing.billingItems.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
               </ul>
             </div>
 
             <div className="rounded-xl border border-border bg-card p-5 flex flex-col gap-2">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
-                {isEs ? 'CRÉDITOS EXTRA Y SERVICIOS A PEDIDO' : 'EXTRA CREDITS & CLIENT-REQUESTED SERVICES'}
+                {pricing.creditsTitle}
               </span>
               <ul className="text-sm text-muted-foreground flex flex-col gap-1.5 leading-relaxed">
-                <li>
-                  •{' '}
-                  {isEs
-                    ? 'Créditos extra ($130 / $115 / $100 según nivel) disponibles solo para suscriptores activos; expiran 1 mes después de la compra y siempre se usa primero el crédito más próximo a vencer.'
-                    : 'Extra credits ($130 / $115 / $100 by tier) are for subscribers only, expire 1 month after purchase, and the closest-to-expiring credit is always used first.'}
-                </li>
-                <li>
-                  •{' '}
-                  {isEs
-                    ? 'Procesar mi proyecto y Plano y propuesta de visita: solo suscriptores · 1 crédito estándar · 2 créditos si es extremadamente grande (>100,000 pies², múltiples edificios, muchas salas separadas y múltiples alcances) · hasta 2 rondas de corrección en 7 días.'
-                    : 'Process my project & Job-walk plan and proposal: subscribers only · 1 credit standard · 2 credits if extremely large (>100,000 sq ft, multiple buildings, many separate rooms, multiple scopes) · up to 2 correction rounds within 7 days.'}
-                </li>
+                {pricing.creditsItems.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
               </ul>
             </div>
           </div>
@@ -414,7 +294,7 @@ export function PricingPage({
                   {isEs ? 'RECOMENDACIÓN' : 'RECOMMENDED TIER'}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-xs font-bold">
-                  {isEs ? calc.best.tier.nameEs : calc.best.tier.nameEn}
+                  {calc.best.tier.name}
                 </span>
               </div>
 

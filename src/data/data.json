@@ -696,6 +696,76 @@
       "cta": "See subscription levels"
     }
   },
+  "pricingPage": {
+    "levelsHeadline": "Subscription levels",
+    "levelsNote": "3-month terms. 1 credit unlocks any eligible project size.",
+    "perMonth": "/ mo",
+    "creditsLabel": "credits per month",
+    "perProjectLabel": "per project",
+    "termLabel": "per 3-month term",
+    "selectPlan": "Select plan (Phase 2)",
+    "levels": [
+      {
+        "id": "level1",
+        "name": "Level 1",
+        "creditsPerMonth": 2,
+        "monthlyPrice": 300,
+        "termTotal": 900,
+        "perProject": 150,
+        "extraCreditPrice": 130,
+        "featured": false,
+        "features": [
+          "Extra credits $130 each, expire 1 month after purchase",
+          "1 credit unlocks one full package, any eligible project size",
+          "Process my project and Job-walk plan and proposal",
+          "Permanent My Projects access plus free addenda updates"
+        ]
+      },
+      {
+        "id": "level2",
+        "name": "Level 2",
+        "creditsPerMonth": 4,
+        "monthlyPrice": 500,
+        "termTotal": 1500,
+        "perProject": 125,
+        "extraCreditPrice": 115,
+        "featured": true,
+        "features": [
+          "Extra credits $115 each, expire 1 month after purchase",
+          "1 credit unlocks one full package, any eligible project size",
+          "Process my project and Job-walk plan and proposal",
+          "Permanent My Projects access plus free addenda updates"
+        ]
+      },
+      {
+        "id": "level3",
+        "name": "Level 3",
+        "creditsPerMonth": 8,
+        "monthlyPrice": 800,
+        "termTotal": 2400,
+        "perProject": 100,
+        "extraCreditPrice": 100,
+        "featured": false,
+        "features": [
+          "Extra credits $100 each, expire 1 month after purchase",
+          "1 credit unlocks one full package, any eligible project size",
+          "Process my project and Job-walk plan and proposal",
+          "Permanent My Projects access plus free addenda updates"
+        ]
+      }
+    ],
+    "billingTitle": "3-month term and billing rules",
+    "billingItems": [
+      "3-month terms are non-cancellable once started. Renewal can be cancelled up to 30 days before the renewal date.",
+      "First charge at sign-up (full first month, non-prorated), then billed automatically on the 1st of each month.",
+      "Monthly credits expire at 11:59 PM Pacific at month end. If you sign up in the last 10 days of the month, up to 3 unused credits roll over into month 2."
+    ],
+    "creditsTitle": "Extra credits and client-requested services",
+    "creditsItems": [
+      "Extra credits ($130 / $115 / $100 by level) are for subscribers only, expire 1 month after purchase, and the closest-to-expiring credit is always used first.",
+      "Process my project and Job-walk plan and proposal: subscribers only, 1 credit standard, 2 credits if extremely large (over 100,000 sq ft, multiple buildings, many separate rooms, multiple scopes), up to 2 correction rounds within 7 days."
+    ]
+  },
   "startSection": {
     "eyebrow": "SAVED SEARCHES & SUBSCRIBER SERVICES",
     "headline": "GET MONDAY 7 AM LEADS OR UNLOCK SERVICES.",
