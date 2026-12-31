@@ -37,21 +37,21 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
                 className={`block h-auto w-full select-none ${mascotHop > 0 ? 'animate-panther-hop' : ''}`}
               />
             </button>
-          <div className="relative z-10 mx-auto w-full overflow-hidden rounded-[28px] bg-showcase xl:rounded-[48px] lg:h-[880px]">
+          <div className="relative z-10 mx-auto w-full overflow-hidden rounded-[28px] bg-showcase xl:rounded-[48px]">
             <p className="px-5 pt-8 text-center text-[13px] font-medium text-foreground/70 sm:pt-5 lg:pt-6">
               {showcase.tryLabel}
             </p>
 
-            <div className="px-4 pb-5 pt-4 lg:flex lg:h-[calc(880px-52px)] lg:items-center lg:px-8 lg:pb-8 lg:pt-5">
-              <div className="mx-auto flex h-[920px] w-full max-w-[1464px] flex-col overflow-hidden rounded-[20px] bg-card shadow-[0_18px_40px_rgba(7,16,26,0.16)] sm:h-[980px] lg:h-[640px]">
+            <div className="px-4 pb-5 pt-4 lg:px-8 lg:pb-8 lg:pt-5">
+              <div className="mx-auto flex w-full max-w-[1464px] flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_18px_40px_rgba(7,16,26,0.16)] lg:h-auto">
                 <TakeoffPreview />
               </div>
             </div>
           </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-xl">
+          <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="min-w-0 max-w-xl">
               <h2 id="takeoff-heading" className="text-[22px] font-semibold tracking-[-0.03em] text-foreground">
                 {showcase.name}
               </h2>
@@ -62,7 +62,7 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
             <button
               type="button"
               onClick={() => onOpenProject('260001')}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[15px] font-semibold text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[15px] font-semibold text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
             >
               <span>{showcase.cta}</span>
               <ArrowRightIcon className="size-4" aria-hidden="true" />

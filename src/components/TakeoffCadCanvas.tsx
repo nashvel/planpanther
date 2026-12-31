@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react';
 import { TOTAL_TAKEOFF_LF, TOTAL_TAKEOFF_SF } from '../data/planpantherData';
 import { BRAND } from '../config/brand';
 
@@ -11,6 +12,13 @@ export interface FloorplanCadSvgProps {
   scaleLabel?: string;
 }
 
+const HATCH: Record<string, string> = {
+  'EPX-1': 'url(#hatchEpx)',
+  'UC-1': 'url(#hatchUc)',
+  'PC-1': 'url(#hatchPc)',
+  'SC-1': 'url(#hatchSc)',
+};
+
 export function FloorplanCadSvg({
   activeCode,
   onHover,
@@ -20,298 +28,300 @@ export function FloorplanCadSvg({
   showGrid = true,
   scaleLabel = '1/8" = 1\'-0"',
 }: FloorplanCadSvgProps) {
-  const getZoneOpacity = (code: string) => {
-    if (!showFills) return 0;
-    if (!activeCode) return 0.45;
-    return activeCode === code ? 0.72 : 0.18;
+  const fillFor = (code: string) => {
+    if (!showFills) return 'transparent';
+    return HATCH[code] ?? 'transparent';
   };
 
-  const getZoneStrokeWidth = (code: string) => (activeCode === code ? 2.5 : 1.25);
+  const fillOpacity = (code: string) => {
+    if (!showFills) return 0;
+    if (!activeCode) return 1;
+    return activeCode === code ? 1 : 0.28;
+  };
+
+  const strokeFor = (code: string, color: string) => (activeCode === code ? color : '#1E293B');
+  const strokeWidth = (code: string) => (activeCode === code ? 2.4 : 1.15);
+
+  const zoneHandlers = (code: string) => ({
+    role: 'button' as const,
+    tabIndex: 0,
+    onMouseEnter: () => onHover(code),
+    onMouseLeave: () => onHover(null),
+    onClick: () => onToggle(code),
+    onKeyDown: (event: KeyboardEvent<SVGElement>) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onToggle(code);
+      }
+    },
+  });
 
   return (
     <svg
-      viewBox="0 0 860 520"
-      className="block h-auto max-h-full w-full select-none"
+      viewBox="0 0 980 640"
+      className="block h-auto w-full select-none"
       preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="Interactive California floor-coatings takeoff Sheet 260001"
     >
       <defs>
         <pattern id="sheetGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#D3DCE4" strokeWidth="0.4" strokeOpacity="0.35" />
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#D3DCE4" strokeWidth="0.4" strokeOpacity="0.45" />
         </pattern>
-        <pattern id="tileGrid" width="10" height="10" patternUnits="userSpaceOnUse">
-          <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#B45309" strokeWidth="0.35" strokeOpacity="0.3" />
+        <pattern id="hatchEpx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <rect width="7" height="7" fill="#D4E7F6" />
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#7EAFD0" strokeWidth="1.15" />
+        </pattern>
+        <pattern id="hatchUc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <rect width="7" height="7" fill="#F6D3C4" />
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#E39A7C" strokeWidth="1.15" />
+        </pattern>
+        <pattern id="hatchPc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <rect width="7" height="7" fill="#F8E6B4" />
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#D7B45A" strokeWidth="1.15" />
+        </pattern>
+        <pattern id="hatchSc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <rect width="7" height="7" fill="#C9EEEF" />
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#6FCBCD" strokeWidth="1.15" />
         </pattern>
       </defs>
 
-      {/* Outer Architectural Sheet Frame & Zone Border */}
-      <rect x="0" y="0" width="860" height="520" fill="#FFFFFF" />
-      <rect x="6" y="6" width="848" height="508" fill="none" stroke="#0B121A" strokeWidth="1.5" />
-      <rect x="14" y="14" width="832" height="492" fill="none" stroke="#0B121A" strokeWidth="0.85" />
-      {showGrid ? <rect x="14" y="14" width="700" height="492" fill="url(#sheetGrid)" /> : null}
+      <rect x="0" y="0" width="980" height="640" fill="#FFFFFF" />
+      <rect x="8" y="8" width="964" height="624" fill="none" stroke="#0B121A" strokeWidth="1.4" />
+      <rect x="16" y="16" width="948" height="608" fill="none" stroke="#0B121A" strokeWidth="0.7" />
+      {showGrid ? <rect x="16" y="16" width="724" height="608" fill="url(#sheetGrid)" /> : null}
 
-      {/* Sheet Border Zone Reference Ticks */}
-      <g fontFamily="Geist, sans-serif" fontSize="7" fill="#465463" textAnchor="middle">
-        <text x="120" y="12">4</text><text x="295" y="12">3</text><text x="470" y="12">2</text><text x="645" y="12">1</text>
-        <text x="120" y="512">4</text><text x="295" y="512">3</text><text x="470" y="512">2</text><text x="645" y="512">1</text>
-        <text x="10" y="135">C</text><text x="10" y="260">B</text><text x="10" y="385">A</text>
-      </g>
-
-      {/* Structural Column Grid Lines */}
       <g fontFamily="Geist, sans-serif" fontSize="9.5" fontWeight="600" fill="#0B121A" textAnchor="middle">
         {[
-          { label: 'A', x: 78 },
-          { label: 'B', x: 258 },
-          { label: 'C', x: 418 },
-          { label: 'D', x: 566 },
-          { label: 'E', x: 686 },
+          { label: 'A', x: 108 },
+          { label: 'B', x: 268 },
+          { label: 'C', x: 428 },
+          { label: 'D', x: 548 },
+          { label: 'E', x: 708 },
         ].map((col) => (
           <g key={col.label}>
-            <line x1={col.x} y1="54" x2={col.x} y2="442" stroke="#94A3B8" strokeWidth="0.75" strokeDasharray="8 3 1.5 3" />
-            <circle cx={col.x} cy="36" r="10" fill="#FFFFFF" stroke="#0B121A" strokeWidth="1.1" />
-            <text x={col.x} y="39.5">{col.label}</text>
+            <line x1={col.x} y1="62" x2={col.x} y2="492" stroke="#94A3B8" strokeWidth="0.7" strokeDasharray="7 3 1.5 3" />
+            <circle cx={col.x} cy="42" r="10" fill="#FFFFFF" stroke="#0B121A" strokeWidth="1.05" />
+            <text x={col.x} y="45.5">{col.label}</text>
           </g>
         ))}
-
         {[
-          { label: '1', y: 96 },
-          { label: '2', y: 252 },
-          { label: '3', y: 312 },
-          { label: '4', y: 428 },
+          { label: '1', y: 118 },
+          { label: '2', y: 268 },
+          { label: '3', y: 358 },
+          { label: '4', y: 478 },
         ].map((row) => (
           <g key={row.label}>
-            <line x1="50" y1={row.y} x2="698" y2={row.y} stroke="#94A3B8" strokeWidth="0.75" strokeDasharray="8 3 1.5 3" />
-            <circle cx="32" cy={row.y} r="10" fill="#FFFFFF" stroke="#0B121A" strokeWidth="1.1" />
-            <text x="32" y={row.y + 3.5}>{row.label}</text>
+            <line x1="62" y1={row.y} x2="724" y2={row.y} stroke="#94A3B8" strokeWidth="0.7" strokeDasharray="7 3 1.5 3" />
+            <circle cx="40" cy={row.y} r="10" fill="#FFFFFF" stroke="#0B121A" strokeWidth="1.05" />
+            <text x="40" y={row.y + 3.5}>{row.label}</text>
           </g>
         ))}
       </g>
 
-      {/* Architectural Dimension Strings */}
       <g stroke="#465463" strokeWidth="0.75" fontFamily="Geist, sans-serif" fontSize="8.5" fill="#465463" textAnchor="middle">
-        <line x1="78" y1="62" x2="686" y2="62" />
-        <line x1="74" y1="66" x2="82" y2="58" /><line x1="682" y1="66" x2="690" y2="58" />
-        <rect x="356" y="55" width="52" height="12" fill="#FFFFFF" stroke="none" />
-        <text x="382" y="64" stroke="none">148&apos;-0&quot;</text>
-
-        <line x1="78" y1="78" x2="686" y2="78" />
-        <line x1="74" y1="82" x2="82" y2="74" /><line x1="254" y1="82" x2="262" y2="74" />
-        <line x1="414" y1="82" x2="422" y2="74" /><line x1="562" y1="82" x2="570" y2="74" />
-        <line x1="682" y1="82" x2="690" y2="74" />
-        <text x="168" y="74.5" stroke="none">42&apos;-0&quot;</text>
-        <text x="338" y="74.5" stroke="none">36&apos;-0&quot;</text>
-        <text x="492" y="74.5" stroke="none">38&apos;-0&quot;</text>
-        <text x="626" y="74.5" stroke="none">32&apos;-0&quot;</text>
-
-        <line x1="54" y1="96" x2="54" y2="428" />
-        <line x1="50" y1="100" x2="58" y2="92" /><line x1="50" y1="432" x2="58" y2="424" />
-        <text x="47" y="262" stroke="none" transform="rotate(-90 47 262)">68&apos;-0&quot;</text>
+        <line x1="108" y1="68" x2="708" y2="68" />
+        <rect x="372" y="61" width="52" height="12" fill="#FFFFFF" stroke="none" />
+        <text x="398" y="70" stroke="none">148&apos;-0&quot;</text>
+        <line x1="108" y1="84" x2="708" y2="84" />
+        <line x1="104" y1="88" x2="112" y2="80" />
+        <line x1="264" y1="88" x2="272" y2="80" />
+        <line x1="424" y1="88" x2="432" y2="80" />
+        <line x1="544" y1="88" x2="552" y2="80" />
+        <line x1="704" y1="88" x2="712" y2="80" />
+        <text x="188" y="80.5" stroke="none">42&apos;-0&quot;</text>
+        <text x="348" y="80.5" stroke="none">36&apos;-0&quot;</text>
+        <text x="488" y="80.5" stroke="none">38&apos;-0&quot;</text>
+        <text x="628" y="80.5" stroke="none">32&apos;-0&quot;</text>
+        <line x1="58" y1="118" x2="58" y2="478" />
+        <text x="50" y="292" stroke="none" transform="rotate(-90 50 292)">68&apos;-0&quot;</text>
+        <text x="72" y="200" stroke="none" transform="rotate(-90 72 200)">32&apos;-0&quot;</text>
+        <text x="72" y="424" stroke="none" transform="rotate(-90 72 424)">36&apos;-0&quot;</text>
       </g>
 
-      {/* INTERACTIVE TAKEOFF FINISH ZONES */}
       <rect
-        role="button"
-        tabIndex={0}
+        {...zoneHandlers('EPX-1')}
         aria-label="EPX-1 Epoxy Coating, 24,800 SF"
-        x="78"
-        y="96"
-        width="340"
-        height="156"
-        fill="#1F86CD"
-        fillOpacity={getZoneOpacity('EPX-1')}
-        stroke="#1F86CD"
-        strokeWidth={getZoneStrokeWidth('EPX-1')}
-        onMouseEnter={() => onHover('EPX-1')}
-        onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('EPX-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('EPX-1'))}
-        className="cursor-pointer transition-all duration-150"
+        x="108"
+        y="118"
+        width="320"
+        height="360"
+        fill={fillFor('EPX-1')}
+        fillOpacity={fillOpacity('EPX-1')}
+        stroke={strokeFor('EPX-1', '#1F86CD')}
+        strokeWidth={strokeWidth('EPX-1')}
+        className="cursor-pointer"
       />
       <rect
-        role="button"
-        tabIndex={0}
+        {...zoneHandlers('UC-1')}
         aria-label="UC-1 Urethane Cement, 11,400 SF"
-        x="418"
-        y="96"
-        width="148"
-        height="156"
-        fill="#E87045"
-        fillOpacity={getZoneOpacity('UC-1')}
-        stroke="#E87045"
-        strokeWidth={getZoneStrokeWidth('UC-1')}
-        onMouseEnter={() => onHover('UC-1')}
-        onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('UC-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('UC-1'))}
-        className="cursor-pointer transition-all duration-150"
-      />
-      <rect
-        role="button"
-        tabIndex={0}
-        aria-label="CB-1 Integral Cove Base, 1,180 LF"
-        x="566"
-        y="96"
+        x="428"
+        y="118"
         width="120"
-        height="156"
-        fill="#9F7ED6"
-        fillOpacity={getZoneOpacity('CB-1')}
-        stroke="#9F7ED6"
-        strokeWidth={getZoneStrokeWidth('CB-1')}
-        onMouseEnter={() => onHover('CB-1')}
-        onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('CB-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('CB-1'))}
-        className="cursor-pointer transition-all duration-150"
+        height="240"
+        fill={fillFor('UC-1')}
+        fillOpacity={fillOpacity('UC-1')}
+        stroke={strokeFor('UC-1', '#E87045')}
+        strokeWidth={strokeWidth('UC-1')}
+        className="cursor-pointer"
       />
-      <path
-        role="button"
-        tabIndex={0}
-        aria-label="SC-1 Sealed Concrete, 5,600 SF"
-        d="M 78 252 H 566 V 312 H 258 V 428 H 78 Z"
-        fill="#16BBBC"
-        fillOpacity={getZoneOpacity('SC-1')}
-        stroke="#16BBBC"
-        strokeWidth={getZoneStrokeWidth('SC-1')}
-        onMouseEnter={() => onHover('SC-1')}
-        onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('SC-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('SC-1'))}
-        className="cursor-pointer transition-all duration-150"
-      />
-      <path
-        role="button"
-        tabIndex={0}
-        aria-label="PC-1 Polished Concrete, 6,200 SF"
-        d="M 258 312 H 512 V 428 H 436 V 444 H 334 V 428 H 258 Z"
-        fill="#E7B643"
-        fillOpacity={getZoneOpacity('PC-1')}
-        stroke="#E7B643"
-        strokeWidth={getZoneStrokeWidth('PC-1')}
-        onMouseEnter={() => onHover('PC-1')}
-        onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('PC-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('PC-1'))}
-        className="cursor-pointer transition-all duration-150"
-      />
-      <path d="M 258 312 H 512 V 428 H 436 V 444 H 334 V 428 H 258 Z" fill="url(#tileGrid)" pointerEvents="none" />
       <rect
-        role="button"
-        tabIndex={0}
-        aria-label="JF-1 Polyurea Joint Fill, 1,940 LF"
-        x="512"
-        y="252"
-        width="174"
-        height="176"
-        fill="#53BE70"
-        fillOpacity={getZoneOpacity('JF-1')}
-        stroke="#53BE70"
-        strokeWidth={getZoneStrokeWidth('JF-1')}
-        onMouseEnter={() => onHover('JF-1')}
-        onMouseLeave={() => onHover(null)}
-        onClick={() => onToggle('JF-1')}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onToggle('JF-1'))}
-        className="cursor-pointer transition-all duration-150"
+        {...zoneHandlers('SC-1')}
+        aria-label="SC-1 Sealed Concrete, 5,600 SF"
+        x="428"
+        y="358"
+        width="120"
+        height="120"
+        fill={fillFor('SC-1')}
+        fillOpacity={fillOpacity('SC-1')}
+        stroke={strokeFor('SC-1', '#16BBBC')}
+        strokeWidth={strokeWidth('SC-1')}
+        className="cursor-pointer"
+      />
+      <path
+        {...zoneHandlers('PC-1')}
+        aria-label="PC-1 Polished Concrete, 6,200 SF"
+        d="M 548 118 H 708 V 478 H 548 Z"
+        fill={fillFor('PC-1')}
+        fillOpacity={fillOpacity('PC-1')}
+        stroke={strokeFor('PC-1', '#E7B643')}
+        strokeWidth={strokeWidth('PC-1')}
+        className="cursor-pointer"
       />
 
-      {/* ARCHITECTURAL CAD INTERIOR DETAILS */}
-      <g fill="none" stroke="#1E293B" strokeWidth="0.7" opacity="0.6" pointerEvents="none">
-        <rect x="96" y="114" width="66" height="24" /><line x1="129" y1="114" x2="129" y2="138" />
-        <rect x="96" y="144" width="66" height="24" /><line x1="129" y1="144" x2="129" y2="168" />
-        <rect x="184" y="114" width="66" height="24" /><line x1="217" y1="114" x2="217" y2="138" />
-        <rect x="184" y="144" width="66" height="24" /><line x1="217" y1="144" x2="217" y2="168" />
-        <rect x="96" y="196" width="128" height="20" />
-        <rect x="296" y="132" width="88" height="36" rx="6" />
-        <circle cx="312" cy="126" r="4" /><circle cx="340" cy="126" r="4" /><circle cx="368" cy="126" r="4" />
-        <circle cx="312" cy="174" r="4" /><circle cx="340" cy="174" r="4" /><circle cx="368" cy="174" r="4" />
-        <polyline points="424,102 560,102 560,188" />
-        <line x1="424" y1="120" x2="542" y2="120" /><line x1="542" y1="120" x2="542" y2="188" />
-        <rect x="444" y="105" width="24" height="12" /><rect x="472" y="105" width="24" height="12" />
-        <rect x="422" y="100" width="140" height="148" stroke="#9A3412" strokeWidth="0.7" strokeDasharray="3 2" />
-        <rect x="596" y="106" width="80" height="72" />
-        <line x1="596" y1="142" x2="676" y2="142" strokeWidth="1.1" />
-        {[612, 622, 632, 642, 652, 662].map((sx) => (
-          <line key={sx} x1={sx} y1="106" x2={sx} y2="178" />
-        ))}
-        <polyline points="614,124 654,124 648,120" />
-        <rect x="84" y="318" width="20" height="96" /><rect x="87" y="346" width="12" height="18" />
-        <circle cx="152" cy="396" r="12" /><circle cx="212" cy="396" r="12" />
-        <path d="M 284 344 H 348 V 364 H 284 Z" />
-        <rect x="430" y="318" width="76" height="68" />
-        <line x1="468" y1="318" x2="468" y2="386" />
-        <line x1="430" y1="340" x2="468" y2="340" /><line x1="430" y1="362" x2="468" y2="362" />
-        <ellipse cx="442" cy="329" rx="6" ry="4" /><ellipse cx="442" cy="351" rx="6" ry="4" /><ellipse cx="442" cy="373" rx="6" ry="4" />
-        <circle cx="494" cy="332" r="4.5" /><circle cx="494" cy="352" r="4.5" /><circle cx="494" cy="372" r="4.5" />
-        <rect x="598" y="274" width="72" height="44" />
-        <line x1="598" y1="274" x2="670" y2="318" strokeDasharray="3 2" />
-        <line x1="670" y1="274" x2="598" y2="318" strokeDasharray="3 2" />
-        <rect x="614" y="376" width="54" height="36" />
+      <g fill="none" stroke="#9F7ED6" strokeWidth={activeCode === 'CB-1' ? 3.2 : 2} opacity={activeCode && activeCode !== 'CB-1' ? 0.35 : 0.95} pointerEvents="none">
+        <rect x="114" y="124" width="308" height="348" />
+        <rect x="434" y="124" width="108" height="228" />
+        <rect x="434" y="364" width="108" height="108" />
+        <rect x="554" y="124" width="148" height="348" />
+      </g>
+      <path
+        {...zoneHandlers('CB-1')}
+        aria-label="CB-1 Integral Cove Base, 1,180 LF"
+        d="M 114 124 H 422 V 472 H 114 Z M 434 124 H 542 V 352 H 434 Z M 434 364 H 542 V 472 H 434 Z M 554 124 H 702 V 472 H 554 Z"
+        fill="none"
+        stroke="transparent"
+        strokeWidth="10"
+        className="cursor-pointer"
+      />
+
+      <g fill="none" stroke="#53BE70" strokeWidth={activeCode === 'JF-1' ? 2.4 : 1.5} strokeDasharray="7 4" opacity={activeCode && activeCode !== 'JF-1' ? 0.3 : 0.95} pointerEvents="none">
+        <line x1="108" y1="268" x2="428" y2="268" />
+        <line x1="108" y1="358" x2="428" y2="358" />
+        <line x1="268" y1="118" x2="268" y2="478" />
+        <line x1="428" y1="238" x2="548" y2="238" />
+        <line x1="548" y1="268" x2="708" y2="268" />
+        <line x1="628" y1="118" x2="628" y2="478" />
+      </g>
+      <g fill="#1E293B" pointerEvents="none">
+        <rect x="262" y="262" width="12" height="12" />
+        <rect x="262" y="352" width="12" height="12" />
+        <rect x="102" y="262" width="12" height="12" />
+        <rect x="422" y="262" width="12" height="12" />
+      </g>
+      <path
+        {...zoneHandlers('JF-1')}
+        aria-label="JF-1 Polyurea Joint Fill, 1,940 LF"
+        d="M 108 268 H 428 M 108 358 H 428 M 268 118 V 478 M 428 238 H 548 M 548 268 H 708 M 628 118 V 478"
+        fill="none"
+        stroke="transparent"
+        strokeWidth="12"
+        className="cursor-pointer"
+      />
+
+      <g fill="none" stroke="#334155" strokeWidth="0.8" opacity="0.7" pointerEvents="none">
+        <rect x="128" y="142" width="54" height="28" strokeDasharray="3 2" />
+        <rect x="196" y="142" width="54" height="28" strokeDasharray="3 2" />
+        <line x1="168" y1="300" x2="168" y2="390" strokeWidth="3" stroke="#94A3B8" />
+        <line x1="318" y1="300" x2="318" y2="390" strokeWidth="3" stroke="#94A3B8" />
+        <line x1="456" y1="188" x2="520" y2="188" strokeWidth="2.4" stroke="#C2410C" />
+        <line x1="456" y1="286" x2="520" y2="286" strokeWidth="2.4" stroke="#C2410C" />
+        <path d="M 560 300 H 620 V 360 H 560 Z" />
+        <path d="M 640 300 H 696 V 348 H 640 Z" />
+        <path d="M 560 372 H 604 V 430 H 560 Z" />
+        <path d="M 616 372 H 696 V 456 H 616 Z" />
+        <path d="M 640 348 V 372" />
+        <path d="M 604 400 H 616" />
+        <circle cx="676" cy="404" r="7" />
+        <circle cx="676" cy="428" r="7" />
       </g>
 
-      {/* Double-Line Exterior Walls, Glazing & Partitions */}
       <g fill="none" stroke="#0B121A" strokeLinecap="square" pointerEvents="none">
-        <path d="M 78 96 H 686 V 428 H 436 V 444 H 334 V 428 H 78 Z" strokeWidth="4" />
-        <path d="M 74 92 H 690 V 432 H 440 V 448 H 330 V 432 H 74 Z" strokeWidth="0.9" />
-        <line x1="110" y1="94" x2="240" y2="94" stroke="#0071B6" strokeWidth="1.6" />
-        <line x1="280" y1="94" x2="400" y2="94" stroke="#0071B6" strokeWidth="1.6" />
-        <line x1="440" y1="94" x2="546" y2="94" stroke="#0071B6" strokeWidth="1.6" />
-        <line x1="76" y1="120" x2="76" y2="230" stroke="#0071B6" strokeWidth="1.6" />
-        <line x1="78" y1="252" x2="686" y2="252" strokeWidth="2.2" />
-        <line x1="272" y1="96" x2="272" y2="252" strokeWidth="1.8" />
-        <line x1="418" y1="96" x2="418" y2="252" strokeWidth="2.2" />
-        <line x1="566" y1="96" x2="566" y2="252" strokeWidth="2.2" />
-        <line x1="258" y1="312" x2="512" y2="312" strokeWidth="2.2" />
-        <line x1="258" y1="312" x2="258" y2="428" strokeWidth="2.2" />
-        <line x1="512" y1="252" x2="512" y2="428" strokeWidth="2.2" />
+        <path d="M 108 118 H 708 V 478 H 108 Z" strokeWidth="3.4" />
+        <path d="M 104 114 H 712 V 482 H 104 Z" strokeWidth="0.8" />
+        <line x1="428" y1="118" x2="428" y2="478" strokeWidth="2.2" />
+        <line x1="548" y1="118" x2="548" y2="478" strokeWidth="2.2" />
+        <line x1="428" y1="358" x2="548" y2="358" strokeWidth="2" />
+        <path d="M 96 478 H 128 V 508 H 96 Z" strokeWidth="1.2" />
+        <line x1="100" y1="484" x2="124" y2="484" />
+        <line x1="100" y1="490" x2="124" y2="490" />
+        <line x1="100" y1="496" x2="124" y2="496" />
+        <line x1="100" y1="502" x2="124" y2="502" />
       </g>
 
-      {/* Structural Steel Columns */}
       <g fill="#0B121A" pointerEvents="none">
-        {[74, 254, 414, 562, 682].map((cx) => (
+        {[104, 264, 424, 544, 704].map((cx) => (
           <g key={cx}>
-            <rect x={cx} y="92" width="8" height="8" />
-            <rect x={cx} y="248" width="8" height="8" />
+            <rect x={cx} y="114" width="8" height="8" />
+            <rect x={cx} y="474" width="8" height="8" />
           </g>
         ))}
-        <rect x="74" y="424" width="8" height="8" />
-        <rect x="254" y="424" width="8" height="8" />
-        <rect x="682" y="424" width="8" height="8" />
+        <rect x="424" y="264" width="8" height="8" />
+        <rect x="424" y="354" width="8" height="8" />
       </g>
 
-      {/* Architectural Door Swings */}
       <g fill="none" stroke="#0B121A" strokeWidth="0.9" pointerEvents="none">
-        <line x1="164" y1="252" x2="164" y2="228" /><path d="M 164 228 A 24 24 0 0 1 188 252" strokeDasharray="2 2" />
-        <line x1="312" y1="252" x2="312" y2="228" /><path d="M 312 228 A 24 24 0 0 1 336 252" strokeDasharray="2 2" />
-        <line x1="454" y1="252" x2="454" y2="230" /><path d="M 454 230 A 22 22 0 0 1 476 252" strokeDasharray="2 2" />
-        <line x1="498" y1="252" x2="498" y2="230" /><path d="M 498 230 A 22 22 0 0 0 476 252" strokeDasharray="2 2" />
-        <line x1="598" y1="252" x2="598" y2="228" /><path d="M 598 228 A 24 24 0 0 1 622 252" strokeDasharray="2 2" />
-        <line x1="364" y1="444" x2="364" y2="422" /><path d="M 364 422 A 22 22 0 0 1 386 444" strokeDasharray="2 2" />
-        <line x1="408" y1="444" x2="408" y2="422" /><path d="M 408 422 A 22 22 0 0 0 386 444" strokeDasharray="2 2" />
-        <line x1="512" y1="274" x2="536" y2="274" /><path d="M 536 274 A 24 24 0 0 1 512 298" strokeDasharray="2 2" />
+        <path d="M 400 268 A 22 22 0 0 1 422 246" />
+        <path d="M 548 330 A 20 20 0 0 0 568 350" />
+        <path d="M 620 300 A 16 16 0 0 1 636 316" />
       </g>
 
-      {/* Room Callout Tags */}
       {showNotes ? (
-      <g fontFamily="Geist, sans-serif" fill="#0B121A" pointerEvents="none">
-        {[
-          { x: 132, y: 160, w: 122, title: 'EPX-1 · 24,800 SF', sub: '101 PACKAGING + BAY' },
-          { x: 432, y: 160, w: 118, title: 'UC-1 · 11,400 SF', sub: '104 WASHDOWN + COLD' },
-          { x: 576, y: 196, w: 102, title: 'CB-1 · 1,180 LF', sub: '105 6" COVE BASE' },
-          { x: 118, y: 330, w: 122, title: 'SC-1 · 5,600 SF', sub: '106 DRY STORAGE' },
-          { x: 304, y: 376, w: 116, title: 'PC-1 · 6,200 SF', sub: '107 SHOWROOM + LOBBY' },
-          { x: 526, y: 334, w: 118, title: 'JF-1 · 1,940 LF', sub: '110 CONTROL JOINTS' },
-        ].map((tag) => (
-          <g key={tag.title}>
-            <rect x={tag.x} y={tag.y} width={tag.w} height="32" rx="2" fill="#FFFFFF" fillOpacity="0.94" stroke="#0B121A" strokeWidth="0.9" />
-            <text x={tag.x + tag.w / 2} y={tag.y + 13} textAnchor="middle" fontSize="9.5" fontWeight="600">{tag.title}</text>
-            <text x={tag.x + tag.w / 2} y={tag.y + 25} textAnchor="middle" fontSize="8" fill="#465463">{tag.sub}</text>
+        <g fontFamily="Geist, sans-serif" fill="#0B121A" pointerEvents="none">
+          {[
+            { x: 188, y: 286, w: 128, title: 'EPX-1 · 24,800 SF', sub: '101 PACKAGING + BAY', code: 'EPX-1' },
+            { x: 436, y: 214, w: 104, title: 'UC-1 · 11,400 SF', sub: '104 WASHDOWN + COLD', code: 'UC-1' },
+            { x: 572, y: 168, w: 112, title: 'PC-1 · 6,200 SF', sub: '107 SHOWROOM + LOBBY', code: 'PC-1' },
+            { x: 436, y: 392, w: 104, title: 'SC-1 · 5,600 SF', sub: '106 DRY STORAGE', code: 'SC-1' },
+          ].map((tag) => (
+            <g key={tag.title}>
+              <rect
+                x={tag.x}
+                y={tag.y}
+                width={tag.w}
+                height="30"
+                rx="2"
+                fill="#FFFFFF"
+                fillOpacity="0.95"
+                stroke={activeCode === tag.code ? '#0071B6' : '#0B121A'}
+                strokeWidth="0.9"
+              />
+              <text x={tag.x + tag.w / 2} y={tag.y + 12} textAnchor="middle" fontSize="9" fontWeight="600">{tag.title}</text>
+              <text x={tag.x + tag.w / 2} y={tag.y + 23} textAnchor="middle" fontSize="7.4" fill="#465463">{tag.sub}</text>
+            </g>
+          ))}
+          <g
+            {...zoneHandlers('CB-1')}
+            className="cursor-pointer"
+            pointerEvents="all"
+          >
+            <rect x="156" y="492" width="118" height="32" rx="3" fill="#F3EEFB" stroke="#9F7ED6" strokeWidth={activeCode === 'CB-1' ? 1.8 : 1} />
+            <text x="215" y="505" textAnchor="middle" fontSize="9" fontWeight="600">CB-1 · 1,180 LF</text>
+            <text x="215" y="517" textAnchor="middle" fontSize="7.4" fill="#465463">105 6&quot; COVE BASE</text>
           </g>
-        ))}
-      </g>
+          <g
+            {...zoneHandlers('JF-1')}
+            className="cursor-pointer"
+            pointerEvents="all"
+          >
+            <rect x="292" y="492" width="128" height="32" rx="3" fill="#EAF8EE" stroke="#53BE70" strokeWidth={activeCode === 'JF-1' ? 1.8 : 1} />
+            <text x="356" y="505" textAnchor="middle" fontSize="9" fontWeight="600">JF-1 · 1,940 LF</text>
+            <text x="356" y="517" textAnchor="middle" fontSize="7.4" fill="#465463">110 CONTROL JOINTS</text>
+          </g>
+        </g>
       ) : null}
 
-      {/* Graphic Scale Bar & North Arrow */}
-      <g transform="translate(78, 464)">
+      <g transform="translate(108, 556)">
         <text x="0" y="0" fontFamily="Geist, sans-serif" fontSize="9.5" fontWeight="600" fill="#0B121A">1 // CA FLOOR COATINGS PLAN</text>
         <rect x="0" y="8" width="36" height="5" fill="#0B121A" />
         <rect x="36" y="8" width="36" height="5" fill="#FFFFFF" stroke="#0B121A" strokeWidth="0.85" />
@@ -324,54 +334,52 @@ export function FloorplanCadSvg({
         </g>
       </g>
 
-      <g transform="translate(668, 474)">
+      <g transform="translate(690, 568)">
         <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#0B121A" strokeWidth="1.1" />
         <polygon points="0,-10 4,3 0,0.5 -4,3" fill="#0071B6" />
         <text x="0" y="11" textAnchor="middle" fontFamily="Geist, sans-serif" fontSize="7.5" fontWeight="600" fill="#0B121A">N</text>
       </g>
 
-      {/* VERTICAL ARCHITECTURAL TITLE BLOCK */}
       <g fontFamily="Geist, sans-serif">
-        <rect x="714" y="14" width="132" height="492" fill="#F8FAFD" stroke="#0B121A" strokeWidth="1" />
-        <text x="722" y="32" fontSize="8" fontWeight="600" fill="#0B121A">GENERAL NOTES</text>
-        <line x1="714" y1="38" x2="846" y2="38" stroke="#0B121A" strokeWidth="0.75" />
-        <g fontSize="6.8" fill="#465463">
-          <text x="722" y="52">1. VERIFY SLAB MOISTURE</text>
-          <text x="722" y="62">   PER ASTM F2170 / MVE.</text>
-          <text x="722" y="76">2. SHOT-BLAST CSP 3–4</text>
-          <text x="722" y="86">   BEFORE EPX &amp; UC.</text>
-          <text x="722" y="100">3. INCLUDE 6&quot; CANT COVE</text>
-          <text x="722" y="110">   IN WASHDOWN ROOMS.</text>
-          <text x="722" y="124">4. POLYUREA JOINT FILL</text>
-          <text x="722" y="134">   AT SAW-CUT JOINTS.</text>
+        <rect x="736" y="16" width="228" height="608" fill="#F8FAFD" stroke="#0B121A" strokeWidth="1" />
+        <text x="748" y="38" fontSize="11" fontWeight="700" fill="#0B121A">GENERAL NOTES</text>
+        <line x1="736" y1="46" x2="964" y2="46" stroke="#0B121A" strokeWidth="0.75" />
+        <g fontSize="8.4" fill="#465463">
+          <text x="748" y="64">1. VERIFY SLAB MOISTURE</text>
+          <text x="748" y="76">PER ASTM F2170 / MVE.</text>
+          <text x="748" y="96">2. SHOT-BLAST CSP 3–4</text>
+          <text x="748" y="108">BEFORE EPX &amp; UC.</text>
+          <text x="748" y="128">3. INCLUDE 6&quot; CANT COVE IN</text>
+          <text x="748" y="140">WASHDOWN ROOMS.</text>
+          <text x="748" y="160">4. POLYUREA JOINT FILL AT</text>
+          <text x="748" y="172">SAW-CUT JOINTS.</text>
         </g>
-        <line x1="714" y1="150" x2="846" y2="150" stroke="#0B121A" strokeWidth="0.85" />
-        <text x="722" y="164" fontSize="8" fontWeight="600" fill="#0B121A">REVISIONS</text>
-        <line x1="714" y1="170" x2="846" y2="170" stroke="#0B121A" strokeWidth="0.75" />
-        <g fontSize="7" fill="#465463">
-          <text x="722" y="183">01  12/19  ISSUED FOR BID</text>
-          <text x="722" y="196" fill="#0071B6" fontWeight="600">02  12/26  ADDENDUM 01</text>
+        <line x1="736" y1="190" x2="964" y2="190" stroke="#0B121A" strokeWidth="0.85" />
+        <text x="748" y="208" fontSize="11" fontWeight="700" fill="#0B121A">REVISIONS</text>
+        <line x1="736" y1="216" x2="964" y2="216" stroke="#0B121A" strokeWidth="0.75" />
+        <g fontSize="9" fill="#465463">
+          <text x="748" y="234">01  12/19  ISSUED FOR BID</text>
+          <text x="748" y="250" fill="#0071B6" fontWeight="600">02  12/26  ADDENDUM 01</text>
         </g>
-        <line x1="714" y1="212" x2="846" y2="212" stroke="#0B121A" strokeWidth="0.85" />
-        <text x="722" y="226" fontSize="8" fontWeight="600" fill="#0B121A">COATINGS TAKEOFF</text>
-        <line x1="714" y1="232" x2="846" y2="232" stroke="#0B121A" strokeWidth="0.75" />
-        <text x="722" y="248" fontSize="7.5" fill="#465463">COATED AREA:</text>
-        <text x="722" y="261" fontSize="10" fontWeight="600" fill="#0071B6">{TOTAL_TAKEOFF_SF.toLocaleString()} SF</text>
-        <text x="722" y="278" fontSize="7.5" fill="#465463">COVE + JOINTS:</text>
-        <text x="722" y="291" fontSize="10" fontWeight="600" fill="#0B121A">{TOTAL_TAKEOFF_LF.toLocaleString()} LF</text>
-        <line x1="714" y1="310" x2="846" y2="310" stroke="#0B121A" strokeWidth="0.85" />
-        <text x="722" y="324" fontSize="7" fill="#465463">PROJECT</text>
-        <text x="722" y="336" fontSize="8" fontWeight="600" fill="#0B121A">VALLEY COLD STORAGE</text>
-        <text x="722" y="347" fontSize="7.5" fill="#465463">SACRAMENTO, CA</text>
-        <line x1="714" y1="360" x2="846" y2="360" stroke="#0B121A" strokeWidth="0.75" />
-        <text x="722" y="374" fontSize="7" fill="#465463">SCALE: {scaleLabel}</text>
-        <text x="722" y="388" fontSize="7" fill="#465463">BY: {BRAND.name.toUpperCase()}</text>
-        <text x="722" y="402" fontSize="7" fill="#465463">CHECKED: J.R.</text>
-        <text x="722" y="416" fontSize="7" fill="#465463">DATE: 12/26/26</text>
-        <rect x="714" y="432" width="132" height="74" fill="#07101A" />
-        <text x="780" y="448" textAnchor="middle" fontSize="7.5" fill="#A1B0BD">PROJECT CODE</text>
-        <text x="780" y="476" textAnchor="middle" fontSize="22" fontWeight="700" fill="#FFFFFF">260001</text>
-        <text x="780" y="494" textAnchor="middle" fontSize="7" fill="#4BAEED">CA FLOOR COATINGS</text>
+        <line x1="736" y1="268" x2="964" y2="268" stroke="#0B121A" strokeWidth="0.85" />
+        <text x="748" y="286" fontSize="11" fontWeight="700" fill="#0B121A">COATINGS TAKEOFF</text>
+        <line x1="736" y1="294" x2="964" y2="294" stroke="#0B121A" strokeWidth="0.75" />
+        <text x="748" y="314" fontSize="9" fill="#465463">COATED AREA:</text>
+        <text x="748" y="330" fontSize="13" fontWeight="700" fill="#0B121A">{TOTAL_TAKEOFF_SF.toLocaleString()} SF</text>
+        <text x="748" y="350" fontSize="9" fill="#465463">COVE + JOINTS:</text>
+        <text x="748" y="366" fontSize="13" fontWeight="700" fill="#0B121A">{TOTAL_TAKEOFF_LF.toLocaleString()} LF</text>
+        <line x1="736" y1="384" x2="964" y2="384" stroke="#0B121A" strokeWidth="0.85" />
+        <text x="748" y="402" fontSize="8.5" fill="#465463">PROJECT</text>
+        <text x="748" y="418" fontSize="11" fontWeight="700" fill="#0B121A">VALLEY COLD STORAGE</text>
+        <text x="748" y="434" fontSize="9" fill="#465463">SACRAMENTO, CA</text>
+        <line x1="736" y1="450" x2="964" y2="450" stroke="#0B121A" strokeWidth="0.75" />
+        <text x="748" y="468" fontSize="9" fill="#465463">SCALE: {scaleLabel}</text>
+        <text x="748" y="484" fontSize="9" fill="#465463">BY: {BRAND.name.toUpperCase()}</text>
+        <text x="748" y="500" fontSize="9" fill="#465463">CHECKED: J.R.</text>
+        <text x="748" y="516" fontSize="9" fill="#465463">DATE: 12/26/26</text>
+        <rect x="736" y="536" width="228" height="88" fill="#07101A" />
+        <text x="850" y="560" textAnchor="middle" fontSize="8.5" fill="#A1B0BD">PROJECT CODE: 260001</text>
+        <text x="850" y="590" textAnchor="middle" fontSize="16" fontWeight="700" fill="#FFFFFF">CA FLOOR COATINGS</text>
       </g>
     </svg>
   );

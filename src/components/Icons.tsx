@@ -381,6 +381,30 @@ export function HistoryIcon(props: IconProps) {
   );
 }
 
+export function RefreshIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 4.25a7.75 7.75 0 0 1 7.2 4.86.75.75 0 1 1-1.4.54A6.25 6.25 0 0 0 6.7 8.1l1.55.02a.75.75 0 0 1 0 1.5H5.1A.75.75 0 0 1 4.35 8.87V5.72a.75.75 0 0 1 1.5 0v1.3A7.73 7.73 0 0 1 12 4.25Zm7.65 9.88a.75.75 0 0 1 .75.75v3.15a.75.75 0 0 1-1.5 0v-1.3A7.75 7.75 0 0 1 4.8 14.9a.75.75 0 1 1 1.4-.54 6.25 6.25 0 0 0 11.1 1.55l-1.55-.02a.75.75 0 0 1 0-1.5h3.15a.75.75 0 0 1 .75.74Z" />
+    </svg>
+  );
+}
+
+export function PuzzleIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M9.25 3.5A2.25 2.25 0 0 1 11.5 5.75V7h2.75A1.75 1.75 0 0 1 16 8.75V11h1.25a2.25 2.25 0 1 1 0 4.5H16v2.75A1.75 1.75 0 0 1 14.25 20H11.5v-1.25a2.25 2.25 0 1 0-4.5 0V20H5.75A1.75 1.75 0 0 1 4 18.25V15.5h1.25a2.25 2.25 0 1 0 0-4.5H4V8.75C4 7.78 4.78 7 5.75 7H8.5V5.75A2.25 2.25 0 0 1 9.25 3.5Z" />
+    </svg>
+  );
+}
+
+export function UserIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 3.25a4.25 4.25 0 1 1 0 8.5 4.25 4.25 0 0 1 0-8.5ZM6.2 19.1c.7-2.55 3.02-4.35 5.8-4.35s5.1 1.8 5.8 4.35a.9.9 0 0 1-.87 1.15H7.07a.9.9 0 0 1-.87-1.15Z" />
+    </svg>
+  );
+}
+
 export function GoogleIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
