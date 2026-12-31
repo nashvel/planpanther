@@ -340,6 +340,47 @@ export function LockIcon(props: IconProps) {
   );
 }
 
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 3.25a.75.75 0 0 1 .75.75v9.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 0 1 1.06-1.06l2.72 2.72V4A.75.75 0 0 1 12 3.25Z" />
+      <path d="M5 16.25a.75.75 0 0 1 .75.75v1.5c0 .69.56 1.25 1.25 1.25h10c.69 0 1.25-.56 1.25-1.25V17a.75.75 0 0 1 1.5 0v1.5A2.75 2.75 0 0 1 17 21.25H7A2.75 2.75 0 0 1 4.25 18.5V17a.75.75 0 0 1 .75-.75Z" />
+    </svg>
+  );
+}
+
+export function PencilIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M16.86 3.49a2.25 2.25 0 0 1 3.18 3.18l-1.1 1.1-3.18-3.18 1.1-1.1ZM14.7 5.65l3.18 3.18-8.7 8.7-3.9.72.72-3.9 8.7-8.7Z" />
+    </svg>
+  );
+}
+
+export function FilterIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M4.5 5.25A.75.75 0 0 1 5.25 4.5h13.5a.75.75 0 0 1 .53 1.28L14.25 10.8v6.45a.75.75 0 0 1-1.14.64l-3-1.8A.75.75 0 0 1 9.75 15.4V10.8L4.72 5.78a.75.75 0 0 1-.22-.53Z" />
+    </svg>
+  );
+}
+
+export function TableIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M4.5 5.25A1.75 1.75 0 0 1 6.25 3.5h11.5A1.75 1.75 0 0 1 19.5 5.25v13.5a1.75 1.75 0 0 1-1.75 1.75H6.25A1.75 1.75 0 0 1 4.5 18.75V5.25ZM6 8.5h12V5.25a.25.25 0 0 0-.25-.25H6.25a.25.25 0 0 0-.25.25V8.5Zm0 1.5v3.25h5.25V10H6Zm6.75 0v3.25H18V10h-5.25ZM6 14.75v4c0 .14.11.25.25.25H11.25v-4.25H6Zm6.75 0V19h5c.14 0 .25-.11.25-.25v-4H12.75Z" />
+    </svg>
+  );
+}
+
+export function HistoryIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M12 3.25a8.75 8.75 0 1 1-8.2 5.72.75.75 0 1 1 1.4.52A7.25 7.25 0 1 0 12 4.75c-1.7 0-3.26.59-4.48 1.57l1.4 1.4A.75.75 0 0 1 8.4 9H4.25A.75.75 0 0 1 3.5 8.25V4.1a.75.75 0 0 1 1.28-.53l1.2 1.2A8.72 8.72 0 0 1 12 3.25Zm0 4a.75.75 0 0 1 .75.75v3.69l2.28 1.32a.75.75 0 1 1-.76 1.3l-2.65-1.53A.75.75 0 0 1 11.25 12V8A.75.75 0 0 1 12 7.25Z" />
+    </svg>
+  );
+}
+
 export function GoogleIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>

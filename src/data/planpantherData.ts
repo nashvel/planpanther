@@ -9,6 +9,7 @@ export interface TakeoffZoneItem {
   code: string;
   name: string;
   spec: string;
+  csi?: string;
   areaSf: number;
   baseLf: number;
   colorVar: string;

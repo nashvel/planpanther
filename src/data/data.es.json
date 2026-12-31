@@ -348,6 +348,39 @@
         { "name": "Adenda 01", "kind": "Adendas" },
         { "name": "Formulario e instrucciones de oferta", "kind": "Oferta" }
       ]
+    },
+    "takeoff": {
+      "export": "Exportar (PDF/XLSX)",
+      "editScale": "Editar escala",
+      "layers": "Capas",
+      "auditLog": "Bitácora",
+      "recalculate": "Recalcular",
+      "recalculating": "Recalculando…",
+      "measuredAreas": "Áreas medidas",
+      "measuredSubtitle": "4 alcances de recubrimiento + pies lineales",
+      "filter": "Filtrar alcances",
+      "filterAll": "Todos los alcances",
+      "filterArea": "Alcances de área",
+      "filterLinear": "Alcances lineales",
+      "tableView": "Vista de tabla",
+      "listView": "Vista de lista",
+      "csv": "CSV",
+      "totalCoated": "Área total recubierta:",
+      "totalLinear": "Total lineal:",
+      "exportReport": "Exportar reporte detallado",
+      "linearScope": "Alcance lineal",
+      "layerFills": "Rellenos de acabado",
+      "layerNotes": "Etiquetas de espacio",
+      "layerGrid": "Cuadrícula de hoja",
+      "scaleEighth": "1/8\" = 1'-0\"",
+      "scaleQuarter": "1/4\" = 1'-0\"",
+      "auditTitle": "Bitácora",
+      "auditClose": "Cerrar",
+      "exportReady": "CSV de muestra del takeoff descargado para esta vista previa.",
+      "auditEntries": [
+        { "date": "12/19", "detail": "Emitido para oferta" },
+        { "date": "12/26", "detail": "Adenda 01" }
+      ]
     }
   },
   "bottleneck": {
@@ -364,6 +397,7 @@
         "code": "EPX-1",
         "name": "Recubrimiento Epóxico",
         "spec": "3 Capas Broadcast · 1/8\" Alto Espesor",
+        "csi": "CSI 09 67 23",
         "areaSf": 24800,
         "baseLf": 1840,
         "colorVar": "var(--finish-1)"
@@ -372,6 +406,7 @@
         "code": "UC-1",
         "name": "Cemento Uretano",
         "spec": "1/4\" Choque Térmico · Zócalo 6\"",
+        "csi": "CSI 09 67 13",
         "areaSf": 11400,
         "baseLf": 1120,
         "colorVar": "var(--finish-4)"
@@ -380,6 +415,7 @@
         "code": "PC-1",
         "name": "Concreto Pulido",
         "spec": "Grano 800 Sal y Pimienta · Densificado",
+        "csi": "CSI 09 61 19",
         "areaSf": 6200,
         "baseLf": 640,
         "colorVar": "var(--finish-3)"
@@ -388,6 +424,7 @@
         "code": "SC-1",
         "name": "Concreto Sellado",
         "spec": "Densificador de Silicato y Sellador",
+        "csi": "CSI 09 61 00",
         "areaSf": 5600,
         "baseLf": 520,
         "colorVar": "var(--finish-2)"

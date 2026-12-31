@@ -348,6 +348,39 @@
         { "name": "Addendum 01", "kind": "Addenda" },
         { "name": "Bid form and instructions", "kind": "Bid" }
       ]
+    },
+    "takeoff": {
+      "export": "Export (PDF/XLSX)",
+      "editScale": "Edit Scale",
+      "layers": "Layers",
+      "auditLog": "Audit Log",
+      "recalculate": "Recalculate",
+      "recalculating": "Recalculating…",
+      "measuredAreas": "Measured Areas",
+      "measuredSubtitle": "4 Coating Scopes + Linear Foot Takeoffs",
+      "filter": "Filter scopes",
+      "filterAll": "All scopes",
+      "filterArea": "Area scopes",
+      "filterLinear": "Linear scopes",
+      "tableView": "Table view",
+      "listView": "List view",
+      "csv": "CSV",
+      "totalCoated": "Total Coated Area:",
+      "totalLinear": "Total Linear:",
+      "exportReport": "Export Detailed Report",
+      "linearScope": "Linear Scope",
+      "layerFills": "Finish fills",
+      "layerNotes": "Room tags",
+      "layerGrid": "Sheet grid",
+      "scaleEighth": "1/8\" = 1'-0\"",
+      "scaleQuarter": "1/4\" = 1'-0\"",
+      "auditTitle": "Audit log",
+      "auditClose": "Close",
+      "exportReady": "Sample takeoff CSV downloaded for this preview.",
+      "auditEntries": [
+        { "date": "12/19", "detail": "Issued for bid" },
+        { "date": "12/26", "detail": "Addendum 01" }
+      ]
     }
   },
   "bottleneck": {
@@ -364,6 +397,7 @@
         "code": "EPX-1",
         "name": "Epoxy Coating",
         "spec": "3-Coat Broadcast · 1/8\" High-Build",
+        "csi": "CSI 09 67 23",
         "areaSf": 24800,
         "baseLf": 1840,
         "colorVar": "var(--finish-1)"
@@ -372,6 +406,7 @@
         "code": "UC-1",
         "name": "Urethane Cement",
         "spec": "1/4\" Thermal-Shock · 6\" Cove Base",
+        "csi": "CSI 09 67 13",
         "areaSf": 11400,
         "baseLf": 1120,
         "colorVar": "var(--finish-4)"
@@ -380,6 +415,7 @@
         "code": "PC-1",
         "name": "Polished Concrete",
         "spec": "800-Grit Salt & Pepper · Densified",
+        "csi": "CSI 09 61 19",
         "areaSf": 6200,
         "baseLf": 640,
         "colorVar": "var(--finish-3)"
@@ -388,6 +424,7 @@
         "code": "SC-1",
         "name": "Sealed Concrete",
         "spec": "Clear Silicate Densifier & Sealer",
+        "csi": "CSI 09 61 00",
         "areaSf": 5600,
         "baseLf": 520,
         "colorVar": "var(--finish-2)"

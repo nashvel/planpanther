@@ -5,10 +5,23 @@ export interface FloorplanCadSvgProps {
   activeCode: string | null;
   onHover: (code: string | null) => void;
   onToggle: (code: string) => void;
+  showFills?: boolean;
+  showNotes?: boolean;
+  showGrid?: boolean;
+  scaleLabel?: string;
 }
 
-export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadSvgProps) {
+export function FloorplanCadSvg({
+  activeCode,
+  onHover,
+  onToggle,
+  showFills = true,
+  showNotes = true,
+  showGrid = true,
+  scaleLabel = '1/8" = 1\'-0"',
+}: FloorplanCadSvgProps) {
   const getZoneOpacity = (code: string) => {
+    if (!showFills) return 0;
     if (!activeCode) return 0.45;
     return activeCode === code ? 0.72 : 0.18;
   };
@@ -18,7 +31,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
   return (
     <svg
       viewBox="0 0 860 520"
-      className="w-full h-full max-h-full block select-none"
+      className="block h-auto max-h-full w-full select-none"
       preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="Interactive California floor-coatings takeoff Sheet 260001"
@@ -36,7 +49,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       <rect x="0" y="0" width="860" height="520" fill="#FFFFFF" />
       <rect x="6" y="6" width="848" height="508" fill="none" stroke="#0B121A" strokeWidth="1.5" />
       <rect x="14" y="14" width="832" height="492" fill="none" stroke="#0B121A" strokeWidth="0.85" />
-      <rect x="14" y="14" width="700" height="492" fill="url(#sheetGrid)" />
+      {showGrid ? <rect x="14" y="14" width="700" height="492" fill="url(#sheetGrid)" /> : null}
 
       {/* Sheet Border Zone Reference Ticks */}
       <g fontFamily="Geist, sans-serif" fontSize="7" fill="#465463" textAnchor="middle">
@@ -278,6 +291,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
       </g>
 
       {/* Room Callout Tags */}
+      {showNotes ? (
       <g fontFamily="Geist, sans-serif" fill="#0B121A" pointerEvents="none">
         {[
           { x: 132, y: 160, w: 122, title: 'EPX-1 · 24,800 SF', sub: '101 PACKAGING + BAY' },
@@ -294,6 +308,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
           </g>
         ))}
       </g>
+      ) : null}
 
       {/* Graphic Scale Bar & North Arrow */}
       <g transform="translate(78, 464)">
@@ -349,7 +364,7 @@ export function FloorplanCadSvg({ activeCode, onHover, onToggle }: FloorplanCadS
         <text x="722" y="336" fontSize="8" fontWeight="600" fill="#0B121A">VALLEY COLD STORAGE</text>
         <text x="722" y="347" fontSize="7.5" fill="#465463">SACRAMENTO, CA</text>
         <line x1="714" y1="360" x2="846" y2="360" stroke="#0B121A" strokeWidth="0.75" />
-        <text x="722" y="374" fontSize="7" fill="#465463">SCALE: 1/8&quot; = 1&apos;-0&quot;</text>
+        <text x="722" y="374" fontSize="7" fill="#465463">SCALE: {scaleLabel}</text>
         <text x="722" y="388" fontSize="7" fill="#465463">BY: {BRAND.name.toUpperCase()}</text>
         <text x="722" y="402" fontSize="7" fill="#465463">CHECKED: J.R.</text>
         <text x="722" y="416" fontSize="7" fill="#465463">DATE: 12/26/26</text>
