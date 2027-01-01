@@ -7,6 +7,8 @@ import {
   RulerIcon,
 } from './Icons';
 import AnimatedContent from './AnimatedContent';
+import RisingInk from './RisingInk';
+import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 
 interface MarketplaceDifferenceSectionProps {
@@ -119,8 +121,9 @@ export function MarketplaceDifferenceSection({
 
   return (
     <section
+      id="marketplace-difference"
       aria-labelledby="bottleneck-heading"
-      className="bg-background py-16 lg:py-24 border-y border-border overflow-x-clip"
+      className="bg-background py-16 lg:py-24 border-y border-border scroll-mt-20 overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -132,16 +135,25 @@ export function MarketplaceDifferenceSection({
             threshold={0.12}
             className="lg:col-span-5 flex flex-col items-start"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-muted-foreground mb-3">
-              {isEs ? 'La diferencia del marketplace' : 'The marketplace difference'}
-            </span>
+            <SectionTitle
+              index="01"
+              sectionId="marketplace-difference"
+              label={isEs ? 'La diferencia del marketplace' : 'The marketplace difference'}
+              className="mb-4"
+            />
             <h2
               id="bottleneck-heading"
               className="text-[32px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground text-balance"
             >
-              {isEs
-                ? 'Deja de pagar por listados sin medir'
-                : 'Stop paying for unmeasured listings'}
+              <RisingInk
+                text={
+                  isEs
+                    ? 'Deja de pagar por listados sin medir'
+                    : 'Stop paying for unmeasured listings'
+                }
+                maxLift={7}
+                radius={120}
+              />
             </h2>
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted-foreground max-w-[430px] text-pretty">
               {isEs

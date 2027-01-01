@@ -4,9 +4,7 @@ import {
   BookmarkIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  CloseIcon,
 } from './Icons';
-import { ScopeCategoryIcon } from './StoreCategoryIcons';
 import {
   PROJECT_THUMBNAILS,
   STORE_SCOPE_META,
@@ -38,11 +36,41 @@ interface StoreHomeViewProps {
   onSaveSearch: () => void;
 }
 
-const QUICK_SCOPES: Array<{ code: CoatingScopeCode; csi: string }> = [
-  { code: 'EPX', csi: 'CSI 09 67 23' },
-  { code: 'UC', csi: 'CSI 09 67 23' },
-  { code: 'PC', csi: 'CSI 03 35 43' },
-  { code: 'SC', csi: 'CSI 03 35 00' },
+const QUICK_SCOPES: Array<{
+  code: CoatingScopeCode;
+  csi: string;
+  image: string;
+  surfaceClass: string;
+  metaClass: string;
+}> = [
+  {
+    code: 'EPX',
+    csi: 'CSI 09 67 23',
+    image: '/assets/store/scope-3d-epoxy.jpg',
+    surfaceClass: 'bg-[#0471B2] text-white border-[#0471B2]',
+    metaClass: 'text-white/80',
+  },
+  {
+    code: 'UC',
+    csi: 'CSI 09 67 23',
+    image: '/assets/store/scope-3d-urethane.jpg',
+    surfaceClass: 'bg-[#FFFFFF] text-[#0B121A] border-border/90 shadow-xs',
+    metaClass: 'text-[#465463]',
+  },
+  {
+    code: 'PC',
+    csi: 'CSI 03 35 43',
+    image: '/assets/store/scope-3d-polished.jpg',
+    surfaceClass: 'bg-[#EBF0F3] text-[#0B121A] border-border/80',
+    metaClass: 'text-[#465463]',
+  },
+  {
+    code: 'SC',
+    csi: 'CSI 03 35 00',
+    image: '/assets/store/scope-3d-sealed.jpg',
+    surfaceClass: 'bg-[#0E151B] text-white border-white/10',
+    metaClass: 'text-white/75',
+  },
 ];
 
 function formatCompactSf(sf: number): string {
@@ -57,8 +85,6 @@ export function StoreHomeView({
   projects,
   lang,
   pricingView,
-  bannerVisible,
-  onDismissBanner,
   onOpenProject,
   onSelectTab,
   onSelectScope,
@@ -269,68 +295,6 @@ export function StoreHomeView({
 
   return (
     <div className="w-full px-4 pt-5 pb-14 sm:px-6 lg:px-8 flex flex-col gap-10">
-      {/* Slim Dismissible Weekly Digest Banner */}
-      {bannerVisible && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-muted/45 px-4 py-2.5">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="hidden sm:flex items-center -space-x-2 shrink-0" aria-hidden="true">
-              <img
-                src="/assets/marketplace/scope_cold_storage_epoxy.jpg"
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 rounded-full border-2 border-card object-cover"
-              />
-              <img
-                src="/assets/marketplace/scope_brewery_urethane.jpg"
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 rounded-full border-2 border-card object-cover"
-              />
-              <img
-                src="/assets/marketplace/scope_warehouse_polished.jpg"
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 rounded-full border-2 border-card object-cover"
-              />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[13.5px] font-semibold text-foreground">
-                {isEs
-                  ? 'Resumen semanal de California cada lunes 7 AM PT'
-                  : 'Monday 7 AM PT California bid digest is ready'}
-              </p>
-              <p className="truncate text-[12px] text-muted-foreground">
-                {isEs
-                  ? `${projects.length} paquetes activos · Incluye 1 licitación gratis (#260000) y alertas gratis en radio de 75+ millas.`
-                  : `${projects.length} active floor-coating packages · Includes 1 free sample bid (#260000) and free 75+ mile ZIP alerts.`}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={onSaveSearch}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[12px] font-semibold text-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer"
-            >
-              <BookmarkIcon className="size-3.5" aria-hidden="true" />
-              <span>{isEs ? 'Alertas lunes 7 AM' : 'Monday 7 AM alerts'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={onDismissBanner}
-              aria-label={isEs ? 'Ocultar aviso' : 'Dismiss banner'}
-              className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
-            >
-              <CloseIcon className="size-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Ranked Top Shelf (1, 2, 3, 4 with glossy blue numeral hover) */}
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -488,37 +452,105 @@ export function StoreHomeView({
         </div>
       </section>
 
-      {/* Clean Editorial Trade Scope Directory Row (zero boxed slop, zero colored dots) */}
-      <section className="border-y border-border/80 py-7 flex flex-col gap-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] text-foreground">
-              {isEs ? 'Explorar por alcance de recubrimiento' : 'Browse by coating scope'}
-            </h2>
-            <p className="text-[12.5px] text-muted-foreground">
-              {isEs
-                ? 'Inicio muestra solo destacados. Elige un alcance o abre el directorio completo para filtrar por sector, tamaño y radio de 75+ mi.'
-                : 'Home shows curated highlights only. Pick a trade below or open the full catalog for sector, size tier, and 75+ mi radius filters.'}
-            </p>
+      {/* 50/50 Split: 2x2 Illustrated Coating Scopes (Left) + Monday 7 AM Digest & Store Overview (Right) */}
+      <section className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-stretch">
+        {/* Left 50%: Compact 2x2 Illustrated Coating Scope Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {QUICK_SCOPES.map(({ code, csi, image, surfaceClass, metaClass }) => {
+            const meta = STORE_SCOPE_META[code];
+            const scopeCount = projects.filter((p) => p.finishes.includes(code)).length;
+            const title = isEs ? meta.es : meta.en;
+            return (
+              <button
+                key={code}
+                type="button"
+                onClick={() => onSelectScope(code)}
+                className={`group relative overflow-hidden rounded-[20px] border min-h-[158px] sm:min-h-[168px] p-5 flex flex-col justify-between text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg cursor-pointer ${surfaceClass}`}
+              >
+                <div className="relative z-10 max-w-[62%]">
+                  <div className="text-[19px] sm:text-[21px] font-bold tracking-[-0.025em] leading-tight">
+                    {title}
+                  </div>
+                  <div className={`mt-1 font-mono text-[11px] font-medium tabular-nums ${metaClass}`}>
+                    {csi} · {scopeCount} {isEs ? 'obras' : 'bids'}
+                  </div>
+                </div>
+
+                <div className="relative z-10 mt-5 inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.06em]">
+                  <span className="underline underline-offset-4 decoration-current/55 group-hover:decoration-current transition-colors">
+                    {isEs ? `Ver ${scopeCount} obras` : `Browse ${scopeCount} bids`}
+                  </span>
+                  <ArrowRightIcon
+                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <img
+                  src={image}
+                  alt={title}
+                  width={320}
+                  height={320}
+                  loading="lazy"
+                  decoding="async"
+                  className="pointer-events-none select-none absolute right-1 sm:right-2 bottom-0 h-[82%] sm:h-[88%] w-auto aspect-square object-contain transition-transform duration-300 ease-out group-hover:scale-[1.06] group-hover:-translate-y-1 [mask-image:linear-gradient(to_right,transparent_0%,black_20%)]"
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right 50%: Weekly Digest + Browse by Coating Scope Intro */}
+        <div className="rounded-[22px] border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                <img
+                  src="/assets/marketplace/scope_cold_storage_epoxy.jpg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="size-8 rounded-full border-2 border-card object-cover"
+                />
+                <img
+                  src="/assets/marketplace/scope_brewery_urethane.jpg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="size-8 rounded-full border-2 border-card object-cover"
+                />
+                <img
+                  src="/assets/marketplace/scope_warehouse_polished.jpg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="size-8 rounded-full border-2 border-card object-cover"
+                />
+              </div>
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">
+                {isEs ? 'Resumen semanal · Lunes 7 AM PT' : 'Weekly digest · Monday 7 AM PT'}
+              </span>
+            </div>
+
+            <div>
+              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.025em] leading-tight text-foreground text-balance">
+                {isEs
+                  ? 'Resumen semanal de California listo. Explora por alcance.'
+                  : 'Monday 7 AM PT California bid digest is ready.'}
+              </h2>
+              <p className="mt-2.5 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+                {isEs
+                  ? `${projects.length} paquetes activos de recubrimientos · Incluye 1 licitación gratis (#260000) y alertas gratis en radio de 75+ millas. Inicio muestra destacados; elige un oficio a la izquierda o abre todo el catálogo.`
+                  : `${projects.length} active floor-coating packages · Includes 1 free sample bid (#260000) and free 75+ mile ZIP alerts. Home shows curated highlights only. Pick a trade on the left or open the full catalog for sector, size tier, and radius filters.`}
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {bookmarkedIds.length > 0 && (
-              <button
-                type="button"
-                onClick={() => onSelectTab('saved')}
-                className="inline-flex h-8.5 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[12.5px] font-semibold text-foreground hover:border-foreground/35 transition-colors cursor-pointer"
-              >
-                <BookmarkIcon filled className="size-3.5 text-primary" aria-hidden="true" />
-                <span>
-                  {isEs ? `Guardados (${bookmarkedIds.length})` : `Saved (${bookmarkedIds.length})`}
-                </span>
-              </button>
-            )}
+          <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-border/70">
             <button
               type="button"
               onClick={() => onSelectTab('all')}
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground hover:opacity-92 transition-opacity cursor-pointer"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-[13px] font-semibold text-primary-foreground hover:opacity-92 transition-opacity cursor-pointer"
             >
               <span>
                 {isEs
@@ -527,45 +559,29 @@ export function StoreHomeView({
               </span>
               <ArrowRightIcon className="size-3.5" aria-hidden="true" />
             </button>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {QUICK_SCOPES.map(({ code, csi }) => {
-            const meta = STORE_SCOPE_META[code];
-            const scopeCount = projects.filter((p) => p.finishes.includes(code)).length;
-            return (
+            <button
+              type="button"
+              onClick={onSaveSearch}
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-muted/40 px-4 text-[13px] font-semibold text-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            >
+              <BookmarkIcon className="size-3.5" aria-hidden="true" />
+              <span>{isEs ? 'Alertas lunes 7 AM' : 'Monday 7 AM alerts'}</span>
+            </button>
+
+            {bookmarkedIds.length > 0 && (
               <button
-                key={code}
                 type="button"
-                onClick={() => onSelectScope(code)}
-                className="group flex items-center justify-between gap-3 rounded-[14px] border border-border/80 bg-card px-4 py-3.5 text-left hover:border-foreground/30 hover:bg-muted/35 transition-colors cursor-pointer"
+                onClick={() => onSelectTab('saved')}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-[13px] font-semibold text-foreground hover:border-foreground/35 transition-colors cursor-pointer"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <ScopeCategoryIcon
-                    code={code}
-                    className="size-4.5 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors"
-                  />
-                  <div className="min-w-0">
-                    <div className="truncate text-[13.5px] font-semibold text-foreground">
-                      {isEs ? meta.es : meta.en}
-                    </div>
-                    <div className="font-mono text-[11px] text-muted-foreground">
-                      {csi}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0 text-[12px] font-mono text-muted-foreground group-hover:text-foreground transition-colors tabular-nums">
-                  <span>{scopeCount}</span>
-                  <ArrowRightIcon
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
+                <BookmarkIcon filled className="size-3.5 text-primary" aria-hidden="true" />
+                <span>
+                  {isEs ? `Guardados (${bookmarkedIds.length})` : `Saved (${bookmarkedIds.length})`}
+                </span>
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MapPinIcon, PlusIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
 import RisingInk from './RisingInk';
+import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import type { ServiceHub } from '../data/planpantherData';
 
@@ -43,9 +44,12 @@ export function CoverageAndPartner({ onBrowseAllFaqs }: CoverageAndPartnerProps)
               className="lg:col-span-5 flex flex-col gap-6"
             >
               <div>
-                <span className="eyebrow text-primary block mb-2">
-                  {serviceAreaSection.eyebrow}
-                </span>
+                <SectionTitle
+                  index="05"
+                  sectionId="service-area"
+                  label={serviceAreaSection.eyebrow}
+                  className="mb-3.5"
+                />
                 <h2
                   id="service-area-heading"
                   className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
@@ -492,12 +496,25 @@ export function CoverageAndPartner({ onBrowseAllFaqs }: CoverageAndPartnerProps)
             duration={0.7}
             threshold={0.12}
           >
-            <h2
-              id="faq-heading"
-              className="text-center text-[30px] sm:text-[36px] font-semibold tracking-[-0.025em] text-foreground mb-10"
-            >
-              {isEs ? 'Preguntas frecuentes' : 'Common questions'}
-            </h2>
+            <div className="text-center mb-10">
+              <SectionTitle
+                index="06"
+                sectionId="faq"
+                align="center"
+                label={isEs ? 'Dudas frecuentes' : 'FAQ'}
+                className="mb-4"
+              />
+              <h2
+                id="faq-heading"
+                className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.025em] text-foreground"
+              >
+                <RisingInk
+                  text={isEs ? 'Preguntas frecuentes' : 'Common questions'}
+                  maxLift={7}
+                  radius={120}
+                />
+              </h2>
+            </div>
 
             <div className="divide-y divide-border border-b border-border">
               {faqItems.map((item, idx) => {

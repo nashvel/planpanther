@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronDownIcon, StarIcon } from './Icons';
 import { PlanAgreementModal, type SubscriptionTierSummary } from './PlanAgreementModal';
+import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import { BRAND } from '../config/brand';
 
@@ -263,9 +264,10 @@ export function PricingPage({
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] divide-y lg:divide-y-0 lg:divide-x divide-border">
             <div className="p-7 sm:p-10 lg:p-11 flex flex-col justify-between gap-9">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-muted-foreground">
-                  {isEs ? 'Estimador de plan' : 'Plan estimator'}
-                </p>
+                <SectionTitle
+                  sectionId="plan-calculator"
+                  label={isEs ? 'Estimador de plan' : 'Plan estimator'}
+                />
                 <h2
                   id="calculator-heading"
                   className="mt-2.5 text-[28px] sm:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-foreground"

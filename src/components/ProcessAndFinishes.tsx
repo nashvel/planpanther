@@ -6,6 +6,8 @@ import {
   RulerIcon,
 } from './Icons';
 import AnimatedContent from './AnimatedContent';
+import RisingInk from './RisingInk';
+import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 
 interface ProcessAndFinishesProps {
@@ -82,14 +84,29 @@ export function ProcessAndFinishes({
           threshold={0.12}
           className="rounded-[32px] border border-border/75 bg-card px-6 py-11 sm:px-10 sm:py-14 lg:px-14 lg:py-16 shadow-xs"
         >
-          <h2
-            id="process-heading"
-            className="text-center text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-foreground mb-9 sm:mb-11"
-          >
-            {isEs
-              ? 'Cuatro pasos del lead gratis a la oferta'
-              : 'Four steps from free lead to bid'}
-          </h2>
+          <div className="text-center mb-9 sm:mb-11">
+            <SectionTitle
+              index="03"
+              sectionId="how-it-works"
+              align="center"
+              label={isEs ? 'Cómo funciona' : 'How it works'}
+              className="mb-4"
+            />
+            <h2
+              id="process-heading"
+              className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-foreground"
+            >
+              <RisingInk
+                text={
+                  isEs
+                    ? 'Cuatro pasos del lead gratis a la oferta'
+                    : 'Four steps from free lead to bid'
+                }
+                maxLift={7}
+                radius={120}
+              />
+            </h2>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             {/* Left Featured Google-Style Full-Bleed Video Card (Step 01) */}

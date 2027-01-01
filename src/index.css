@@ -247,6 +247,25 @@ html[data-theme="dark"] {
   text-transform: uppercase;
 }
 
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--primary);
+  line-height: 1.25;
+}
+
+.section-title-highlight {
+  background-color: var(--highlight);
+}
+
+html[data-theme="dark"] .section-title-highlight {
+  background-color: var(--highlight-ink);
+}
+
 /* Blueprint grid textures */
 .bg-grid {
   background-image:

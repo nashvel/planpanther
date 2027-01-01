@@ -470,7 +470,7 @@
     ]
   },
   "servicesSection": {
-    "eyebrow": "TIENDA Y SERVICIOS DE SUSCRIPTOR",
+    "eyebrow": "Tienda y servicios de suscriptor",
     "headline": "PAQUETES MEDIDOS. NO LISTADOS CRUDOS.",
     "comparisonEyebrow": "POR QUÉ CAMBIAN LOS CONTRATISTAS",
     "comparisonHeadline": "PLATAFORMAS DE LISTADOS VS. PLANPANTHER",
@@ -685,7 +685,7 @@
     }
   },
   "serviceAreaSection": {
-    "eyebrow": "COBERTURA ESTATAL",
+    "eyebrow": "Cobertura estatal",
     "headline": "TODO CALIFORNIA. TU RADIO.",
     "description": "Monitoreamos licitaciones comerciales de recubrimientos en todo el Norte de California, Valle Central y Sur de California. Las búsquedas guardadas requieren un radio mínimo de 75 millas desde tu código postal o ciudad para mantener tu resumen de lunes lleno de oportunidades.",
     "hubsEyebrow": "REGIONES Y POLOS DE LICITACIÓN EN CALIFORNIA",
@@ -855,7 +855,7 @@
     "agreementClose": "Cerrar acuerdo del plan"
   },
   "startSection": {
-    "eyebrow": "BÚSQUEDAS GUARDADAS Y SERVICIOS DE SUSCRIPTOR",
+    "eyebrow": "Búsquedas guardadas y servicios de suscriptor",
     "headline": "RECIBE LEADS LOS LUNES 7 AM O ACTIVA SERVICIOS.",
     "description": "Crea una búsqueda guardada gratis de recubrimientos en California (radio mínimo de 75 millas) para sugerencias cada lunes 7 AM PT, o explora los servicios exclusivos para suscriptores.",
     "spokesperson": {

@@ -470,7 +470,7 @@
     ]
   },
   "servicesSection": {
-    "eyebrow": "STORE & SUBSCRIBER SERVICES",
+    "eyebrow": "Store & subscriber services",
     "headline": "MEASURED PACKAGES. NOT RAW LISTINGS.",
     "comparisonEyebrow": "WHY CONTRACTORS SWITCH",
     "comparisonHeadline": "LISTINGS-ONLY PLATFORMS VS. PLANPANTHER",
@@ -685,7 +685,7 @@
     }
   },
   "serviceAreaSection": {
-    "eyebrow": "STATEWIDE COVERAGE",
+    "eyebrow": "Statewide coverage",
     "headline": "ALL OF CALIFORNIA. YOUR RADIUS.",
     "description": "We track commercial floor-coatings bids statewide across Northern California, the Central Valley, and Southern California. Saved searches enforce a minimum 75-mile radius from your ZIP code or city so your Monday digest stays full of actionable leads.",
     "hubsEyebrow": "CALIFORNIA REGIONS & MAJOR BID HUBS",
@@ -855,7 +855,7 @@
     "agreementClose": "Close plan agreement"
   },
   "startSection": {
-    "eyebrow": "SAVED SEARCHES & SUBSCRIBER SERVICES",
+    "eyebrow": "Saved searches & subscriber services",
     "headline": "GET MONDAY 7 AM LEADS OR UNLOCK SERVICES.",
     "description": "Create a free California floor-coatings saved search (minimum 75-mile radius) for weekly Monday 7 AM Pacific email suggestions, or preview subscriber-only custom takeoff and job-walk services.",
     "spokesperson": {

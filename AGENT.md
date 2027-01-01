@@ -28,8 +28,7 @@ This repository is the **public marketing landing page and California Bid Storef
 ## 2. Tech Stack & Required Verification Commands
 
 - **Framework:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`)
-- **3D & Motion:**
-  - `three` (`Panther3DMascot.tsx`) for the interactive 3D panther mascot peeking above the sample package preview
+- **Motion:**
   - `gsap` + `ScrollTrigger` (`AnimatedContent.tsx`, `BlurHighlight.tsx`)
   - HTML5 Canvas (`ClickSpark.tsx`) and pointer-reactive headings (`RisingInk.tsx`)
   - GPU-composited CSS animations (`src/index.css`) for routed detail modals, enlarging command search modal, header hover pill glide, and ranked Store Home hover numerals (all respecting `prefers-reduced-motion: reduce`)
@@ -71,7 +70,7 @@ npm run build   # vite build (must exit 0)
 
 ### Marketing Landing Page (`/`)
 - `Navbar.tsx`: Floating frosted header (stays flat at scroll `y = 0`, activates float only after scroll, smooth `.nav-glide-pill` hover pill, opens `ProjectSearchModal`).
-- `Hero.tsx`: Looping estimator-desk video backdrop, interactive `TakeoffWorkspace` sample package preview with `Panther3DMascot` peeking cleanly in front of the top frame, followed by `MarketplaceDifferenceSection.tsx` (4 underlined links + hover-unmute/unhover-mute looping ad video `public/assets/marketplace/marketplace_difference.mp4`, no overlay mute/pause controls).
+- `Hero.tsx`: Looping estimator-desk video backdrop, interactive `TakeoffPreview` sample package preview (no 3D mascot), followed by `MarketplaceDifferenceSection.tsx` (4 underlined links + hover-unmute/unhover-mute looping ad video `public/assets/marketplace/marketplace_difference.mp4`, no overlay mute/pause controls).
 - `DeliverablePreview.tsx`: Light/theme-aware `My Projects` interactive browser preview (`6/6` deliverables + 3 CA sample packages) + editorial copy.
 - `ProcessAndFinishes.tsx`: Centered white sheet with left full-bleed continuous looping CA leads video (`public/assets/marketplace/step1_ca_leads.mp4`, no pause button) + 3 stacked step cards (`STEP 02`–`STEP 04`).
 - `ServicesSection.tsx`: Borderless 4-column V1 Launch Trade Scope grid (`EPX`, `UC`, `PC`, `SC`) linking to `/store?scope=...`.

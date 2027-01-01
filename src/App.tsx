@@ -13,6 +13,7 @@ import { DeliverablePreview } from './components/DeliverablePreview';
 import { CoverageAndPartner } from './components/CoverageAndPartner';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { FinalCtaFooter, SiteFooter } from './components/FinalCtaFooter';
+import { LandingSectionRail } from './components/LandingSectionRail';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { BRAND } from './config/brand';
@@ -685,6 +686,7 @@ export default function App() {
                   onBrowseProjects={() => navigate('/projects')}
                   onViewPricing={() => navigate('/pricing')}
                 />
+                <LandingSectionRail />
                 <ScrollToTopButton />
               </>
             )}

@@ -11,6 +11,7 @@ import {
 import { BrandLogo } from './BrandLogo';
 import AnimatedContent from './AnimatedContent';
 import RisingInk from './RisingInk';
+import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme, type ThemePreference } from '../context/ThemeContext';
 import { openCookieSettings } from '../lib/consent';
@@ -42,9 +43,12 @@ export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFoot
             className="lg:col-span-7 flex flex-col gap-6"
           >
             <div>
-              <span className="eyebrow text-primary block mb-2">
-                {startSection.eyebrow}
-              </span>
+              <SectionTitle
+                index="08"
+                sectionId="start"
+                label={startSection.eyebrow}
+                className="mb-3.5"
+              />
               <h2
                 id="start-heading"
                 className="display text-4xl sm:text-5xl md:text-[56px] text-foreground mb-4"

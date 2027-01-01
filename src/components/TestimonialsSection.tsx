@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import AnimatedContent from './AnimatedContent';
+import RisingInk from './RisingInk';
+import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import { LAUNCH_FLAGS } from '../config/brand';
 
@@ -204,13 +206,26 @@ export function TestimonialsSection() {
           threshold={0.12}
           className="text-center max-w-2xl mx-auto mb-10 sm:mb-12"
         >
+          <SectionTitle
+            index="07"
+            sectionId="testimonials"
+            align="center"
+            label={isEs ? 'Comentarios de contratistas' : 'Contractor feedback'}
+            className="mb-4"
+          />
           <h2
             id="testimonials-heading"
             className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-foreground"
           >
-            {isEs
-              ? 'Lo que dicen los contratistas en California'
-              : 'What California contractors say'}
+            <RisingInk
+              text={
+                isEs
+                  ? 'Lo que dicen los contratistas en California'
+                  : 'What California contractors say'
+              }
+              maxLift={7}
+              radius={120}
+            />
           </h2>
           <p className="mt-2 font-mono text-[11.5px] text-muted-foreground">
             {isEs
