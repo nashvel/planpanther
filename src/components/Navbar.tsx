@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent } from 'react';
 import {
+  ArrowRightIcon,
   ChevronDownIcon,
   CloseIcon,
   GlobeIcon,
@@ -251,6 +252,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             const isOpen = openMenuId === item.id;
             const isActive = isItemActive(item.href);
             const isHighlighted = targetNavId === item.id;
+            const isPrimaryNav = item.id === 'projects' || item.id === 'pricing';
 
             if (!hasMenu) {
               return (
@@ -268,7 +270,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   onFocus={() => setHoveredNavId(item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 uppercase transition-colors ${
-                    isHighlighted ? 'text-foreground' : 'hover:text-foreground'
+                    isHighlighted || isPrimaryNav
+                      ? 'font-semibold text-foreground'
+                      : 'text-foreground/65 hover:text-foreground'
                   }`}
                 >
                   {item.label}
@@ -298,7 +302,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   setOpenMenuId(item.id);
                 }}
                 className={`relative z-10 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 uppercase transition-colors cursor-pointer ${
-                  isHighlighted ? 'text-foreground' : 'hover:text-foreground'
+                  isHighlighted || isPrimaryNav
+                    ? 'font-semibold text-foreground'
+                    : 'text-foreground/65 hover:text-foreground'
                 }`}
               >
                 {item.label}
@@ -376,16 +382,17 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             href="/signin"
             onClick={(e) => handleNavClick(e, '/signin')}
             aria-haspopup="dialog"
-            className="glass-button inline-flex h-10 items-center justify-center rounded-full px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-foreground whitespace-nowrap"
+            className="glass-button inline-flex h-10 items-center justify-center rounded-full border border-foreground/20 px-4 text-[12px] font-semibold uppercase tracking-[0.04em] text-foreground hover:border-foreground/40 whitespace-nowrap transition-colors"
           >
             {site.signInLabel}
           </a>
           <a
             href="/store"
             onClick={(e) => handleNavClick(e, '/store')}
-            className="inline-flex h-10 items-center justify-center rounded-full bg-foreground px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-background hover:opacity-90 transition-opacity whitespace-nowrap"
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-4.5 text-[12px] font-semibold uppercase tracking-[0.05em] text-primary-foreground shadow-xs hover:opacity-92 transition-opacity whitespace-nowrap"
           >
-            {site.headerCta}
+            <span>{site.headerCta}</span>
+            <ArrowRightIcon className="size-3.5" aria-hidden="true" />
           </a>
         </div>
 
@@ -434,17 +441,33 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   {column.heading}
                 </p>
                 <ul className="flex flex-col gap-1">
-                  {column.links.map((link) => (
-                    <li key={`${column.heading}-${link.label}`}>
-                      <a
-                        href={link.href}
-                        onClick={(e) => handleNavClick(e, link.href)}
-                        className="flex min-h-10 items-center rounded-xl px-2 text-[14px] font-normal normal-case tracking-normal text-foreground hover:bg-muted transition-colors"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
+                  {column.links.map((link) => {
+                    const isPrimaryStoreLink = link.href === '/store';
+                    const isFreeBidLink = link.href === '/store/260000';
+                    return (
+                      <li key={`${column.heading}-${link.label}`}>
+                        <a
+                          href={link.href}
+                          onClick={(e) => handleNavClick(e, link.href)}
+                          className={`flex min-h-10 items-center justify-between gap-2 rounded-xl px-2.5 text-[14px] normal-case tracking-normal transition-colors ${
+                            isPrimaryStoreLink
+                              ? 'font-semibold text-foreground bg-muted/55 hover:bg-muted'
+                              : 'font-normal text-foreground hover:bg-muted'
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          {isFreeBidLink && (
+                            <span className="rounded-full bg-success-surface px-2 py-0.5 font-mono text-[10px] font-semibold text-success">
+                              {lang === 'es' ? 'GRATIS' : 'FREE'}
+                            </span>
+                          )}
+                          {isPrimaryStoreLink && (
+                            <ArrowRightIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                          )}
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
@@ -561,9 +584,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               {site.signInLabel}
             </a>
             <a
-              href="/projects"
-              onClick={(e) => handleNavClick(e, '/projects')}
-              className="h-11 inline-flex items-center justify-center gap-2 px-4 bg-foreground text-background text-xs font-medium uppercase tracking-[0.04em] rounded-full"
+              href="/store"
+              onClick={(e) => handleNavClick(e, '/store')}
+              className="h-11 inline-flex items-center justify-center gap-2 px-4 bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-[0.04em] rounded-full hover:opacity-92 transition-opacity"
             >
               {site.headerCta}
             </a>

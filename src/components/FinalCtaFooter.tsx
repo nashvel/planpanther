@@ -60,7 +60,7 @@ export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFoot
               <button
                 type="button"
                 onClick={onBrowseProjects}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-foreground text-background text-[15px] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
               >
                 <SearchIcon className="size-4" aria-hidden="true" />
                 <span>{ui.browseActiveProjects}</span>

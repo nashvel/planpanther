@@ -111,9 +111,9 @@ export function Hero({
                     key={action.id}
                     type="button"
                     onClick={() => runAction(action.id)}
-                    className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-[15px] font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-[15px] font-semibold transition-all cursor-pointer ${
                       index === 0
-                        ? 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground'
+                        ? 'bg-primary text-primary-foreground shadow-xs hover:opacity-92'
                         : 'glass-button text-foreground hover:text-primary'
                     }`}
                   >
@@ -139,7 +139,6 @@ export function Hero({
             >
               <div className="hero-whats-new-card rounded-[24px] p-5 sm:p-6">
                 <div className="mb-3.5 flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
                   <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-primary">
                     {hero.whatsNew.label}
                   </p>

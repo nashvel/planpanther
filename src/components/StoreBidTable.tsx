@@ -1,4 +1,6 @@
+import { BookmarkIcon } from './Icons';
 import { STORE_SCOPE_META, type StorePricingView } from './StorePackageCard';
+import { useBookmarks } from '../context/BookmarksContext';
 import type { CommercialProjectItem } from '../data/planpantherData';
 
 interface StoreBidTableProps {
@@ -15,6 +17,7 @@ export function StoreBidTable({
   onOpenProject,
 }: StoreBidTableProps) {
   const isEs = lang === 'es';
+  const { isBookmarked, toggleBookmark } = useBookmarks();
 
   return (
     <div className="overflow-hidden rounded-[22px] border border-border bg-card">
@@ -36,6 +39,7 @@ export function StoreBidTable({
           <tbody className="divide-y divide-border/75">
             {projects.map((project) => {
               const isFree = Boolean(project.isFree);
+              const saved = isBookmarked(project.id);
               const isUnavailable = !project.processed && project.daysUntilDue <= 2;
               const statusClass = isFree
                 ? 'bg-success-surface text-success'
@@ -95,16 +99,15 @@ export function StoreBidTable({
                       {project.finishes.map((code) => (
                         <span
                           key={code}
-                          className="inline-flex items-center gap-1 rounded border border-border/75 bg-muted/55 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-foreground"
+                          title={
+                            STORE_SCOPE_META[code]
+                              ? isEs
+                                ? STORE_SCOPE_META[code].es
+                                : STORE_SCOPE_META[code].en
+                              : code
+                          }
+                          className="inline-flex items-center rounded border border-border/75 bg-muted/55 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-foreground"
                         >
-                          <span
-                            className="size-1.5 rounded-full"
-                            style={{
-                              backgroundColor:
-                                STORE_SCOPE_META[code]?.dotColor ?? 'var(--primary)',
-                            }}
-                            aria-hidden="true"
-                          />
                           {code}
                         </span>
                       ))}
@@ -168,27 +171,50 @@ export function StoreBidTable({
                   </td>
 
                   <td className="py-4 pl-3 pr-5 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => onOpenProject(project.id)}
-                      className={`min-h-9 rounded-full px-3.5 text-[12px] font-semibold transition-colors cursor-pointer ${
-                        isUnavailable
-                          ? 'border border-border bg-muted text-muted-foreground'
-                          : 'bg-primary text-primary-foreground hover:opacity-92'
-                      }`}
-                    >
-                      {isFree
-                        ? isEs
-                          ? 'Abrir gratis'
-                          : 'Open free'
-                        : isUnavailable
+                    <div className="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-pressed={saved}
+                        aria-label={
+                          saved
+                            ? isEs
+                              ? `Quitar ${project.id} de guardados`
+                              : `Remove ${project.id} from saved bids`
+                            : isEs
+                              ? `Guardar proyecto ${project.id}`
+                              : `Bookmark project ${project.id}`
+                        }
+                        onClick={() => toggleBookmark(project.id)}
+                        className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+                          saved
+                            ? 'border-primary bg-primary/12 text-primary'
+                            : 'border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                        }`}
+                      >
+                        <BookmarkIcon filled={saved} className="size-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onOpenProject(project.id)}
+                        className={`min-h-9 rounded-full px-3.5 text-[12px] font-semibold transition-colors cursor-pointer ${
+                          isUnavailable
+                            ? 'border border-border bg-muted text-muted-foreground'
+                            : 'bg-foreground text-background hover:opacity-90'
+                        }`}
+                      >
+                        {isFree
                           ? isEs
-                            ? 'Detalles'
-                            : 'Details'
-                          : isEs
-                            ? 'Abrir'
-                            : 'Open'}
-                    </button>
+                            ? 'Abrir gratis'
+                            : 'Open free'
+                          : isUnavailable
+                            ? isEs
+                              ? 'Detalles'
+                              : 'Details'
+                            : isEs
+                              ? 'Abrir'
+                              : 'Open'}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               );

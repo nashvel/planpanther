@@ -6,16 +6,19 @@ import {
   ChevronRightIcon,
   CloseIcon,
 } from './Icons';
+import { ScopeCategoryIcon } from './StoreCategoryIcons';
 import {
   PROJECT_THUMBNAILS,
   STORE_SCOPE_META,
   type StorePricingView,
 } from './StorePackageCard';
-import type { CommercialProjectItem } from '../data/planpantherData';
+import { useBookmarks } from '../context/BookmarksContext';
+import type { CoatingScopeCode, CommercialProjectItem } from '../data/planpantherData';
 
 export type StoreGeneralTab =
   | 'home'
   | 'all'
+  | 'saved'
   | 'free'
   | 'ready'
   | 'queue'
@@ -31,8 +34,16 @@ interface StoreHomeViewProps {
   onDismissBanner: () => void;
   onOpenProject: (code: string) => void;
   onSelectTab: (tab: StoreGeneralTab) => void;
+  onSelectScope: (scope: CoatingScopeCode) => void;
   onSaveSearch: () => void;
 }
+
+const QUICK_SCOPES: Array<{ code: CoatingScopeCode; csi: string }> = [
+  { code: 'EPX', csi: 'CSI 09 67 23' },
+  { code: 'UC', csi: 'CSI 09 67 23' },
+  { code: 'PC', csi: 'CSI 03 35 43' },
+  { code: 'SC', csi: 'CSI 03 35 00' },
+];
 
 function formatCompactSf(sf: number): string {
   if (sf >= 1000) {
@@ -50,12 +61,13 @@ export function StoreHomeView({
   onDismissBanner,
   onOpenProject,
   onSelectTab,
+  onSelectScope,
   onSaveSearch,
 }: StoreHomeViewProps) {
   const isEs = lang === 'es';
   const rankedRailRef = useRef<HTMLDivElement>(null);
+  const { bookmarkedIds, isBookmarked, toggleBookmark } = useBookmarks();
 
-  // Ranked Top Bids (Free Bid #1 + highest-activity eligible California bids)
   const rankedProjects = [...projects]
     .filter((p) => p.processed || p.daysUntilDue > 2)
     .sort((a, b) => {
@@ -69,15 +81,8 @@ export function StoreHomeView({
     })
     .slice(0, 6);
 
-  // Curated Horizontal Shelves grounded in Client Product Vision PDF
-  const readyNowShelf = projects
-    .filter((p) => p.processed && !p.isFree)
-    .slice(0, 3);
-
-  const prevailingShelf = projects
-    .filter((p) => p.wageType !== 'Private')
-    .slice(0, 3);
-
+  const readyNowShelf = projects.filter((p) => p.processed && !p.isFree).slice(0, 3);
+  const prevailingShelf = projects.filter((p) => p.wageType !== 'Private').slice(0, 3);
   const industrialFoodShelf = projects
     .filter(
       (p) =>
@@ -103,13 +108,14 @@ export function StoreHomeView({
   const renderShelf = (
     title: string,
     subtitle: string,
+    ctaLabel: string,
     items: CommercialProjectItem[],
     targetTab: StoreGeneralTab
   ) => {
     if (items.length === 0) return null;
     return (
-      <section className="flex flex-col gap-3.5">
-        <div className="flex items-end justify-between gap-4">
+      <section className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] text-foreground">
               {title}
@@ -119,10 +125,10 @@ export function StoreHomeView({
           <button
             type="button"
             onClick={() => onSelectTab(targetTab)}
-            className="inline-flex items-center gap-1 text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
+            className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground hover:opacity-92 transition-opacity cursor-pointer shrink-0"
           >
-            <span>{isEs ? 'Ver todo' : 'View all'}</span>
-            <ChevronRightIcon className="size-3.5" aria-hidden="true" />
+            <span>{ctaLabel}</span>
+            <ArrowRightIcon className="size-3.5" aria-hidden="true" />
           </button>
         </div>
 
@@ -130,45 +136,36 @@ export function StoreHomeView({
           {items.map((project) => {
             const isFree = Boolean(project.isFree);
             const isUnavailable = !project.processed && project.daysUntilDue <= 2;
+            const saved = isBookmarked(project.id);
             const thumb =
               PROJECT_THUMBNAILS[project.id] ??
               '/assets/marketplace/scope_cold_storage_epoxy.jpg';
 
             return (
-              <article
-                key={project.id}
-                className="group flex flex-col gap-2.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenProject(project.id)}
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-border/80 bg-muted p-0 text-left transition-all duration-200 group-hover:border-foreground/25 group-hover:shadow-sheet cursor-pointer"
-                >
-                  <img
-                    src={thumb}
-                    alt={project.title}
-                    width={640}
-                    height={400}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover block transition-transform duration-300 ease-out group-hover:scale-[1.035]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/15 opacity-75 transition-opacity duration-200 group-hover:opacity-95"
-                  />
-
-                  <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-                    <span
-                      className={`size-1.5 rounded-full ${
-                        isUnavailable
-                          ? 'bg-destructive'
-                          : project.processed
-                            ? 'bg-success'
-                            : 'bg-primary'
-                      }`}
-                      aria-hidden="true"
+              <article key={project.id} className="group flex flex-col gap-2.5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-border/80 bg-muted transition-all duration-200 group-hover:border-foreground/25 group-hover:shadow-sheet">
+                  <button
+                    type="button"
+                    onClick={() => onOpenProject(project.id)}
+                    aria-label={`${isEs ? 'Abrir' : 'Open'} ${project.title}`}
+                    className="block h-full w-full p-0 text-left cursor-pointer"
+                  >
+                    <img
+                      src={thumb}
+                      alt={project.title}
+                      width={640}
+                      height={400}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover block transition-transform duration-300 ease-out group-hover:scale-[1.035]"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/15 opacity-75 transition-opacity duration-200 group-hover:opacity-95"
+                    />
+                  </button>
+
+                  <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
                     <span>
                       {isFree
                         ? isEs
@@ -205,7 +202,30 @@ export function StoreHomeView({
                           : '1 credit'
                         : `$${project.cashPrice}`}
                   </span>
-                </button>
+
+                  {/* Bookmark Toggle on Shelf Card */}
+                  <button
+                    type="button"
+                    aria-pressed={saved}
+                    aria-label={
+                      saved
+                        ? isEs
+                          ? `Quitar ${project.id} de guardados`
+                          : `Remove ${project.id} from saved bids`
+                        : isEs
+                          ? `Guardar proyecto ${project.id}`
+                          : `Bookmark project ${project.id}`
+                    }
+                    onClick={() => toggleBookmark(project.id)}
+                    className={`absolute bottom-3 right-3 z-10 inline-flex size-8 items-center justify-center rounded-full border backdrop-blur-md transition-all cursor-pointer ${
+                      saved
+                        ? 'border-primary bg-primary text-primary-foreground opacity-100'
+                        : 'border-white/20 bg-black/55 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-black/80'
+                    }`}
+                  >
+                    <BookmarkIcon filled={saved} className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
 
                 <div className="flex items-center justify-between gap-3 px-0.5">
                   <button
@@ -234,25 +254,9 @@ export function StoreHomeView({
                     <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
                       {formatCompactSf(project.estimatedSf)}
                     </span>
-                    <div className="flex items-center gap-1">
-                      {project.finishes.map((code) => (
-                        <span
-                          key={code}
-                          title={
-                            STORE_SCOPE_META[code]
-                              ? isEs
-                                ? STORE_SCOPE_META[code].es
-                                : STORE_SCOPE_META[code].en
-                              : code
-                          }
-                          className="size-2 rounded-full"
-                          style={{
-                            backgroundColor:
-                              STORE_SCOPE_META[code]?.dotColor ?? 'var(--primary)',
-                          }}
-                        />
-                      ))}
-                    </div>
+                    <span className="font-mono text-[10.5px] font-semibold text-muted-foreground/90">
+                      {project.finishes.slice(0, 2).join(' · ')}
+                    </span>
                   </div>
                 </div>
               </article>
@@ -264,8 +268,8 @@ export function StoreHomeView({
   };
 
   return (
-    <div className="w-full px-4 pt-5 pb-12 sm:px-6 lg:px-8 flex flex-col gap-10">
-      {/* Slim Dismissible Weekly Digest Banner (21st.dev Home top strip) */}
+    <div className="w-full px-4 pt-5 pb-14 sm:px-6 lg:px-8 flex flex-col gap-10">
+      {/* Slim Dismissible Weekly Digest Banner */}
       {bannerVisible && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-muted/45 px-4 py-2.5">
           <div className="flex items-center gap-3 min-w-0">
@@ -300,7 +304,7 @@ export function StoreHomeView({
               </p>
               <p className="truncate text-[12px] text-muted-foreground">
                 {isEs
-                  ? `${projects.length} paquetes de recubrimientos activos · Incluye 1 licitación gratis (#260000) y radio de 75+ millas.`
+                  ? `${projects.length} paquetes activos · Incluye 1 licitación gratis (#260000) y alertas gratis en radio de 75+ millas.`
                   : `${projects.length} active floor-coating packages · Includes 1 free sample bid (#260000) and free 75+ mile ZIP alerts.`}
               </p>
             </div>
@@ -313,7 +317,7 @@ export function StoreHomeView({
               className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[12px] font-semibold text-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer"
             >
               <BookmarkIcon className="size-3.5" aria-hidden="true" />
-              <span>{isEs ? 'Guardar búsqueda' : 'Save search'}</span>
+              <span>{isEs ? 'Alertas lunes 7 AM' : 'Monday 7 AM alerts'}</span>
             </button>
             <button
               type="button"
@@ -327,27 +331,37 @@ export function StoreHomeView({
         </div>
       )}
 
-      {/* Ranked Top Shelf (1, 2, 3, 4 with glossy blue numeral hover matching 21st.dev "Top today") */}
+      {/* Ranked Top Shelf (1, 2, 3, 4 with glossy blue numeral hover) */}
       <section className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] text-foreground">
-            {isEs ? 'Destacados hoy en California' : 'Top bids today'}
-          </h2>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] text-foreground">
+              {isEs ? 'Destacados hoy en California' : 'Top bids today'}
+            </h2>
+            <p className="text-[12.5px] text-muted-foreground">
+              {isEs
+                ? 'Selección destacada · Explora el catálogo completo para filtrar por alcance, condado y radio.'
+                : 'Curated highlights · Open All Bids for the full sidebar with scope, county, and ZIP radius filters.'}
+            </p>
+          </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onSelectTab('all')}
-              className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer px-1.5"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground hover:opacity-92 transition-opacity cursor-pointer"
             >
-              {isEs ? 'Ver todos' : 'View all'}
+              <span>
+                {isEs ? `Ver las ${projects.length} obras` : `View all ${projects.length} bids`}
+              </span>
+              <ArrowRightIcon className="size-3.5" aria-hidden="true" />
             </button>
             <div className="hidden sm:inline-flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => scrollRanked('prev')}
                 aria-label={isEs ? 'Anterior' : 'Previous top bids'}
-                className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
+                className="inline-flex size-8.5 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
               >
                 <ChevronLeftIcon className="size-4" aria-hidden="true" />
               </button>
@@ -355,7 +369,7 @@ export function StoreHomeView({
                 type="button"
                 onClick={() => scrollRanked('next')}
                 aria-label={isEs ? 'Siguiente' : 'Next top bids'}
-                className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
+                className="inline-flex size-8.5 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
               >
                 <ChevronRightIcon className="size-4" aria-hidden="true" />
               </button>
@@ -365,10 +379,11 @@ export function StoreHomeView({
 
         <div
           ref={rankedRailRef}
-          className="no-scrollbar grid grid-flow-col auto-cols-[84%] sm:auto-cols-[47%] lg:auto-cols-[24.2%] gap-4 overflow-x-auto pb-2 scroll-smooth"
+          className="no-scrollbar -ml-3 pl-3 pt-1 pb-3 grid grid-flow-col auto-cols-[84%] sm:auto-cols-[47%] lg:auto-cols-[24.2%] gap-4 overflow-x-auto scroll-smooth"
         >
           {rankedProjects.map((project, idx) => {
             const isFree = Boolean(project.isFree);
+            const saved = isBookmarked(project.id);
             const thumb =
               PROJECT_THUMBNAILS[project.id] ??
               '/assets/marketplace/scope_cold_storage_epoxy.jpg';
@@ -376,22 +391,22 @@ export function StoreHomeView({
             return (
               <article
                 key={project.id}
-                className="ranked-bid-card group relative pl-7 sm:pl-8 flex flex-col gap-2.5"
+                className="ranked-bid-card group relative pl-8 sm:pl-9 flex flex-col gap-2.5"
               >
-                {/* Oversized Left-Edge Rank Numeral (gray at rest -> glossy blue on card hover) */}
                 <span
                   aria-hidden="true"
-                  className="ranked-bid-numeral pointer-events-none absolute left-0 top-[39%] -translate-y-1/2 z-0"
+                  className="ranked-bid-numeral pointer-events-none absolute left-1 top-[39%] -translate-y-1/2 z-0"
                 >
                   {idx + 1}
                 </span>
 
-                <button
-                  type="button"
-                  onClick={() => onOpenProject(project.id)}
-                  className="relative z-10 overflow-hidden rounded-[18px] border border-border/80 bg-card p-1.5 text-left transition-all duration-200 group-hover:border-foreground/25 group-hover:shadow-sheet cursor-pointer"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[13px] bg-muted">
+                <div className="relative z-10 overflow-hidden rounded-[18px] border border-border/80 bg-card p-1.5 transition-all duration-200 group-hover:border-foreground/25 group-hover:shadow-sheet">
+                  <button
+                    type="button"
+                    onClick={() => onOpenProject(project.id)}
+                    aria-label={`${isEs ? 'Abrir' : 'Open'} ${project.title}`}
+                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-[13px] bg-muted text-left cursor-pointer"
+                  >
                     <img
                       src={thumb}
                       alt={project.title}
@@ -422,10 +437,31 @@ export function StoreHomeView({
                             : '1 credit'
                           : `$${project.cashPrice}`}
                     </span>
-                  </div>
-                </button>
+                  </button>
 
-                {/* Minimal Single-Row Caption matching Image 3 */}
+                  <button
+                    type="button"
+                    aria-pressed={saved}
+                    aria-label={
+                      saved
+                        ? isEs
+                          ? `Quitar ${project.id} de guardados`
+                          : `Remove ${project.id} from saved bids`
+                        : isEs
+                          ? `Guardar proyecto ${project.id}`
+                          : `Bookmark project ${project.id}`
+                    }
+                    onClick={() => toggleBookmark(project.id)}
+                    className={`absolute bottom-3.5 right-3.5 z-20 inline-flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-all cursor-pointer ${
+                      saved
+                        ? 'border-primary bg-primary text-primary-foreground opacity-100'
+                        : 'border-white/20 bg-black/60 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-black/85'
+                    }`}
+                  >
+                    <BookmarkIcon filled={saved} className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
                 <div className="relative z-10 flex items-center justify-between gap-2 px-1">
                   <button
                     type="button"
@@ -452,12 +488,94 @@ export function StoreHomeView({
         </div>
       </section>
 
+      {/* Clean Editorial Trade Scope Directory Row (zero boxed slop, zero colored dots) */}
+      <section className="border-y border-border/80 py-7 flex flex-col gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-[19px] sm:text-[20px] font-bold tracking-[-0.02em] text-foreground">
+              {isEs ? 'Explorar por alcance de recubrimiento' : 'Browse by coating scope'}
+            </h2>
+            <p className="text-[12.5px] text-muted-foreground">
+              {isEs
+                ? 'Inicio muestra solo destacados. Elige un alcance o abre el directorio completo para filtrar por sector, tamaño y radio de 75+ mi.'
+                : 'Home shows curated highlights only. Pick a trade below or open the full catalog for sector, size tier, and 75+ mi radius filters.'}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {bookmarkedIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onSelectTab('saved')}
+                className="inline-flex h-8.5 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[12.5px] font-semibold text-foreground hover:border-foreground/35 transition-colors cursor-pointer"
+              >
+                <BookmarkIcon filled className="size-3.5 text-primary" aria-hidden="true" />
+                <span>
+                  {isEs ? `Guardados (${bookmarkedIds.length})` : `Saved (${bookmarkedIds.length})`}
+                </span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onSelectTab('all')}
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground hover:opacity-92 transition-opacity cursor-pointer"
+            >
+              <span>
+                {isEs
+                  ? `Todas las ${projects.length} obras + filtros`
+                  : `All ${projects.length} bids + filters`}
+              </span>
+              <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {QUICK_SCOPES.map(({ code, csi }) => {
+            const meta = STORE_SCOPE_META[code];
+            const scopeCount = projects.filter((p) => p.finishes.includes(code)).length;
+            return (
+              <button
+                key={code}
+                type="button"
+                onClick={() => onSelectScope(code)}
+                className="group flex items-center justify-between gap-3 rounded-[14px] border border-border/80 bg-card px-4 py-3.5 text-left hover:border-foreground/30 hover:bg-muted/35 transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <ScopeCategoryIcon
+                    code={code}
+                    className="size-4.5 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors"
+                  />
+                  <div className="min-w-0">
+                    <div className="truncate text-[13.5px] font-semibold text-foreground">
+                      {isEs ? meta.es : meta.en}
+                    </div>
+                    <div className="font-mono text-[11px] text-muted-foreground">
+                      {csi}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0 text-[12px] font-mono text-muted-foreground group-hover:text-foreground transition-colors tabular-nums">
+                  <span>{scopeCount}</span>
+                  <ArrowRightIcon
+                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Curated Horizontal Shelves */}
       {renderShelf(
         isEs ? 'Listos ahora (Descarga inmediata)' : 'Ready now (Instant unlock)',
         isEs
           ? 'Paquetes ya medidos y procesados: desbloquea con 1 crédito o pago por proyecto.'
           : 'Measured and summarized ahead of time so you can download all 6 files immediately.',
+        isEs ? 'Ver todos los listos' : 'Browse all ready now',
         readyNowShelf,
         'ready'
       )}
@@ -467,6 +585,7 @@ export function StoreHomeView({
         isEs
           ? 'Proyectos con salario prevaleciente, Davis-Bacon y sindicato en California.'
           : 'Prevailing wage, Davis-Bacon, and union projects across California.',
+        isEs ? 'Ver obras prevalecientes' : 'Browse prevailing & union',
         prevailingShelf,
         'prevailing'
       )}
@@ -476,11 +595,12 @@ export function StoreHomeView({
         isEs
           ? 'Sistemas de cemento uretano, epóxico y concreto pulido de alto desempeño.'
           : 'High-build epoxy, thermal-shock urethane cement, and large-slab polished concrete scopes.',
+        isEs ? 'Ver comercial privado' : 'Browse private commercial',
         industrialFoodShelf,
         'private'
       )}
 
-      {/* Subscriber Services Callout Strip (PDF Page 6) */}
+      {/* Subscriber Services Callout Strip */}
       <section className="rounded-[22px] border border-border/80 bg-muted/35 px-6 py-5 flex flex-wrap items-center justify-between gap-4">
         <div className="max-w-2xl">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">

@@ -10,6 +10,7 @@ import { BrandLogo } from './BrandLogo';
 import { ProjectSearchModal } from './ProjectSearchModal';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
+import { useBookmarks } from '../context/BookmarksContext';
 import { BRAND } from '../config/brand';
 
 interface StoreHeaderProps {
@@ -35,6 +36,7 @@ export function StoreHeader({
 }: StoreHeaderProps) {
   const { lang, setLang } = useLanguage();
   const { resolved: theme, setPreference: setThemePreference } = useTheme();
+  const { bookmarkedIds } = useBookmarks();
   const isEs = lang === 'es';
   const [searchModalOpen, setSearchModalOpen] = useState(false);
 
@@ -69,7 +71,7 @@ export function StoreHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full shrink-0 border-b border-border/80 bg-background/95 backdrop-blur-md">
+      <header className="sticky top-0 z-[70] w-full shrink-0 border-b border-border/80 bg-background/95 backdrop-blur-md">
         <div className="flex h-14 w-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-7">
           {/* Left: Brand Logo + Compact Mode Switcher */}
           <div className="flex items-center gap-3 shrink-0">
@@ -167,12 +169,34 @@ export function StoreHeader({
               <>
                 <button
                   type="button"
-                  onClick={() => onNavigate('/start?mode=saved-search')}
-                  aria-label={isEs ? 'Búsquedas guardadas' : 'Saved searches'}
-                  title={isEs ? 'Búsquedas guardadas (Lun 7 AM PT)' : 'Saved searches (Mon 7 AM PT)'}
-                  className="hidden sm:inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:border-foreground/25 hover:text-foreground transition-colors cursor-pointer"
+                  onClick={() => onNavigate('/store?tab=saved')}
+                  aria-label={
+                    isEs
+                      ? `Obras guardadas (${bookmarkedIds.length})`
+                      : `Bookmarked bids (${bookmarkedIds.length})`
+                  }
+                  title={
+                    isEs
+                      ? `Obras guardadas (${bookmarkedIds.length})`
+                      : `Bookmarked bids (${bookmarkedIds.length})`
+                  }
+                  className={`relative inline-flex h-9 items-center justify-center gap-1.5 rounded-full border px-3 text-[12px] font-semibold transition-colors cursor-pointer ${
+                    bookmarkedIds.length > 0
+                      ? 'border-primary/40 bg-primary/10 text-primary hover:bg-primary/15'
+                      : 'border-border bg-card text-foreground/80 hover:border-foreground/25 hover:text-foreground'
+                  }`}
                 >
-                  <BookmarkIcon className="size-4" aria-hidden="true" />
+                  <BookmarkIcon
+                    filled={bookmarkedIds.length > 0}
+                    className="size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="hidden xl:inline">{isEs ? 'Guardados' : 'Saved'}</span>
+                  {bookmarkedIds.length > 0 && (
+                    <span className="inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[10px] font-bold text-primary-foreground tabular-nums">
+                      {bookmarkedIds.length}
+                    </span>
+                  )}
                 </button>
 
                 <button
@@ -221,18 +245,20 @@ export function StoreHeader({
 
             {isDetailView ? (
               <button
+                key="close-detail"
                 type="button"
                 onClick={() => (onCloseDetail ? onCloseDetail() : onNavigate('/store'))}
                 aria-label={isEs ? 'Volver a la tienda' : 'Close project detail'}
-                className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground hover:border-foreground/30 transition-colors cursor-pointer"
+                className="header-action-pop inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground hover:border-foreground/35 hover:bg-muted transition-colors cursor-pointer"
               >
                 <CloseIcon className="size-4" aria-hidden="true" />
               </button>
             ) : (
               <button
+                key="signin-store"
                 type="button"
                 onClick={() => onNavigate('/signin')}
-                className="inline-flex h-9 items-center justify-center rounded-full border border-border bg-card px-3.5 text-[12.5px] font-semibold text-foreground hover:border-foreground/25 transition-colors cursor-pointer whitespace-nowrap"
+                className="header-action-pop inline-flex h-9 items-center justify-center rounded-full border border-border bg-card px-3.5 text-[12.5px] font-semibold text-foreground hover:border-foreground/25 transition-colors cursor-pointer whitespace-nowrap"
               >
                 {isEs ? 'Iniciar sesión' : 'Sign in'}
               </button>

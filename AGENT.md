@@ -21,6 +21,7 @@ This repository is the **public marketing landing page and California Bid Storef
 4. **Protect Free Basic Info Rules on Locked Projects:** Never display exact street addresses, owner/architect names, or GC contact names on locked listings (`260001`–`260008`). Always include *"Other GCs may also be bidding."* Sample bid `#260000` is clearly labeled as a `$0` free sample preview with blurred sign-in gates for high-value fields.
 5. **Honest Sample Data & Placeholders:** Never fabricate real contractor testimonials or real PII. Keep `(Sample)` / `(Muestra)` labels on preview GC contacts/addresses and placeholder markers in `TestimonialsSection.tsx` until verified pilot quotes arrive.
 6. **Zero Em Dashes (`\u2014`):** Do not use em dashes in source code, JSON copy, HTML, CSS comments, or UI strings (R-02 anti-slop rule).
+7. **Zero Decorative Dots (Hard Anti-Slop Ban):** NEVER add decorative colored dots, pulsing/ringed status dots, live-indicator dots, dot-prefixed pills/chips, or dot-grid backgrounds anywhere in the UI (cards, badges, rows, headers, footers, avatars, or modals). Use clean typography, crisp monochrome icons, or text labels instead.
 
 ---
 

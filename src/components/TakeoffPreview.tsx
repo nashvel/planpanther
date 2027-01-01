@@ -431,12 +431,14 @@ export function TakeoffPreview() {
 
         {tabOpen ? (
           <div className="ml-2.5 flex h-[28px] w-[178px] min-w-0 items-center gap-2 rounded-t-[9px] bg-white px-2.5 text-[11.5px] font-medium text-[#202124] shadow-[0_-1px_2px_rgba(15,23,42,0.04)]">
-            <span
-              className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-[3px] bg-[#111827] text-[9px] font-extrabold leading-none text-white"
+            <img
+              src="/apple-touch-icon.png"
+              alt=""
+              width={16}
+              height={16}
+              className="size-4 shrink-0 object-contain"
               aria-hidden="true"
-            >
-              P
-            </span>
+            />
             <span className="truncate">{showcase.tabTitle}</span>
             <button
               type="button"
@@ -811,7 +813,6 @@ export function TakeoffPreview() {
             {/* Contextual Floating HUD ONLY when Measure / Area tool or user marks are active */}
             {!view3D && (activeTool !== 'select' || totalUserMarks > 0) && (
               <div className="pointer-events-auto absolute bottom-5 left-5 z-30 flex flex-wrap items-center gap-2 rounded-full border border-[#D1D5DB] bg-white/95 px-3 py-1.5 text-[11.5px] font-medium text-[#1F2937] shadow-md backdrop-blur-sm">
-                <span className="size-2 rounded-full bg-[#0071B6]" aria-hidden="true" />
                 <span>
                   {activeTool === 'measure'
                     ? draftStart

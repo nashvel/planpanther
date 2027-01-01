@@ -23,6 +23,16 @@ export function SidebarCollapseIcon(props: IconProps) {
   );
 }
 
+/** Double right chevron (») for reopening collapsed Categories sidebar */
+export function SidebarExpandIcon(props: IconProps) {
+  return (
+    <svg {...BASE} {...props}>
+      <path d="M3.75 4.25 7.5 8l-3.75 3.75" />
+      <path d="M7.5 4.25 11.25 8 7.5 11.75" />
+    </svg>
+  );
+}
+
 /** Availability icons */
 export function AvailabilityCategoryIcon({
   id,

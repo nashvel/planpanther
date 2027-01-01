@@ -111,7 +111,7 @@ export function ServicesSection({
             <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
               {servicesSection.comparisonCompetitorPoints.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 size-1.5 rounded-full bg-muted-foreground/50 shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-[13px] leading-5 text-muted-foreground/70 shrink-0" aria-hidden="true">-</span>
                   <span>{pt}</span>
                 </li>
               ))}

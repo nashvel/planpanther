@@ -1,3 +1,5 @@
+import { BookmarkIcon } from './Icons';
+import { useBookmarks } from '../context/BookmarksContext';
 import type { CoatingScopeCode, CommercialProjectItem } from '../data/planpantherData';
 
 export type StorePricingView = 'cash' | 'subscriber';
@@ -46,6 +48,8 @@ export function StorePackageCard({
   onOpenProject,
 }: StorePackageCardProps) {
   const isEs = lang === 'es';
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const saved = isBookmarked(project.id);
   const isUnavailable = !project.processed && project.daysUntilDue <= 2;
   const thumbnail =
     PROJECT_THUMBNAILS[project.id] ?? '/assets/marketplace/scope_cold_storage_epoxy.jpg';
@@ -101,8 +105,7 @@ export function StorePackageCard({
         </button>
 
         {/* Top-Left Subtle Status Pill */}
-        <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-          <span className={`size-1.5 rounded-full ${statusConfig.dot}`} aria-hidden="true" />
+        <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
           <span>{statusConfig.label}</span>
         </div>
 
@@ -125,7 +128,7 @@ export function StorePackageCard({
               : `$${project.cashPrice}`}
         </div>
 
-        {/* Bottom Hover Reveal Bar (Package Manifest + Direct Open) */}
+        {/* Bottom Hover Reveal Bar (Package Manifest + Bookmark + Direct Open) */}
         <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 z-10 flex items-center justify-between gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
           <span className="truncate rounded-full border border-white/15 bg-black/60 px-2.5 py-1 font-mono text-[10.5px] font-medium text-white/95 backdrop-blur-md tabular-nums">
             {project.deliverableSummary.measuredRooms} {isEs ? 'áreas' : 'areas'} ·{' '}
@@ -133,24 +136,60 @@ export function StorePackageCard({
             {project.deliverableSummary.documentCount} {isEs ? 'docs' : 'docs'}
           </span>
 
+          <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              aria-pressed={saved}
+              aria-label={
+                saved
+                  ? isEs
+                    ? `Quitar ${project.id} de guardados`
+                    : `Remove ${project.id} from saved bids`
+                  : isEs
+                    ? `Guardar proyecto ${project.id}`
+                    : `Bookmark project ${project.id}`
+              }
+              onClick={() => toggleBookmark(project.id)}
+              className={`inline-flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors cursor-pointer ${
+                saved
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-white/20 bg-black/60 text-white hover:bg-black/80'
+              }`}
+            >
+              <BookmarkIcon filled={saved} className="size-3.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenProject(project.id)}
+              className="inline-flex h-7 items-center rounded-full bg-foreground px-3 text-[11.5px] font-semibold text-background shadow-xs hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              {isFree
+                ? isEs
+                  ? 'Abrir gratis'
+                  : 'Open free'
+                : isUnavailable
+                  ? isEs
+                    ? 'Detalles'
+                    : 'Details'
+                  : isEs
+                    ? 'Abrir'
+                    : 'Open'}
+            </button>
+          </div>
+        </div>
+
+        {/* Always-Visible Subtle Bookmark Indicator When Saved */}
+        {saved && (
           <button
             type="button"
-            onClick={() => onOpenProject(project.id)}
-            className="pointer-events-auto inline-flex h-7 shrink-0 items-center rounded-full bg-primary px-3 text-[11.5px] font-semibold text-primary-foreground shadow-xs hover:opacity-92 transition-opacity cursor-pointer"
+            aria-label={isEs ? 'Quitar de guardados' : 'Remove bookmark'}
+            onClick={() => toggleBookmark(project.id)}
+            className="absolute bottom-2.5 right-2.5 z-10 inline-flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs transition-opacity group-hover:opacity-0 group-focus-within:opacity-0 cursor-pointer"
           >
-            {isFree
-              ? isEs
-                ? 'Abrir gratis'
-                : 'Open free'
-              : isUnavailable
-                ? isEs
-                  ? 'Detalles'
-                  : 'Details'
-                : isEs
-                  ? 'Abrir'
-                  : 'Open'}
+            <BookmarkIcon filled className="size-3.5" aria-hidden="true" />
           </button>
-        </div>
+        )}
       </div>
 
       {/* Minimal 2-Line Editorial Caption Below Canvas (Zero Card Chrome) */}
@@ -176,19 +215,9 @@ export function StorePackageCard({
             {project.gcCount} GCs
           </span>
 
-          <div className="flex items-center gap-1 shrink-0">
-            {project.finishes.map((code) => {
-              const meta = STORE_SCOPE_META[code];
-              return (
-                <span
-                  key={code}
-                  title={meta ? (isEs ? meta.es : meta.en) : code}
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: meta?.dotColor ?? 'var(--primary)' }}
-                />
-              );
-            })}
-          </div>
+          <span className="shrink-0 font-mono text-[10.5px] font-semibold text-muted-foreground/90">
+            {project.finishes.slice(0, 2).join(' · ')}
+          </span>
         </div>
       </div>
     </article>

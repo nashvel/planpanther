@@ -60,6 +60,7 @@
             "heading": "Tienda Pública",
             "links": [
               { "label": "Explorar tienda CA", "href": "/store" },
+              { "label": "Licitación gratis (#260000)", "href": "/store/260000" },
               { "label": "Paquete de muestra (#260001)", "href": "/store/260001" },
               { "label": "Búsquedas guardadas", "href": "/start?mode=saved-search" }
             ]

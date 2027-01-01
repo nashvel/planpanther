@@ -67,6 +67,17 @@
   --glass-blur: 22px;
   --glass-blur-subtle: 2px;
   --glass-saturate: 168%;
+
+  /* Portal mockup surfaces (Dub-inspired crisp neutral palette) */
+  --portal-rail: #eeeff1;
+  --portal-sidebar: #f7f7f8;
+  --portal-canvas: #ffffff;
+  --portal-border: #e5e7eb;
+  --portal-pill-bg: #f9fafb;
+  --portal-active-bg: #ebf3ff;
+  --portal-active-fg: #1d4ed8;
+  --portal-ink: #111113;
+  --portal-ink-fg: #ffffff;
 }
 
 html[data-theme="dark"] {
@@ -113,6 +124,17 @@ html[data-theme="dark"] {
   --glass-blur: 24px;
   --glass-blur-subtle: 2px;
   --glass-saturate: 170%;
+
+  /* Portal mockup surfaces (dark mode neutral obsidian) */
+  --portal-rail: #0d0d10;
+  --portal-sidebar: #131317;
+  --portal-canvas: #09090b;
+  --portal-border: #26262c;
+  --portal-pill-bg: #16161b;
+  --portal-active-bg: rgba(75, 174, 237, 0.14);
+  --portal-active-fg: #60a5fa;
+  --portal-ink: #f4f4f6;
+  --portal-ink-fg: #09090b;
   color-scheme: dark;
 }
 
@@ -514,26 +536,17 @@ html[data-theme="dark"] .liquid-glass-card::before {
   );
 }
 
-/* Hide scrollbars cleanly across all scroll containers while preserving scroll */
-*,
-*::before,
-*::after {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-*::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
+/* Hide scrollbars cleanly on non-landing pages and internal workspace panels (main / keeps native scrollbar) */
+html.hide-page-scrollbar,
+html.hide-page-scrollbar body,
 .no-scrollbar,
 .glass-scroll {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
+html.hide-page-scrollbar::-webkit-scrollbar,
+html.hide-page-scrollbar body::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar,
 .glass-scroll::-webkit-scrollbar {
   display: none;
@@ -899,7 +912,7 @@ html[data-theme="dark"] .step1-video-scrim {
   animation: pantherHop 0.42s ease-out;
 }
 
-/* Routed Store Detail Modal Motion (preserves /store/:code URL with modal feel) */
+/* Routed Store Detail Modal Surface (pure fade; FLIP enlarge runs only on the left preview stage) */
 @keyframes storeModalBackdropIn {
   from {
     opacity: 0;
@@ -918,57 +931,44 @@ html[data-theme="dark"] .step1-video-scrim {
   }
 }
 
-@keyframes storeModalSheetIn {
+@keyframes headerActionPop {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.975);
+    transform: scale(0.84);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes storeModalSheetOut {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: scale(1);
   }
 }
 
 @keyframes storeDetailSwap {
   from {
-    opacity: 0.6;
-    transform: translateY(8px);
+    opacity: 0.72;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .store-modal-backdrop {
-  animation: storeModalBackdropIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: storeModalBackdropIn 180ms ease-out forwards;
 }
 
 .store-modal-backdrop-closing {
-  animation: storeModalBackdropOut 180ms ease-in forwards;
+  animation: storeModalBackdropOut 200ms ease-in forwards;
 }
 
 .store-modal-sheet {
-  transform-origin: center top;
-  will-change: transform, opacity;
-  animation: storeModalSheetIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: storeModalBackdropIn 160ms ease-out forwards;
 }
 
 .store-modal-sheet-closing {
-  transform-origin: center top;
-  will-change: transform, opacity;
-  animation: storeModalSheetOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: storeModalBackdropOut 210ms ease-in forwards;
+}
+
+.header-action-pop {
+  animation: headerActionPop 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .store-detail-swap {
@@ -1095,6 +1095,7 @@ html[data-theme="dark"] .ranked-bid-card:focus-within .ranked-bid-numeral {
   .store-modal-sheet,
   .store-modal-sheet-closing,
   .store-detail-swap,
+  .header-action-pop,
   .search-modal-backdrop,
   .search-modal-backdrop-closing,
   .search-modal-enlarge,

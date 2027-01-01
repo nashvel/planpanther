@@ -60,6 +60,7 @@
             "heading": "Public Store",
             "links": [
               { "label": "Browse CA store", "href": "/store" },
+              { "label": "Free sample bid (#260000)", "href": "/store/260000" },
               { "label": "Sample package (#260001)", "href": "/store/260001" },
               { "label": "Saved searches", "href": "/start?mode=saved-search" }
             ]

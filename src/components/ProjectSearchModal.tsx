@@ -315,9 +315,6 @@ export function ProjectSearchModal({
                         : 'font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground'
                     }`}
                   >
-                    {tab.id === 'free' && (
-                      <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-                    )}
                     <span>{tab.label}</span>
                   </button>
                 );

@@ -355,7 +355,6 @@ export function TakeoffWorkspace({ embedded = false }: { embedded?: boolean }) {
                 </div>
 
                 <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-[5px] bg-white border border-border/80 text-[10px] text-muted-foreground font-medium">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
                   <span>{APP_TITLES[activeApp].bar}</span>
                 </div>
 

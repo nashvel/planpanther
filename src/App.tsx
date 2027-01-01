@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import ClickSpark from './components/ClickSpark';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { BookmarksProvider } from './context/BookmarksContext';
 import { Navbar } from './components/Navbar';
 import { StoreHeader } from './components/StoreHeader';
 import { useBodyScrollLock } from './hooks/use-body-scroll-lock';
@@ -358,13 +359,55 @@ export default function App() {
   const [storeSearchQuery, setStoreSearchQuery] = useState(() => parseRouteFromWindow().query);
   const [signInOpen, setSignInOpen] = useState(() => parseRouteFromWindow().pathname === '/signin');
   const [detailClosing, setDetailClosing] = useState(false);
+  const [modalSourceRect, setModalSourceRect] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  } | null>(null);
   const detailScrollRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const lastSourceRectRef = useRef<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
   const isStoreRoute = route.pathname === '/projects' || route.pathname === '/projects/:code';
   const isStoreDetailRoute = route.pathname === '/projects/:code' && Boolean(route.projectCode);
 
   useBodyScrollLock(isStoreDetailRoute);
+
+  // Capture exact clicked card thumbnail rect so ONLY the left preview stage enlarges from it
+  useEffect(() => {
+    const captureOrigin = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      const cardEl =
+        target?.closest('article') ??
+        target?.closest('tr') ??
+        target?.closest('button');
+      const thumbEl = cardEl?.querySelector('img') ?? cardEl;
+      const rect = thumbEl?.getBoundingClientRect();
+      if (!rect || rect.width < 20 || rect.height < 20) return;
+      lastSourceRectRef.current = {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+      };
+    };
+    window.addEventListener('pointerdown', captureOrigin, { passive: true });
+    return () => window.removeEventListener('pointerdown', captureOrigin);
+  }, []);
+
+  useEffect(() => {
+    const isLandingPage = route.pathname === '/' || route.pathname === '/signin';
+    document.documentElement.classList.toggle('hide-page-scrollbar', !isLandingPage);
+    return () => {
+      document.documentElement.classList.remove('hide-page-scrollbar');
+    };
+  }, [route.pathname]);
 
   const appendLangParam = useCallback((target: string) => {
     const currentLang = new URLSearchParams(window.location.search).get('lang');
@@ -426,6 +469,12 @@ export default function App() {
       }
 
       const prevRoute = parseRouteFromWindow();
+      const isOpeningDetail = href.startsWith('/store/') || href.startsWith('/projects/');
+      if (prevRoute.pathname !== '/projects/:code' && isOpeningDetail) {
+        setModalSourceRect(lastSourceRectRef.current);
+      } else if (prevRoute.pathname === '/projects/:code' && isOpeningDetail) {
+        setModalSourceRect(null);
+      }
       setSignInOpen(false);
       window.history.pushState({}, '', appendLangParam(href));
       const nextRoute = parseRouteFromWindow();
@@ -458,8 +507,9 @@ export default function App() {
     closeTimerRef.current = window.setTimeout(() => {
       closeTimerRef.current = null;
       setDetailClosing(false);
+      setModalSourceRect(null);
       navigate('/store');
-    }, 180);
+    }, 215);
   }, [detailClosing, navigate]);
 
   useEffect(() => {
@@ -498,6 +548,7 @@ export default function App() {
   return (
     <ThemeProvider>
     <LanguageProvider>
+    <BookmarksProvider>
       <RouteSeoManager pathname={route.pathname} projectCode={route.projectCode} />
       <ClickSpark
         sparkColor={['#0071B6', '#4BAEED', '#F4C430']}
@@ -519,16 +570,17 @@ export default function App() {
             Skip to main content
           </a>
 
-          {/* Dedicated Full-Width Store Header on Store routes; Marketing Navbar elsewhere */}
+          {/* Single Persistent StoreHeader on Store routes (transforms cleanly with "x" when modal is open) */}
           {isStoreRoute ? (
             <StoreHeader
               currentPath={route.rawPath}
-              isDetailView={false}
-              shortcutActive={!isStoreDetailRoute}
+              isDetailView={isStoreDetailRoute && !detailClosing}
+              shortcutActive={true}
               searchValue={storeSearchQuery}
               onSearchChange={setStoreSearchQuery}
               onSearchSubmit={(val) => handleSearchProjects(val, route.location)}
               onNavigate={navigate}
+              onCloseDetail={handleCloseStoreDetail}
             />
           ) : (
             <Navbar currentPath={route.rawPath} onNavigate={navigate} />
@@ -643,17 +695,17 @@ export default function App() {
           )}
           <CookieConsentBanner onNavigate={navigate} />
 
-          {/* Routed Modal Layer for /store/:code (keeps /store/:code URL + preserves gallery scroll & filters) */}
+          {/* Card-Origin Enlarging Product Preview Modal (sits cleanly below the transformed StoreHeader) */}
           {isStoreDetailRoute && route.projectCode && (
             <div
               role="dialog"
               aria-modal="true"
               aria-label={`Project ${route.projectCode}`}
-              className="fixed inset-0 z-[60] flex flex-col"
+              className="fixed inset-x-0 top-14 bottom-0 z-[60] flex flex-col"
             >
               <div
                 aria-hidden="true"
-                className={`absolute inset-0 bg-ink/55 backdrop-blur-xs ${
+                className={`absolute inset-0 bg-ink/45 backdrop-blur-xs ${
                   detailClosing ? 'store-modal-backdrop-closing' : 'store-modal-backdrop'
                 }`}
               />
@@ -663,26 +715,17 @@ export default function App() {
                   detailClosing ? 'store-modal-sheet-closing' : 'store-modal-sheet'
                 }`}
               >
-                <StoreHeader
-                  currentPath={route.rawPath}
-                  isDetailView={true}
-                  searchValue={storeSearchQuery}
-                  onSearchChange={setStoreSearchQuery}
-                  onSearchSubmit={(val) => handleSearchProjects(val, route.location)}
-                  onNavigate={navigate}
-                  onCloseDetail={handleCloseStoreDetail}
-                />
                 <Suspense fallback={<div className="min-h-[85vh] bg-background" />}>
-                  <div key={route.projectCode} className="store-detail-swap">
-                    <ProjectDetailPage
-                      code={route.projectCode}
-                      onBackToProjects={handleCloseStoreDetail}
-                      onOpenProject={(nextCode) => navigate(`/store/${nextCode}`)}
-                      onViewPricing={() => navigate('/pricing')}
-                      onSignIn={() => navigate('/signin')}
-                      onSaveSearch={() => navigate('/start?mode=saved-search')}
-                    />
-                  </div>
+                  <ProjectDetailPage
+                    code={route.projectCode}
+                    sourceRect={modalSourceRect}
+                    isClosing={detailClosing}
+                    onBackToProjects={handleCloseStoreDetail}
+                    onOpenProject={(nextCode) => navigate(`/store/${nextCode}`)}
+                    onViewPricing={() => navigate('/pricing')}
+                    onSignIn={() => navigate('/signin')}
+                    onSaveSearch={() => navigate('/start?mode=saved-search')}
+                  />
                 </Suspense>
               </div>
             </div>
@@ -700,6 +743,7 @@ export default function App() {
           </Suspense>
         </div>
       </ClickSpark>
+    </BookmarksProvider>
     </LanguageProvider>
     </ThemeProvider>
   );

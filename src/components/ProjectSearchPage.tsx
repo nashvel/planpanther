@@ -17,6 +17,7 @@ import {
   ScopeCategoryIcon,
   SectorCategoryIcon,
   SidebarCollapseIcon,
+  SidebarExpandIcon,
   SizeTierCategoryIcon,
   WageCategoryIcon,
   type MarketSectorKey,
@@ -29,6 +30,7 @@ import {
 import { StoreBidTable } from './StoreBidTable';
 import { StoreHomeView, type StoreGeneralTab } from './StoreHomeView';
 import { useLanguage } from '../context/LanguageContext';
+import { useBookmarks } from '../context/BookmarksContext';
 import { useBodyScrollLock } from '../hooks/use-body-scroll-lock';
 import { LAUNCH_FLAGS } from '../config/brand';
 import type {
@@ -104,8 +106,13 @@ function projectMatchesSector(project: CommercialProjectItem, key: MarketSectorK
   return s.includes('edu') || s.includes('civic') || s.includes('school') || s.includes('public');
 }
 
-function matchesGeneralTab(project: CommercialProjectItem, tab: StoreGeneralTab): boolean {
+function matchesGeneralTab(
+  project: CommercialProjectItem,
+  tab: StoreGeneralTab,
+  bookmarkedIds: string[]
+): boolean {
   if (tab === 'all' || tab === 'home' || tab === 'services') return true;
+  if (tab === 'saved') return bookmarkedIds.includes(project.id);
   if (tab === 'free') return Boolean(project.isFree);
   if (tab === 'ready') return project.processed;
   if (tab === 'queue') return !project.processed;
@@ -129,6 +136,7 @@ export function ProjectSearchPage({
   footer,
 }: ProjectSearchPageProps) {
   const { lang, data, ui } = useLanguage();
+  const { bookmarkedIds, clearBookmarks } = useBookmarks();
   const isEs = lang === 'es';
   const projects = data.projectSearchPage.projects as CommercialProjectItem[];
 
@@ -137,6 +145,7 @@ export function ProjectSearchPage({
     const paramTab = params.get('tab');
     if (
       paramTab === 'all' ||
+      paramTab === 'saved' ||
       paramTab === 'free' ||
       paramTab === 'ready' ||
       paramTab === 'queue' ||
@@ -185,6 +194,7 @@ export function ProjectSearchPage({
     if (
       tab === 'home' ||
       tab === 'all' ||
+      tab === 'saved' ||
       tab === 'free' ||
       tab === 'ready' ||
       tab === 'queue' ||
@@ -258,10 +268,10 @@ export function ProjectSearchPage({
     [projects]
   );
 
-  // Scope sidebar live counts cleanly to the active general tab!
+  // Scope sidebar live counts cleanly to the active general tab
   const tabPool = useMemo(
-    () => projects.filter((p) => matchesGeneralTab(p, activeTab)),
-    [projects, activeTab]
+    () => projects.filter((p) => matchesGeneralTab(p, activeTab, bookmarkedIds)),
+    [projects, activeTab, bookmarkedIds]
   );
 
   const counts = useMemo(
@@ -446,9 +456,15 @@ export function ProjectSearchPage({
 
   const handleSelectGeneralTab = (tab: StoreGeneralTab) => {
     setActiveTab(tab);
-    // Clear conflicting wage/tier filters when switching general tabs
     setSelectedWages([]);
     setSelectedTiers([]);
+  };
+
+  const handleSelectScopeFromHome = (code: CoatingScopeCode) => {
+    resetSpecificFilters();
+    setSelectedScopes([code]);
+    setSidebarOpen(true);
+    setActiveTab('all');
   };
 
   const minRadius = LAUNCH_FLAGS.geography.minSavedSearchRadiusMiles;
@@ -457,11 +473,22 @@ export function ProjectSearchPage({
 
   const isBrowseTab = activeTab !== 'home' && activeTab !== 'services';
   const showWageSidebarGroup =
-    activeTab === 'all' || activeTab === 'ready' || activeTab === 'queue';
+    activeTab === 'all' || activeTab === 'saved' || activeTab === 'ready' || activeTab === 'queue';
 
   const generalTabs: Array<{ id: StoreGeneralTab; label: string }> = [
     { id: 'home', label: isEs ? 'Inicio' : 'Home' },
     { id: 'all', label: isEs ? 'Todas las obras' : 'All Bids' },
+    {
+      id: 'saved',
+      label:
+        bookmarkedIds.length > 0
+          ? isEs
+            ? `Guardados (${bookmarkedIds.length})`
+            : `Saved (${bookmarkedIds.length})`
+          : isEs
+            ? 'Guardados'
+            : 'Saved',
+    },
     { id: 'free', label: isEs ? 'Gratis' : 'Free Bid' },
     { id: 'ready', label: isEs ? 'Listas ahora' : 'Ready Now' },
     { id: 'queue', label: isEs ? 'Entrega 48 h' : '48-Hr Queue' },
@@ -913,8 +940,12 @@ export function ProjectSearchPage({
                         : 'font-medium text-muted-foreground hover:text-foreground'
                     }`}
                   >
-                    {tab.id === 'free' && (
-                      <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                    {tab.id === 'saved' && (
+                      <BookmarkIcon
+                        filled={bookmarkedIds.length > 0}
+                        className={`size-3.5 ${bookmarkedIds.length > 0 ? 'text-primary' : 'text-muted-foreground'}`}
+                        aria-hidden="true"
+                      />
                     )}
                     <span>{tab.label}</span>
                   </button>
@@ -962,10 +993,25 @@ export function ProjectSearchPage({
                     }
                   }}
                   aria-expanded={sidebarOpen}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-[12.5px] font-medium text-foreground hover:border-foreground/25 transition-colors cursor-pointer"
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                    !sidebarOpen
+                      ? 'border-foreground/30 bg-foreground text-background hover:opacity-90'
+                      : 'border-border bg-card text-foreground hover:border-foreground/25'
+                  }`}
                 >
-                  <FilterIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                  <span>{isEs ? 'Filtros' : 'Filter'}</span>
+                  <FilterIcon
+                    className={`size-3.5 ${!sidebarOpen ? 'text-background' : 'text-muted-foreground'}`}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {!sidebarOpen
+                      ? isEs
+                        ? 'Mostrar filtros'
+                        : 'Show filters'
+                      : isEs
+                        ? 'Filtros'
+                        : 'Filters'}
+                  </span>
                   {activeFilterCount > 0 && (
                     <span className="inline-flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground tabular-nums">
                       {activeFilterCount}
@@ -1036,6 +1082,7 @@ export function ProjectSearchPage({
             onDismissBanner={() => setBannerVisible(false)}
             onOpenProject={(code) => onOpenProject?.(code)}
             onSelectTab={handleSelectGeneralTab}
+            onSelectScope={handleSelectScopeFromHome}
             onSaveSearch={() =>
               onSaveSearch ? onSaveSearch() : onRequestProject(undefined, 'sourcing')
             }
@@ -1213,6 +1260,48 @@ export function ProjectSearchPage({
 
           <div className="no-scrollbar flex-1 min-w-0 lg:h-full lg:overflow-y-auto">
             <div className="px-4 pt-5 pb-12 sm:px-6 lg:px-7">
+              {/* Clear Left-Anchored Unhide Categories Trigger + Saved Bar */}
+              {(!sidebarOpen || activeTab === 'saved') && (
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {!sidebarOpen && (
+                      <button
+                        type="button"
+                        onClick={() => setSidebarOpen(true)}
+                        aria-label={isEs ? 'Mostrar barra de categorías' : 'Show categories sidebar'}
+                        className="hidden lg:inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-[12.5px] font-semibold text-foreground shadow-xs hover:border-foreground/35 hover:bg-muted/50 transition-colors cursor-pointer"
+                      >
+                        <SidebarExpandIcon className="size-4 text-primary" />
+                        <span>{isEs ? 'Mostrar categorías' : 'Show categories'}</span>
+                        {activeFilterCount > 0 && (
+                          <span className="inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[10px] font-bold text-primary-foreground tabular-nums">
+                            {activeFilterCount}
+                          </span>
+                        )}
+                      </button>
+                    )}
+
+                    {activeTab === 'saved' && (
+                      <span className="text-[13px] font-semibold text-foreground">
+                        {isEs
+                          ? `Tus obras guardadas en este navegador (${bookmarkedIds.length})`
+                          : `Your bookmarked California bids on this device (${bookmarkedIds.length})`}
+                      </span>
+                    )}
+                  </div>
+
+                  {activeTab === 'saved' && bookmarkedIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={clearBookmarks}
+                      className="text-[12px] font-semibold text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
+                    >
+                      {isEs ? 'Limpiar guardados' : 'Clear all bookmarks'}
+                    </button>
+                  )}
+                </div>
+              )}
+
               {/* Slim Dismissible Weekly Digest Strip */}
               {bannerVisible && (
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-muted/45 px-4 py-2.5">
@@ -1310,26 +1399,53 @@ export function ProjectSearchPage({
                 )
               ) : (
                 <div className="rounded-2xl border border-border bg-card p-12 text-center flex flex-col items-center gap-3">
-                  <h2 className="text-lg font-bold text-foreground">
-                    {isEs ? 'No se encontraron paquetes coincidentes' : 'No matching packages found'}
-                  </h2>
-                  <p className="text-sm text-muted-foreground max-w-md">{ui.noMatchingBody}</p>
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                    <button
-                      type="button"
-                      onClick={resetAllFilters}
-                      className="min-h-10 rounded-full border border-border bg-background px-4 text-sm font-semibold text-foreground hover:border-primary cursor-pointer"
-                    >
-                      {ui.resetFilters}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectGeneralTab('all')}
-                      className="min-h-10 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-92 cursor-pointer"
-                    >
-                      {isEs ? 'Ver todas las obras' : 'View all California bids'}
-                    </button>
-                  </div>
+                  {activeTab === 'saved' && bookmarkedIds.length === 0 ? (
+                    <>
+                      <span className="inline-flex size-11 items-center justify-center rounded-full bg-muted text-foreground">
+                        <BookmarkIcon className="size-5" aria-hidden="true" />
+                      </span>
+                      <h2 className="text-lg font-bold text-foreground">
+                        {isEs ? 'Aún no tienes obras guardadas' : 'No bookmarked bids yet'}
+                      </h2>
+                      <p className="text-sm text-muted-foreground max-w-md">
+                        {isEs
+                          ? 'Haz clic en el ícono de marcador en cualquier paquete de California para guardarlo aquí en tu navegador.'
+                          : 'Click the bookmark icon on any California package card or detail view to save it here on this device.'}
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectGeneralTab('all')}
+                          className="min-h-10 rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90 cursor-pointer"
+                        >
+                          {isEs ? 'Explorar todas las obras' : 'Browse all California bids'}
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <h2 className="text-lg font-bold text-foreground">
+                        {isEs ? 'No se encontraron paquetes coincidentes' : 'No matching packages found'}
+                      </h2>
+                      <p className="text-sm text-muted-foreground max-w-md">{ui.noMatchingBody}</p>
+                      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                        <button
+                          type="button"
+                          onClick={resetAllFilters}
+                          className="min-h-10 rounded-full border border-border bg-background px-4 text-sm font-semibold text-foreground hover:border-primary cursor-pointer"
+                        >
+                          {ui.resetFilters}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectGeneralTab('all')}
+                          className="min-h-10 rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90 cursor-pointer"
+                        >
+                          {isEs ? 'Ver todas las obras' : 'View all California bids'}
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 

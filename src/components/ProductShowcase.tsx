@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { ArrowRightIcon } from './Icons';
+import { lazy, Suspense, useState } from 'react';
+import { ArrowRightIcon, CloseIcon } from './Icons';
 import { TakeoffPreview } from './TakeoffPreview';
 import AnimatedContent from './AnimatedContent';
 import { useLanguage } from '../context/LanguageContext';
@@ -13,8 +13,10 @@ interface ProductShowcaseProps {
 }
 
 export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
-  const { data } = useLanguage();
+  const { lang, data } = useLanguage();
+  const isEs = lang === 'es';
   const showcase = data.productShowcase;
+  const [showMascot, setShowMascot] = useState(true);
 
   return (
     <section
@@ -25,25 +27,37 @@ export function ProductShowcase({ onOpenProject }: ProductShowcaseProps) {
       <div className="mx-auto w-full max-w-[1760px]">
         <AnimatedContent distance={36} duration={0.75} threshold={0.08} className="w-full">
           <div className="relative mx-auto w-full">
-            <Suspense
-              fallback={
-                <div className="absolute left-[4%] top-0 z-20 w-[72px] -translate-y-[89.6%] sm:left-[9%] sm:w-[88px] lg:w-[104px]">
-                  <img
-                    src="/assets/mascot/panther_peek.png"
-                    alt={showcase.mascotAlt}
-                    width={587}
-                    height={577}
-                    className="block h-auto w-full select-none"
+            {showMascot && (
+              <div className="group/mascot absolute left-[3.5%] top-0 z-20 w-[86px] -translate-y-[85.1%] sm:left-[8.5%] sm:w-[106px] lg:w-[124px]">
+                <Suspense
+                  fallback={
+                    <img
+                      src="/assets/mascot/panther_peek.png"
+                      alt={showcase.mascotAlt}
+                      width={587}
+                      height={577}
+                      className="block h-auto w-full select-none"
+                    />
+                  }
+                >
+                  <Panther3DMascot
+                    ariaLabel={showcase.mascotAction}
+                    fallbackAlt={showcase.mascotAlt}
+                    className="w-full"
                   />
-                </div>
-              }
-            >
-              <Panther3DMascot
-                ariaLabel={showcase.mascotAction}
-                fallbackAlt={showcase.mascotAlt}
-                className="absolute left-[3.5%] top-0 z-20 w-[86px] -translate-y-[85.1%] sm:left-[8.5%] sm:w-[106px] lg:w-[124px]"
-              />
-            </Suspense>
+                </Suspense>
+
+                <button
+                  type="button"
+                  onClick={() => setShowMascot(false)}
+                  aria-label={isEs ? 'Ocultar mascota' : 'Hide mascot'}
+                  title={isEs ? 'Ocultar mascota' : 'Hide mascot'}
+                  className="absolute -top-1 -right-1 z-30 inline-flex size-6 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-sm backdrop-blur-sm opacity-0 pointer-events-none group-hover/mascot:opacity-100 group-hover/mascot:pointer-events-auto group-focus-within/mascot:opacity-100 group-focus-within/mascot:pointer-events-auto hover:bg-foreground hover:text-background transition-all duration-150 cursor-pointer"
+                >
+                  <CloseIcon className="size-3" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           <div className="showcase-shell relative z-10 mx-auto w-full overflow-hidden rounded-[28px] bg-showcase xl:rounded-[48px]">
             <p className="px-5 pt-8 text-center text-[13px] font-medium text-foreground/70 sm:pt-5 lg:pt-6">
               {showcase.tryLabel}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronDownIcon } from './Icons';
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronDownIcon, StarIcon } from './Icons';
 import { PlanAgreementModal, type SubscriptionTierSummary } from './PlanAgreementModal';
 import { useLanguage } from '../context/LanguageContext';
 import { BRAND } from '../config/brand';
@@ -160,10 +160,18 @@ export function PricingPage({
             {subscriptionTiers.map((tier) => (
               <article
                 key={tier.id}
-                className={`flex min-h-[460px] flex-col rounded-[24px] px-6 py-7 sm:px-7 ${
-                  tier.featured ? 'border-2 border-primary bg-card' : 'bg-muted'
+                className={`relative overflow-hidden flex min-h-[460px] flex-col rounded-[24px] px-6 py-7 sm:px-7 ${
+                  tier.featured
+                    ? 'border-2 border-primary bg-card shadow-[0_18px_40px_-20px_rgba(0,113,182,0.28)] md:-translate-y-1.5'
+                    : 'bg-muted'
                 }`}
               >
+                {tier.featured && (
+                  <span className="absolute top-0 right-0 inline-flex items-center gap-1.5 rounded-bl-2xl bg-primary px-3.5 py-1.5 text-[12px] font-semibold text-primary-foreground">
+                    <StarIcon className="size-3.5" aria-hidden="true" />
+                    <span>{isEs ? 'Popular' : 'Popular'}</span>
+                  </span>
+                )}
                 <h2 className="text-[18px] font-semibold text-foreground">{tier.name}</h2>
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="text-[48px] font-semibold leading-none tracking-[-0.04em] text-foreground tabular-nums">
@@ -188,7 +196,7 @@ export function PricingPage({
                 <button
                   type="button"
                   onClick={() => setSelectedTier(tier)}
-                  className={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full text-[14px] font-semibold active:scale-[0.99] transition-all ${
+                  className={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full text-[14px] font-semibold active:scale-[0.99] transition-all cursor-pointer ${
                     tier.featured
                       ? 'bg-primary text-primary-foreground hover:opacity-92'
                       : 'border border-border bg-card text-foreground hover:bg-background'
