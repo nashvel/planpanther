@@ -13,10 +13,10 @@ const MacOsMiniAppBody = lazy(() =>
 
 const APP_TITLES: Record<MacAppId, { menu: string; bar: string }> = {
   planpanther: { menu: BRAND.name, bar: `${BRAND.domain}/takeoff/260001` },
-  finder: { menu: 'Finder', bar: '260001 Package — 7 items' },
+  finder: { menu: 'Finder', bar: '260001 Package · 7 items' },
   messages: { menu: 'Messages', bar: `${BRAND.name} Updates` },
-  mail: { menu: 'Mail', bar: 'Inbox — 260001 Package Unlocked' },
-  calendar: { menu: 'Calendar', bar: 'Bid Schedule — California' },
+  mail: { menu: 'Mail', bar: 'Inbox: 260001 Package Unlocked' },
+  calendar: { menu: 'Calendar', bar: 'Bid Schedule · California' },
   notes: { menu: 'Notes', bar: 'Estimator Takeoff Notes' },
 };
 

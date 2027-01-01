@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type KeyboardEvent } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, SearchIcon } from './Icons';
 import { useLanguage } from '../context/LanguageContext';
 import { BRAND, LAUNCH_FLAGS } from '../config/brand';
@@ -51,6 +51,17 @@ export function ProjectIntakePage({
     setter(list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
   };
 
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setActiveTab((prev) => (prev === 'saved-search' ? 'services' : 'saved-search'));
+    }
+  };
+
+  const minRadius = LAUNCH_FLAGS.geography.minSavedSearchRadiusMiles;
+  const maxRadius = 300;
+  const radiusPercent = ((radiusMiles - minRadius) / (maxRadius - minRadius)) * 100;
+
   const handleSaveSearch = (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -83,7 +94,7 @@ export function ProjectIntakePage({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
             <ArrowLeftIcon className="size-4" aria-hidden="true" />
             <span>{ui.backHome}</span>
@@ -92,27 +103,34 @@ export function ProjectIntakePage({
           <button
             type="button"
             onClick={onBrowseProjects}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline transition-colors cursor-pointer"
           >
             <SearchIcon className="size-4" aria-hidden="true" />
             <span>{ui.browseActiveProjects}</span>
           </button>
         </div>
 
-        <div className="mb-8 flex flex-wrap gap-3" role="tablist" aria-label="Start workflow mode">
+        <div
+          className="mb-8 flex flex-wrap gap-3"
+          role="tablist"
+          aria-label="Start workflow mode"
+          onKeyDown={handleTabKeyDown}
+        >
           <button
+            id="tab-saved-search"
             type="button"
             role="tab"
             aria-selected={activeTab === 'saved-search'}
+            aria-controls="panel-saved-search"
             onClick={() => setActiveTab('saved-search')}
-            className={`px-5 py-3 rounded-xl border text-left transition-colors cursor-pointer ${
+            className={`min-h-12 px-5 py-3 rounded-xl border text-left transition-colors cursor-pointer ${
               activeTab === 'saved-search'
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border bg-card text-foreground hover:border-primary'
             }`}
           >
             <div className="font-mono text-[10px] uppercase tracking-[0.06em] opacity-85">
-              {isEs ? 'GRATIS · LUNES 7 AM PT' : 'FREE · MONDAYS 7 AM PT'}
+              {isEs ? 'Gratis · Lunes 7 AM PT' : 'Free · Mondays 7 AM PT'}
             </div>
             <div className="text-sm font-bold">
               {isEs ? 'Guardar búsqueda y alertas semanales' : 'Save Search & Weekly Suggestions'}
@@ -120,18 +138,20 @@ export function ProjectIntakePage({
           </button>
 
           <button
+            id="tab-services"
             type="button"
             role="tab"
             aria-selected={activeTab === 'services'}
+            aria-controls="panel-services"
             onClick={() => setActiveTab('services')}
-            className={`px-5 py-3 rounded-xl border text-left transition-colors cursor-pointer ${
+            className={`min-h-12 px-5 py-3 rounded-xl border text-left transition-colors cursor-pointer ${
               activeTab === 'services'
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border bg-card text-foreground hover:border-primary'
             }`}
           >
             <div className="font-mono text-[10px] uppercase tracking-[0.06em] opacity-85">
-              {isEs ? 'SOLO SUSCRIPTORES · 1 CRÉDITO' : 'SUBSCRIBERS ONLY · 1 CREDIT'}
+              {isEs ? 'Solo suscriptores · 1 crédito' : 'Subscribers only · 1 credit'}
             </div>
             <div className="text-sm font-bold">
               {isEs ? 'Servicios de suscriptor (Vista previa)' : 'Subscriber Services Preview'}
@@ -154,12 +174,12 @@ export function ProjectIntakePage({
               </p>
             </div>
 
-            <div className="bg-card border border-border border-t-2 border-t-primary rounded-xl p-6 shadow-xs flex flex-col gap-1.5">
+            <div className="bg-card border border-border rounded-2xl p-6 flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="eyebrow text-muted-foreground">
+                <span className="text-xs font-semibold text-muted-foreground">
                   {startSection.phoneCard.eyebrow}
                 </span>
-                <span className="eyebrow text-primary">{startSection.phoneCard.badge}</span>
+                <span className="text-xs font-semibold text-primary">{startSection.phoneCard.badge}</span>
               </div>
               <a
                 href={BRAND.phoneHref}
@@ -174,20 +194,23 @@ export function ProjectIntakePage({
           <div className="col-span-12 lg:col-span-7">
             {activeTab === 'saved-search' ? (
               <form
+                id="panel-saved-search"
+                role="tabpanel"
+                aria-labelledby="tab-saved-search"
                 onSubmit={handleSaveSearch}
-                className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sheet flex flex-col gap-5"
+                className="rounded-2xl border border-border bg-card p-6 sm:p-8 flex flex-col gap-5"
               >
                 <div>
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-primary">
-                    {isEs ? 'BÚSQUEDA GUARDADA GRATUITA · CALIFORNIA' : 'FREE SAVED SEARCH · CALIFORNIA'}
+                  <span className="text-xs font-semibold text-primary">
+                    {isEs ? 'Búsqueda guardada gratuita · California' : 'Free saved search · California'}
                   </span>
-                  <h2 className="display text-3xl text-foreground mt-1">
-                    {isEs ? 'RECIBE LEADS CADA LUNES A LAS 7 AM PT.' : 'GET WEEKLY MONDAY 7 AM PT LEADS.'}
+                  <h2 className="mt-1 text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-foreground">
+                    {isEs ? 'Recibe leads cada lunes a las 7 AM PT' : 'Get weekly Monday 7 AM PT leads'}
                   </h2>
                 </div>
 
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.05em] text-muted-foreground block mb-2">
+                  <span className="text-xs font-semibold text-muted-foreground block mb-2">
                     {isEs ? 'Alcances de recubrimiento' : 'Floor-coating scopes'}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -199,7 +222,7 @@ export function ProjectIntakePage({
                           type="button"
                           aria-pressed={active}
                           onClick={() => toggleItem(selectedScopes, opt.code, setSelectedScopes)}
-                          className={`px-3.5 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${
+                          className={`min-h-11 sm:min-h-9 px-3.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${
                             active
                               ? 'border-primary bg-primary text-primary-foreground'
                               : 'border-border bg-background text-foreground hover:border-primary'
@@ -220,10 +243,11 @@ export function ProjectIntakePage({
                     <input
                       id="saved-zip"
                       type="text"
+                      autoComplete="postal-code"
                       value={zipOrCity}
                       onChange={(e) => setZipOrCity(e.target.value)}
                       placeholder={isEs ? 'Ej. 95814 o Sacramento' : 'e.g. 95814 or Sacramento'}
-                      className="w-full h-11 px-3.5 rounded-md border border-border bg-background text-sm text-foreground focus:outline-none focus:border-primary"
+                      className="w-full h-11 px-3.5 rounded-lg border border-border bg-background text-base sm:text-sm text-foreground focus:border-primary"
                     />
                   </div>
 
@@ -239,24 +263,23 @@ export function ProjectIntakePage({
                     <input
                       id="saved-radius"
                       type="range"
-                      min={LAUNCH_FLAGS.geography.minSavedSearchRadiusMiles}
-                      max={300}
+                      min={minRadius}
+                      max={maxRadius}
                       step={5}
                       value={radiusMiles}
+                      aria-valuetext={`${radiusMiles} miles`}
                       onChange={(e) =>
-                        setRadiusMiles(
-                          Math.max(
-                            LAUNCH_FLAGS.geography.minSavedSearchRadiusMiles,
-                            Number(e.target.value)
-                          )
-                        )
+                        setRadiusMiles(Math.max(minRadius, Number(e.target.value)))
                       }
-                      className="w-full accent-[#0071B6] cursor-pointer mt-2"
+                      style={{
+                        background: `linear-gradient(to right, var(--primary) ${radiusPercent}%, var(--border) ${radiusPercent}%)`,
+                      }}
+                      className="plan-range mt-3 w-full"
                     />
-                    <div className="flex justify-between font-mono text-[10px] text-muted-foreground">
-                      <span>75 mi min</span>
-                      <span>150 mi</span>
-                      <span>300 mi</span>
+                    <div className="relative mt-2 h-4 font-mono text-[10px] text-muted-foreground">
+                      <span className="absolute left-0">75 mi min</span>
+                      <span className="absolute left-[33.333%] -translate-x-1/2">150 mi</span>
+                      <span className="absolute right-0">300 mi</span>
                     </div>
                   </div>
                 </div>
@@ -275,10 +298,10 @@ export function ProjectIntakePage({
                             type="button"
                             aria-pressed={active}
                             onClick={() => toggleItem(selectedWages, w, setSelectedWages)}
-                            className={`px-2.5 py-1 rounded-md border text-[11px] font-semibold cursor-pointer ${
+                            className={`min-h-10 sm:min-h-8 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
                               active
-                                ? 'border-primary bg-accent text-primary'
-                                : 'border-border bg-background text-muted-foreground'
+                                ? 'border-primary bg-primary/12 text-primary'
+                                : 'border-border bg-background text-muted-foreground hover:text-foreground'
                             }`}
                           >
                             {w}
@@ -301,10 +324,10 @@ export function ProjectIntakePage({
                             type="button"
                             aria-pressed={active}
                             onClick={() => toggleItem(selectedTypes, t, setSelectedTypes)}
-                            className={`px-2.5 py-1 rounded-md border text-[11px] font-semibold cursor-pointer ${
+                            className={`min-h-10 sm:min-h-8 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
                               active
-                                ? 'border-primary bg-accent text-primary'
-                                : 'border-border bg-background text-muted-foreground'
+                                ? 'border-primary bg-primary/12 text-primary'
+                                : 'border-border bg-background text-muted-foreground hover:text-foreground'
                             }`}
                           >
                             {t}
@@ -327,7 +350,7 @@ export function ProjectIntakePage({
                       max={60}
                       value={minDaysUntilDue}
                       onChange={(e) => setMinDaysUntilDue(Math.max(2, Number(e.target.value)))}
-                      className="w-full h-11 px-3.5 rounded-md border border-border bg-background text-sm text-foreground tabular-nums focus:outline-none focus:border-primary"
+                      className="w-full h-11 px-3.5 rounded-lg border border-border bg-background text-base sm:text-sm text-foreground tabular-nums focus:border-primary"
                     />
                   </div>
                   <div>
@@ -337,10 +360,11 @@ export function ProjectIntakePage({
                     <input
                       id="digest-email"
                       type="email"
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="estimator@company.com"
-                      className="w-full h-11 px-3.5 rounded-md border border-border bg-background text-sm text-foreground focus:outline-none focus:border-primary"
+                      className="w-full h-11 px-3.5 rounded-lg border border-border bg-background text-base sm:text-sm text-foreground focus:border-primary"
                     />
                   </div>
                 </div>
@@ -354,7 +378,7 @@ export function ProjectIntakePage({
                 {savedNotice && (
                   <div
                     role="status"
-                    className="rounded-lg border border-primary/35 bg-accent/50 p-3.5 text-xs text-foreground flex items-start gap-2"
+                    className="rounded-xl border border-primary/35 bg-primary/10 p-3.5 text-xs text-foreground flex items-start gap-2"
                   >
                     <CheckCircleIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{savedNotice}</span>
@@ -363,7 +387,7 @@ export function ProjectIntakePage({
 
                 <button
                   type="submit"
-                  className="h-12 px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity inline-flex items-center justify-center gap-2 cursor-pointer self-start"
+                  className="min-h-12 px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity inline-flex items-center justify-center gap-2 cursor-pointer self-start"
                 >
                   <span>
                     {isEs ? 'Guardar búsqueda semanal gratis' : 'Save free weekly search'}
@@ -372,93 +396,96 @@ export function ProjectIntakePage({
                 </button>
               </form>
             ) : (
-              <div className="flex flex-col gap-5">
-                <div className="rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-sheet flex flex-col gap-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
-                      {isEs ? 'SOLO SUSCRIPTORES' : 'SUBSCRIBERS ONLY'}
-                    </span>
-                    <span className="font-mono text-xs font-semibold text-primary">
-                      {isEs ? '1 crédito estándar · 2 si es extragrande' : '1 credit standard · 2 if extremely large'}
-                    </span>
-                  </div>
+              <div
+                id="panel-services"
+                role="tabpanel"
+                aria-labelledby="tab-services"
+                className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 border-b border-border">
+                  <span className="px-2.5 py-0.5 rounded-md bg-primary/12 text-primary text-xs font-semibold">
+                    {isEs ? 'Solo suscriptores' : 'Subscribers only'}
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-primary">
+                    {isEs ? '1 crédito estándar · 2 si es extragrande' : '1 credit standard · 2 if extremely large'}
+                  </span>
+                </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="rounded-xl border border-border bg-background p-5 flex flex-col gap-2.5">
-                      <h2 className="display text-2xl text-foreground">
-                        {isEs ? 'PROCESAR MI PROYECTO' : 'PROCESS MY PROJECT'}
-                      </h2>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        {isEs
-                          ? 'Envía tu propia invitación, planos y especificaciones para recibir el paquete completo de 6 entregables en 48 horas.'
-                          : 'Submit your own bid invite, plans, and specifications to receive the full 6-part PlanPanther package in 48 hours.'}
-                      </p>
-                      <div className="pt-2 border-t border-border text-xs text-foreground">
-                        <div className="font-semibold mb-1">
-                          {isEs ? 'Entradas requeridas:' : 'Required inputs:'}
-                        </div>
-                        <ul className="text-muted-foreground flex flex-col gap-1">
-                          <li>• {isEs ? 'Planos arquitectónicos (PDF/ZIP)' : 'Architectural plans (PDF/ZIP)'}</li>
-                          <li>• {isEs ? 'Especificaciones / leyenda de pisos' : 'Specifications / finish schedule'}</li>
-                          <li>• {isEs ? 'Invitación o fecha de cierre' : 'Bid invite or due date'}</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl border border-border bg-background p-5 flex flex-col gap-2.5">
-                      <h2 className="display text-2xl text-foreground">
-                        {isEs ? 'PLANO Y PROPUESTA DE VISITA' : 'JOB-WALK PLAN & PROPOSAL'}
-                      </h2>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        {isEs
-                          ? 'Convierte tu recorrido en obra en un plano digital limpio más una plantilla de propuesta prellenada lista para enviar.'
-                          : 'Turn a site walkthrough into a clean digital plan drawing plus a pre-filled proposal template ready for your client.'}
-                      </p>
-                      <div className="pt-2 border-t border-border text-xs text-foreground">
-                        <div className="font-semibold mb-1">
-                          {isEs ? 'Entradas requeridas:' : 'Required inputs:'}
-                        </div>
-                        <ul className="text-muted-foreground flex flex-col gap-1">
-                          <li>• {isEs ? 'Fotos de boceto a mano con medidas' : 'Hand-drawn sketch photos with dimensions'}</li>
-                          <li>• {isEs ? 'Fotos de condiciones del sitio' : 'Site condition photos'}</li>
-                          <li>• {isEs ? 'Notas de alcance y recubrimientos' : 'Scope & coating system notes'}</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-primary/25 bg-accent/35 p-4 text-xs text-foreground leading-relaxed flex flex-col gap-1.5">
-                    <div>
-                      <strong>{isEs ? 'Regla de 2 créditos (extremadamente grande):' : '2-credit extremely large rule:'}</strong>{' '}
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
+                  <div className="p-6 flex flex-col gap-3">
+                    <h2 className="text-xl font-bold tracking-[-0.02em] text-foreground">
+                      {isEs ? 'Procesar mi proyecto' : 'Process my project'}
+                    </h2>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       {isEs
-                        ? 'Aplica a proyectos de >100,000 pies², múltiples edificios, muchas salas separadas y múltiples alcances.'
-                        : 'Applies to projects >100,000 sq ft, multiple buildings, many separate rooms, and multiple scopes.'}
-                    </div>
-                    <div>
-                      <strong>{isEs ? 'Rondas de corrección:' : 'Correction rounds:'}</strong>{' '}
-                      {isEs
-                        ? 'Incluye hasta 2 rondas de corrección dentro de los 7 días posteriores a la entrega.'
-                        : 'Includes up to 2 correction rounds within 7 days of delivery.'}
+                        ? 'Envía tu propia invitación, planos y especificaciones para recibir el paquete completo de 6 entregables en 48 horas.'
+                        : 'Submit your own bid invite, plans, and specifications to receive the full 6-part PlanPanther package in 48 hours.'}
+                    </p>
+                    <div className="pt-3 border-t border-border/70 text-xs text-foreground">
+                      <div className="font-semibold mb-1.5">
+                        {isEs ? 'Entradas requeridas:' : 'Required inputs:'}
+                      </div>
+                      <ul className="text-muted-foreground flex flex-col gap-1.5">
+                        <li>• {isEs ? 'Planos arquitectónicos (PDF/ZIP)' : 'Architectural plans (PDF/ZIP)'}</li>
+                        <li>• {isEs ? 'Especificaciones / leyenda de pisos' : 'Specifications / finish schedule'}</li>
+                        <li>• {isEs ? 'Invitación o fecha de cierre' : 'Bid invite or due date'}</li>
+                      </ul>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => onViewPricing?.()}
-                      className="h-11 px-5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <span>{isEs ? 'Ver planes de suscripción' : 'View subscription plans'}</span>
-                      <ArrowRightIcon className="size-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onBrowseProjects}
-                      className="h-11 px-5 rounded-md border border-border bg-background text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
-                    >
-                      {isEs ? 'Explorar tienda CA' : 'Browse CA Store'}
-                    </button>
+                  <div className="p-6 flex flex-col gap-3">
+                    <h2 className="text-xl font-bold tracking-[-0.02em] text-foreground">
+                      {isEs ? 'Plano y propuesta de visita' : 'Job-walk plan & proposal'}
+                    </h2>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {isEs
+                        ? 'Convierte tu recorrido en obra en un plano digital limpio más una plantilla de propuesta prellenada lista para enviar.'
+                        : 'Turn a site walkthrough into a clean digital plan drawing plus a pre-filled proposal template ready for your client.'}
+                    </p>
+                    <div className="pt-3 border-t border-border/70 text-xs text-foreground">
+                      <div className="font-semibold mb-1.5">
+                        {isEs ? 'Entradas requeridas:' : 'Required inputs:'}
+                      </div>
+                      <ul className="text-muted-foreground flex flex-col gap-1.5">
+                        <li>• {isEs ? 'Fotos de boceto a mano con medidas' : 'Hand-drawn sketch photos with dimensions'}</li>
+                        <li>• {isEs ? 'Fotos de condiciones del sitio' : 'Site condition photos'}</li>
+                        <li>• {isEs ? 'Notas de alcance y recubrimientos' : 'Scope & coating system notes'}</li>
+                      </ul>
+                    </div>
                   </div>
+                </div>
+
+                <div className="border-t border-border bg-muted/45 px-6 py-4 text-xs text-foreground leading-relaxed flex flex-col gap-1.5">
+                  <div>
+                    <strong>{isEs ? 'Regla de 2 créditos (extremadamente grande):' : '2-credit extremely large rule:'}</strong>{' '}
+                    {isEs
+                      ? 'Aplica a proyectos de >100,000 pies², múltiples edificios, muchas salas separadas y múltiples alcances.'
+                      : 'Applies to projects >100,000 sq ft, multiple buildings, many separate rooms, and multiple scopes.'}
+                  </div>
+                  <div>
+                    <strong>{isEs ? 'Rondas de corrección:' : 'Correction rounds:'}</strong>{' '}
+                    {isEs
+                      ? 'Incluye hasta 2 rondas de corrección dentro de los 7 días posteriores a la entrega.'
+                      : 'Includes up to 2 correction rounds within 7 days of delivery.'}
+                  </div>
+                </div>
+
+                <div className="border-t border-border px-6 py-5 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onViewPricing?.()}
+                    className="min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>{isEs ? 'Ver planes de suscripción' : 'View subscription plans'}</span>
+                    <ArrowRightIcon className="size-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onBrowseProjects}
+                    className="glass-button min-h-11 px-5 rounded-full text-foreground text-sm font-semibold hover:text-primary transition-colors cursor-pointer"
+                  >
+                    {isEs ? 'Explorar tienda CA' : 'Browse CA Store'}
+                  </button>
                 </div>
               </div>
             )}

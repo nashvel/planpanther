@@ -71,7 +71,7 @@ const UI_LABELS: Record<LanguageCode, UiLabels> = {
     noMatchingEyebrow: 'NO MATCHING SAMPLE BIDS',
     noMatchingTitle: 'NEED US TO SOURCE THIS TERRITORY?',
     noMatchingBody:
-      'No sample projects matched your current filters. Reset the search or tell our estimating desk your exact radius and finish scope—we sweep plan rooms daily.',
+      'No sample projects matched your current filters. Reset the search or tell our estimating desk your exact radius and finish scope. We sweep plan rooms daily.',
     resetFilters: 'Reset filters',
     findProjectsForMe: 'Find projects for me',
     reset: 'Reset',

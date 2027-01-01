@@ -33,6 +33,9 @@ const ProjectIntakePage = lazy(() =>
 const LegalPages = lazy(() =>
   import('./components/LegalPages').then((m) => ({ default: m.LegalPages }))
 );
+const FaqPage = lazy(() =>
+  import('./components/FaqPage').then((m) => ({ default: m.FaqPage }))
+);
 const NotFoundPage = lazy(() =>
   import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -57,14 +60,26 @@ function RouteSeoManager({
     > = {
       '/': {
         en: {
-          title: `${BRAND.name} — California Floor-Coatings Bid Marketplace & Measured Packages`,
+          title: `${BRAND.name} · California Floor-Coatings Bid Marketplace & Measured Packages`,
           description:
             'Browse free California epoxy, urethane cement, polished concrete, and sealed concrete bid leads. Unlock measured scope packages with 1 credit or posted cash tiers.',
         },
         es: {
-          title: `${BRAND.name} — Mercado de Licitaciones de Recubrimientos en California`,
+          title: `${BRAND.name} · Mercado de Licitaciones de Recubrimientos en California`,
           description:
             'Explora gratis leads de epóxico, cemento uretano, concreto pulido y sellado en California. Desbloquea paquetes medidos con 1 crédito o tarifa en efectivo.',
+        },
+      },
+      '/faq': {
+        en: {
+          title: `Common Questions (FAQ) | ${BRAND.name}`,
+          description:
+            'Answers on Plan Panther, California floor-coatings availability, subscription credits, cash pricing tiers, 48-hour turnaround, and privacy.',
+        },
+        es: {
+          title: `Preguntas Frecuentes (FAQ) | ${BRAND.name}`,
+          description:
+            'Respuestas sobre Plan Panther, disponibilidad en California, créditos de suscripción, precios en efectivo, entrega en 48 horas y privacidad.',
         },
       },
       '/pricing': {
@@ -202,6 +217,7 @@ function RouteSeoManager({
 
     const crumbLabels: Record<RouteState['pathname'], Record<'en' | 'es', string>> = {
       '/': { en: 'Home', es: 'Inicio' },
+      '/faq': { en: 'Common Questions', es: 'Preguntas Frecuentes' },
       '/pricing': { en: 'Pricing', es: 'Precios' },
       '/projects': { en: 'Projects', es: 'Proyectos' },
       '/projects/:code': { en: `Project ${projectCode ?? ''}`, es: `Proyecto ${projectCode ?? ''}` },
@@ -268,6 +284,7 @@ function RouteSeoManager({
 interface RouteState {
   pathname:
     | '/'
+    | '/faq'
     | '/pricing'
     | '/projects'
     | '/projects/:code'
@@ -288,6 +305,7 @@ interface RouteState {
 
 const KNOWN_ROUTES = new Set<RouteState['pathname']>([
   '/',
+  '/faq',
   '/pricing',
   '/projects',
   '/start',
@@ -471,6 +489,10 @@ export default function App() {
                   onViewPricing={() => navigate('/pricing')}
                 />
               </Suspense>
+            ) : route.pathname === '/faq' ? (
+              <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
+                <FaqPage onBackHome={() => navigate('/')} />
+              </Suspense>
             ) : route.pathname === '/privacy' ||
               route.pathname === '/terms' ||
               route.pathname === '/cookies' ? (
@@ -501,16 +523,20 @@ export default function App() {
                 <DeliverablePreview
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                   onViewPricing={() => navigate('/pricing')}
+                  onOpenProject={(code) => navigate(`/projects/${code}`)}
+                  onBrowseProjects={() => navigate('/projects')}
                 />
                 <ProcessAndFinishes
                   onBrowseProjects={() => navigate('/projects')}
                   onStartProject={(mode) => handleStartProject(mode ?? 'sourcing')}
+                  onViewPricing={() => navigate('/pricing')}
                 />
                 <ServicesSection
                   onBrowseProjects={() => navigate('/projects')}
+                  onBrowseScope={(scopeCode) => navigate(`/projects?scope=${scopeCode}`)}
                   onStartProject={(mode) => handleStartProject(mode ?? 'project')}
                 />
-                <CoverageAndPartner />
+                <CoverageAndPartner onBrowseAllFaqs={() => navigate('/faq')} />
                 <TestimonialsSection />
                 <FinalCtaFooter
                   onBrowseProjects={() => navigate('/projects')}

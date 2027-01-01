@@ -416,3 +416,171 @@ export function GoogleIcon(props: IconProps) {
   );
 }
 
+export function HomeOutlineIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M3 10.5L12 3l9 7.5" />
+      <path d="M5.25 9.25V20a1 1 0 0 0 1 1h4.25v-5.5h3V21h4.25a1 1 0 0 0 1-1V9.25" />
+    </svg>
+  );
+}
+
+export function LayersOutlineIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <polygon points="12 3 2.5 8 12 13 21.5 8 12 3" />
+      <polyline points="2.5 12.5 12 17.5 21.5 12.5" />
+      <polyline points="2.5 16.5 12 21.5 21.5 16.5" />
+    </svg>
+  );
+}
+
+export function MeasurePencilIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      <path d="m13.5 6.5 4 4" />
+    </svg>
+  );
+}
+
+export function MeasureAreaIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="4" y="4" width="3.5" height="3.5" rx="0.5" />
+      <rect x="16.5" y="4" width="3.5" height="3.5" rx="0.5" />
+      <rect x="4" y="16.5" width="3.5" height="3.5" rx="0.5" />
+      <rect x="16.5" y="16.5" width="3.5" height="3.5" rx="0.5" />
+      <line x1="7.5" y1="5.75" x2="16.5" y2="5.75" />
+      <line x1="7.5" y1="18.25" x2="16.5" y2="18.25" />
+      <line x1="5.75" y1="7.5" x2="5.75" y2="16.5" />
+      <line x1="18.25" y1="7.5" x2="18.25" y2="16.5" />
+    </svg>
+  );
+}
+
+export function SnappingIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+      <path d="M20 9V5a1 1 0 0 0-1-1h-4" />
+      <path d="M4 15v4a1 1 0 0 0 1 1h4" />
+      <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+      <path d="M9.5 14.5 14.5 9.5" />
+      <circle cx="9.5" cy="9.5" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="14.5" cy="14.5" r="1.25" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function ExportDocIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5Z" />
+      <polyline points="14 2.5 14 7.5 19 7.5" />
+      <line x1="9" y1="13" x2="15" y2="13" />
+      <line x1="9" y1="16.5" x2="13" y2="16.5" />
+    </svg>
+  );
+}
+
+export function Cube3dIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12 2.75 20 7.25v9.5l-8 4.5-8-4.5v-9.5l8-4.5Z" />
+      <path d="M12 12 20 7.25" />
+      <path d="M12 12v9.25" />
+      <path d="M12 12 4 7.25" />
+    </svg>
+  );
+}
+
+export function PrintIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M6.5 9V4.25A1.25 1.25 0 0 1 7.75 3h8.5a1.25 1.25 0 0 1 1.25 1.25V9" />
+      <rect x="3.5" y="9" width="17" height="8" rx="1.75" />
+      <path d="M6.5 14.5h11V20a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-5.5Z" />
+      <circle cx="17" cy="12" r="0.85" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function TuneIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <line x1="4" y1="8.5" x2="10" y2="8.5" />
+      <circle cx="13" cy="8.5" r="2.2" />
+      <line x1="15.2" y1="8.5" x2="20" y2="8.5" />
+      <line x1="4" y1="15.5" x2="8.8" y2="15.5" />
+      <circle cx="11" cy="15.5" r="2.2" />
+      <line x1="13.2" y1="15.5" x2="20" y2="15.5" />
+    </svg>
+  );
+}
+
+export function StarOutlineIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <polygon points="12 2.75 14.95 8.7 21.5 9.65 16.75 14.25 17.9 20.8 12 17.7 6.1 20.8 7.25 14.25 2.5 9.65 9.05 8.7 12 2.75" />
+    </svg>
+  );
+}
+
+export function MoreVerticalIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <circle cx="12" cy="5.5" r="1.6" />
+      <circle cx="12" cy="12" r="1.6" />
+      <circle cx="12" cy="18.5" r="1.6" />
+    </svg>
+  );
+}
+
+export function BrowserSidePanelIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <line x1="14.5" y1="4.5" x2="14.5" y2="19.5" />
+      <circle cx="17.5" cy="9.5" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M7 5.5v13l11-6.5-11-6.5z" />
+    </svg>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <rect x="6.5" y="5" width="4" height="14" rx="1" />
+      <rect x="13.5" y="5" width="4" height="14" rx="1" />
+    </svg>
+  );
+}
+
+export function VolumeOnIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path d="M18.8 5.8a9 9 0 0 1 0 12.4" />
+    </svg>
+  );
+}
+
+export function VolumeOffIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="22" y1="9" x2="16" y2="15" />
+      <line x1="16" y1="9" x2="22" y2="15" />
+    </svg>
+  );
+}
+

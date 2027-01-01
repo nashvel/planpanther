@@ -49,8 +49,8 @@ export const LAUNCH_FLAGS = {
     publicStorefrontEnEs: true,
     portalAdminEnFirst: true,
   },
-  /** TMC invites are an internal sourcing channel only — never branded publicly. */
+  /** TMC invites are an internal sourcing channel only (never branded publicly). */
   showTmcBrandingPublicly: false,
-  /** Keep unverified sample testimonials hidden until verified pilot contractor quotes exist. */
-  showTestimonials: false,
+  /** Show explicitly labeled placeholder masonry layout until verified pilot contractor quotes are supplied. */
+  showTestimonials: true,
 } as const;

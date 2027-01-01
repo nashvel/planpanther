@@ -113,7 +113,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
   const [searchQuery, setSearchQuery] = useState('');
   const [chatSent, setChatSent] = useState(false);
   const [noteText, setNoteText] = useState(
-    'Project 260001 — Valley Cold Storage (Sacramento, CA)\n• Confirm ASTM F2170 moisture barrier under EPX-1\n• Include 6" integral urethane cant cove in Washdown 104\n• Price polyurea joint fill (1,460 LF) + submit by Jan 11'
+    'Project 260001: Valley Cold Storage (Sacramento, CA)\n• Confirm ASTM F2170 moisture barrier under EPX-1\n• Include 6" integral urethane cant cove in Washdown 104\n• Price polyurea joint fill (1,460 LF) + submit by Jan 11'
   );
 
   if (app === 'finder') {
@@ -396,7 +396,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
         <div className="col-span-8 p-3 flex flex-col justify-between gap-2 min-h-0">
           <div className="flex flex-col gap-2 overflow-y-auto text-[11px]">
             <div className="self-start max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary px-3 py-2 text-foreground">
-              Your unlocked floor-coatings package for <strong>260001 · Valley Cold Storage</strong> is ready —{' '}
+              Your unlocked floor-coatings package for <strong>260001 · Valley Cold Storage</strong> is ready:{' '}
               {TOTAL_TAKEOFF_SF.toLocaleString()} sq ft + {TOTAL_TAKEOFF_LF.toLocaleString()} LF cove &amp; joints.
             </div>
             <div className="self-start max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary px-3 py-2 text-foreground">
@@ -404,7 +404,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
             </div>
             {chatSent && (
               <div className="self-end max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-primary-foreground">
-                Got it—opening 260001 measured plans now to price the epoxy &amp; urethane cement!
+                Got it. Opening 260001 measured plans now to price the epoxy &amp; urethane cement!
               </div>
             )}
           </div>
@@ -436,7 +436,7 @@ export function MacOsMiniAppBody({ app, onOpenTakeoff }: MacOsMiniAppBodyProps) 
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-border">
             <div>
               <div className="text-[12.5px] font-bold">
-                Package Unlocked — 260001 Valley Cold Storage (CA)
+                Package Unlocked: 260001 Valley Cold Storage (CA)
               </div>
               <div className="text-[10.5px] text-muted-foreground">
                 From: {BRAND.name} Marketplace &lt;updates@{BRAND.domain}&gt;

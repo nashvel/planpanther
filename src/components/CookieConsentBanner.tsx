@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from './Icons';
 import { useLanguage } from '../context/LanguageContext';
 import {
@@ -19,6 +19,9 @@ export function CookieConsentBanner({ onNavigate }: CookieConsentBannerProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [analytics, setAnalytics] = useState<boolean>(() => stored?.analytics ?? false);
   const [marketing, setMarketing] = useState<boolean>(() => stored?.marketing ?? false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     applyConsentToTrackers(stored);
@@ -34,12 +37,40 @@ export function CookieConsentBanner({ onNavigate }: CookieConsentBannerProps) {
   }, []);
 
   useEffect(() => {
-    if (!modalOpen) return;
+    if (!modalOpen) {
+      lastFocusedRef.current?.focus();
+      lastFocusedRef.current = null;
+      return;
+    }
+    lastFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const timer = window.setTimeout(() => closeBtnRef.current?.focus(), 30);
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setModalOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [modalOpen]);
 
   const handleAcceptAll = () => {
@@ -122,21 +153,21 @@ export function CookieConsentBanner({ onNavigate }: CookieConsentBannerProps) {
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="px-3.5 py-2 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors cursor-pointer"
+              className="min-h-10 px-4 rounded-full bg-primary text-primary-foreground text-xs font-semibold hover:opacity-92 transition-opacity cursor-pointer"
             >
               {copy.acceptAll}
             </button>
             <button
               type="button"
               onClick={handleRejectOptional}
-              className="px-3.5 py-2 rounded-md border border-border bg-background text-foreground text-xs font-semibold hover:border-primary transition-colors cursor-pointer"
+              className="glass-button min-h-10 px-4 rounded-full text-foreground text-xs font-semibold transition-colors cursor-pointer"
             >
               {copy.reject}
             </button>
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="px-3 py-2 rounded-md text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="min-h-10 px-3 rounded-full text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               {copy.customize}
             </button>
@@ -146,22 +177,32 @@ export function CookieConsentBanner({ onNavigate }: CookieConsentBannerProps) {
 
       {modalOpen && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cookie-prefs-title"
           style={{ position: 'fixed', inset: 0, zIndex: 60 }}
-          className="bg-ink/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-border bg-card text-foreground p-6 shadow-sheet">
+          <button
+            type="button"
+            aria-label="Close cookie preferences"
+            onClick={() => setModalOpen(false)}
+            className="absolute inset-0 bg-ink/55 backdrop-blur-sm cursor-pointer"
+          />
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cookie-prefs-title"
+            className="relative z-10 w-full max-w-lg rounded-2xl border border-border bg-card text-foreground p-6 shadow-sheet"
+          >
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-border">
               <h2 id="cookie-prefs-title" className="text-base font-bold text-foreground">
                 {copy.title}
               </h2>
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close cookie preferences"
-                className="size-8 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer"
+                className="size-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer"
               >
                 <CloseIcon className="size-4" aria-hidden="true" />
               </button>
@@ -207,14 +248,14 @@ export function CookieConsentBanner({ onNavigate }: CookieConsentBannerProps) {
               <button
                 type="button"
                 onClick={handleRejectOptional}
-                className="px-3.5 py-2 rounded-md border border-border bg-background text-foreground text-xs font-semibold hover:border-primary cursor-pointer"
+                className="glass-button min-h-10 px-4 rounded-full text-foreground text-xs font-semibold cursor-pointer"
               >
                 {copy.reject}
               </button>
               <button
                 type="button"
                 onClick={handleSaveCustom}
-                className="px-4 py-2 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 cursor-pointer"
+                className="min-h-10 px-5 rounded-full bg-primary text-primary-foreground text-xs font-semibold hover:opacity-92 transition-opacity cursor-pointer"
               >
                 {copy.save}
               </button>

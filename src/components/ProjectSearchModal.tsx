@@ -42,8 +42,10 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
   const projects = data.projectSearchPage.projects as CommercialProjectItem[];
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   useBodyScrollLock(open);
 
@@ -57,8 +59,12 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
     if (!open) {
       setQuery('');
       setActiveIndex(0);
+      lastFocusedRef.current?.focus();
+      lastFocusedRef.current = null;
       return;
     }
+    lastFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
@@ -73,6 +79,21 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener('keydown', onKeyDown);
@@ -122,28 +143,29 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
       <button
         type="button"
         aria-label={copy.closeHint}
-        className="absolute inset-0 bg-black/45 cursor-pointer"
+        className="absolute inset-0 bg-black/30 backdrop-blur-[3px] cursor-pointer"
         onClick={onClose}
       />
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={copy.dialogLabel}
-        className="relative z-10 w-full max-w-[640px] overflow-hidden rounded-[28px] border border-border bg-card shadow-sheet"
+        className="glass-popover-surface relative z-10 w-full max-w-[640px] overflow-hidden rounded-[28px]"
       >
         <div className="p-3 sm:p-4">
-          <label className="flex items-center gap-3 rounded-2xl border border-border bg-background px-3.5 py-3">
+          <label className="glass-control-pill flex items-center gap-3 rounded-2xl px-3.5 py-3 focus-within:ring-2 focus-within:ring-primary/65">
             <SearchIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
             <input
               ref={inputRef}
-              type="text"
+              type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={handleInputKeyDown}
               placeholder={copy.placeholder}
               aria-label={copy.placeholder}
               autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
+              className="min-w-0 flex-1 bg-transparent text-base sm:text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
             />
             {query && (
               <button
@@ -153,7 +175,7 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
                   inputRef.current?.focus();
                 }}
                 aria-label={copy.clearLabel}
-                className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+                className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
               >
                 <CloseIcon className="size-4" aria-hidden="true" />
               </button>
@@ -172,7 +194,7 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
                     key={suggestion}
                     type="button"
                     onClick={() => setQuery(suggestion)}
-                    className="rounded-full border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted cursor-pointer"
+                    className="glass-control-pill rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors cursor-pointer"
                   >
                     {suggestion}
                   </button>
@@ -259,19 +281,19 @@ export function ProjectSearchModal({ open, onClose, onNavigate }: ProjectSearchM
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground">
+        <div className="glass-divider flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center gap-3">
             <span>
-              <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono">↵</kbd>{' '}
+              <kbd className="glass-control-pill rounded-md px-1.5 py-0.5 font-mono">↵</kbd>{' '}
               {copy.selectHint}
             </span>
             <span>
-              <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono">↑</kbd>{' '}
-              <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono">↓</kbd>{' '}
+              <kbd className="glass-control-pill rounded-md px-1.5 py-0.5 font-mono">↑</kbd>{' '}
+              <kbd className="glass-control-pill rounded-md px-1.5 py-0.5 font-mono">↓</kbd>{' '}
               {copy.navigateHint}
             </span>
             <span>
-              <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono">esc</kbd>{' '}
+              <kbd className="glass-control-pill rounded-md px-1.5 py-0.5 font-mono">esc</kbd>{' '}
               {copy.closeHint}
             </span>
           </div>

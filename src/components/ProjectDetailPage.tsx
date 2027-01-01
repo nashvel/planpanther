@@ -46,8 +46,8 @@ export function ProjectDetailPage({
     return (
       <section className="bg-background py-16 min-h-[70vh]">
         <div className="mx-auto max-w-2xl px-5 text-center flex flex-col items-center gap-4">
-          <span className="eyebrow text-primary">
-            {isEs ? 'PROYECTO NO ENCONTRADO' : 'PROJECT NOT FOUND'}
+          <span className="text-xs font-semibold text-primary">
+            {isEs ? 'Proyecto no encontrado' : 'Project not found'}
           </span>
           <h1 className="display text-4xl text-foreground">
             {isEs ? `Código ${code} no disponible` : `Code ${code} not found`}
@@ -60,7 +60,7 @@ export function ProjectDetailPage({
           <button
             type="button"
             onClick={onBackToProjects}
-            className="h-11 px-5 rounded-md bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+            className="min-h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity cursor-pointer"
           >
             <ArrowLeftIcon className="size-4" aria-hidden="true" />
             <span>{isEs ? 'Volver a proyectos' : 'Back to projects'}</span>
@@ -133,45 +133,45 @@ export function ProjectDetailPage({
           <button
             type="button"
             onClick={onBackToProjects}
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
             <ArrowLeftIcon className="size-4" aria-hidden="true" />
             <span>{isEs ? 'Volver a la tienda CA' : 'Back to CA Store'}</span>
           </button>
           <span className="font-mono text-xs text-muted-foreground">
-            {isEs ? 'VISTA PREVIA DE TIENDA · CÓDIGO' : 'STORE PREVIEW · CODE'} {project.id}
+            {isEs ? 'Vista previa · Código' : 'Store preview · Code'} {project.id}
           </span>
         </div>
 
         <div className="grid grid-cols-12 gap-8 items-start">
           {/* Left: Free Basic Project Info */}
           <div className="col-span-12 lg:col-span-7 flex flex-col gap-6">
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sheet flex flex-col gap-5">
+            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 flex flex-col gap-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-sm bg-ink text-ink-foreground font-mono text-xs font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-ink text-ink-foreground font-mono text-xs font-bold">
                   {project.id}
                 </span>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold ${
+                  className={`px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold ${
                     isUnavailable
-                      ? 'bg-destructive/15 text-destructive border border-destructive/30'
+                      ? 'bg-destructive/12 text-destructive'
                       : project.processed
-                        ? 'bg-primary/12 text-primary border border-primary/30'
-                        : 'bg-muted text-foreground border border-border'
+                        ? 'bg-success-surface text-success'
+                        : 'bg-muted text-foreground'
                   }`}
                 >
                   {project.status}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-background border border-border font-mono text-[11px] font-semibold text-muted-foreground">
+                <span className="px-2.5 py-0.5 rounded-md bg-muted/65 border border-border/70 text-xs font-medium text-foreground">
                   {project.wageType}
                 </span>
               </div>
 
-              <h1 className="display text-3xl sm:text-4xl md:text-[42px] leading-[1.02] text-foreground">
+              <h1 className="display text-3xl sm:text-4xl md:text-[42px] leading-[1.04] text-foreground">
                 {project.title}
               </h1>
 
-              {/* Free basic info grid — intentionally omits street address & GC names */}
+              {/* Free basic info grid (intentionally omits street address & GC names) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-border text-sm">
                 <div className="flex items-start gap-2.5">
                   <MapPinIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
@@ -227,14 +227,14 @@ export function ProjectDetailPage({
 
               {/* Floor-Coating Scopes */}
               <div className="pt-3 border-t border-border">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground block mb-2">
-                  {isEs ? 'ALCANCES DE RECUBRIMIENTO' : 'FLOOR-COATING SCOPES'}
+                <span className="text-xs font-semibold text-muted-foreground block mb-2">
+                  {isEs ? 'Alcances de recubrimiento' : 'Floor-coating scopes'}
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {project.finishes.map((scope) => (
                     <span
                       key={scope}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-background text-xs font-semibold text-foreground"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-border bg-muted/65 text-xs font-semibold text-foreground"
                     >
                       <span className="font-mono text-primary">{scope}</span>
                       <span>{SCOPE_LABELS[lang][scope] ?? scope}</span>
@@ -249,15 +249,15 @@ export function ProjectDetailPage({
           <aside className="col-span-12 lg:col-span-5 rounded-2xl border border-ink-border bg-ink text-ink-foreground p-6 sm:p-7 shadow-sheet flex flex-col gap-5">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-ink-border">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-primary-bright block">
-                  {isEs ? 'PAQUETE BLOQUEADO' : 'LOCKED SCOPE PACKAGE'}
+                <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-primary-bright block">
+                  {isEs ? 'Paquete bloqueado' : 'Locked scope package'}
                 </span>
-                <h2 className="display text-2xl text-ink-foreground mt-0.5">
-                  {isEs ? '6 ENTREGABLES INCLUIDOS' : '6 DELIVERABLES INCLUDED'}
+                <h2 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink-foreground mt-0.5">
+                  {isEs ? '6 entregables incluidos' : '6 deliverables included'}
                 </h2>
               </div>
               <div className="text-right">
-                <div className="font-mono text-xs font-bold text-[#FEF08A]">
+                <div className="font-mono text-sm font-bold text-primary-bright">
                   {isEs ? '1 crédito' : '1 credit'}
                 </div>
                 <div className="font-mono text-xs text-ink-muted tabular-nums">
@@ -281,11 +281,11 @@ export function ProjectDetailPage({
               ))}
             </ul>
 
-            <div className="rounded-lg border border-ink-border bg-ink-surface px-4 py-3 text-xs text-ink-muted leading-relaxed">
+            <p className="border-t border-ink-border pt-4 text-xs text-ink-muted leading-relaxed">
               {isEs
                 ? 'Acceso permanente en Mis Proyectos: descarga 1 PDF combinado + archivos originales, con actualizaciones gratis de adendas, fechas límite y nuevos postores.'
                 : 'Permanent My Projects access: download 1 combined PDF + original-format files, with free addenda, due-date, and new bidder updates.'}
-            </div>
+            </p>
 
             {isUnavailable ? (
               <div className="flex flex-col gap-2">
@@ -293,7 +293,7 @@ export function ProjectDetailPage({
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="h-12 w-full rounded-md bg-ink-surface border border-ink-border text-ink-muted text-sm font-semibold cursor-not-allowed px-4"
+                  className="min-h-12 w-full rounded-full bg-ink-surface border border-ink-border text-ink-muted text-sm font-semibold cursor-not-allowed px-5"
                 >
                   {isEs
                     ? 'No disponible (dentro de 2 días del cierre)'
@@ -310,19 +310,19 @@ export function ProjectDetailPage({
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className="h-12 w-full rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-12 w-full rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity inline-flex items-center justify-center gap-2 cursor-pointer px-5"
                 >
                   <span>
                     {isEs
-                      ? `Desbloquear — 1 crédito o $${project.cashPrice} efectivo`
-                      : `Unlock — 1 credit or $${project.cashPrice} cash`}
+                      ? `Desbloquear · 1 crédito o $${project.cashPrice} efectivo`
+                      : `Unlock · 1 credit or $${project.cashPrice} cash`}
                   </span>
                   <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={onViewPricing}
-                  className="h-10 w-full rounded-md border border-ink-border text-ink-foreground text-xs font-semibold hover:border-primary-bright transition-colors cursor-pointer"
+                  className="min-h-11 w-full rounded-full border border-ink-border text-ink-foreground text-xs font-semibold hover:border-primary-bright transition-colors cursor-pointer px-4"
                 >
                   {isEs
                     ? 'Comparar planes de créditos ($100–$150/proyecto)'

@@ -37,9 +37,12 @@ export function BrandLogo({ variant = 'light', size = 'nav' }: BrandLogoProps) {
         height={logo.height}
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
-        className={`${heightClass} object-contain block ${
-          resolvedVariant === 'dark' ? 'brightness-0 invert' : ''
-        }`}
+        style={
+          resolvedVariant === 'dark'
+            ? { filter: 'invert(1) hue-rotate(180deg) saturate(1.15)' }
+            : undefined
+        }
+        className={`${heightClass} object-contain block`}
       />
     </span>
   );

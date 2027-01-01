@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeftIcon,
-  ArrowRightIcon,
   CloseIcon,
   SearchIcon,
 } from './Icons';
@@ -28,12 +27,12 @@ const SCOPE_OPTIONS: {
   code: CoatingScopeCode;
   en: string;
   es: string;
-  pillClass: string;
+  dotColor: string;
 }[] = [
-  { code: 'EPX', en: 'Epoxy', es: 'Epóxico', pillClass: 'bg-[#E6F2FC] text-[#0B4F82]' },
-  { code: 'UC', en: 'Urethane Cement', es: 'Cemento Uretano', pillClass: 'bg-[#EEF2F7] text-[#334155]' },
-  { code: 'PC', en: 'Polished Concrete', es: 'Concreto Pulido', pillClass: 'bg-[#FEF6D6] text-[#784A0A]' },
-  { code: 'SC', en: 'Sealed Concrete', es: 'Concreto Sellado', pillClass: 'bg-[#E6F6F5] text-[#0F5E5B]' },
+  { code: 'EPX', en: 'Epoxy', es: 'Epóxico', dotColor: 'var(--finish-1)' },
+  { code: 'UC', en: 'Urethane Cement', es: 'Cemento Uretano', dotColor: 'var(--finish-4)' },
+  { code: 'PC', en: 'Polished Concrete', es: 'Concreto Pulido', dotColor: 'var(--finish-3)' },
+  { code: 'SC', en: 'Sealed Concrete', es: 'Concreto Sellado', dotColor: 'var(--finish-2)' },
 ];
 
 const WAGE_OPTIONS: WageType[] = ['Private', 'Prevailing wage', 'Davis-Bacon', 'Union'];
@@ -75,8 +74,54 @@ export function ProjectSearchPage({
   const [minGcs, setMinGcs] = useState<number>(0);
   const [sortBy, setSortBy] = useState<SortBy>('due');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeDrawerRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   useBodyScrollLock(mobileFiltersOpen);
+
+  useEffect(() => {
+    if (!mobileFiltersOpen) {
+      lastFocusedRef.current?.focus();
+      lastFocusedRef.current = null;
+      return;
+    }
+
+    lastFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const timer = window.setTimeout(() => closeDrawerRef.current?.focus(), 30);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMobileFiltersOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !drawerRef.current) return;
+      const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileFiltersOpen]);
 
   useEffect(() => {
     setSelectedScopes(scopesFromParam(scope));
@@ -176,12 +221,12 @@ export function ProjectSearchPage({
     onSearch('', '');
   };
 
-  const renderSidebarContent = () => (
+  const renderSidebarContent = (idPrefix: string) => (
     <div className="flex flex-col gap-5 text-sm">
       {/* Location or ZIP */}
       <div>
         <label
-          htmlFor="filter-location"
+          htmlFor={`${idPrefix}-location`}
           className="block text-[13px] font-semibold text-foreground mb-2"
         >
           {isEs ? 'Ubicación o código postal' : 'Location or ZIP'}
@@ -192,12 +237,13 @@ export function ProjectSearchPage({
             aria-hidden="true"
           />
           <input
-            id="filter-location"
-            type="text"
+            id={`${idPrefix}-location`}
+            type="search"
+            autoComplete="postal-code"
             value={locationInput}
             onChange={(e) => setLocationInput(e.target.value)}
             placeholder={isEs ? 'Ciudad, condado o ZIP' : 'City, county, or ZIP'}
-            className="w-full h-9 pl-8 pr-3 rounded-lg border border-border bg-background/50 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-card transition-colors"
+            className="w-full h-11 sm:h-9 pl-8 pr-3 rounded-lg border border-border bg-background/60 text-base sm:text-[13px] text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-card transition-colors"
           />
         </div>
       </div>
@@ -208,7 +254,7 @@ export function ProjectSearchPage({
           {isEs ? 'Estado' : 'Status'}
         </span>
         <div className="flex flex-col gap-2">
-          <label className="inline-flex items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer">
+          <label className="inline-flex min-h-9 items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer">
             <input
               type="checkbox"
               checked={statusReady}
@@ -217,7 +263,7 @@ export function ProjectSearchPage({
             />
             <span>{isEs ? 'Listo ahora' : 'Ready now'}</span>
           </label>
-          <label className="inline-flex items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer">
+          <label className="inline-flex min-h-9 items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer">
             <input
               type="checkbox"
               checked={statusUnprocessed}
@@ -234,11 +280,11 @@ export function ProjectSearchPage({
         <span className="block text-[13px] font-semibold text-foreground mb-2">
           {isEs ? 'Tipo de salario' : 'Wage type'}
         </span>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           {WAGE_OPTIONS.map((wage) => (
             <label
               key={wage}
-              className="inline-flex items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer"
             >
               <input
                 type="checkbox"
@@ -257,11 +303,11 @@ export function ProjectSearchPage({
         <span className="block text-[13px] font-semibold text-foreground mb-2">
           {isEs ? 'Tipo de proyecto' : 'Project type'}
         </span>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           {projectTypes.map((type) => (
             <label
               key={type}
-              className="inline-flex items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer"
             >
               <input
                 type="checkbox"
@@ -280,7 +326,7 @@ export function ProjectSearchPage({
         <span className="block text-[13px] font-semibold text-foreground mb-2">
           {isEs ? 'Fecha de cierre' : 'Bid due'}
         </span>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           {(
             [
               { value: 'all', label: isEs ? 'Cualquier fecha' : 'Any date' },
@@ -291,11 +337,11 @@ export function ProjectSearchPage({
           ).map((opt) => (
             <label
               key={opt.value}
-              className="inline-flex items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-2.5 text-[13px] text-foreground/90 cursor-pointer"
             >
               <input
                 type="radio"
-                name="due-range"
+                name={`${idPrefix}-due-range`}
                 checked={dueRange === opt.value}
                 onChange={() => setDueRange(opt.value)}
                 className="size-4 accent-[#0071B6] cursor-pointer"
@@ -320,10 +366,10 @@ export function ProjectSearchPage({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setMinGcs(count)}
-                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                className={`min-h-10 min-w-11 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-primary text-primary-foreground'
-                    : 'bg-background border border-border text-muted-foreground hover:text-foreground'
+                    : 'bg-background border border-border text-muted-foreground hover:text-foreground hover:border-primary/50'
                 }`}
               >
                 {count === 0 ? (isEs ? 'Todos' : 'Any') : `${count}+`}
@@ -337,7 +383,7 @@ export function ProjectSearchPage({
       <button
         type="button"
         onClick={resetAllFilters}
-        className="pt-3 border-t border-border/70 text-left text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+        className="pt-3 min-h-11 border-t border-border/70 text-left text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
       >
         {isEs ? 'Limpiar todos los filtros' : 'Clear all filters'}
       </button>
@@ -352,14 +398,14 @@ export function ProjectSearchPage({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
             <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
             <span>{ui.backHome}</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-medium text-muted-foreground bg-card border border-border/80 rounded-full px-3 py-1">
+            <span className="text-xs font-medium text-muted-foreground bg-card border border-border/80 rounded-md px-3 py-1">
               {isEs
                 ? 'Vista previa · 8 proyectos de muestra en California (260001–260008)'
                 : 'Preview catalog · 8 sample California projects (260001–260008)'}
@@ -369,11 +415,11 @@ export function ProjectSearchPage({
               onClick={() =>
                 onSaveSearch ? onSaveSearch() : onRequestProject(undefined, 'sourcing')
               }
-              className="text-xs font-semibold text-primary hover:underline cursor-pointer"
+              className="min-h-11 px-1 text-xs font-semibold text-primary hover:underline cursor-pointer"
             >
               {isEs
-                ? 'Guardar búsqueda para correos de lunes 7 AM PT →'
-                : 'Save search for Monday 7 AM PT emails →'}
+                ? 'Guardar búsqueda para correos de lunes 7 AM PT'
+                : 'Save search for Monday 7 AM PT emails'}
             </button>
           </div>
         </div>
@@ -381,11 +427,11 @@ export function ProjectSearchPage({
         {/* Full-Width Marketplace Layout: Left Filter Sidebar + Right 2-Col Grid */}
         <div className="flex flex-col lg:flex-row items-start gap-7 xl:gap-8">
           {/* Desktop Left Filter Sidebar */}
-          <aside className="hidden lg:block w-[264px] xl:w-[280px] shrink-0 rounded-2xl border border-border/80 bg-card p-6 shadow-xs sticky top-24">
+          <aside className="hidden lg:block w-[264px] xl:w-[280px] shrink-0 rounded-2xl border border-border/80 bg-card p-6 sticky top-24">
             <h2 className="text-[16px] font-bold text-foreground mb-5">
               {isEs ? 'Filtrar paquetes' : 'Filter packages'}
             </h2>
-            {renderSidebarContent()}
+            {renderSidebarContent('desktop-filter')}
           </aside>
 
           {/* Main Right Content */}
@@ -408,25 +454,25 @@ export function ProjectSearchPage({
                   <button
                     type="button"
                     onClick={() => setMobileFiltersOpen(true)}
-                    className="lg:hidden h-9 px-3.5 rounded-lg border border-border bg-card text-xs font-semibold text-foreground hover:border-primary cursor-pointer"
+                    className="lg:hidden min-h-11 px-4 rounded-full border border-border bg-card text-xs font-semibold text-foreground hover:border-primary cursor-pointer"
                   >
                     {isEs ? 'Filtros' : 'Filters'}
                   </button>
 
-                  <div className="relative">
+                  <div className="relative flex-1 sm:flex-initial">
                     <SearchIcon
                       className="size-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                       aria-hidden="true"
                     />
                     <input
-                      type="text"
+                      type="search"
                       value={keyword}
                       onChange={(e) => setKeyword(e.target.value)}
                       placeholder={
                         isEs ? 'Buscar proyecto o código...' : 'Search project or code...'
                       }
                       aria-label={isEs ? 'Buscar proyectos' : 'Search projects'}
-                      className="h-9 w-52 sm:w-60 pl-8 pr-3 rounded-lg border border-border bg-card text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                      className="h-11 sm:h-10 w-full sm:w-60 pl-8 pr-3 rounded-lg border border-border bg-card text-base sm:text-[13px] text-foreground placeholder:text-muted-foreground focus:border-primary"
                     />
                   </div>
 
@@ -434,7 +480,7 @@ export function ProjectSearchPage({
                     aria-label={isEs ? 'Ordenar proyectos' : 'Sort projects'}
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortBy)}
-                    className="h-9 px-3 rounded-lg border border-border bg-card text-[13px] font-medium text-foreground focus:outline-none focus:border-primary cursor-pointer"
+                    className="h-11 sm:h-10 px-3 rounded-lg border border-border bg-card text-base sm:text-[13px] font-medium text-foreground focus:border-primary cursor-pointer"
                   >
                     <option value="due">
                       {isEs ? 'Ordenar: Fecha límite' : 'Sort: Bid due'}
@@ -455,7 +501,7 @@ export function ProjectSearchPage({
                   type="button"
                   aria-pressed={selectedScopes.length === 0}
                   onClick={() => setSelectedScopes([])}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-11 sm:min-h-9 px-3.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     selectedScopes.length === 0
                       ? 'bg-foreground text-background'
                       : 'bg-card border border-border text-muted-foreground hover:text-foreground'
@@ -473,7 +519,7 @@ export function ProjectSearchPage({
                       onClick={() =>
                         toggleItem(selectedScopes, opt.code, setSelectedScopes)
                       }
-                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-11 sm:min-h-9 px-3.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                         active
                           ? 'bg-primary text-primary-foreground'
                           : 'bg-card border border-border text-foreground/85 hover:border-primary/60'
@@ -494,35 +540,35 @@ export function ProjectSearchPage({
 
                   const statusConfig = isUnavailable
                     ? {
-                        bg: 'bg-rose-50 text-rose-700',
-                        dot: 'bg-rose-500',
+                        bg: 'bg-destructive/12 text-destructive',
+                        dot: 'bg-destructive',
                         label: isEs ? 'No disponible (≤ 2 días)' : 'Unavailable (≤ 2 days)',
                       }
                     : project.processed
                       ? {
-                          bg: 'bg-emerald-50 text-emerald-700',
-                          dot: 'bg-emerald-500',
+                          bg: 'bg-success-surface text-success',
+                          dot: 'bg-success',
                           label: isEs ? 'Listo ahora' : 'Ready now',
                         }
                       : {
-                          bg: 'bg-slate-100 text-slate-700',
-                          dot: 'bg-slate-400',
+                          bg: 'bg-muted text-foreground',
+                          dot: 'bg-muted-foreground',
                           label: isEs ? 'Sin procesar aún' : 'Not yet processed',
                         };
 
                   return (
                     <article
                       key={project.id}
-                      className="bg-card border border-border/80 rounded-2xl p-6 shadow-xs hover:border-primary/45 hover:shadow-sheet transition-all flex flex-col justify-between gap-5"
+                      className="bg-card border border-border/80 rounded-2xl p-6 hover:border-primary/45 hover:shadow-sheet transition-all flex flex-col justify-between gap-5"
                     >
                       <div className="flex flex-col gap-3">
-                        {/* Quiet Top Row: Code + Sector | Calm Status Dot Pill */}
+                        {/* Quiet Top Row: Code + Sector | Accessible Status Tag */}
                         <div className="flex items-center justify-between gap-3">
                           <span className="text-[13px] font-medium text-muted-foreground truncate">
                             #{project.id} · {project.sector}
                           </span>
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 ${statusConfig.bg}`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold shrink-0 ${statusConfig.bg}`}
                           >
                             <span
                               className={`size-1.5 rounded-full ${statusConfig.dot}`}
@@ -558,31 +604,36 @@ export function ProjectSearchPage({
                           <span className="tabular-nums">
                             {project.gcCount} {isEs ? 'GCs confirmados' : 'confirmed GCs'}
                           </span>
-                          <div className="text-xs text-muted-foreground/85 mt-0.5">
+                          <div className="text-xs text-muted-foreground/90 mt-0.5">
                             {project.projectType} ·{' '}
                             {isEs ? 'Visita:' : 'Walkthrough:'} {project.walkthroughDate}
                           </div>
                         </div>
 
-                        {/* Soft Pastel Scope Tags */}
+                        {/* Theme-Safe Color-Coded Scope Tags */}
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                           {project.finishes.map((code) => {
                             const opt = SCOPE_OPTIONS.find((s) => s.code === code);
                             return (
                               <span
                                 key={code}
-                                className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                                  opt?.pillClass ?? 'bg-muted text-foreground'
-                                }`}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border/70 bg-muted/65 text-xs font-medium text-foreground"
                               >
-                                {opt ? (isEs ? opt.es : opt.en) : code}
+                                {opt && (
+                                  <span
+                                    className="size-1.5 rounded-full shrink-0"
+                                    style={{ backgroundColor: opt.dotColor }}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span>{opt ? (isEs ? opt.es : opt.en) : code}</span>
                               </span>
                             );
                           })}
                         </div>
                       </div>
 
-                      {/* Calm Footer: Price + Primary Blue CTA */}
+                      {/* Calm Footer: Price + Primary CTA */}
                       <div className="pt-4 border-t border-border/70 flex items-center justify-between gap-4">
                         <span className="text-[15.5px] font-bold text-foreground tabular-nums">
                           {isEs
@@ -592,9 +643,9 @@ export function ProjectSearchPage({
                         <button
                           type="button"
                           onClick={() => onOpenProject?.(project.id)}
-                          className={`inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center justify-center min-h-11 px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
                             isUnavailable
-                              ? 'border border-border bg-background text-muted-foreground hover:text-foreground'
+                              ? 'glass-button text-muted-foreground hover:text-foreground'
                               : 'bg-primary text-primary-foreground hover:opacity-92'
                           }`}
                         >
@@ -607,7 +658,6 @@ export function ProjectSearchPage({
                                 ? 'Ver paquete'
                                 : 'View package'}
                           </span>
-                          <ArrowRightIcon className="size-4" aria-hidden="true" />
                         </button>
                       </div>
                     </article>
@@ -624,7 +674,7 @@ export function ProjectSearchPage({
                   <button
                     type="button"
                     onClick={resetAllFilters}
-                    className="h-10 px-4 rounded-lg border border-border bg-card text-foreground text-sm font-semibold hover:border-primary transition-colors cursor-pointer"
+                    className="glass-button min-h-11 px-5 rounded-full text-foreground text-sm font-semibold transition-colors cursor-pointer"
                   >
                     {ui.resetFilters}
                   </button>
@@ -633,10 +683,9 @@ export function ProjectSearchPage({
                     onClick={() =>
                       onSaveSearch ? onSaveSearch() : onRequestProject(undefined, 'sourcing')
                     }
-                    className="h-10 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                    className="min-h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity cursor-pointer"
                   >
                     <span>{isEs ? 'Guardar búsqueda gratis' : 'Save free search'}</span>
-                    <ArrowRightIcon className="size-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -645,33 +694,41 @@ export function ProjectSearchPage({
         </div>
       </div>
 
-      {/* Mobile Filter Drawer (with body scroll lock) */}
+      {/* Mobile Filter Drawer (Escape, backdrop click, focus trap, scroll lock) */}
       {mobileFiltersOpen && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden flex justify-end bg-ink/50 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-label={isEs ? 'Filtrar paquetes' : 'Filter packages'}
-        >
-          <div className="w-full max-w-xs bg-card h-full p-6 overflow-y-auto shadow-sheet flex flex-col gap-5">
+        <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
+          <button
+            type="button"
+            aria-label={isEs ? 'Cerrar filtros' : 'Close filters'}
+            onClick={() => setMobileFiltersOpen(false)}
+            className="absolute inset-0 bg-ink/50 backdrop-blur-xs cursor-pointer"
+          />
+          <div
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={isEs ? 'Filtrar paquetes' : 'Filter packages'}
+            className="relative z-10 w-full max-w-xs bg-card h-full p-6 overflow-y-auto shadow-sheet flex flex-col gap-5"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <span className="text-base font-bold text-foreground">
                 {isEs ? 'Filtrar paquetes' : 'Filter packages'}
               </span>
               <button
+                ref={closeDrawerRef}
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label={isEs ? 'Cerrar filtros' : 'Close filters'}
-                className="size-8 rounded-lg border border-border flex items-center justify-center text-foreground hover:border-primary cursor-pointer"
+                className="size-11 rounded-full border border-border flex items-center justify-center text-foreground hover:border-primary cursor-pointer"
               >
                 <CloseIcon className="size-4" aria-hidden="true" />
               </button>
             </div>
-            {renderSidebarContent()}
+            {renderSidebarContent('mobile-filter')}
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-auto h-11 w-full rounded-lg bg-primary text-primary-foreground text-sm font-semibold cursor-pointer"
+              className="mt-auto min-h-11 w-full rounded-full bg-primary text-primary-foreground text-sm font-semibold cursor-pointer"
             >
               {isEs
                 ? `Ver ${filteredProjects.length} paquetes`

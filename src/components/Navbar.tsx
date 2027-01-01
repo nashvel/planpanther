@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent } from 'react';
 import {
   ChevronDownIcon,
   CloseIcon,
@@ -25,15 +25,27 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(() =>
     typeof window !== 'undefined' ? window.scrollY > 8 : false,
   );
+  const [pill, setPill] = useState({
+    x: 0,
+    y: 0,
+    width: 0,
+    height: 0,
+    visible: false,
+    gliding: false,
+  });
+  const navRef = useRef<HTMLElement>(null);
+  const navItemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const pillVisibleRef = useRef(false);
   const languageRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const { lang, setLang, data } = useLanguage();
   const { site } = data;
-  const headerElevated = scrolled || Boolean(openMenuId) || mobileOpen || searchOpen;
+  const headerElevated = scrolled;
 
   useBodyScrollLock(mobileOpen || searchOpen);
 
@@ -102,6 +114,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
     setMobileSection(null);
     setLanguageOpen(false);
     setOpenMenuId(null);
+    setHoveredNavId(null);
     setSearchOpen(false);
   };
 
@@ -110,6 +123,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
     setMobileSection(null);
     setLanguageOpen(false);
     setOpenMenuId(null);
+    setHoveredNavId(null);
     setSearchOpen(true);
   };
 
@@ -125,6 +139,66 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   const isItemActive = (href: string) =>
     href === currentPath || (href === '/projects' && currentPath.startsWith('/projects/'));
+
+  const activeNavId = site.navItems.find((item) => isItemActive(item.href))?.id ?? null;
+  const targetNavId = hoveredNavId ?? openMenuId ?? activeNavId;
+
+  useLayoutEffect(() => {
+    let rafId = 0;
+
+    const measure = () => {
+      if (!targetNavId) {
+        pillVisibleRef.current = false;
+        setPill((prev) => (prev.visible ? { ...prev, visible: false, gliding: false } : prev));
+        return;
+      }
+
+      const el = navItemRefs.current[targetNavId];
+      if (!el) return;
+
+      const nextX = el.offsetLeft;
+      const nextY = el.offsetTop;
+      const nextW = el.offsetWidth;
+      const nextH = el.offsetHeight;
+
+      if (!pillVisibleRef.current) {
+        pillVisibleRef.current = true;
+        setPill({
+          x: nextX,
+          y: nextY,
+          width: nextW,
+          height: nextH,
+          visible: true,
+          gliding: false,
+        });
+        rafId = window.requestAnimationFrame(() => {
+          setPill((prev) => (prev.visible ? { ...prev, gliding: true } : prev));
+        });
+      } else {
+        setPill({
+          x: nextX,
+          y: nextY,
+          width: nextW,
+          height: nextH,
+          visible: true,
+          gliding: true,
+        });
+      }
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', measure);
+    };
+  }, [targetNavId, lang, currentPath]);
+
+  const handleNavBlur = (event: FocusEvent<HTMLElement>) => {
+    if (!navRef.current?.contains(event.relatedTarget as Node | null)) {
+      setHoveredNavId(null);
+    }
+  };
 
   const languageName = lang === 'es' ? site.footer.languageSpanish : site.footer.languageEnglish;
   const openItem = site.navItems.find((item) => item.id === openMenuId && item.columns);
@@ -150,24 +224,46 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </a>
 
         <nav
+          ref={navRef}
           aria-label="Primary navigation"
-          className="hidden min-[1400px]:flex items-center gap-1 text-[13px] font-medium uppercase tracking-[0.04em] text-foreground/80"
+          onMouseLeave={() => setHoveredNavId(null)}
+          onBlur={handleNavBlur}
+          className="relative hidden min-[1400px]:flex items-center gap-1 text-[13px] font-medium uppercase tracking-[0.04em] text-foreground/80"
         >
+          <span
+            aria-hidden="true"
+            className={`nav-glide-pill z-0 ${pill.gliding ? 'is-gliding' : ''}`}
+            style={{
+              transform: `translate3d(${pill.x}px, ${pill.y}px, 0)`,
+              width: `${pill.width}px`,
+              height: `${pill.height}px`,
+              opacity: pill.visible ? 1 : 0,
+            }}
+          />
+
           {site.navItems.map((item) => {
             const hasMenu = Boolean(item.columns?.length);
             const isOpen = openMenuId === item.id;
             const isActive = isItemActive(item.href);
+            const isHighlighted = targetNavId === item.id;
 
             if (!hasMenu) {
               return (
                 <a
                   key={item.id}
+                  ref={(node) => {
+                    navItemRefs.current[item.id] = node;
+                  }}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  onMouseEnter={() => setOpenMenuId(null)}
+                  onMouseEnter={() => {
+                    setHoveredNavId(item.id);
+                    setOpenMenuId(null);
+                  }}
+                  onFocus={() => setHoveredNavId(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1.5 uppercase transition-colors ${
-                    isActive ? 'text-foreground' : 'hover:text-foreground'
+                  className={`relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 uppercase transition-colors ${
+                    isHighlighted ? 'text-foreground' : 'hover:text-foreground'
                   }`}
                 >
                   {item.label}
@@ -178,22 +274,26 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             return (
               <button
                 key={item.id}
+                ref={(node) => {
+                  navItemRefs.current[item.id] = node;
+                }}
                 type="button"
                 aria-expanded={isOpen}
                 aria-haspopup="true"
                 onMouseEnter={() => {
                   clearCloseTimer();
+                  setHoveredNavId(item.id);
                   setOpenMenuId(item.id);
                   setLanguageOpen(false);
                 }}
+                onFocus={() => setHoveredNavId(item.id)}
                 onClick={() => {
                   setLanguageOpen(false);
+                  setHoveredNavId(item.id);
                   setOpenMenuId(item.id);
                 }}
-                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 uppercase transition-colors cursor-pointer ${
-                  isOpen || isActive
-                    ? 'bg-accent text-foreground'
-                    : 'hover:text-foreground'
+                className={`relative z-10 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 uppercase transition-colors cursor-pointer ${
+                  isHighlighted ? 'text-foreground' : 'hover:text-foreground'
                 }`}
               >
                 {item.label}
@@ -211,7 +311,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             type="button"
             onClick={openSearch}
             aria-label={site.searchLabel}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="glass-button inline-flex size-10 items-center justify-center rounded-full text-foreground cursor-pointer"
           >
             <SearchIcon className="size-4" aria-hidden="true" />
           </button>
@@ -226,7 +326,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 setOpenMenuId(null);
                 setLanguageOpen((open) => !open);
               }}
-              className="inline-flex h-10 items-center gap-1 rounded-full border border-border px-2.5 text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="glass-button inline-flex h-10 items-center gap-1 rounded-full px-2.5 text-foreground cursor-pointer"
             >
               <GlobeIcon className="size-4" aria-hidden="true" />
               <ChevronDownIcon
@@ -238,7 +338,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               <ul
                 role="listbox"
                 aria-label={site.languageLabel}
-                className="absolute right-0 top-[calc(100%+8px)] z-50 min-w-[140px] rounded-2xl border border-border bg-card p-1 shadow-sheet"
+                className="glass-popover-surface absolute right-0 top-[calc(100%+8px)] z-50 min-w-[140px] rounded-2xl p-1"
               >
                 {(
                   [
@@ -253,10 +353,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                         setLang(option.id);
                         setLanguageOpen(false);
                       }}
-                      className={`w-full rounded-xl px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.08em] cursor-pointer ${
+                      className={`w-full rounded-xl px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                         lang === option.id
-                          ? 'bg-muted text-foreground'
-                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                          ? 'bg-foreground/12 text-foreground'
+                          : 'text-muted-foreground hover:bg-foreground/8 hover:text-foreground'
                       }`}
                     >
                       {option.label}
@@ -271,7 +371,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             href="/signin"
             onClick={(e) => handleNavClick(e, '/signin')}
             aria-haspopup="dialog"
-            className="inline-flex h-10 items-center justify-center rounded-full border border-border px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-foreground hover:bg-muted transition-colors whitespace-nowrap"
+            className="glass-button inline-flex h-10 items-center justify-center rounded-full px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-foreground whitespace-nowrap"
           >
             {site.signInLabel}
           </a>
@@ -289,7 +389,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             type="button"
             onClick={openSearch}
             aria-label={site.searchLabel}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="glass-button inline-flex size-10 items-center justify-center rounded-full text-foreground cursor-pointer"
           >
             <SearchIcon className="size-4" aria-hidden="true" />
           </button>
@@ -298,7 +398,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? site.closeMenuLabel : site.openMenuLabel}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="glass-button inline-flex size-10 items-center justify-center rounded-full text-foreground cursor-pointer"
           >
             {mobileOpen ? (
               <CloseIcon className="size-5" aria-hidden="true" />

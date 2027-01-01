@@ -24,7 +24,9 @@ export function SignInModal({ open, onClose, onNavigate }: SignInModalProps) {
   const { data } = useLanguage();
   const copy = data.site.signInModal;
   const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [phaseNote, setPhaseNote] = useState(false);
@@ -36,11 +38,33 @@ export function SignInModal({ open, onClose, onNavigate }: SignInModalProps) {
       setEmail('');
       setError('');
       setPhaseNote(false);
+      lastFocusedRef.current?.focus();
+      lastFocusedRef.current = null;
       return;
     }
+    lastFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const timer = window.setTimeout(() => emailRef.current?.focus(), 40);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -76,21 +100,22 @@ export function SignInModal({ open, onClose, onNavigate }: SignInModalProps) {
       <button
         type="button"
         aria-label={copy.close}
-        className="absolute inset-0 bg-foreground/25 backdrop-blur-md cursor-pointer"
+        className="signin-modal-backdrop absolute inset-0 bg-foreground/25 backdrop-blur-md cursor-pointer"
         onClick={onClose}
       />
 
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 grid max-h-[calc(100dvh-2rem)] w-full max-w-[980px] overflow-hidden rounded-[32px] bg-card shadow-[0_30px_80px_rgba(7,16,26,0.28)] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
+        className="signin-modal-surface relative z-10 grid max-h-[calc(100dvh-2rem)] w-full max-w-[980px] overflow-hidden rounded-[32px] bg-card shadow-[0_30px_80px_rgba(7,16,26,0.28)] md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={copy.close}
-          className="absolute right-3 top-3 z-20 inline-flex size-9 items-center justify-center rounded-full bg-card text-foreground shadow-sm hover:bg-muted transition-colors cursor-pointer"
+          className="signin-modal-control absolute right-3 top-3 z-20 inline-flex size-11 items-center justify-center rounded-full bg-card text-foreground shadow-sm hover:bg-muted transition-colors cursor-pointer"
         >
           <CloseIcon className="size-4" aria-hidden="true" />
         </button>
@@ -107,7 +132,7 @@ export function SignInModal({ open, onClose, onNavigate }: SignInModalProps) {
           <button
             type="button"
             onClick={showPhaseNote}
-            className="mt-7 inline-flex h-12 w-full max-w-[340px] items-center justify-center gap-2.5 rounded-full bg-muted text-[15px] font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
+            className="signin-modal-control mt-7 inline-flex h-12 w-full max-w-[340px] items-center justify-center gap-2.5 rounded-full bg-muted text-[15px] font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
           >
             <GoogleIcon className="size-5" />
             <span>{copy.google}</span>
@@ -119,15 +144,16 @@ export function SignInModal({ open, onClose, onNavigate }: SignInModalProps) {
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <form noValidate onSubmit={handleEmail} className="mt-5 flex h-12 w-full max-w-[340px] items-center rounded-full bg-muted p-1">
+          <form noValidate onSubmit={handleEmail} className="signin-modal-control mt-5 flex h-12 w-full max-w-[340px] items-center rounded-full bg-muted p-1 focus-within:ring-2 focus-within:ring-primary/65">
             <input
               ref={emailRef}
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder={copy.emailPlaceholder}
+              aria-label={copy.emailPlaceholder}
               autoComplete="email"
-              className="h-full min-w-0 flex-1 bg-transparent px-4 text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
+              className="h-full min-w-0 flex-1 bg-transparent px-4 text-base sm:text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
             />
             <button
               type="submit"
@@ -165,7 +191,7 @@ export function SignInModal({ open, onClose, onNavigate }: SignInModalProps) {
           </p>
         </div>
 
-        <div className="relative hidden min-h-[520px] bg-muted/50 p-3 md:block">
+        <div className="signin-modal-collage relative hidden min-h-[520px] bg-muted/50 p-3 md:block">
           <div className="absolute inset-3 grid grid-cols-6 grid-rows-7 gap-2.5">
             {COLLAGE.map((item) => (
               <img

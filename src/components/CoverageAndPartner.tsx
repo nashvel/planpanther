@@ -5,13 +5,18 @@ import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import type { ServiceHub } from '../data/planpantherData';
 
-export function CoverageAndPartner() {
+interface CoverageAndPartnerProps {
+  onBrowseAllFaqs?: () => void;
+}
+
+export function CoverageAndPartner({ onBrowseAllFaqs }: CoverageAndPartnerProps) {
   const { lang, data } = useLanguage();
+  const isEs = lang === 'es';
   const { serviceAreaSection, faqSection } = data;
   const hubs = serviceAreaSection.hubs as ServiceHub[];
-  const faqItems = faqSection.items;
+  const faqItems = faqSection.items.slice(0, 3);
   const [selectedHubName, setSelectedHubName] = useState<string>('Sacramento');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const selectedHub = hubs.find((h) => h.name === selectedHubName) ?? hubs[0];
   const regions = [
@@ -89,7 +94,7 @@ export function CoverageAndPartner() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedHubName(hub.name)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
+                        className={`inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-full border text-sm font-medium transition-colors ${
                           active
                             ? 'border-primary bg-accent text-accent-foreground font-semibold'
                             : 'border-border bg-card text-foreground hover:border-primary'
@@ -349,7 +354,7 @@ export function CoverageAndPartner() {
                         pointerEvents="none"
                       />
 
-                      {/* OUTSIDE CALLOUT #1 (Completely ABOVE the card on #F8FAFD with generous clearance) */}
+                      {/* OUTSIDE CALLOUT #1 */}
                       <g pointerEvents="none">
                         <text
                           x="368"
@@ -357,7 +362,7 @@ export function CoverageAndPartner() {
                           fontFamily="'Caveat', cursive"
                           fontSize="26"
                           fontWeight="700"
-                          fill="#07101A"
+                          fill="var(--foreground)"
                         >
                           {serviceAreaSection.radiusNoteLine1}
                         </text>
@@ -367,15 +372,14 @@ export function CoverageAndPartner() {
                           fontFamily="'Caveat', cursive"
                           fontSize="26"
                           fontWeight="700"
-                          fill="#0071B6"
+                          fill="var(--primary)"
                         >
                           {serviceAreaSection.radiusNoteLine2}
                         </text>
-                        {/* Hand-drawn underline + sweeping curved arrow arching cleanly down over the card border onto the 100-mi circle */}
                         <g
                           filter="url(#handDrawn)"
                           fill="none"
-                          stroke="#0071B6"
+                          stroke="var(--primary)"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
@@ -385,7 +389,7 @@ export function CoverageAndPartner() {
                         </g>
                       </g>
 
-                      {/* OUTSIDE CALLOUT #2 (Desktop: Completely RIGHT of the card on #F8FAFD) */}
+                      {/* OUTSIDE CALLOUT #2 (Desktop) */}
                       <g pointerEvents="none" className="hidden lg:block">
                         <text
                           x="682"
@@ -393,7 +397,7 @@ export function CoverageAndPartner() {
                           fontFamily="'Caveat', cursive"
                           fontSize="27"
                           fontWeight="700"
-                          fill="#07101A"
+                          fill="var(--foreground)"
                         >
                           {serviceAreaSection.shopNoteLine1}
                         </text>
@@ -403,7 +407,7 @@ export function CoverageAndPartner() {
                           fontFamily="'Caveat', cursive"
                           fontSize="27"
                           fontWeight="700"
-                          fill="#07101A"
+                          fill="var(--foreground)"
                         >
                           {serviceAreaSection.shopNoteLine2}
                         </text>
@@ -413,15 +417,14 @@ export function CoverageAndPartner() {
                           fontFamily="'Geist Mono', monospace"
                           fontSize="11"
                           fontWeight="500"
-                          fill="#465463"
+                          fill="var(--muted-foreground)"
                         >
                           {serviceAreaSection.shopNoteSub}
                         </text>
-                        {/* Hand-drawn curved arrow crossing left over the card border straight to the shop pin (330.4, 210.2) */}
                         <g
                           filter="url(#handDrawn)"
                           fill="none"
-                          stroke="#07101A"
+                          stroke="var(--foreground)"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
@@ -430,7 +433,7 @@ export function CoverageAndPartner() {
                         </g>
                       </g>
 
-                      {/* OUTSIDE CALLOUT #2 (Mobile/Tablet: Completely BELOW the card on #F8FAFD) */}
+                      {/* OUTSIDE CALLOUT #2 (Mobile/Tablet) */}
                       <g pointerEvents="none" className="lg:hidden">
                         <text
                           x="36"
@@ -438,7 +441,7 @@ export function CoverageAndPartner() {
                           fontFamily="'Caveat', cursive"
                           fontSize="26"
                           fontWeight="700"
-                          fill="#07101A"
+                          fill="var(--foreground)"
                         >
                           {serviceAreaSection.shopNoteLine1} {serviceAreaSection.shopNoteLine2}
                         </text>
@@ -448,14 +451,14 @@ export function CoverageAndPartner() {
                           fontFamily="'Geist Mono', monospace"
                           fontSize="11"
                           fontWeight="500"
-                          fill="#465463"
+                          fill="var(--muted-foreground)"
                         >
                           {serviceAreaSection.shopNoteSub}
                         </text>
                         <g
                           filter="url(#handDrawn)"
                           fill="none"
-                          stroke="#07101A"
+                          stroke="var(--foreground)"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
@@ -477,70 +480,66 @@ export function CoverageAndPartner() {
         </div>
       </section>
 
-      {/* 8. FAQ (White Background) */}
+      {/* 8. FAQ (Minimal Centered Common Questions) */}
       <section
         id="faq"
         aria-labelledby="faq-heading"
-        className="bg-card py-16 lg:py-24 border-b border-border scroll-mt-16"
+        className="bg-background py-20 lg:py-28 border-b border-border scroll-mt-16"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <AnimatedContent
-              distance={48}
-              duration={0.75}
-              stagger={0.07}
-              threshold={0.12}
-              className="lg:col-span-5"
+        <div className="mx-auto w-full max-w-[740px] px-5 sm:px-8">
+          <AnimatedContent
+            distance={32}
+            duration={0.7}
+            threshold={0.12}
+          >
+            <h2
+              id="faq-heading"
+              className="text-center text-[30px] sm:text-[36px] font-semibold tracking-[-0.025em] text-foreground mb-10"
             >
-              <span className="eyebrow text-primary block mb-2">{faqSection.eyebrow}</span>
-              <h2
-                id="faq-heading"
-                className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
-              >
-                <RisingInk text={faqSection.headline} maxLift={10} radius={130} />
-              </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                {faqSection.description}
-              </p>
-            </AnimatedContent>
+              {isEs ? 'Preguntas frecuentes' : 'Common questions'}
+            </h2>
 
-            <AnimatedContent
-              distance={55}
-              duration={0.8}
-              delay={0.08}
-              threshold={0.12}
-              className="lg:col-span-7 min-h-[460px] sm:min-h-[440px] lg:min-h-[430px]"
-            >
-              <div className="border-t border-b border-border divide-y divide-border">
-                {faqItems.map((item, idx) => {
-                  const isOpen = openFaqIndex === idx;
-                  return (
-                    <div key={item.question} className="py-6">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        className="w-full text-left flex items-center justify-between gap-4 text-xl font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
-                      >
-                        <span>{item.question}</span>
-                        <PlusIcon
-                          className={`size-5 text-primary shrink-0 transition-transform duration-150 ${
-                            isOpen ? 'rotate-45' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                      {isOpen && (
-                        <div className="pt-4 pr-8 text-base text-muted-foreground leading-relaxed">
-                          {item.answer}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+            <div className="divide-y divide-border border-b border-border">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={item.question}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="min-h-[68px] w-full py-5 text-left flex items-center justify-between gap-6 text-[16px] sm:text-[17px] font-normal text-foreground hover:text-primary transition-colors cursor-pointer"
+                    >
+                      <span>{item.question}</span>
+                      <PlusIcon
+                        className={`size-[18px] shrink-0 text-foreground/75 transition-transform duration-150 ${
+                          isOpen ? 'rotate-45 text-primary' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="pb-6 pr-8 text-[15px] leading-relaxed text-muted-foreground">
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {onBrowseAllFaqs && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={onBrowseAllFaqs}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-foreground/45 bg-transparent px-5 text-[14px] font-medium text-foreground hover:border-foreground hover:bg-foreground/[0.04] transition-colors cursor-pointer"
+                >
+                  {isEs ? 'Ver todas las preguntas' : 'Browse all FAQs'}
+                </button>
               </div>
-            </AnimatedContent>
-          </div>
+            )}
+          </AnimatedContent>
         </div>
       </section>
     </>

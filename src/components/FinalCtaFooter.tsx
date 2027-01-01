@@ -56,11 +56,11 @@ export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFoot
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={onBrowseProjects}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-primary text-primary-foreground text-[15px] font-semibold hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap"
               >
                 <SearchIcon className="size-4" aria-hidden="true" />
                 <span>{ui.browseActiveProjects}</span>
@@ -69,15 +69,14 @@ export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFoot
               <button
                 type="button"
                 onClick={onViewPricing}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md border border-border bg-card text-foreground text-[15px] font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap cursor-pointer"
+                className="glass-button inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-foreground text-[15px] font-semibold hover:text-primary whitespace-nowrap"
               >
                 <span>{ui.viewPricing}</span>
                 <ArrowRightIcon className="size-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Bordered "Prefer to talk?" Phone Card */}
-            <div className="bg-background border border-border border-t-2 border-t-primary rounded-lg p-6 sm:p-7 max-w-md flex flex-col gap-1.5">
+            <div className="bg-background border border-border rounded-2xl p-6 sm:p-7 max-w-md flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-muted-foreground">
                   {startSection.phoneCard.eyebrow}
@@ -272,7 +271,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 aria-expanded={languageOpen}
                 aria-label={footer.languageLabel}
                 onClick={() => setLanguageOpen((open) => !open)}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-foreground cursor-pointer"
+                className="glass-button inline-flex h-11 items-center gap-2 rounded-full px-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-foreground"
               >
                 <GlobeIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
                 <span>{lang === 'es' ? footer.languageSpanish : footer.languageEnglish}</span>
@@ -285,7 +284,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 <ul
                   role="listbox"
                   aria-label={footer.languageLabel}
-                  className="absolute right-0 bottom-[calc(100%+8px)] z-50 min-w-full rounded-xl border border-border bg-card p-1 shadow-sheet"
+                  className="glass-popover-surface absolute right-0 bottom-[calc(100%+8px)] z-50 min-w-full rounded-2xl p-1"
                 >
                   {(
                     [
@@ -300,10 +299,10 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                           setLang(option.id);
                           setLanguageOpen(false);
                         }}
-                        className={`w-full rounded-lg px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.08em] cursor-pointer ${
+                        className={`w-full rounded-xl px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
                           lang === option.id
-                            ? 'bg-muted text-foreground'
-                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                            ? 'bg-foreground/12 text-foreground'
+                            : 'text-muted-foreground hover:bg-foreground/8 hover:text-foreground'
                         }`}
                       >
                         {option.label}

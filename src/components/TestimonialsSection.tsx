@@ -1,118 +1,292 @@
-import { StarIcon } from './Icons';
+import { useState } from 'react';
 import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 import { LAUNCH_FLAGS } from '../config/brand';
-import type { TestimonialItem } from '../data/planpantherData';
+
+interface PlaceholderTestimonialSlot {
+  id: string;
+  variant: 'company' | 'avatar';
+  companyMark?: string;
+  avatarSrc?: string;
+  quote: string;
+  authorLabel: string;
+  roleLabel: string;
+}
 
 export function TestimonialsSection() {
-  const { data } = useLanguage();
+  const { lang } = useLanguage();
+  const isEs = lang === 'es';
+  const [showAll, setShowAll] = useState(false);
+
   if (!LAUNCH_FLAGS.showTestimonials) return null;
-  const { testimonialsSection } = data;
-  const items = testimonialsSection.items as TestimonialItem[];
+
+  // TODO: Replace each placeholder slot with verified pilot contractor quotes, real names, and approved company marks before public launch.
+  const slots: PlaceholderTestimonialSlot[] = isEs
+    ? [
+        {
+          id: 'slot-1',
+          variant: 'company',
+          companyMark: '[LOGO CONTRATISTA 01]',
+          quote:
+            '[Cita verificada de piloto 01: espacio reservado para testimonio real de contratista de recubrimientos en el Norte de California sobre el ahorro de tiempo en cuantificación de planos epóxicos y zócalo sanitario.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Estimador principal · Sacramento, CA',
+        },
+        {
+          id: 'slot-2',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-1.jpg',
+          quote:
+            '[Cita verificada de piloto 02: espacio reservado para opinión real sobre los paquetes medidos de cemento uretano, resumen de especificaciones División 09 y listas de contratistas generales confirmados.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Director de estimación · Área de la Bahía',
+        },
+        {
+          id: 'slot-3',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-2.jpg',
+          quote:
+            '[Cita verificada de piloto 03: espacio reservado para testimonio real sobre desbloquear proyectos individuales en efectivo frente a créditos mensuales y cómo esto ayudó a cotizar más licitaciones a tiempo.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Gerente de operaciones · Valle Central',
+        },
+        {
+          id: 'slot-4',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-3.jpg',
+          quote:
+            '[Cita verificada de piloto 04: espacio reservado para cita corta sobre las alertas gratuitas de lunes a las 7 AM PT dentro de un radio de 75+ millas.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Socio fundador · Sur de California',
+        },
+        {
+          id: 'slot-5',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-4.jpg',
+          quote:
+            '[Cita verificada de piloto 05: espacio reservado para cita breve sobre encontrar requisitos de humedad ASTM F2170 y juntas en el resumen técnico.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Estimador de obra · San José, CA',
+        },
+        {
+          id: 'slot-6',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-5.jpg',
+          quote:
+            '[Cita verificada de piloto 06: espacio reservado para opinión real sobre el acceso permanente en Mis Proyectos y las adendas gratuitas.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Líder de licitaciones · Fresno, CA',
+        },
+        {
+          id: 'slot-7',
+          variant: 'company',
+          companyMark: '[LOGO CONTRATISTA 07]',
+          quote:
+            '[Cita verificada de piloto 07: espacio reservado para testimonio real sobre enviar invitaciones propias mediante Procesar mi proyecto con entrega en 48 horas y rondas de corrección incluidas.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'VP de operaciones · Condado de Orange',
+        },
+        {
+          id: 'slot-8',
+          variant: 'company',
+          companyMark: '[LOGO CONTRATISTA 08]',
+          quote:
+            '[Cita verificada de piloto 08: espacio reservado para experiencia real convirtiendo bocetos de recorrido en planos digitales y propuestas listas con Plano y propuesta de visita.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Gerente de proyecto · San Diego, CA',
+        },
+        {
+          id: 'slot-9',
+          variant: 'company',
+          companyMark: '[LOGO CONTRATISTA 09]',
+          quote:
+            '[Cita verificada de piloto 09: espacio reservado para testimonio real sobre la cobertura de concreto pulido y sellado en bodegas comerciales de gran formato en California.]',
+          authorLabel: '[Nombre del contratista]',
+          roleLabel: 'Director comercial · Inland Empire, CA',
+        },
+      ]
+    : [
+        {
+          id: 'slot-1',
+          variant: 'company',
+          companyMark: '[CONTRACTOR LOGO 01]',
+          quote:
+            '[Verified pilot quote placeholder 01: reserved for a real Northern California floor-coatings contractor quote on cutting takeoff hours on measured epoxy and integral cove base packages.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Chief Estimator · Sacramento, CA',
+        },
+        {
+          id: 'slot-2',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-1.jpg',
+          quote:
+            '[Verified pilot quote placeholder 02: reserved for real contractor feedback on receiving measured urethane cement plans, distilled Division 09 spec summaries, and confirmed GC bidder lists in one download.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Estimating Director · Bay Area, CA',
+        },
+        {
+          id: 'slot-3',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-2.jpg',
+          quote:
+            '[Verified pilot quote placeholder 03: reserved for a real quote on unlocking measured California bid packages with 1 credit vs. posted cash tiers and pricing bids faster without adding overhead.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Operations Manager · Central Valley, CA',
+        },
+        {
+          id: 'slot-4',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-3.jpg',
+          quote:
+            '[Verified pilot quote placeholder 04: reserved for a short contractor note on Monday 7 AM Pacific saved-search alerts across a 75+ mile California territory.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Co-Founder · Southern California',
+        },
+        {
+          id: 'slot-5',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-4.jpg',
+          quote:
+            '[Verified pilot quote placeholder 05: reserved for a concise quote on catching ASTM F2170 moisture limits and joint-fill details inside the spec summary.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Senior Estimator · San Jose, CA',
+        },
+        {
+          id: 'slot-6',
+          variant: 'avatar',
+          avatarSrc: '/assets/testimonials/avatar-5.jpg',
+          quote:
+            '[Verified pilot quote placeholder 06: reserved for real feedback on permanent My Projects access with free addenda and new bidder updates.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Preconstruction Lead · Fresno, CA',
+        },
+        {
+          id: 'slot-7',
+          variant: 'company',
+          companyMark: '[CONTRACTOR LOGO 07]',
+          quote:
+            '[Verified pilot quote placeholder 07: reserved for a real subscriber quote on submitting private bid invites through Process my project with 48-hour delivery and included correction rounds.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'VP of Operations · Orange County, CA',
+        },
+        {
+          id: 'slot-8',
+          variant: 'company',
+          companyMark: '[CONTRACTOR LOGO 08]',
+          quote:
+            '[Verified pilot quote placeholder 08: reserved for real feedback on turning site walkthrough sketches into clean digital plan drawings and pre-filled proposals.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Project Manager · San Diego, CA',
+        },
+        {
+          id: 'slot-9',
+          variant: 'company',
+          companyMark: '[CONTRACTOR LOGO 09]',
+          quote:
+            '[Verified pilot quote placeholder 09: reserved for a real quote on large-format polished and sealed concrete warehouse takeoffs across California.]',
+          authorLabel: '[Contractor Name]',
+          roleLabel: 'Commercial Director · Inland Empire, CA',
+        },
+      ];
+
+  const visibleSlots = showAll ? slots : slots.slice(0, 6);
 
   return (
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="bg-background py-16 lg:py-24 border-b border-border scroll-mt-16 overflow-x-clip"
+      className="testimonial-section-bg py-16 lg:py-24 border-b border-border scroll-mt-16 overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        {/* Editorial 12-Col Section Header (matches Bottleneck & Deliverables cadence) */}
+      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8">
         <AnimatedContent
-          distance={50}
-          duration={0.75}
-          stagger={0.08}
+          distance={28}
+          duration={0.65}
           threshold={0.12}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12"
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-12"
         >
-          <div className="lg:col-span-6">
-            <span className="eyebrow text-primary block mb-2">
-              {testimonialsSection.eyebrow}
-            </span>
-            <h2
-              id="testimonials-heading"
-              className="display text-4xl sm:text-5xl md:text-[52px] text-foreground text-balance"
-            >
-              <RisingInk text={testimonialsSection.headline} maxLift={10} radius={130} />
-            </h2>
-          </div>
-          <div className="lg:col-span-6">
-            <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-              {testimonialsSection.description}
-            </p>
-          </div>
+          <h2
+            id="testimonials-heading"
+            className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-foreground"
+          >
+            {isEs
+              ? 'Lo que dicen los contratistas en California'
+              : 'What California contractors say'}
+          </h2>
+          <p className="mt-2 font-mono text-[11.5px] text-muted-foreground">
+            {isEs
+              ? 'Vista previa de diseño · Reemplazar con citas verificadas de contratistas piloto antes del lanzamiento'
+              : 'Layout preview · Replace placeholders with verified pilot contractor quotes before launch'}
+          </p>
         </AnimatedContent>
 
-        {/* 3-Column Lifted Sheet Testimonial Cards */}
-        <AnimatedContent
-          distance={55}
-          duration={0.8}
-          stagger={0.09}
-          threshold={0.1}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7"
-        >
-          {items.map((item) => (
+        {/* 3-Column Staggered Masonry Grid (matches reference screenshots) */}
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-5">
+          {visibleSlots.map((slot) => (
             <figure
-              key={item.name}
-              className="bg-card border border-border rounded-[24px] p-7 sm:p-8 shadow-sheet flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/45"
+              key={slot.id}
+              className="testimonial-card-surface break-inside-avoid rounded-[20px] p-6 sm:p-7 flex flex-col gap-5"
             >
-              <div className="flex flex-col gap-5">
-                {/* Top Row: Scope Finish Tag + 5 Bare Stars */}
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
-                    <span
-                      className="size-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: item.colorVar }}
-                      aria-hidden="true"
-                    />
-                    <span>{item.scopeTag}</span>
-                  </span>
-                  <div
-                    className="inline-flex items-center gap-0.5 text-[#F4C430]"
-                    aria-label="5 out of 5 stars"
-                  >
-                    {Array.from({ length: 5 }).map((_, starIdx) => (
-                      <StarIcon key={starIdx} className="size-3.5" aria-hidden="true" />
-                    ))}
-                  </div>
+              {slot.variant === 'company' && slot.companyMark && (
+                <div className="font-mono text-[12px] font-bold tracking-[0.04em] text-foreground/85">
+                  {slot.companyMark}
                 </div>
+              )}
 
-                {/* Quote Body */}
-                <blockquote className="text-[16px] text-foreground leading-relaxed text-pretty">
-                  “{item.quote}”
-                </blockquote>
-              </div>
+              <blockquote className="text-[14.5px] leading-[1.6] text-foreground/90 text-pretty">
+                “{slot.quote}”
+              </blockquote>
 
-              {/* Bottom Attribution + Project Scope Pill */}
-              <figcaption className="pt-5 border-t border-border flex flex-col gap-3.5">
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="size-10 rounded-full bg-accent text-primary text-sm font-bold flex items-center justify-center shrink-0"
-                  >
-                    {item.initials}
-                  </span>
-                  <div className="min-w-0 leading-tight">
-                    <div className="text-sm font-bold text-foreground truncate">
-                      {item.name}
+              {slot.variant === 'avatar' && slot.avatarSrc ? (
+                <figcaption className="flex items-center gap-3 pt-1">
+                  <img
+                    src={slot.avatarSrc}
+                    alt=""
+                    width={36}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
+                    className="testimonial-avatar-surface size-9 shrink-0 rounded-full object-cover block"
+                  />
+                  <div className="min-w-0 leading-snug">
+                    <div className="font-mono text-[12.5px] font-medium text-foreground truncate">
+                      {slot.authorLabel}
                     </div>
-                    <div className="text-xs text-muted-foreground truncate mt-0.5">
-                      {item.role} · {item.company}
+                    <div className="text-[12.5px] text-muted-foreground truncate">
+                      {slot.roleLabel}
                     </div>
                   </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
-                  <span>{item.location}</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-background border border-border text-primary font-semibold tabular-nums">
-                    {item.projectMetric}
-                  </span>
-                </div>
-              </figcaption>
+                </figcaption>
+              ) : (
+                <figcaption className="pt-1 leading-snug">
+                  <div className="font-mono text-[12.5px] font-medium text-foreground">
+                    {slot.authorLabel}
+                  </div>
+                  <div className="text-[12.5px] text-muted-foreground">
+                    {slot.roleLabel}
+                  </div>
+                </figcaption>
+              )}
             </figure>
           ))}
-        </AnimatedContent>
+        </div>
+
+        {/* Centered Show more / Show less Outlined Toggle */}
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-foreground/45 bg-transparent px-5 text-[14px] font-medium text-foreground hover:border-foreground hover:bg-foreground/[0.04] transition-colors cursor-pointer"
+          >
+            {showAll
+              ? isEs
+                ? 'Mostrar menos'
+                : 'Show less'
+              : isEs
+                ? 'Mostrar más'
+                : 'Show more'}
+          </button>
+        </div>
       </div>
     </section>
   );

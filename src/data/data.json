@@ -143,7 +143,7 @@
           {
             "heading": "Help",
             "links": [
-              { "label": "FAQ", "href": "#faq" },
+              { "label": "FAQ", "href": "/faq" },
               { "label": "How it works", "href": "#how-it-works" },
               { "label": "California coverage", "href": "#service-area" }
             ]
@@ -243,12 +243,12 @@
       ]
     },
     "sampleDisplay": {
-      "eyebrow": "LIVE STORE LEAD",
-      "headline": "FREE BASIC INFO. LOCKED MEASURED PACKAGE.",
+      "eyebrow": "Live store lead",
+      "headline": "Inspect every lead free. Unlock the measured package only when you bid.",
       "description": "Every California lead shows bid date, scopes, wage type, and confirmed GCs for free. Street address, owner, architect, and the six deliverables stay locked until you unlock."
     },
     "checks": [
-      "Free basic project info — unlock only the jobs you bid",
+      "Free basic project info. Unlock only the jobs you bid",
       "1 subscriber credit, or $150 / $200 / $275 cash",
       "Ready now, or processed in 48 hours and never later than 2 days before bid due"
     ],
@@ -395,11 +395,11 @@
   "bottleneck": {
     "eyebrow": "THE MARKETPLACE DIFFERENCE",
     "headline": "STOP PAYING FOR UNMEASURED LISTINGS.",
-    "description": "Listings-only plan rooms dump 400-page PDFs on your desk and call it a lead. We publish free California floor-coatings leads up front—and when you unlock a package, you get measured floorplans, a coatings report PDF, spec summary, confirmed bidders, and project documents ready to price."
+    "description": "Listings-only plan rooms dump 400-page PDFs on your desk and call it a lead. We publish free California floor-coatings leads up front, and when you unlock a package, you get measured floorplans, a coatings report PDF, spec summary, confirmed bidders, and project documents ready to price."
   },
   "takeoffSheet": {
     "sheetCode": "260001",
-    "title": "Valley Cold Storage & Logistics — Refrigerated Expansion",
+    "title": "Valley Cold Storage & Logistics: Refrigerated Expansion",
     "scale": "4 coating scopes + LF",
     "zones": [
       {
@@ -481,7 +481,7 @@
         "image": "/assets/services/service_sourcing.webp",
         "accentBg": "#6EB8F5",
         "title": "Free CA bid leads",
-        "description": "Browse California floor-coatings opportunities free by scope, county, ZIP radius, wage type, and due date—with Monday 7 AM Pacific saved-search alerts.",
+        "description": "Browse California floor-coatings opportunities free by scope, county, ZIP radius, wage type, and due date, with Monday 7 AM Pacific saved-search alerts.",
         "footer": "FREE STOREFRONT ACCESS"
       },
       {
@@ -527,14 +527,14 @@
         "image": "/assets/services/service_assistance.webp",
         "accentBg": "#6EDB8E",
         "title": "Job-walk plan & proposal",
-        "description": "Upload hand-drawn sketch photos, site photos, and scope notes from a walkthrough—get a clean digital plan drawing plus a pre-filled proposal template.",
+        "description": "Upload hand-drawn sketch photos, site photos, and scope notes from a walkthrough to get a clean digital plan drawing plus a pre-filled proposal template.",
         "footer": "SUBSCRIBERS ONLY · 1 CREDIT",
         "subscriberOnly": true
       }
     ],
-    "finishesEyebrow": "V1 LAUNCH TRADE SCOPE — CALIFORNIA",
+    "finishesEyebrow": "V1 LAUNCH TRADE SCOPE · CALIFORNIA",
     "finishesHeadline": "FOUR CORE FLOOR-COATING SCOPES.",
-    "finishesExpansionNote": "Launching with California floor coatings first—architected to roll out additional CSI Division 09 flooring trades next.",
+    "finishesExpansionNote": "Launching with California floor coatings first, architected to roll out additional CSI Division 09 flooring trades next.",
     "supportedFinishes": [
       {
         "label": "Epoxy",
@@ -591,7 +591,7 @@
       {
         "number": "01",
         "title": "Browse free CA leads",
-        "description": "Search California floor-coatings projects by scope, county, ZIP radius, wage type, and due date—or save a search (min 75-mile radius) for Monday 7 AM Pacific alerts."
+        "description": "Search California floor-coatings projects by scope, county, ZIP radius, wage type, and due date, or save a search (min 75-mile radius) for Monday 7 AM Pacific alerts."
       },
       {
         "number": "02",
@@ -601,19 +601,19 @@
       {
         "number": "03",
         "title": "Instant download or 48-hr turnaround",
-        "description": "Processed packages download immediately. Unprocessed jobs are completed within 48 hours—and never later than 2 days before the bid due date."
+        "description": "Processed packages download immediately. Unprocessed jobs are completed within 48 hours, and never later than 2 days before the bid due date."
       },
       {
         "number": "04",
         "title": "Price, bid & get free addenda updates",
-        "description": "Unlocked packages stay permanently in My Projects as 1 combined PDF plus original files—with free addenda, due-date changes, and new bidder updates."
+        "description": "Unlocked packages stay permanently in My Projects as 1 combined PDF plus original files, with free addenda, due-date changes, and new bidder updates."
       }
     ]
   },
   "deliverablesSection": {
     "eyebrow": "WHAT YOU UNLOCK",
     "headline": "SIX DELIVERABLES. PERMANENT ACCESS.",
-    "permanentNote": "Every unlocked project stays permanently in My Projects—downloadable as 1 combined PDF + original-format files, with free addenda, due-date changes, and new bidder updates.",
+    "permanentNote": "Every unlocked project stays permanently in My Projects, downloadable as 1 combined PDF + original-format files, with free addenda, due-date changes, and new bidder updates.",
     "cards": [
       {
         "eyebrow": "01 / TAKEOFF",
@@ -667,7 +667,7 @@
     "overflowBanner": {
       "eyebrow": "SUBSCRIBER-ONLY SERVICES",
       "headline": "HAVE YOUR OWN INVITE OR JOB-WALK SKETCH?",
-      "description": "Subscribers can spend 1 credit (2 credits if extremely large) on Process my project or Job-walk plan & proposal—including up to 2 correction rounds within 7 days.",
+      "description": "Subscribers can spend 1 credit (2 credits if extremely large) on Process my project or Job-walk plan & proposal, including up to 2 correction rounds within 7 days.",
       "ctaLabel": "Explore subscriber plans"
     }
   },
@@ -698,25 +698,25 @@
   },
   "faqSection": {
     "eyebrow": "FAQ",
-    "headline": "STRAIGHT ANSWERS ON CREDITS & TERMS.",
-    "description": "Everything commercial floor-coatings contractors ask about free leads, credits, 3-month subscription terms, cash tiers, and the 2-day bid cutoff.",
+    "headline": "Common questions",
+    "description": "Straight answers on California floor-coatings leads, measured bid packages, subscription credits, and cash pricing.",
     "phoneCtaPrefix": "Questions? Call",
     "items": [
       {
-        "question": "How do subscription credits and 3-month terms work?",
-        "answer": "Subscriptions run in 3-month non-cancellable terms: Level 1 ($300/mo, 2 credits), Level 2 ($500/mo, 4 credits), and Level 3 ($800/mo, 8 credits). Your first month is billed at sign-up, then automatically on the 1st of each month. Monthly credits expire at 11:59 PM Pacific at month end, except mid-month sign-ups in the last 10 days of the month roll over up to 3 unused credits into month 2. Renewals can be cancelled up to 30 days before the renewal date."
+        "question": "What is Plan Panther?",
+        "answer": "Plan Panther is a California commercial floor-coatings bid marketplace and takeoff platform. We publish free basic project info up front so you can screen opportunities first and unlock measured 6-part bid packages only on the jobs you decide to bid."
       },
       {
-        "question": "Can I buy a single project without subscribing?",
-        "answer": "Yes. Non-subscribers can unlock any eligible California project using posted cash tiers: Small ($150, up to 20,000 SF), Medium ($200, over 20,000 SF + multiple scopes), and Large ($275, over 100,000 SF + multiple scopes). Projects meeting only one condition of a tier drop to the tier below. Extra credits ($100–$130) and custom services require an active subscription."
+        "question": "Which floor-coating scopes and California regions are supported?",
+        "answer": "V1 covers four commercial floor-coating scopes statewide across Northern California, the Central Valley, and Southern California: Epoxy (EPX), Urethane Cement (UC), Polished Concrete (PC), and Sealed Concrete (SC), including cove base and joint fill in linear feet."
+      },
+      {
+        "question": "How do subscription credits and cash tiers work?",
+        "answer": "Browse free with Level 0 ($0), subscribe in 3-month terms for 1-credit unlocks (Level 1: $300/mo for 2 credits, Level 2: $500/mo for 4 credits, Level 3: $800/mo for 8 credits), or unlock single projects in cash ($150 Small, $200 Medium, $275 Large)."
       },
       {
         "question": "What is the 48-hour turnaround and 2-day bid cutoff rule?",
-        "answer": "Processed packages download instantly—even inside 2 days of bid due. Unprocessed projects take up to 48 hours and are never delivered later than 2 days before bid due, so unprocessed projects within 2 days of bid due show as Unavailable to protect bid quality."
-      },
-      {
-        "question": "What are Process my project and Job-walk plan & proposal?",
-        "answer": "Both are subscriber-only services costing 1 credit standard (2 credits if extremely large: >100,000 SF, multiple buildings, many separate rooms, multiple scopes), including up to 2 correction rounds within 7 days. Process my project turns your own invite/plans into a full 6-part package; Job-walk plan & proposal converts hand-drawn sketch photos, site photos, and notes into a clean digital plan drawing and pre-filled proposal template."
+        "answer": "Processed packages download instantly, even inside 2 days of bid due. Unprocessed projects take up to 48 hours and are never delivered later than 2 days before bid due, so unprocessed projects within 2 days of bid due show as Unavailable to protect bid quality."
       }
     ]
   },
@@ -748,12 +748,27 @@
   },
   "pricingPage": {
     "levelsHeadline": "Subscription levels",
-    "levelsNote": "3-month terms. 1 credit unlocks any eligible project size.",
+    "levelsNote": "Start free with Level 0 browsing, or choose a 3-month credit term. 1 credit unlocks any eligible project size.",
     "perMonth": "/ mo",
     "creditsLabel": "credits per month",
     "perProjectLabel": "per project",
     "termLabel": "per 3-month term",
-    "selectPlan": "Select plan (Phase 2)",
+    "selectPlan": "Select plan",
+    "level0": {
+      "id": "level0",
+      "name": "Level 0",
+      "badge": "Browsing only",
+      "price": "$0",
+      "summary": "Free access · No credits included",
+      "subNote": "Pay-per-project cash unlocks available",
+      "cta": "Browse projects free",
+      "features": [
+        "Browse every California floor-coatings lead",
+        "See bid dates, scopes, and confirmed GC counts",
+        "Search by city, county, and trade",
+        "Preview a sample measured package"
+      ]
+    },
     "levels": [
       {
         "id": "level1",
@@ -814,12 +829,21 @@
     "creditsItems": [
       "Extra credits ($130 / $115 / $100 by level) are for subscribers only, expire 1 month after purchase, and the closest-to-expiring credit is always used first.",
       "Process my project and Job-walk plan and proposal: subscribers only, 1 credit standard, 2 credits if extremely large (over 100,000 sq ft, multiple buildings, many separate rooms, multiple scopes), up to 2 correction rounds within 7 days."
-    ]
+    ],
+    "rulesSummary": "3-month term, monthly credit rollover, and extra-credit rules apply to paid levels.",
+    "readRules": "Read billing & credit rules",
+    "hideRules": "Hide rules",
+    "agreementTitle": "Review plan & billing agreement",
+    "agreementSubtitle": "Confirm the 3-month term and credit rules for your selected plan before continuing.",
+    "agreementCheckbox": "I understand and agree to the 3-month non-cancellable term, monthly billing, and credit rules above.",
+    "agreementConfirm": "Agree & continue",
+    "agreementCancel": "Cancel",
+    "agreementClose": "Close plan agreement"
   },
   "startSection": {
     "eyebrow": "SAVED SEARCHES & SUBSCRIBER SERVICES",
     "headline": "GET MONDAY 7 AM LEADS OR UNLOCK SERVICES.",
-    "description": "Create a free California floor-coatings saved search (minimum 75-mile radius) for weekly Monday 7 AM Pacific email suggestions—or preview subscriber-only custom takeoff and job-walk services.",
+    "description": "Create a free California floor-coatings saved search (minimum 75-mile radius) for weekly Monday 7 AM Pacific email suggestions, or preview subscriber-only custom takeoff and job-walk services.",
     "spokesperson": {
       "src": "/assets/spokesperson/spokesperson_contact.png?v=4",
       "alt": "PlanPanther spokesperson, a black panther in a charcoal suit, standing with arms crossed",
@@ -862,11 +886,11 @@
     "eyebrow": "CALIFORNIA FLOOR-COATINGS STORE // PREVIEW",
     "headline": "BROWSE CALIFORNIA COATINGS PROJECTS.",
     "description": "Free basic project info across Northern California, the Central Valley, and Southern California. Unlock any eligible package with 1 credit or posted cash pricing.",
-    "demoNotice": "PREVIEW STORE DATA — 8 SAMPLE CALIFORNIA FLOOR-COATINGS LISTINGS (CODES 260001–260008)",
+    "demoNotice": "PREVIEW STORE DATA · 8 SAMPLE CALIFORNIA FLOOR-COATINGS LISTINGS (CODES 260001–260008)",
     "projects": [
       {
         "id": "260001",
-        "title": "Valley Cold Storage & Logistics — Refrigerated Expansion",
+        "title": "Valley Cold Storage & Logistics: Refrigerated Expansion",
         "city": "Sacramento",
         "county": "Sacramento County",
         "state": "CA",
@@ -886,7 +910,7 @@
         "processed": true,
         "cashTier": "Medium",
         "cashPrice": 200,
-        "status": "PROCESSED — READY NOW",
+        "status": "PROCESSED · READY NOW",
         "deliverableSummary": {
           "measuredRooms": 6,
           "coveBaseLf": 4120,
@@ -897,7 +921,7 @@
       },
       {
         "id": "260002",
-        "title": "Tri-Valley Craft Brewery & Packaging Hall — Phase 2",
+        "title": "Tri-Valley Craft Brewery & Packaging Hall: Phase 2",
         "city": "Livermore",
         "county": "Alameda County",
         "state": "CA",
@@ -917,7 +941,7 @@
         "processed": true,
         "cashTier": "Small",
         "cashPrice": 150,
-        "status": "PROCESSED — READY NOW",
+        "status": "PROCESSED · READY NOW",
         "deliverableSummary": {
           "measuredRooms": 9,
           "coveBaseLf": 1120,
@@ -928,7 +952,7 @@
       },
       {
         "id": "260003",
-        "title": "Bayview Regional Surgery Center — Central Sterile Wing",
+        "title": "Bayview Regional Surgery Center: Central Sterile Wing",
         "city": "San Francisco",
         "county": "San Francisco County",
         "state": "CA",
@@ -979,7 +1003,7 @@
         "processed": true,
         "cashTier": "Medium",
         "cashPrice": 200,
-        "status": "PROCESSED — READY NOW",
+        "status": "PROCESSED · READY NOW",
         "deliverableSummary": {
           "measuredRooms": 12,
           "coveBaseLf": 960,
@@ -990,7 +1014,7 @@
       },
       {
         "id": "260005",
-        "title": "Central Valley Produce Distribution Hub — Cold Dock A & B",
+        "title": "Central Valley Produce Distribution Hub: Cold Dock A & B",
         "city": "Fresno",
         "county": "Fresno County",
         "state": "CA",
@@ -1010,7 +1034,7 @@
         "processed": true,
         "cashTier": "Large",
         "cashPrice": 275,
-        "status": "PROCESSED — READY NOW",
+        "status": "PROCESSED · READY NOW",
         "deliverableSummary": {
           "measuredRooms": 19,
           "coveBaseLf": 2410,
@@ -1072,7 +1096,7 @@
         "processed": true,
         "cashTier": "Large",
         "cashPrice": 275,
-        "status": "PROCESSED — READY NOW",
+        "status": "PROCESSED · READY NOW",
         "deliverableSummary": {
           "measuredRooms": 15,
           "coveBaseLf": 1620,

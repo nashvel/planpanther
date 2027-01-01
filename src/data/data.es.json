@@ -143,7 +143,7 @@
           {
             "heading": "Ayuda",
             "links": [
-              { "label": "Preguntas", "href": "#faq" },
+              { "label": "Preguntas", "href": "/faq" },
               { "label": "Cómo funciona", "href": "#how-it-works" },
               { "label": "Cobertura en California", "href": "#service-area" }
             ]
@@ -243,12 +243,12 @@
       ]
     },
     "sampleDisplay": {
-      "eyebrow": "LEAD EN VIVO",
-      "headline": "INFORMACIÓN BÁSICA GRATIS. PAQUETE MEDIDO BLOQUEADO.",
+      "eyebrow": "Lead en vivo",
+      "headline": "Revisa cada lead gratis. Desbloquea el paquete medido solo cuando cotices.",
       "description": "Cada lead de California muestra gratis la fecha de cierre, alcances, tipo de salario y GCs confirmados. La dirección, el propietario, el arquitecto y los seis entregables permanecen bloqueados hasta desbloquear."
     },
     "checks": [
-      "Información básica gratis — desbloquea solo los trabajos que cotizas",
+      "Información básica gratis. Desbloquea solo los trabajos que cotizas",
       "1 crédito de suscriptor, o $150 / $200 / $275 en efectivo",
       "Listo ahora, o procesado en 48 horas y nunca después de 2 días antes del cierre"
     ],
@@ -395,11 +395,11 @@
   "bottleneck": {
     "eyebrow": "LA DIFERENCIA DEL MARKETPLACE",
     "headline": "DEJA DE PAGAR POR LISTADOS SIN MEDIR.",
-    "description": "Las plataformas de listados te entregan PDFs de 400 páginas sin medir y lo llaman lead. Publicamos leads gratuitos de recubrimientos en California—y al desbloquear un paquete recibes planos medidos, reporte PDF, resumen técnico, postores confirmados y documentos listos para cotizar."
+    "description": "Las plataformas de listados te entregan PDFs de 400 páginas sin medir y lo llaman lead. Publicamos leads gratuitos de recubrimientos en California, y al desbloquear un paquete recibes planos medidos, reporte PDF, resumen técnico, postores confirmados y documentos listos para cotizar."
   },
   "takeoffSheet": {
     "sheetCode": "260001",
-    "title": "Valley Cold Storage & Logistics — Expansión Refrigerada",
+    "title": "Valley Cold Storage & Logistics: Expansión Refrigerada",
     "scale": "4 alcances + LF",
     "zones": [
       {
@@ -481,7 +481,7 @@
         "image": "/assets/services/service_sourcing.webp",
         "accentBg": "#6EB8F5",
         "title": "Leads gratis en CA",
-        "description": "Explora oportunidades de recubrimientos en California gratis por alcance, condado, radio ZIP, tipo de salario y fecha límite—con alertas los lunes 7 AM PT.",
+        "description": "Explora oportunidades de recubrimientos en California gratis por alcance, condado, radio ZIP, tipo de salario y fecha límite, con alertas los lunes 7 AM PT.",
         "footer": "ACCESO GRATUITO A TIENDA"
       },
       {
@@ -527,14 +527,14 @@
         "image": "/assets/services/service_assistance.webp",
         "accentBg": "#6EDB8E",
         "title": "Plano y propuesta de visita",
-        "description": "Sube fotos de bocetos a mano, fotos de obra y notas de recorrido—recibe un plano digital limpio más una plantilla de propuesta prellenada.",
+        "description": "Sube fotos de bocetos a mano, fotos de obra y notas de recorrido para recibir un plano digital limpio más una plantilla de propuesta prellenada.",
         "footer": "SOLO SUSCRIPTORES · 1 CRÉDITO",
         "subscriberOnly": true
       }
     ],
-    "finishesEyebrow": "ALCANCE DE LANZAMIENTO V1 — CALIFORNIA",
+    "finishesEyebrow": "ALCANCE DE LANZAMIENTO V1 · CALIFORNIA",
     "finishesHeadline": "CUATRO ALCANCES DE RECUBRIMIENTOS.",
-    "finishesExpansionNote": "Lanzando primero con recubrimientos de pisos en California—diseñado para expandir a más oficios de División 09 próximamente.",
+    "finishesExpansionNote": "Lanzando primero con recubrimientos de pisos en California, diseñado para expandir a más oficios de División 09 próximamente.",
     "supportedFinishes": [
       {
         "label": "Epóxico",
@@ -591,7 +591,7 @@
       {
         "number": "01",
         "title": "Explora leads gratis en CA",
-        "description": "Filtra proyectos de recubrimientos en California por alcance, condado, radio ZIP, tipo de salario y fecha límite—o guarda una búsqueda (mín. 75 millas) para alertas los lunes 7 AM PT."
+        "description": "Filtra proyectos de recubrimientos en California por alcance, condado, radio ZIP, tipo de salario y fecha límite, o guarda una búsqueda (mín. 75 millas) para alertas los lunes 7 AM PT."
       },
       {
         "number": "02",
@@ -601,7 +601,7 @@
       {
         "number": "03",
         "title": "Descarga inmediata o entrega en 48 h",
-        "description": "Los paquetes procesados se descargan al instante. Los no procesados se completan en 48 horas—y nunca después de 2 días antes del cierre."
+        "description": "Los paquetes procesados se descargan al instante. Los no procesados se completan en 48 horas, y nunca después de 2 días antes del cierre."
       },
       {
         "number": "04",
@@ -613,7 +613,7 @@
   "deliverablesSection": {
     "eyebrow": "LO QUE DESBLOQUEAS",
     "headline": "SEIS ENTREGABLES. ACCESO PERMANENTE.",
-    "permanentNote": "Cada proyecto desbloqueado permanece permanentemente en Mis Proyectos—descargable como 1 PDF combinado + archivos originales, con adendas, cambios de fecha y nuevos postores sin costo.",
+    "permanentNote": "Cada proyecto desbloqueado permanece permanentemente en Mis Proyectos, descargable como 1 PDF combinado + archivos originales, con adendas, cambios de fecha y nuevos postores sin costo.",
     "cards": [
       {
         "eyebrow": "01 / MEDIDAS",
@@ -667,7 +667,7 @@
     "overflowBanner": {
       "eyebrow": "SERVICIOS SOLO PARA SUSCRIPTORES",
       "headline": "¿TIENES TU PROPIA INVITACIÓN O BOCETO DE VISITA?",
-      "description": "Suscriptores pueden usar 1 crédito (2 créditos si es extremadamente grande) en Procesar mi proyecto o Plano y propuesta de visita—con hasta 2 rondas de corrección en 7 días.",
+      "description": "Suscriptores pueden usar 1 crédito (2 créditos si es extremadamente grande) en Procesar mi proyecto o Plano y propuesta de visita, con hasta 2 rondas de corrección en 7 días.",
       "ctaLabel": "Explorar planes de suscripción"
     }
   },
@@ -698,25 +698,25 @@
   },
   "faqSection": {
     "eyebrow": "PREGUNTAS FRECUENTES",
-    "headline": "RESPUESTAS CLARAS SOBRE CRÉDITOS Y TÉRMINOS.",
-    "description": "Todo lo que preguntan los contratistas de recubrimientos sobre leads gratis, créditos, plazos de 3 meses, precios en efectivo y corte de 2 días.",
+    "headline": "Preguntas frecuentes",
+    "description": "Respuestas claras sobre leads de recubrimientos en California, paquetes medidos, créditos de suscripción y tarifas en efectivo.",
     "phoneCtaPrefix": "¿Preguntas? Llama al",
     "items": [
       {
-        "question": "¿Cómo funcionan los créditos de suscripción y el plazo de 3 meses?",
-        "answer": "Las suscripciones funcionan en plazos no cancelables de 3 meses: Nivel 1 ($300/mes, 2 créditos), Nivel 2 ($500/mes, 4 créditos) y Nivel 3 ($800/mes, 8 créditos). El primer mes se cobra al registrarse y luego automáticamente el día 1 de cada mes. Los créditos vencen a las 11:59 PM PT al fin de mes, salvo registros en los últimos 10 días del mes que transfieren hasta 3 créditos sin usar al mes 2. Puedes cancelar la renovación hasta 30 días antes de la fecha de renovación."
+        "question": "¿Qué es Plan Panther?",
+        "answer": "Plan Panther es un mercado de licitaciones y cuantificaciones de recubrimientos de pisos comerciales en California. Publicamos información básica gratuita para filtrar oportunidades y desbloquear paquetes medidos de 6 entregables solo en los trabajos que cotizas."
       },
       {
-        "question": "¿Puedo comprar un proyecto individual sin suscribirme?",
-        "answer": "Sí. Los no suscriptores pueden desbloquear proyectos elegibles en California pagando tarifa publicada: Pequeño ($150, hasta 20,000 SF), Mediano ($200, más de 20,000 SF + múltiples alcances) y Grande ($275, más de 100,000 SF + múltiples alcances). Si un proyecto cumple solo una condición de un nivel, cae al nivel inferior. Los créditos extra ($100–$130) y servicios personalizados son solo para suscriptores."
+        "question": "¿Qué alcances de recubrimientos y regiones de California se cubren?",
+        "answer": "La versión V1 cubre cuatro alcances comerciales en todo California (Norte de CA, Valle Central y Sur de CA): Epóxico (EPX), Cemento Uretano (UC), Concreto Pulido (PC) y Concreto Sellado (SC), incluyendo zócalo y relleno de juntas en pies lineales."
+      },
+      {
+        "question": "¿Cómo funcionan los créditos de suscripción y las tarifas en efectivo?",
+        "answer": "Explora gratis con Nivel 0 ($0), suscríbete en plazos de 3 meses para desbloquear con 1 crédito (Nivel 1: $300/mes por 2 créditos, Nivel 2: $500/mes por 4 créditos, Nivel 3: $800/mes por 8 créditos) o compra proyectos individuales en efectivo ($150 Pequeño, $200 Mediano, $275 Grande)."
       },
       {
         "question": "¿Cómo funciona la entrega de 48 horas y el corte de 2 días?",
-        "answer": "Los paquetes ya procesados se descargan al instante—incluso a menos de 2 días del cierre. Los no procesados toman hasta 48 horas y nunca se entregan después de 2 días antes de la fecha límite, por lo que los proyectos sin procesar dentro de 2 días aparecen como No disponibles."
-      },
-      {
-        "question": "¿Qué son Procesar mi proyecto y Plano y propuesta de visita?",
-        "answer": "Son servicios exclusivos para suscriptores de 1 crédito estándar (2 créditos si es extremadamente grande: >100,000 SF, múltiples edificios, muchas salas separadas y múltiples alcances), con hasta 2 rondas de corrección en 7 días. Procesar mi proyecto convierte tus propios planos en un paquete completo de 6 entregables; Plano y propuesta de visita convierte bocetos a mano, fotos y notas en un plano digital limpio y plantilla de propuesta prellenada."
+        "answer": "Los paquetes ya procesados se descargan al instante, incluso a menos de 2 días del cierre. Los no procesados toman hasta 48 horas y nunca se entregan después de 2 días antes de la fecha límite, por lo que los proyectos sin procesar dentro de 2 días aparecen como No disponibles."
       }
     ]
   },
@@ -748,12 +748,27 @@
   },
   "pricingPage": {
     "levelsHeadline": "Niveles de suscripción",
-    "levelsNote": "Plazos de 3 meses. 1 crédito desbloquea cualquier tamaño de proyecto elegible.",
+    "levelsNote": "Comienza gratis con el Nivel 0 para explorar, o elige un plazo de 3 meses. 1 crédito desbloquea cualquier tamaño elegible.",
     "perMonth": "/ mes",
     "creditsLabel": "créditos al mes",
     "perProjectLabel": "por proyecto",
     "termLabel": "por plazo de 3 meses",
-    "selectPlan": "Elegir plan (Fase 2)",
+    "selectPlan": "Elegir plan",
+    "level0": {
+      "id": "level0",
+      "name": "Nivel 0",
+      "badge": "Solo exploración",
+      "price": "$0",
+      "summary": "Acceso gratis · Sin créditos incluidos",
+      "subNote": "Desbloqueos en efectivo por proyecto disponibles",
+      "cta": "Explorar proyectos gratis",
+      "features": [
+        "Explora cada lead de recubrimientos en California",
+        "Ve fechas de cierre, alcances y conteo de CG confirmados",
+        "Busca por ciudad, condado y oficio",
+        "Previsualiza un paquete medido de muestra"
+      ]
+    },
     "levels": [
       {
         "id": "level1",
@@ -814,12 +829,21 @@
     "creditsItems": [
       "Los créditos extra ($130 / $115 / $100 según nivel) son solo para suscriptores, vencen 1 mes después de la compra y siempre se usa primero el crédito más próximo a vencer.",
       "Procesar mi proyecto y Plano y propuesta de visita: solo suscriptores, 1 crédito estándar, 2 créditos si es extremadamente grande (más de 100,000 pies², varios edificios, muchas salas separadas, varios alcances), hasta 2 rondas de corrección en 7 días."
-    ]
+    ],
+    "rulesSummary": "Aplica plazo de 3 meses, vencimiento mensual de créditos y reglas de créditos extra en niveles de pago.",
+    "readRules": "Ver reglas de cobro y créditos",
+    "hideRules": "Ocultar reglas",
+    "agreementTitle": "Revisar plan y acuerdo de cobro",
+    "agreementSubtitle": "Confirma las reglas del plazo de 3 meses y de créditos para tu plan seleccionado antes de continuar.",
+    "agreementCheckbox": "Entiendo y acepto el plazo no cancelable de 3 meses, el cobro mensual y las reglas de créditos anteriores.",
+    "agreementConfirm": "Aceptar y continuar",
+    "agreementCancel": "Cancelar",
+    "agreementClose": "Cerrar acuerdo del plan"
   },
   "startSection": {
     "eyebrow": "BÚSQUEDAS GUARDADAS Y SERVICIOS DE SUSCRIPTOR",
     "headline": "RECIBE LEADS LOS LUNES 7 AM O ACTIVA SERVICIOS.",
-    "description": "Crea una búsqueda guardada gratis de recubrimientos en California (radio mínimo de 75 millas) para sugerencias cada lunes 7 AM PT—o explora los servicios exclusivos para suscriptores.",
+    "description": "Crea una búsqueda guardada gratis de recubrimientos en California (radio mínimo de 75 millas) para sugerencias cada lunes 7 AM PT, o explora los servicios exclusivos para suscriptores.",
     "spokesperson": {
       "src": "/assets/spokesperson/spokesperson_contact.png?v=4",
       "alt": "Portavoz de PlanPanther, una pantera negra con traje carbón, de pie con los brazos cruzados",
@@ -862,11 +886,11 @@
     "eyebrow": "TIENDA DE RECUBRIMIENTOS CALIFORNIA // VISTA PREVIA",
     "headline": "EXPLORA PROYECTOS DE RECUBRIMIENTOS EN CA.",
     "description": "Información básica gratuita en el Norte de California, Valle Central y Sur de California. Desbloquea cualquier paquete elegible con 1 crédito o pago por proyecto.",
-    "demoNotice": "DATOS DE VISTA PREVIA — 8 PROYECTOS DE MUESTRA EN CALIFORNIA (CÓDIGOS 260001–260008)",
+    "demoNotice": "DATOS DE VISTA PREVIA · 8 PROYECTOS DE MUESTRA EN CALIFORNIA (CÓDIGOS 260001–260008)",
     "projects": [
       {
         "id": "260001",
-        "title": "Valley Cold Storage & Logistics — Expansión Refrigerada",
+        "title": "Valley Cold Storage & Logistics: Expansión Refrigerada",
         "city": "Sacramento",
         "county": "Sacramento County",
         "state": "CA",
@@ -886,7 +910,7 @@
         "processed": true,
         "cashTier": "Medium",
         "cashPrice": 200,
-        "status": "PROCESADO — LISTO AHORA",
+        "status": "PROCESADO · LISTO AHORA",
         "deliverableSummary": {
           "measuredRooms": 6,
           "coveBaseLf": 4120,
@@ -897,7 +921,7 @@
       },
       {
         "id": "260002",
-        "title": "Tri-Valley Craft Brewery & Packaging Hall — Fase 2",
+        "title": "Tri-Valley Craft Brewery & Packaging Hall: Fase 2",
         "city": "Livermore",
         "county": "Alameda County",
         "state": "CA",
@@ -917,7 +941,7 @@
         "processed": true,
         "cashTier": "Small",
         "cashPrice": 150,
-        "status": "PROCESADO — LISTO AHORA",
+        "status": "PROCESADO · LISTO AHORA",
         "deliverableSummary": {
           "measuredRooms": 9,
           "coveBaseLf": 1120,
@@ -928,7 +952,7 @@
       },
       {
         "id": "260003",
-        "title": "Bayview Regional Surgery Center — Ala Estéril Central",
+        "title": "Bayview Regional Surgery Center: Ala Estéril Central",
         "city": "San Francisco",
         "county": "San Francisco County",
         "state": "CA",
@@ -979,7 +1003,7 @@
         "processed": true,
         "cashTier": "Medium",
         "cashPrice": 200,
-        "status": "PROCESADO — LISTO AHORA",
+        "status": "PROCESADO · LISTO AHORA",
         "deliverableSummary": {
           "measuredRooms": 12,
           "coveBaseLf": 960,
@@ -990,7 +1014,7 @@
       },
       {
         "id": "260005",
-        "title": "Central Valley Produce Distribution Hub — Muelles A y B",
+        "title": "Central Valley Produce Distribution Hub: Muelles A y B",
         "city": "Fresno",
         "county": "Fresno County",
         "state": "CA",
@@ -1010,7 +1034,7 @@
         "processed": true,
         "cashTier": "Large",
         "cashPrice": 275,
-        "status": "PROCESADO — LISTO AHORA",
+        "status": "PROCESADO · LISTO AHORA",
         "deliverableSummary": {
           "measuredRooms": 19,
           "coveBaseLf": 2410,
@@ -1021,7 +1045,7 @@
       },
       {
         "id": "260006",
-        "title": "San Joaquin Unified CTE — Cocina Industrial y Taller",
+        "title": "San Joaquin Unified CTE: Cocina Industrial y Taller",
         "city": "Stockton",
         "county": "San Joaquin County",
         "state": "CA",
@@ -1072,7 +1096,7 @@
         "processed": true,
         "cashTier": "Large",
         "cashPrice": 275,
-        "status": "PROCESADO — LISTO AHORA",
+        "status": "PROCESADO · LISTO AHORA",
         "deliverableSummary": {
           "measuredRooms": 15,
           "coveBaseLf": 1620,

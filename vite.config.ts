@@ -43,6 +43,11 @@ export default defineConfig(() => {
                 test: /node_modules[\\/]gsap[\\/]/,
                 priority: 15,
               },
+              {
+                name: 'three-vendor',
+                test: /node_modules[\\/]three[\\/]/,
+                priority: 14,
+              },
             ],
           },
         },

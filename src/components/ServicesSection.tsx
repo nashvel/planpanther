@@ -4,6 +4,10 @@ import {
   CheckCircleIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  Cube3dIcon,
+  FileTextIcon,
+  LayersIcon,
+  RulerIcon,
 } from './Icons';
 import { ServiceHoverShowcase } from './ServiceHoverShowcase';
 import AnimatedContent from './AnimatedContent';
@@ -14,11 +18,20 @@ import type { FinishChipItem, ServiceItem } from '../data/planpantherData';
 
 interface ServicesSectionProps {
   onBrowseProjects?: () => void;
+  onBrowseScope?: (scopeCode: string) => void;
   onStartProject?: (mode?: 'sourcing' | 'project') => void;
 }
 
+const SCOPE_ICONS: Record<string, typeof LayersIcon> = {
+  EPX: LayersIcon,
+  UC: RulerIcon,
+  PC: Cube3dIcon,
+  SC: FileTextIcon,
+};
+
 export function ServicesSection({
   onBrowseProjects,
+  onBrowseScope,
   onStartProject,
 }: ServicesSectionProps) {
   const { lang, data, ui } = useLanguage();
@@ -83,21 +96,21 @@ export function ServicesSection({
         </h2>
       </AnimatedContent>
 
-      {/* Competitor Wedge Comparison Strip: Listings-only platforms vs PlanPanther */}
+      {/* Unified 2-Column Comparison Split (flattened, no nested boxes) */}
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 mb-12 lg:mb-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sheet">
-          <div className="rounded-xl border border-border bg-background/70 p-5 flex flex-col gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border overflow-hidden rounded-[24px] border border-border bg-card">
+          <div className="p-6 sm:p-7 flex flex-col gap-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                 {servicesSection.comparisonCompetitors}
               </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-muted text-muted-foreground font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+              <span className="text-[12px] font-medium text-muted-foreground">
                 {servicesSection.comparisonCompetitorTag}
               </span>
             </div>
-            <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+            <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
               {servicesSection.comparisonCompetitorPoints.map((pt) => (
-                <li key={pt} className="flex items-start gap-2">
+                <li key={pt} className="flex items-start gap-2.5">
                   <span className="mt-1.5 size-1.5 rounded-full bg-muted-foreground/50 shrink-0" aria-hidden="true" />
                   <span>{pt}</span>
                 </li>
@@ -105,18 +118,18 @@ export function ServicesSection({
             </ul>
           </div>
 
-          <div className="rounded-xl border border-primary/35 bg-accent/35 p-5 flex flex-col gap-3">
+          <div className="bg-muted/45 p-6 sm:p-7 flex flex-col gap-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-primary">
+              <span className="text-[13px] font-semibold text-primary">
                 {BRAND.name}
               </span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-primary text-primary-foreground font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+              <span className="rounded-md bg-primary/12 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                 {servicesSection.comparisonUsTag}
               </span>
             </div>
-            <ul className="flex flex-col gap-2 text-sm text-foreground font-medium">
+            <ul className="flex flex-col gap-2.5 text-sm text-foreground font-medium">
               {servicesSection.comparisonUsPoints.map((pt) => (
-                <li key={pt} className="flex items-start gap-2">
+                <li key={pt} className="flex items-start gap-2.5">
                   <CheckCircleIcon className="size-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{pt}</span>
                 </li>
@@ -148,7 +161,14 @@ export function ServicesSection({
           return (
             <article
               key={service.index}
+              tabIndex={!isActive && isVisible ? 0 : undefined}
               onClick={() => !isActive && setActiveIndex(idx)}
+              onKeyDown={(e) => {
+                if (!isActive && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  setActiveIndex(idx);
+                }
+              }}
               onMouseEnter={() => setHoveredIndex(idx)}
               onMouseLeave={() => setHoveredIndex((prev) => (prev === idx ? null : prev))}
               style={{
@@ -157,6 +177,7 @@ export function ServicesSection({
                 opacity: isVisible ? 1 : 0,
                 pointerEvents: isVisible ? 'auto' : 'none',
               }}
+              aria-label={!isActive ? `Focus ${service.title}` : undefined}
               className={`liquid-glass-card absolute left-1/2 top-2 w-[330px] xl:w-[348px] rounded-[28px] p-4 transition-all duration-300 ease-out flex flex-col overflow-hidden ${
                 isActive ? 'cursor-default' : 'cursor-pointer'
               }`}
@@ -184,8 +205,8 @@ export function ServicesSection({
               <div className="relative z-10 px-1.5 pb-1.5 flex-1 flex flex-col justify-between gap-4">
                 <div>
                   {service.subscriberOnly && (
-                    <span className="inline-flex items-center px-2 py-0.5 mb-2 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
-                      {isEs ? 'Solo Suscriptores' : 'Subscribers Only'}
+                    <span className="inline-flex items-center px-2 py-0.5 mb-2 rounded-md bg-primary/12 text-primary text-[11px] font-semibold">
+                      {isEs ? 'Solo suscriptores' : 'Subscribers only'}
                     </span>
                   )}
                   <h3 className="display text-[28px] leading-[1.05] text-foreground mb-2">
@@ -222,10 +243,15 @@ export function ServicesSection({
           return (
             <article
               key={service.index}
-              onClick={() => setHoveredIndex((prev) => (prev === idx ? null : idx))}
               className="liquid-glass-card relative snap-center shrink-0 w-[300px] rounded-[26px] p-4 flex flex-col overflow-hidden"
             >
-              <div className="relative z-10 w-full aspect-square rounded-[20px] overflow-hidden bg-white/40 ring-1 ring-white/60 mb-4">
+              <button
+                type="button"
+                aria-pressed={isPlaying}
+                aria-label={`Preview ${service.title}`}
+                onClick={() => setHoveredIndex((prev) => (prev === idx ? null : idx))}
+                className="relative z-10 w-full aspect-square rounded-[20px] overflow-hidden bg-white/40 ring-1 ring-white/60 mb-4 block cursor-pointer"
+              >
                 <img
                   src={service.image}
                   alt={service.title}
@@ -241,12 +267,12 @@ export function ServicesSection({
                     accentBg={service.accentBg}
                   />
                 )}
-              </div>
+              </button>
               <div className="relative z-10 px-1 flex-1 flex flex-col justify-between gap-4">
                 <div>
                   {service.subscriberOnly && (
-                    <span className="inline-flex items-center px-2 py-0.5 mb-2 rounded-sm bg-[#FEF08A] text-[#07101A] font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
-                      {isEs ? 'Solo Suscriptores' : 'Subscribers Only'}
+                    <span className="inline-flex items-center px-2 py-0.5 mb-2 rounded-md bg-primary/12 text-primary text-[11px] font-semibold">
+                      {isEs ? 'Solo suscriptores' : 'Subscribers only'}
                     </span>
                   )}
                   <h3 className="display text-2xl text-foreground mb-1.5">
@@ -296,89 +322,80 @@ export function ServicesSection({
         </button>
       </div>
 
-      {/* Launch Trade Scope — 4 California Floor-Coating Scopes */}
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 mt-16 pt-14 border-t border-border relative z-10">
+      {/* Launch Trade Scope: Borderless Centered Editorial Columns */}
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 mt-20 pt-16 border-t border-border relative z-10">
         <AnimatedContent
-          distance={40}
+          distance={32}
           duration={0.7}
-          stagger={0.07}
           threshold={0.12}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+          className="text-center max-w-2xl mx-auto"
         >
-          <div>
-            <span className="eyebrow text-primary block mb-2">
-              {servicesSection.finishesEyebrow}
-            </span>
-            <h3 className="display text-3xl sm:text-4xl md:text-5xl text-foreground">
-              {servicesSection.finishesHeadline.split(' ').slice(0, -2).join(' ')}{' '}
-              <span className="text-primary">
-                {servicesSection.finishesHeadline.split(' ').slice(-2).join(' ')}
-              </span>
-            </h3>
-            <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
-              {servicesSection.finishesExpansionNote}
-            </p>
+          <h3 className="text-[30px] sm:text-[38px] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground text-balance">
+            {isEs
+              ? 'Cuatro alcances de recubrimientos en California'
+              : 'Four core California floor-coating scopes'}
+          </h3>
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[14px] font-medium text-muted-foreground">
+            <button
+              type="button"
+              onClick={() => onBrowseProjects?.()}
+              className="inline-flex min-h-10 items-center gap-1 hover:text-foreground transition-colors cursor-pointer"
+            >
+              <span>{isEs ? 'Explorar tienda CA' : 'Browse CA store'}</span>
+              <ChevronRightIcon className="size-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onStartProject?.('sourcing')}
+              className="inline-flex min-h-10 items-center gap-1 hover:text-foreground transition-colors cursor-pointer"
+            >
+              <span>{isEs ? 'Guardar búsqueda semanal' : 'Save weekly search'}</span>
+              <ChevronRightIcon className="size-3.5" aria-hidden="true" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onBrowseProjects?.()}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline self-start md:self-auto cursor-pointer"
-          >
-            <span>{ui.browseActiveProjects}</span>
-            <ArrowRightIcon className="size-3.5" aria-hidden="true" />
-          </button>
         </AnimatedContent>
 
         <AnimatedContent
-          distance={45}
+          distance={36}
           duration={0.75}
-          stagger={0.04}
+          stagger={0.05}
           threshold={0.1}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-9 gap-y-10"
         >
-          {supportedFinishes.map((chip) => (
-            <button
-              key={chip.label}
-              type="button"
-              onClick={() => onBrowseProjects?.()}
-              className="group text-left bg-card border border-border rounded-[22px] p-4 flex flex-col gap-3 hover:border-primary hover:shadow-sheet transition-all cursor-pointer"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="relative size-16 shrink-0 rounded-[14px] overflow-hidden bg-muted border border-border/60">
-                  <img
-                    src={chip.image}
-                    alt={chip.label}
-                    width={240}
-                    height={240}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <span className="absolute bottom-1 left-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-ink/88 text-ink-foreground font-mono text-[9px] font-semibold">
-                    {chip.colorVar && (
-                      <span
-                        className="size-1.5 rounded-full shrink-0"
-                        style={{ backgroundColor: chip.colorVar }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{chip.code}</span>
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <span className="display text-xl leading-none text-foreground group-hover:text-primary transition-colors block">
-                    {chip.label}
-                  </span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
+          {supportedFinishes.map((chip) => {
+            const ScopeIcon = SCOPE_ICONS[chip.code] ?? LayersIcon;
+            return (
+              <div key={chip.code} className="flex flex-col items-start text-left">
+                <div className="flex items-center gap-2.5">
+                  <ScopeIcon className="size-6 text-primary shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium text-muted-foreground">
                     CSI {chip.csiCode}
                   </span>
                 </div>
+
+                <h4 className="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-foreground">
+                  {chip.label}
+                </h4>
+
+                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+                  {chip.description}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBrowseScope ? onBrowseScope(chip.code) : onBrowseProjects?.()
+                  }
+                  className="mt-4 inline-flex min-h-10 items-center gap-1 text-[13.5px] font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                >
+                  <span>
+                    {isEs ? `Ver leads de ${chip.label}` : `Browse ${chip.label} leads`}
+                  </span>
+                  <ChevronRightIcon className="size-3.5" aria-hidden="true" />
+                </button>
               </div>
-              <p className="text-[13px] text-muted-foreground leading-snug">
-                {chip.description}
-              </p>
-            </button>
-          ))}
+            );
+          })}
         </AnimatedContent>
       </div>
     </section>

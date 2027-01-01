@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRightIcon, FileTextIcon, SearchIcon } from './Icons';
 import { ProductShowcase } from './ProductShowcase';
-import { UnlockPreviewCard } from './UnlockPreviewCard';
+import { MarketplaceDifferenceSection } from './MarketplaceDifferenceSection';
 import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
@@ -22,7 +21,7 @@ export function Hero({
   onNavigate,
 }: HeroProps) {
   const { data } = useLanguage();
-  const { hero, bottleneck } = data;
+  const { hero } = data;
   const copyVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -70,23 +69,24 @@ export function Hero({
         className="bg-background overflow-x-clip -mt-[4.5rem]"
       >
         <div className="relative lg:h-[min(calc(74vh+6rem),776px)]">
-          <div className="relative overflow-hidden rounded-b-[28px] lg:absolute lg:inset-0 lg:rounded-b-[48px]">
+          <div className="hero-video-stage relative isolate overflow-hidden rounded-b-[28px] lg:absolute lg:inset-0 lg:rounded-b-[48px]">
             <video
               ref={copyVideoRef}
-              className="block aspect-video w-full object-cover object-[center_35%] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"
+              className="hero-video-media block aspect-video w-full object-cover object-[center_35%] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"
               autoPlay
               muted
               loop
               playsInline
+              disablePictureInPicture
               preload="auto"
               aria-label={hero.copyVideo.label}
             >
               <source src={hero.copyVideo.src} type="video/mp4" />
             </video>
-            <div className="pointer-events-none absolute inset-0 bg-background/58" />
+            <div className="hero-video-scrim pointer-events-none absolute inset-0" />
           </div>
           <div className="relative z-10 mx-auto flex w-full max-w-7xl items-start px-5 py-10 sm:px-8 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[min(74vh,680px)] lg:items-center lg:pt-[4.5rem] lg:pb-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <AnimatedContent
               trigger="mount"
               distance={28}
@@ -101,7 +101,7 @@ export function Hero({
                 {hero.headline}
               </h1>
 
-              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">
+              <p className="text-lg text-foreground/80 max-w-2xl leading-relaxed text-pretty">
                 {hero.description}
               </p>
 
@@ -114,7 +114,7 @@ export function Hero({
                     className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-[15px] font-semibold transition-colors cursor-pointer ${
                       index === 0
                         ? 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground'
-                        : 'border border-border bg-card text-foreground hover:border-primary hover:text-primary'
+                        : 'glass-button text-foreground hover:text-primary'
                     }`}
                   >
                     {action.id === 'browse' ? (
@@ -135,24 +135,38 @@ export function Hero({
               distance={28}
               duration={0.7}
               delay={0.1}
-              className="lg:col-span-4 lg:pt-2"
+              className="lg:col-span-4"
             >
-              <p className="text-[13px] font-semibold tracking-[0.08em] uppercase text-muted-foreground mb-4">
-                {hero.whatsNew.label}
-              </p>
-              <ul className="border-t border-border">
-                {hero.whatsNew.items.map((item) => (
-                  <li key={item.label} className="border-b border-border">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(item.href)}
-                      className="w-full py-3.5 text-left text-[15px] leading-snug text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="hero-whats-new-card rounded-[24px] p-5 sm:p-6">
+                <div className="mb-3.5 flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                  <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-primary">
+                    {hero.whatsNew.label}
+                  </p>
+                </div>
+                <ul className="divide-y divide-border/60 border-t glass-divider">
+                  {hero.whatsNew.items.map((item, idx) => (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(item.href)}
+                        className="group -mx-2.5 flex w-[calc(100%+1.25rem)] items-start gap-3 rounded-xl px-2.5 py-3 text-left transition-colors hover:bg-foreground/[0.06] cursor-pointer"
+                      >
+                        <span className="mt-0.5 font-mono text-[11px] font-semibold tabular-nums text-primary shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <span className="min-w-0 flex-1 text-[14.5px] font-medium leading-snug text-foreground group-hover:text-primary transition-colors">
+                          {item.label}
+                        </span>
+                        <ArrowRightIcon
+                          className="mt-1 size-3.5 shrink-0 text-foreground/60 transition-all group-hover:translate-x-0.5 group-hover:text-primary"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </AnimatedContent>
             </div>
           </div>
@@ -161,84 +175,10 @@ export function Hero({
 
       <ProductShowcase onOpenProject={onOpenProject} />
 
-      <section
-        id="sample-lead"
-        aria-labelledby="sample-lead-heading"
-        className="bg-card border-y border-border py-16 lg:py-20"
-      >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <AnimatedContent
-              distance={40}
-              duration={0.75}
-              stagger={0.07}
-              threshold={0.12}
-              className="lg:col-span-6 flex flex-col items-start gap-5"
-            >
-              <span className="eyebrow text-primary">{hero.sampleDisplay.eyebrow}</span>
-              <h2
-                id="sample-lead-heading"
-                className="display text-4xl sm:text-5xl text-foreground text-balance"
-              >
-                <RisingInk text={hero.sampleDisplay.headline} maxLift={10} radius={130} />
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed text-pretty max-w-xl">
-                {hero.sampleDisplay.description}
-              </p>
-              <ul className="flex flex-col gap-3">
-                {hero.checks.map((item) => (
-                  <li key={item} className="text-[15px] text-foreground leading-snug">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </AnimatedContent>
-
-            <AnimatedContent
-              distance={40}
-              duration={0.8}
-              delay={0.08}
-              threshold={0.12}
-              className="lg:col-span-6 flex justify-center lg:justify-end"
-            >
-              <UnlockPreviewCard
-                onOpenProject={onOpenProject}
-                onBrowseProjects={onBrowseProjects}
-              />
-            </AnimatedContent>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="bottleneck-heading"
-        className="bg-card py-16 lg:py-24 border-b border-border overflow-x-clip"
-      >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <AnimatedContent
-            distance={50}
-            duration={0.75}
-            stagger={0.08}
-            threshold={0.12}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12"
-          >
-            <div className="lg:col-span-6">
-              <span className="eyebrow text-primary block mb-2">{bottleneck.eyebrow}</span>
-              <h2
-                id="bottleneck-heading"
-                className="display text-4xl sm:text-5xl md:text-[52px] text-foreground text-balance"
-              >
-                <RisingInk text={bottleneck.headline} maxLift={10} radius={130} />
-              </h2>
-            </div>
-            <div className="lg:col-span-6">
-              <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-                {bottleneck.description}
-              </p>
-            </div>
-          </AnimatedContent>
-        </div>
-      </section>
+      <MarketplaceDifferenceSection
+        onOpenProject={onOpenProject}
+        onBrowseProjects={onBrowseProjects}
+      />
     </>
   );
 }

@@ -112,3 +112,9 @@ npm run build   # vite build (must succeed cleanly)
 - [ ] Blue (`#0071B6`) + Ink Black (`#07101A`) + Drafting Yellow (`--highlight`) palette respected consistently.
 - [ ] All interactive flows work in both `EN` and `ES` across `/`, `/projects`, and `/start`.
 - [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors and `npm run build` succeeds cleanly.
+
+<!-- antislop:start -->
+## 7. Anti-Slop Filter (`antislop` v4.1.10)
+
+For any task that generates, edits, or reviews UI, web pages, user-facing copy, or code comments, read `.agents/skills/antislop/SKILL.md` (and load `.agents/skills/antislop-ui/SKILL.md`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, or `antislop-pixel` as needed) alongside the PlanPanther design direction above. Follow its Two Usage Modes (`during` vs. `after` audit) and Delivery Gate.
+<!-- antislop:end -->

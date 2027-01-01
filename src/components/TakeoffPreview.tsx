@@ -1,172 +1,448 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BrowserSidePanelIcon,
   CloseIcon,
-  DownloadIcon,
-  FilterIcon,
-  HistoryIcon,
-  LayersIcon,
-  LockIcon,
-  PencilIcon,
+  Cube3dIcon,
+  ExportDocIcon,
+  HomeOutlineIcon,
+  LayersOutlineIcon,
+  MeasureAreaIcon,
+  MeasurePencilIcon,
+  MoreVerticalIcon,
   PlusIcon,
-  PuzzleIcon,
+  PrintIcon,
   RefreshIcon,
-  RotateCcwIcon,
+  SnappingIcon,
   StarIcon,
-  TableIcon,
+  StarOutlineIcon,
+  TuneIcon,
   UserIcon,
 } from './Icons';
-import { FloorplanCadSvg } from './TakeoffCadCanvas';
+import {
+  ArchitecturalSheetSvg,
+  SCHEDULE_ROWS,
+  type ActiveTool,
+  type AreaMeasurement,
+  type LinearMeasurement,
+  type Point2D,
+  type SheetLayerState,
+} from './ArchitecturalSheetSvg';
 import { useLanguage } from '../context/LanguageContext';
-import { TOTAL_TAKEOFF_SF, type TakeoffZoneItem } from '../data/planpantherData';
 
-type ScopeFilter = 'all' | 'area' | 'linear';
-
-const SWATCH: Record<string, { fill: string; border: string; hatch: string }> = {
-  'EPX-1': { fill: '#D4E7F6', border: '#1F86CD', hatch: '#7EAFD0' },
-  'UC-1': { fill: '#F6D3C4', border: '#E87045', hatch: '#E39A7C' },
-  'PC-1': { fill: '#F8E6B4', border: '#D4A017', hatch: '#D7B45A' },
-  'SC-1': { fill: '#C9EEEF', border: '#16BBBC', hatch: '#6FCBCD' },
+const DEFAULT_LAYERS: SheetLayerState = {
+  fills: true,
+  coveBase: true,
+  joints: true,
+  dimensions: true,
+  equipment: true,
+  callouts: true,
 };
 
-function downloadTakeoffCsv(zones: TakeoffZoneItem[], filename: string) {
-  const header = 'Code,Name,Spec,Area SF,Linear LF';
-  const rows = zones.map(
-    (zone) =>
-      `${zone.code},"${zone.name}","${zone.spec}",${zone.areaSf},${zone.baseLf}`
+function downloadScheduleCsv() {
+  const header = 'Mark,Scope / System,Specification,Area (SF),Perimeter (LF),CSI Code';
+  const rows = SCHEDULE_ROWS.map(
+    (r) => `"${r.mark}","${r.scope}","${r.spec.replace(/"/g, '""')}",${r.areaSf},${r.perimLf},"${r.csi}"`
   );
   const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = filename;
+  link.download = 'planpanther-260001-CA-101-schedule.csv';
   link.click();
   URL.revokeObjectURL(url);
 }
 
-function ScopeSwatch({ code }: { code: string }) {
-  if (code === 'CB-1') {
-    return (
-      <span className="mt-1 flex h-7 w-7 shrink-0 flex-col items-center justify-center gap-[3px]" aria-hidden="true">
-        <span className="h-[3px] w-6 rounded-full bg-[#9F7ED6]" />
-        <span className="h-[3px] w-6 rounded-full bg-[#9F7ED6]" />
-      </span>
-    );
-  }
-  if (code === 'JF-1') {
-    return (
-      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center" aria-hidden="true">
-        <span className="h-0 w-6 border-t-[2.5px] border-dashed border-[#53BE70]" />
-      </span>
-    );
-  }
-  const swatch = SWATCH[code];
+function downloadSheetSvg(svgEl: SVGSVGElement | null) {
+  if (!svgEl) return;
+  const clone = svgEl.cloneNode(true) as SVGSVGElement;
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  const serialized = new XMLSerializer().serializeToString(clone);
+  const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'planpanther-260001-CA-101.svg';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function printSheetSvg(svgEl: SVGSVGElement | null): boolean {
+  if (!svgEl) return false;
+  const printWin = window.open('', '_blank', 'width=1200,height=780');
+  if (!printWin) return false;
+  const serialized = new XMLSerializer().serializeToString(svgEl);
+  printWin.document.open();
+  printWin.document.write(`<!doctype html>
+<html>
+<head>
+<title>CA-101 · Valley Cold Storage & Logistics (260001)</title>
+<style>
+  @page { size: landscape; margin: 10mm; }
+  body { margin: 0; display: flex; align-items: center; justify-content: center; background: #fff; font-family: system-ui, sans-serif; }
+  svg { width: 100%; height: auto; max-height: 96vh; }
+</style>
+</head>
+<body>${serialized}<script>window.onload=function(){window.print();}</script></body>
+</html>`);
+  printWin.document.close();
+  return true;
+}
+
+interface Isometric3DViewProps {
+  activeCode: string | null;
+  onHover: (code: string | null) => void;
+  onToggle: (code: string) => void;
+  rotationZ: number;
+  onRotationChange: (deg: number) => void;
+  onExit: () => void;
+}
+
+function Isometric3DView({
+  activeCode,
+  onHover,
+  onToggle,
+  rotationZ,
+  onRotationChange,
+  onExit,
+}: Isometric3DViewProps) {
+  const zones3d = [
+    {
+      code: 'EPX-1',
+      label: 'EPX-1 · 24,800 SF',
+      sub: '101 Packaging + Bay',
+      left: '0%',
+      top: '0%',
+      width: '52.7%',
+      height: '100%',
+      bg: '#CFE2F2',
+      border: '#1F86CD',
+      wallHeight: 28,
+    },
+    {
+      code: 'UC-1',
+      label: 'UC-1 · 11,400 SF',
+      sub: '104 Washdown + Cold',
+      left: '52.7%',
+      top: '0%',
+      width: '25.7%',
+      height: '100%',
+      bg: '#EEA790',
+      border: '#D9643A',
+      wallHeight: 32,
+    },
+    {
+      code: 'SC-1',
+      label: 'SC-1 · 5,600 SF',
+      sub: '106 Dry Storage',
+      left: '78.4%',
+      top: '0%',
+      width: '21.6%',
+      height: '49%',
+      bg: '#B1DFDB',
+      border: '#139A9B',
+      wallHeight: 24,
+    },
+    {
+      code: 'PC-1',
+      label: 'PC-1 · 6,200 SF',
+      sub: '107 Showroom + Lobby',
+      left: '78.4%',
+      top: '49%',
+      width: '21.6%',
+      height: '51%',
+      bg: '#F4DCA8',
+      border: '#C9961A',
+      wallHeight: 22,
+    },
+  ];
+
+  const activeRow = activeCode ? SCHEDULE_ROWS.find((r) => r.mark === activeCode) : null;
+
   return (
-    <span
-      className="mt-0.5 size-7 shrink-0 rounded-[6px] border"
-      style={{
-        backgroundColor: swatch.fill,
-        borderColor: swatch.border,
-        backgroundImage: `repeating-linear-gradient(135deg, transparent 0 3px, ${swatch.hatch} 3px 4px)`,
-      }}
-      aria-hidden="true"
-    />
+    <div className="relative flex min-h-[420px] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#EEF2F7] px-6 py-10 sm:min-h-[520px]">
+      {/* Subtle Blueprint Grid Floor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(148,163,184,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.18) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+
+      {/* Floating 3D Controls */}
+      <div className="relative z-20 mb-4 flex flex-wrap items-center justify-center gap-3 rounded-full border border-[#D1D5DB] bg-white/95 px-4 py-1.5 text-[12px] shadow-sm backdrop-blur-sm">
+        <span className="font-semibold text-[#111827]">3D Isometric Massing · CA-101</span>
+        <span className="h-3.5 w-px bg-[#E5E7EB]" aria-hidden="true" />
+        <label className="inline-flex items-center gap-2 text-[#4B5563]">
+          <span>Orbit</span>
+          <input
+            type="range"
+            min={-55}
+            max={15}
+            value={rotationZ}
+            onChange={(e) => onRotationChange(Number(e.target.value))}
+            className="h-1.5 w-24 accent-[#0071B6] cursor-pointer"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={onExit}
+          className="rounded-full bg-[#111827] px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-[#0071B6] transition-colors cursor-pointer"
+        >
+          Back to 2D Plan
+        </button>
+      </div>
+
+      {/* 3D Extruded Building Stage */}
+      <div
+        className="relative z-10 flex w-full max-w-[780px] items-center justify-center py-8"
+        style={{ perspective: '1200px' }}
+      >
+        <div
+          className="relative aspect-[148/68] w-[86%] transition-transform duration-300 ease-out"
+          style={{
+            transform: `rotateX(56deg) rotateZ(${rotationZ}deg)`,
+            transformStyle: 'preserve-3d',
+            boxShadow: '26px 32px 46px rgba(15, 23, 42, 0.22)',
+          }}
+        >
+          {/* Concrete Slab Extrusion Base */}
+          <div
+            className="absolute inset-0 rounded-[2px] border-2 border-[#334155] bg-[#CBD5E1]"
+            style={{ transform: 'translateZ(-14px)' }}
+          />
+
+          {/* Interactive Extruded Zones */}
+          {zones3d.map((z) => {
+            const isSelected = activeCode === z.code;
+            const lift = isSelected ? 22 : 6;
+            return (
+              <button
+                key={z.code}
+                type="button"
+                onMouseEnter={() => onHover(z.code)}
+                onMouseLeave={() => onHover(null)}
+                onClick={() => onToggle(z.code)}
+                className="absolute flex flex-col items-center justify-center border-2 text-center transition-all duration-200 cursor-pointer"
+                style={{
+                  left: z.left,
+                  top: z.top,
+                  width: z.width,
+                  height: z.height,
+                  backgroundColor: z.bg,
+                  borderColor: isSelected ? '#0071B6' : z.border,
+                  opacity: isSelected ? 1 : 0.52,
+                  transform: `translateZ(${lift}px)`,
+                  boxShadow: isSelected
+                    ? `0 18px 28px rgba(0, 113, 182, 0.28), inset 0 0 0 2px #0071B6`
+                    : `0 10px 16px rgba(15, 23, 42, 0.14)`,
+                }}
+              >
+                <span className="rounded bg-white/85 px-2 py-0.5 text-[11px] font-bold text-[#111827] shadow-xs">
+                  {z.label}
+                </span>
+                <span className="mt-0.5 text-[9.5px] font-semibold text-[#334155]">{z.sub}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Interactive Scope Legend */}
+      <div className="relative z-20 mt-2 flex flex-wrap items-center justify-center gap-1.5">
+        {SCHEDULE_ROWS.map((row) => {
+          const isSelected = activeCode === row.mark;
+          return (
+            <button
+              key={row.mark}
+              type="button"
+              onMouseEnter={() => onHover(row.mark)}
+              onMouseLeave={() => onHover(null)}
+              onClick={() => onToggle(row.mark)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                isSelected
+                  ? 'border-[#0071B6] bg-[#EDF6FD] text-[#0071B6]'
+                  : 'border-[#D1D5DB] bg-white text-[#1F2937] hover:bg-[#F9FAFB]'
+              }`}
+            >
+              <span
+                className="size-2.5 rounded-full border border-black/15"
+                style={{ backgroundColor: row.markBg }}
+              />
+              <span>{row.mark}</span>
+              <span className="font-normal text-[#6B7280]">
+                {row.areaSf > 0 ? row.areaLabel : row.perimLabel}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {activeRow && (
+        <p className="relative z-20 mt-2 text-[12px] font-medium text-[#374151]">
+          <span className="font-bold text-[#111827]">{activeRow.mark}</span> · {activeRow.scope}: {activeRow.spec} ({activeRow.csi})
+        </p>
+      )}
+    </div>
   );
 }
 
 export function TakeoffPreview() {
-  const { lang, data } = useLanguage();
-  const sheet = data.takeoffSheet;
+  const { data } = useLanguage();
   const showcase = data.productShowcase;
-  const copy = showcase.takeoff;
-  const zones = sheet.zones as TakeoffZoneItem[];
+
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [tabOpen, setTabOpen] = useState(true);
+  const [bookmarked, setBookmarked] = useState(false);
+
   const [lockedCode, setLockedCode] = useState<string | null>(null);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
-  const [filter, setFilter] = useState<ScopeFilter>('all');
-  const [tableView, setTableView] = useState(false);
-  const [showFills, setShowFills] = useState(true);
-  const [showNotes, setShowNotes] = useState(true);
-  const [showGrid, setShowGrid] = useState(true);
-  const [scaleQuarter, setScaleQuarter] = useState(false);
-  const [layersOpen, setLayersOpen] = useState(false);
-  const [auditOpen, setAuditOpen] = useState(false);
-  const [recalculating, setRecalculating] = useState(false);
-  const [status, setStatus] = useState('');
-  const [bookmarked, setBookmarked] = useState(false);
-  const [tabOpen, setTabOpen] = useState(true);
 
-  const sqFtLabel = lang === 'es' ? 'pies²' : 'sq ft';
-  const lfLabel = 'LF';
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [layers, setLayers] = useState<SheetLayerState>(DEFAULT_LAYERS);
+
+  const [activeTool, setActiveTool] = useState<ActiveTool>('select');
+  const [snapping, setSnapping] = useState(false);
+  const [view3D, setView3D] = useState(false);
+  const [rotationZ, setRotationZ] = useState(-24);
+
+  const [measurements, setMeasurements] = useState<LinearMeasurement[]>([]);
+  const [areaMeasurements, setAreaMeasurements] = useState<AreaMeasurement[]>([]);
+  const [draftStart, setDraftStart] = useState<Point2D | null>(null);
+  const [cursorPoint, setCursorPoint] = useState<Point2D | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
   const activeCode = lockedCode ?? hoveredCode;
-  const linearTotal = useMemo(
-    () => zones.filter((zone) => zone.areaSf === 0).reduce((sum, zone) => sum + zone.baseLf, 0),
-    [zones]
-  );
-  const visibleZones = zones.filter((zone) => {
-    if (filter === 'area') return zone.areaSf > 0;
-    if (filter === 'linear') return zone.areaSf === 0;
-    return true;
-  });
+  const activeRow = activeCode ? SCHEDULE_ROWS.find((r) => r.mark === activeCode) ?? null : null;
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 2600);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDraftStart(null);
+        setActiveTool('select');
+        setLayersOpen(false);
+        setExportOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const toggleLock = (code: string) => {
     setLockedCode((prev) => (prev === code ? null : code));
   };
 
-  const cycleFilter = () => {
-    setFilter((prev) => (prev === 'all' ? 'area' : prev === 'area' ? 'linear' : 'all'));
-  };
-
-  const exportCsv = () => {
-    downloadTakeoffCsv(zones, 'planpanther-260001-takeoff.csv');
-    setStatus(copy.exportReady);
-  };
-
-  const resetPreview = () => {
+  const resetAll = () => {
+    setTabOpen(true);
     setLockedCode(null);
     setHoveredCode(null);
-    setFilter('all');
-    setTableView(false);
-    setShowFills(true);
-    setShowNotes(true);
-    setShowGrid(true);
-    setScaleQuarter(false);
+    setLayers(DEFAULT_LAYERS);
     setLayersOpen(false);
-    setAuditOpen(false);
-    setStatus('');
-    setTabOpen(true);
+    setExportOpen(false);
+    setActiveTool('select');
+    setSnapping(false);
+    setView3D(false);
+    setRotationZ(-24);
+    setMeasurements([]);
+    setAreaMeasurements([]);
+    setDraftStart(null);
+    setCursorPoint(null);
+    setToast(null);
   };
 
-  const recalculate = () => {
-    setRecalculating(true);
-    setStatus(copy.recalculating);
-    window.setTimeout(() => {
-      setRecalculating(false);
-      setStatus('');
-    }, 700);
+  const handleToggleTool = (tool: 'measure' | 'area') => {
+    setView3D(false);
+    setLayersOpen(false);
+    setExportOpen(false);
+    setDraftStart(null);
+    setActiveTool((prev) => (prev === tool ? 'select' : tool));
   };
 
-  const filterLabel =
-    filter === 'area' ? copy.filterArea : filter === 'linear' ? copy.filterLinear : copy.filterAll;
+  const handleCanvasClick = (point: Point2D) => {
+    if (activeTool === 'select') return;
+    if (!draftStart) {
+      setDraftStart(point);
+      return;
+    }
+    if (activeTool === 'measure') {
+      setMeasurements((prev) => [
+        ...prev,
+        { id: `${Date.now()}-${prev.length}`, start: draftStart, end: point },
+      ]);
+      setDraftStart(null);
+    } else if (activeTool === 'area') {
+      setAreaMeasurements((prev) => [
+        ...prev,
+        { id: `${Date.now()}-${prev.length}`, start: draftStart, end: point },
+      ]);
+      setDraftStart(null);
+    }
+  };
+
+  const handlePrint = () => {
+    setLayersOpen(false);
+    setExportOpen(false);
+    if (view3D) {
+      setView3D(false);
+      setToast('Switched to 2D sheet CA-101. Click Print again to print.');
+      return;
+    }
+    const opened = printSheetSvg(svgRef.current);
+    setToast(
+      opened
+        ? 'Prepared CA-101 Floor Coatings Plan for printing.'
+        : 'Pop-up blocked. Allow pop-ups or export SVG/CSV.'
+    );
+  };
+
+  const toggleLayer = (key: keyof SheetLayerState) => {
+    setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toolbarBtnBase =
+    'inline-flex h-[32px] items-center gap-1.5 rounded-[7px] border px-2 xl:px-2.5 text-[11.5px] xl:text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap shadow-[0_1px_1px_rgba(15,23,42,0.03)]';
+  const toolbarBtnIdle = 'border-[#D1D5DB] bg-white text-[#1F2937] hover:bg-[#F9FAFB] hover:border-[#BFC6D0]';
+  const toolbarBtnActive = 'border-[#0071B6] bg-[#EDF6FD] text-[#0071B6]';
+
+  const totalUserMarks = measurements.length + areaMeasurements.length;
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-white text-[#0B121A] lg:h-full">
-      <div className="flex h-9 items-end gap-1 bg-[#DEE1E6] px-2 pt-1.5">
-        <div className="mb-2 ml-1 flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-[10px] rounded-full bg-[#FF5F57]" />
-          <span className="size-[10px] rounded-full bg-[#FEBC2E]" />
-          <span className="size-[10px] rounded-full bg-[#28C840]" />
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-white text-[#111827]">
+      {/* =================================================================== */}
+      {/* 1. BROWSER TAB STRIP                                                */}
+      {/* =================================================================== */}
+      <div className="flex h-[34px] items-end gap-1 bg-[#DCE5F4] px-3 pt-1.5">
+        <div className="mb-2 flex items-center gap-[7px]" aria-hidden="true">
+          <span className="size-[11px] rounded-full bg-[#FF5F56] ring-1 ring-black/10" />
+          <span className="size-[11px] rounded-full bg-[#FFBD2E] ring-1 ring-black/10" />
+          <span className="size-[11px] rounded-full bg-[#27C93F] ring-1 ring-black/10" />
         </div>
+
         {tabOpen ? (
-          <div className="ml-2 flex h-7 min-w-0 max-w-[220px] items-center gap-1.5 rounded-t-[8px] bg-white px-2.5 text-[11px] font-medium text-[#3C4043]">
-            <img src="/favicon.png" alt="" width={14} height={14} className="size-3.5 rounded-[3px]" />
+          <div className="ml-2.5 flex h-[28px] w-[178px] min-w-0 items-center gap-2 rounded-t-[9px] bg-white px-2.5 text-[11.5px] font-medium text-[#202124] shadow-[0_-1px_2px_rgba(15,23,42,0.04)]">
+            <span
+              className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-[3px] bg-[#111827] text-[9px] font-extrabold leading-none text-white"
+              aria-hidden="true"
+            >
+              P
+            </span>
             <span className="truncate">{showcase.tabTitle}</span>
             <button
               type="button"
               aria-label={showcase.browserCloseTab}
               onClick={() => setTabOpen(false)}
-              className="ml-auto inline-flex size-4 items-center justify-center rounded-full text-[#5F6368] hover:bg-[#F1F3F4] cursor-pointer"
+              className="ml-auto inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[#5F6368] hover:bg-[#E8EAED] cursor-pointer"
             >
               <CloseIcon className="size-2.5" aria-hidden="true" />
             </button>
@@ -175,278 +451,426 @@ export function TakeoffPreview() {
           <button
             type="button"
             onClick={() => setTabOpen(true)}
-            className="ml-2 mb-1 h-6 rounded-md bg-white/70 px-2 text-[11px] font-medium text-[#3C4043] cursor-pointer"
+            className="mb-1 ml-2.5 h-6 rounded-md bg-white/75 px-2.5 text-[11.5px] font-medium text-[#3C4043] hover:bg-white cursor-pointer"
           >
             {showcase.tabTitle}
           </button>
         )}
+
         <button
           type="button"
           aria-label={showcase.browserNewTab}
-          onClick={resetPreview}
-          className="mb-1 inline-flex size-6 items-center justify-center rounded-full text-[#5F6368] hover:bg-black/5 cursor-pointer"
+          title="Reset sample preview"
+          onClick={resetAll}
+          className="mb-1 ml-0.5 inline-flex size-6 items-center justify-center rounded-full text-[#5F6368] hover:bg-black/5 cursor-pointer"
         >
           <PlusIcon className="size-3.5" aria-hidden="true" />
         </button>
-        <span className="mb-1.5 ml-auto inline-flex size-6 items-center justify-center text-[#5F6368]" aria-hidden="true">
-          <ChevronDownIcon className="size-3.5" />
-        </span>
       </div>
 
-      <div className="flex h-10 items-center gap-1 border-b border-[#E6E8EC] bg-[#F1F3F4] px-2">
-        <button type="button" aria-label={showcase.browserBack} onClick={resetPreview} className="inline-flex size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-black/5 cursor-pointer">
-          <ChevronLeftIcon className="size-4" aria-hidden="true" />
-        </button>
-        <button type="button" aria-label={showcase.browserForward} className="inline-flex size-7 items-center justify-center rounded-full text-[#B0B4B8] cursor-default">
-          <ChevronRightIcon className="size-4" aria-hidden="true" />
-        </button>
-        <button type="button" aria-label={showcase.browserReload} onClick={resetPreview} className="inline-flex size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-black/5 cursor-pointer">
-          <RefreshIcon className="size-3.5" aria-hidden="true" />
-        </button>
-        <div className="mx-1 flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-white px-3 text-[12px] text-[#3C4043] shadow-[inset_0_0_0_1px_rgba(60,64,67,0.08)]">
-          <LockIcon className="size-3 shrink-0 text-[#5F6368]" aria-hidden="true" />
-          <span className="truncate">{showcase.windowTitle}</span>
-        </div>
+      {/* =================================================================== */}
+      {/* 2. BROWSER ADDRESS BAR                                              */}
+      {/* =================================================================== */}
+      <div className="flex h-[38px] items-center gap-1.5 border-b border-[#E5E7EB] bg-white px-2.5">
         <button
           type="button"
-          aria-label={showcase.browserBookmark}
-          aria-pressed={bookmarked}
-          onClick={() => setBookmarked((prev) => !prev)}
-          className={`inline-flex size-7 items-center justify-center rounded-full cursor-pointer ${bookmarked ? 'text-[#1A73E8]' : 'text-[#5F6368] hover:bg-black/5'}`}
+          aria-label={showcase.browserBack}
+          onClick={resetAll}
+          className="inline-flex size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-[#F1F3F4] cursor-pointer"
         >
-          <StarIcon className="size-3.5" aria-hidden="true" />
+          <ArrowLeftIcon className="size-3.5" aria-hidden="true" />
         </button>
-        <button type="button" aria-label={showcase.browserExtensions} className="hidden size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-black/5 cursor-pointer sm:inline-flex">
-          <PuzzleIcon className="size-3.5" aria-hidden="true" />
+        <button
+          type="button"
+          aria-label={showcase.browserForward}
+          className="inline-flex size-7 items-center justify-center rounded-full text-[#C4C7C5] cursor-default"
+        >
+          <ArrowRightIcon className="size-3.5" aria-hidden="true" />
         </button>
-        <button type="button" aria-label={showcase.browserProfile} className="mr-1 inline-flex size-6 items-center justify-center rounded-full bg-[#5F6368] text-white cursor-pointer">
+        <button
+          type="button"
+          aria-label={showcase.browserReload}
+          onClick={resetAll}
+          className="inline-flex size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-[#F1F3F4] cursor-pointer"
+        >
+          <RefreshIcon className="size-3.5" aria-hidden="true" />
+        </button>
+
+        {/* Pill URL Field */}
+        <div className="mx-1 flex h-[27px] min-w-0 flex-1 items-center gap-2 rounded-full bg-[#EFF2F6] px-3 text-[12px] text-[#3C4043]">
+          <TuneIcon className="size-3.5 shrink-0 text-[#5F6368]" aria-hidden="true" />
+          <span className="truncate font-normal tracking-[-0.005em]">{showcase.windowTitle}</span>
+          <button
+            type="button"
+            aria-label={showcase.browserBookmark}
+            aria-pressed={bookmarked}
+            onClick={() => setBookmarked((prev) => !prev)}
+            className={`ml-auto inline-flex size-5 shrink-0 items-center justify-center rounded-full cursor-pointer ${
+              bookmarked ? 'text-[#1A73E8]' : 'text-[#5F6368] hover:text-[#202124]'
+            }`}
+          >
+            {bookmarked ? (
+              <StarIcon className="size-3.5" aria-hidden="true" />
+            ) : (
+              <StarOutlineIcon className="size-3.5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          aria-label={showcase.browserExtensions}
+          onClick={() => {
+            setLayersOpen((prev) => !prev);
+            setExportOpen(false);
+          }}
+          className="hidden size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-[#F1F3F4] cursor-pointer sm:inline-flex"
+        >
+          <BrowserSidePanelIcon className="size-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label={showcase.browserProfile}
+          className="inline-flex size-6 items-center justify-center rounded-full bg-[#D3E3FD] text-[#1A73E8] cursor-pointer"
+        >
           <UserIcon className="size-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label="Browser menu"
+          onClick={resetAll}
+          className="hidden size-7 items-center justify-center rounded-full text-[#5F6368] hover:bg-[#F1F3F4] cursor-pointer sm:inline-flex"
+        >
+          <MoreVerticalIcon className="size-3.5" aria-hidden="true" />
         </button>
       </div>
 
       {tabOpen ? (
         <>
-          <div className="flex flex-col gap-2 border-b border-[#E6E8EC] px-3 py-2 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
-            <p className="min-w-0 text-[13px] font-semibold leading-snug tracking-[-0.02em] sm:text-[14px]">
-              {sheet.sheetCode} — {sheet.title}
-            </p>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[12px] font-medium text-[#5F6B76] tabular-nums">
-                {TOTAL_TAKEOFF_SF.toLocaleString()} {sqFtLabel}
-              </span>
-              <button type="button" onClick={exportCsv} className="inline-flex h-7 items-center gap-1 rounded-md border border-[#D9DEE5] bg-white px-2 text-[11px] font-medium text-[#1F2933] hover:bg-[#F6F7F9] cursor-pointer">
-                <DownloadIcon className="size-3" aria-hidden="true" />
-                <span>{copy.export}</span>
-              </button>
-              <button type="button" onClick={() => setScaleQuarter((prev) => !prev)} className="inline-flex h-7 items-center gap-1 rounded-md border border-[#D9DEE5] bg-white px-2 text-[11px] font-medium text-[#1F2933] hover:bg-[#F6F7F9] cursor-pointer">
-                <PencilIcon className="size-3" aria-hidden="true" />
-                <span>{copy.editScale}</span>
-              </button>
+          {/* =================================================================== */}
+          {/* 3. APPLICATION TOOLBAR BAR                                          */}
+          {/* =================================================================== */}
+          <div className="relative z-20 flex flex-col gap-2 border-b border-[#E5E7EB] bg-white px-3.5 py-2.5 lg:flex-row lg:items-center lg:justify-between">
+            {/* Left Project Title + Area */}
+            <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
-                aria-expanded={layersOpen}
-                onClick={() => {
-                  setLayersOpen((prev) => !prev);
-                  setAuditOpen(false);
-                }}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#D9DEE5] bg-white px-2 text-[11px] font-medium text-[#1F2933] hover:bg-[#F6F7F9] cursor-pointer"
+                aria-label="Reset view"
+                title="Reset CA-101 view"
+                onClick={resetAll}
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors cursor-pointer"
               >
-                <LayersIcon className="size-3" aria-hidden="true" />
-                <span>{copy.layers}</span>
+                <HomeOutlineIcon className="size-[18px]" aria-hidden="true" />
               </button>
+              <div className="min-w-0 leading-tight">
+                <p className="truncate text-[13.5px] font-semibold tracking-[-0.015em] text-[#111827] sm:text-[14.5px]">
+                  260001 · Valley Cold Storage &amp; Logistics: Refrigerated Expansion
+                </p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] font-medium text-[#6B7280] tabular-nums">
+                  <span>48,000 sq ft</span>
+                  {activeRow && (
+                    <span className="inline-flex items-center gap-1.5 text-[#0071B6]">
+                      <span aria-hidden="true">·</span>
+                      <span className="font-semibold">
+                        {activeRow.mark}: {activeRow.areaSf > 0 ? activeRow.areaLabel : activeRow.perimLabel}
+                      </span>
+                      {lockedCode && (
+                        <button
+                          type="button"
+                          onClick={() => setLockedCode(null)}
+                          className="rounded px-1 text-[10.5px] text-[#4B5563] underline hover:text-[#111827] cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </span>
+                  )}
+                </p>
+              </div>
+            </div>
+
+            {/* Right 7 Action Buttons */}
+            <div className="relative flex flex-wrap items-center gap-1.5">
+              {/* 1. Layers */}
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={layersOpen}
+                  onClick={() => {
+                    setLayersOpen((prev) => !prev);
+                    setExportOpen(false);
+                  }}
+                  className={`${toolbarBtnBase} ${layersOpen ? toolbarBtnActive : toolbarBtnIdle}`}
+                >
+                  <LayersOutlineIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>Layers</span>
+                </button>
+
+                {layersOpen && (
+                  <div className="absolute right-0 top-[calc(100%+6px)] z-40 w-[216px] rounded-[10px] border border-[#D1D5DB] bg-white p-2.5 text-[12px] shadow-[0_12px_28px_rgba(15,23,42,0.14)] lg:left-0 lg:right-auto">
+                    <div className="mb-2 flex items-center justify-between border-b border-[#F1F5F9] pb-1.5">
+                      <span className="font-semibold text-[#111827]">CAD Sheet Layers</span>
+                      <button
+                        type="button"
+                        onClick={() => setLayers(DEFAULT_LAYERS)}
+                        className="text-[11px] font-medium text-[#0071B6] hover:underline cursor-pointer"
+                      >
+                        Show all
+                      </button>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      {(
+                        [
+                          ['fills', 'Coating Fills (EPX/UC/SC/PC)'],
+                          ['coveBase', 'Integral Cove Base (CB-1)'],
+                          ['joints', 'Control Joints (JF-1)'],
+                          ['dimensions', 'Dimensions & Grid'],
+                          ['equipment', 'Equipment & Fixtures'],
+                          ['callouts', 'Room & Scope Callouts'],
+                        ] as [keyof SheetLayerState, string][]
+                      ).map(([key, label]) => (
+                        <label
+                          key={key}
+                          className="flex items-center gap-2 rounded px-1 py-0.5 text-[#374151] hover:bg-[#F8FAFC] cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={layers[key]}
+                            onChange={() => toggleLayer(key)}
+                            className="size-3.5 accent-[#0071B6] cursor-pointer"
+                          />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 2. Measure */}
               <button
                 type="button"
-                aria-expanded={auditOpen}
+                aria-pressed={activeTool === 'measure'}
+                onClick={() => handleToggleTool('measure')}
+                className={`${toolbarBtnBase} ${activeTool === 'measure' ? toolbarBtnActive : toolbarBtnIdle}`}
+              >
+                <MeasurePencilIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>Measure</span>
+              </button>
+
+              {/* 3. Measure Area */}
+              <button
+                type="button"
+                aria-pressed={activeTool === 'area'}
+                onClick={() => handleToggleTool('area')}
+                className={`${toolbarBtnBase} ${activeTool === 'area' ? toolbarBtnActive : toolbarBtnIdle}`}
+              >
+                <MeasureAreaIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>Measure Area</span>
+              </button>
+
+              {/* 4. Snapping */}
+              <button
+                type="button"
+                aria-pressed={snapping}
                 onClick={() => {
-                  setAuditOpen((prev) => !prev);
+                  setSnapping((prev) => {
+                    const next = !prev;
+                    setToast(next ? 'CAD grid & vertex snapping enabled.' : 'Snapping disabled.');
+                    return next;
+                  });
+                }}
+                className={`${toolbarBtnBase} ${snapping ? toolbarBtnActive : toolbarBtnIdle}`}
+              >
+                <SnappingIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>Snapping</span>
+              </button>
+
+              {/* 5. Export PDF/CAD */}
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={exportOpen}
+                  onClick={() => {
+                    setExportOpen((prev) => !prev);
+                    setLayersOpen(false);
+                  }}
+                  className={`${toolbarBtnBase} ${exportOpen ? toolbarBtnActive : toolbarBtnIdle}`}
+                >
+                  <ExportDocIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>Export PDF/CAD</span>
+                </button>
+
+                {exportOpen && (
+                  <div className="absolute right-0 top-[calc(100%+6px)] z-40 w-[210px] rounded-[10px] border border-[#D1D5DB] bg-white p-1.5 text-[12px] shadow-[0_12px_28px_rgba(15,23,42,0.14)]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        downloadScheduleCsv();
+                        setExportOpen(false);
+                        setToast('Downloaded Floor Coatings Schedule (CSV).');
+                      }}
+                      className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left font-medium text-[#1F2937] hover:bg-[#F3F4F6] cursor-pointer"
+                    >
+                      <span>Coatings Schedule</span>
+                      <span className="font-mono text-[10px] text-[#6B7280]">CSV</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        downloadSheetSvg(svgRef.current);
+                        setExportOpen(false);
+                        setToast('Downloaded Vector CAD Sheet CA-101 (SVG).');
+                      }}
+                      className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left font-medium text-[#1F2937] hover:bg-[#F3F4F6] cursor-pointer"
+                    >
+                      <span>CAD Sheet CA-101</span>
+                      <span className="font-mono text-[10px] text-[#6B7280]">SVG</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handlePrint}
+                      className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left font-medium text-[#1F2937] hover:bg-[#F3F4F6] cursor-pointer"
+                    >
+                      <span>Print / Save as PDF</span>
+                      <span className="font-mono text-[10px] text-[#6B7280]">PDF</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 6. View 3D */}
+              <button
+                type="button"
+                aria-pressed={view3D}
+                onClick={() => {
+                  setView3D((prev) => !prev);
                   setLayersOpen(false);
+                  setExportOpen(false);
+                  setActiveTool('select');
+                  setDraftStart(null);
                 }}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#D9DEE5] bg-white px-2 text-[11px] font-medium text-[#1F2933] hover:bg-[#F6F7F9] cursor-pointer"
+                className={`${toolbarBtnBase} ${view3D ? toolbarBtnActive : toolbarBtnIdle}`}
               >
-                <HistoryIcon className="size-3" aria-hidden="true" />
-                <span>{copy.auditLog}</span>
+                <Cube3dIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>View 3D</span>
               </button>
-              <button type="button" onClick={recalculate} className="inline-flex h-7 items-center gap-1 rounded-md border border-[#D9DEE5] bg-white px-2 text-[11px] font-medium text-[#1F2933] hover:bg-[#F6F7F9] cursor-pointer">
-                <RotateCcwIcon className="size-3" aria-hidden="true" />
-                <span>{recalculating ? copy.recalculating : copy.recalculate}</span>
+
+              {/* 7. Print */}
+              <button
+                type="button"
+                onClick={handlePrint}
+                className={`${toolbarBtnBase} ${toolbarBtnIdle}`}
+              >
+                <PrintIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>Print</span>
               </button>
             </div>
           </div>
 
-          {(layersOpen || auditOpen || status) && (
-            <div className="border-b border-[#E6E8EC] bg-[#F7F8FA] px-3 py-2 sm:px-4">
-              {layersOpen && (
-                <div className="flex flex-wrap gap-3 text-[12px]">
-                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" checked={showFills} onChange={() => setShowFills((prev) => !prev)} />
-                    {copy.layerFills}
-                  </label>
-                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" checked={showNotes} onChange={() => setShowNotes((prev) => !prev)} />
-                    {copy.layerNotes}
-                  </label>
-                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" checked={showGrid} onChange={() => setShowGrid((prev) => !prev)} />
-                    {copy.layerGrid}
-                  </label>
+          {/* =================================================================== */}
+          {/* 4. SHEET VIEWPORT (LIGHT GRAY CANVAS MARGIN + WHITE CA-101 SHEET)   */}
+          {/* =================================================================== */}
+          <div className="relative flex-1 bg-[#F3F4F6] p-2.5 sm:p-3">
+            <div className="relative overflow-x-auto rounded-[6px] bg-white shadow-[0_1px_4px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.06]">
+              {view3D ? (
+                <Isometric3DView
+                  activeCode={activeCode}
+                  onHover={setHoveredCode}
+                  onToggle={toggleLock}
+                  rotationZ={rotationZ}
+                  onRotationChange={setRotationZ}
+                  onExit={() => setView3D(false)}
+                />
+              ) : (
+                <div className="min-w-[820px] w-full">
+                  <ArchitecturalSheetSvg
+                    svgRef={svgRef}
+                    activeCode={activeCode}
+                    lockedCode={lockedCode}
+                    onHover={setHoveredCode}
+                    onToggle={toggleLock}
+                    onClearSelection={() => {
+                      setLockedCode(null);
+                      setHoveredCode(null);
+                    }}
+                    layers={layers}
+                    activeTool={activeTool}
+                    snapping={snapping}
+                    measurements={measurements}
+                    areaMeasurements={areaMeasurements}
+                    draftStart={draftStart}
+                    cursorPoint={cursorPoint}
+                    onCanvasClick={handleCanvasClick}
+                    onCanvasMove={setCursorPoint}
+                  />
                 </div>
               )}
-              {auditOpen && (
-                <div>
-                  <div className="mb-1 flex items-center justify-between gap-2">
-                    <p className="text-[12px] font-semibold">{copy.auditTitle}</p>
-                    <button type="button" onClick={() => setAuditOpen(false)} className="text-[12px] font-medium text-[#0071B6] cursor-pointer">
-                      {copy.auditClose}
-                    </button>
-                  </div>
-                  <ul className="text-[12px] text-[#5F6B76]">
-                    {copy.auditEntries.map((entry) => (
-                      <li key={`${entry.date}-${entry.detail}`}>
-                        {entry.date} · {entry.detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {status ? (
-                <p className="text-[12px] text-[#5F6B76]" aria-live="polite">
-                  {status}
-                </p>
-              ) : null}
-            </div>
-          )}
-
-          <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[minmax(0,1.42fr)_minmax(400px,1fr)]">
-            <div className="flex min-h-0 items-start justify-center bg-white p-1.5 lg:self-start lg:p-2">
-              <FloorplanCadSvg
-                activeCode={activeCode}
-                onHover={setHoveredCode}
-                onToggle={toggleLock}
-                showFills={showFills}
-                showNotes={showNotes}
-                showGrid={showGrid}
-                scaleLabel={scaleQuarter ? copy.scaleQuarter : copy.scaleEighth}
-              />
             </div>
 
-            <aside className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden border-t border-[#E6E8EC] bg-[#F7F8FA] lg:border-l lg:border-t-0">
-              <div className="flex flex-wrap items-start justify-between gap-2 px-3 pt-3">
-                <div>
-                  <h3 className="text-[18px] font-semibold tracking-[-0.03em]">{copy.measuredAreas}</h3>
-                  <p className="mt-0.5 text-[12px] text-[#6B7280] lg:whitespace-nowrap">{copy.measuredSubtitle}</p>
-                </div>
-                <div className="flex items-center gap-1">
+            {/* Contextual Floating HUD ONLY when Measure / Area tool or user marks are active */}
+            {!view3D && (activeTool !== 'select' || totalUserMarks > 0) && (
+              <div className="pointer-events-auto absolute bottom-5 left-5 z-30 flex flex-wrap items-center gap-2 rounded-full border border-[#D1D5DB] bg-white/95 px-3 py-1.5 text-[11.5px] font-medium text-[#1F2937] shadow-md backdrop-blur-sm">
+                <span className="size-2 rounded-full bg-[#0071B6]" aria-hidden="true" />
+                <span>
+                  {activeTool === 'measure'
+                    ? draftStart
+                      ? 'Click second point to finish measurement'
+                      : 'Measure mode: click two points on plan'
+                    : activeTool === 'area'
+                      ? draftStart
+                        ? 'Click opposite corner to finish area box'
+                        : 'Area mode: click two corners on plan'
+                      : `${totalUserMarks} measurement${totalUserMarks === 1 ? '' : 's'} placed`}
+                </span>
+                {totalUserMarks > 0 && (
                   <button
                     type="button"
-                    aria-label={copy.filter}
-                    title={filterLabel}
-                    onClick={cycleFilter}
-                    className={`inline-flex size-8 items-center justify-center rounded-md border bg-white cursor-pointer ${
-                      filter === 'all' ? 'border-[#E1E5EA] text-[#6B7280] hover:bg-[#F3F4F6]' : 'border-[#B9D7EE] bg-[#EAF5FC] text-[#0B121A]'
-                    }`}
+                    onClick={() => {
+                      setMeasurements([]);
+                      setAreaMeasurements([]);
+                      setDraftStart(null);
+                    }}
+                    className="rounded-full border border-[#E5E7EB] px-2 py-0.5 text-[11px] font-semibold text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
                   >
-                    <FilterIcon className="size-3.5" aria-hidden="true" />
+                    Clear
                   </button>
+                )}
+                {activeTool !== 'select' && (
                   <button
                     type="button"
-                    aria-label={tableView ? copy.listView : copy.tableView}
-                    aria-pressed={tableView}
-                    onClick={() => setTableView((prev) => !prev)}
-                    className="inline-flex size-8 items-center justify-center rounded-md border border-[#E1E5EA] bg-white text-[#6B7280] hover:bg-[#F3F4F6] cursor-pointer"
+                    onClick={() => {
+                      setActiveTool('select');
+                      setDraftStart(null);
+                    }}
+                    className="rounded-full bg-[#111827] px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-[#0071B6] cursor-pointer"
                   >
-                    <TableIcon className="size-3.5" aria-hidden="true" />
+                    Done
                   </button>
-                  <button
-                    type="button"
-                    onClick={exportCsv}
-                    className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E1E5EA] bg-white px-2 text-[12px] font-medium text-[#1F2933] hover:bg-[#F3F4F6] cursor-pointer"
-                  >
-                    <DownloadIcon className="size-3.5" aria-hidden="true" />
-                    <span>{copy.csv}</span>
-                  </button>
-                </div>
+                )}
               </div>
+            )}
 
-              <div className="mt-2 min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-2" role="group" aria-label={copy.measuredAreas}>
-                {visibleZones.map((zone) => {
-                  const selected = activeCode === zone.code;
-                  const specLine = zone.csi
-                    ? `${zone.spec} (${zone.csi})`
-                    : `${zone.spec} (${copy.linearScope})`;
-                  return (
-                    <button
-                      key={zone.code}
-                      type="button"
-                      aria-pressed={lockedCode === zone.code}
-                      onMouseEnter={() => setHoveredCode(zone.code)}
-                      onMouseLeave={() => setHoveredCode(null)}
-                      onClick={() => toggleLock(zone.code)}
-                      className={`flex w-full items-center justify-between gap-2 rounded-[12px] border bg-white px-2.5 py-1 text-left shadow-[0_1px_1px_rgba(15,23,42,0.03)] transition-colors cursor-pointer ${
-                        selected ? 'border-[#9CC7E6] bg-[#F4FAFE]' : 'border-[#E6E8EC] hover:border-[#D5DBE3]'
-                      }`}
-                    >
-                      <div className="flex min-w-0 items-start gap-2.5">
-                        <ScopeSwatch code={zone.code} />
-                        <div className="min-w-0">
-                          <p className="truncate text-[13px] font-semibold leading-tight">
-                            {zone.code} · {zone.name}
-                          </p>
-                          <p className="mt-0.5 truncate text-[11px] leading-snug text-[#6B7280]" title={specLine}>{specLine}</p>
-                        </div>
-                      </div>
-                      <div className="shrink-0 text-right tabular-nums">
-                        {zone.areaSf > 0 ? (
-                          <>
-                            <p className="text-[13px] font-semibold">
-                              {zone.areaSf.toLocaleString()} {sqFtLabel}
-                            </p>
-                            <p className="text-[11px] text-[#6B7280]">
-                              {zone.baseLf.toLocaleString()} {lfLabel}
-                            </p>
-                          </>
-                        ) : (
-                          <p className="text-[13px] font-semibold">
-                            {zone.baseLf.toLocaleString()} {lfLabel}
-                          </p>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
+            {/* Ephemeral Toast Notification (only appears briefly on toolbar action) */}
+            {toast && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="pointer-events-none absolute bottom-5 right-5 z-30 rounded-lg bg-[#111827]/92 px-3 py-1.5 text-[12px] font-medium text-white shadow-lg"
+              >
+                {toast}
               </div>
-
-              <div className="border-t border-[#E6E8EC] bg-[#F7F8FA] px-3 py-2.5">
-                <div className="flex flex-col gap-1 text-[12px] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                  <p>
-                    <span className="text-[#6B7280]">{copy.totalCoated} </span>
-                    <span className="font-semibold tabular-nums">
-                      {recalculating ? '—' : `${TOTAL_TAKEOFF_SF.toLocaleString()} ${sqFtLabel}`}
-                    </span>
-                  </p>
-                  <p>
-                    <span className="text-[#6B7280]">{copy.totalLinear} </span>
-                    <span className="font-semibold tabular-nums">
-                      {recalculating ? '—' : `${linearTotal.toLocaleString()} ${lfLabel}`}
-                    </span>
-                  </p>
-                </div>
-                <div className="mt-2 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={exportCsv}
-                    className="inline-flex h-8 items-center rounded-md border border-[#D9DEE5] bg-white px-3 text-[12px] font-medium hover:bg-[#F3F4F6] cursor-pointer"
-                  >
-                    {copy.exportReport}
-                  </button>
-                </div>
-              </div>
-            </aside>
+            )}
           </div>
         </>
       ) : (
-        <div className="flex flex-1 items-center justify-center bg-white px-6 text-center text-[14px] text-[#5F6B76]">
-          <button type="button" onClick={() => setTabOpen(true)} className="font-medium text-[#0071B6] cursor-pointer">
-            {showcase.tabTitle}
+        <div className="flex min-h-[360px] flex-1 items-center justify-center bg-[#F3F4F6] px-6 text-center text-[14px] text-[#5F6B76]">
+          <button
+            type="button"
+            onClick={() => setTabOpen(true)}
+            className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 font-medium text-[#0071B6] shadow-xs hover:bg-[#F9FAFB] cursor-pointer"
+          >
+            Reopen {showcase.tabTitle} (Sheet CA-101)
           </button>
         </div>
       )}

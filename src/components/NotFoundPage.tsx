@@ -31,14 +31,14 @@ export function NotFoundPage({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-92 transition-opacity cursor-pointer"
           >
             <span>{ui.backHome}</span>
           </button>
           <button
             type="button"
             onClick={onBrowseProjects}
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md border border-border bg-card text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            className="glass-button inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full text-foreground text-sm font-semibold hover:text-primary transition-colors cursor-pointer"
           >
             <SearchIcon className="size-4" aria-hidden="true" />
             <span>{ui.browseActiveProjects}</span>
@@ -46,7 +46,7 @@ export function NotFoundPage({
           <button
             type="button"
             onClick={onStartProject}
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md border border-border bg-card text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            className="glass-button inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full text-foreground text-sm font-semibold hover:text-primary transition-colors cursor-pointer"
           >
             <span>{ui.openIntakeSheet}</span>
             <ArrowRightIcon className="size-4" aria-hidden="true" />
