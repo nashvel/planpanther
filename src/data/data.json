@@ -5,7 +5,7 @@
     "phoneDisplay": "(916) 249-7668",
     "phoneHref": "tel:+19162497668",
     "deskHours": "Estimator support desk · Mon–Fri 7:00 AM – 5:30 PM PT",
-    "headerCta": "Browse projects",
+    "headerCta": "Browse store",
     "signInLabel": "Sign in",
     "signUpCta": "Sign up free",
     "signInModal": {
@@ -43,7 +43,7 @@
     "openMenuLabel": "Open menu",
     "closeMenuLabel": "Close menu",
     "navLinks": [
-      { "label": "Projects", "href": "/projects" },
+      { "label": "Store", "href": "/store" },
       { "label": "Package", "href": "#deliverables" },
       { "label": "Pricing", "href": "/pricing" },
       { "label": "Services", "href": "#services" },
@@ -53,24 +53,24 @@
     "navItems": [
       {
         "id": "projects",
-        "label": "Projects",
-        "href": "/projects",
+        "label": "Store",
+        "href": "/store",
         "columns": [
           {
-            "heading": "Store",
+            "heading": "Public Store",
             "links": [
-              { "label": "Browse leads", "href": "/projects" },
-              { "label": "Sample package", "href": "/projects/260001" },
+              { "label": "Browse CA store", "href": "/store" },
+              { "label": "Sample package (#260001)", "href": "/store/260001" },
               { "label": "Saved searches", "href": "/start?mode=saved-search" }
             ]
           },
           {
             "heading": "Launch scopes",
             "links": [
-              { "label": "Epoxy", "href": "/projects?scope=EPX" },
-              { "label": "Urethane Cement", "href": "/projects?scope=UC" },
-              { "label": "Polished Concrete", "href": "/projects?scope=PC" },
-              { "label": "Sealed Concrete", "href": "/projects?scope=SC" }
+              { "label": "Epoxy", "href": "/store?scope=EPX" },
+              { "label": "Urethane Cement", "href": "/store?scope=UC" },
+              { "label": "Polished Concrete", "href": "/store?scope=PC" },
+              { "label": "Sealed Concrete", "href": "/store?scope=SC" }
             ]
           }
         ]
@@ -94,9 +94,9 @@
           {
             "heading": "Unlock",
             "links": [
-              { "label": "Sample package", "href": "/projects/260001" },
+              { "label": "Sample package (#260001)", "href": "/store/260001" },
               { "label": "Unlock pricing", "href": "/pricing" },
-              { "label": "Browse leads", "href": "/projects" }
+              { "label": "Browse leads", "href": "/store" }
             ]
           }
         ]
@@ -159,7 +159,7 @@
       }
     ],
     "footerLinks": [
-      { "label": "Projects", "href": "/projects" },
+      { "label": "Store", "href": "/store" },
       { "label": "Pricing", "href": "/pricing" },
       { "label": "Services", "href": "#services" },
       { "label": "How it works", "href": "#how-it-works" },
@@ -180,37 +180,49 @@
         {
           "heading": "Store",
           "links": [
-            { "label": "Projects", "href": "/projects" },
-            { "label": "Pricing", "href": "/pricing" },
-            { "label": "Services", "href": "#services" },
-            { "label": "How it works", "href": "#how-it-works" },
-            { "label": "FAQ", "href": "#faq" }
+            { "label": "Store home", "href": "/store" },
+            { "label": "All California bids", "href": "/store?tab=all" },
+            { "label": "Free sample bid", "href": "/store/260000" },
+            { "label": "Ready now", "href": "/store?tab=ready" },
+            { "label": "48-hr queue", "href": "/store?tab=queue" },
+            { "label": "Prevailing & union", "href": "/store?tab=prevailing" },
+            { "label": "Private commercial", "href": "/store?tab=private" },
+            { "label": "Pricing & credits", "href": "/pricing" }
           ]
         },
         {
-          "heading": "Package",
+          "heading": "Scopes",
           "links": [
-            { "label": "Six deliverables", "href": "#deliverables" },
-            { "label": "Unlock pricing", "href": "/pricing" },
-            { "label": "Sample package", "href": "/projects/260001" },
-            { "label": "Browse leads", "href": "/projects" }
+            { "label": "Epoxy coatings", "href": "/store?scope=EPX" },
+            { "label": "Urethane cement", "href": "/store?scope=UC" },
+            { "label": "Polished concrete", "href": "/store?scope=PC" },
+            { "label": "Sealed concrete", "href": "/store?scope=SC" },
+            { "label": "NorCal leads", "href": "/store?tab=all&q=NorCal" },
+            { "label": "Central Valley", "href": "/store?tab=all&q=Central+Valley" },
+            { "label": "SoCal leads", "href": "/store?tab=all&q=SoCal" }
           ]
         },
         {
           "heading": "Subscribers",
           "links": [
-            { "label": "Saved searches", "href": "/start?mode=saved-search" },
-            { "label": "Process my project", "href": "/start?mode=project" },
-            { "label": "Job-walk plan & proposal", "href": "/start?mode=project" },
+            { "label": "Six deliverables", "href": "#deliverables" },
+            { "label": "Process my project", "href": "/store?tab=services" },
+            { "label": "Job-walk plan & proposal", "href": "/store?tab=services" },
+            { "label": "Saved searches (75+ mi)", "href": "/start?mode=saved-search" },
+            { "label": "Monday 7 AM PT digest", "href": "/start?mode=saved-search" },
+            { "label": "Subscription levels", "href": "/pricing" },
             { "label": "Sign in", "href": "/signin" }
           ]
         },
         {
-          "heading": "Support",
+          "heading": "Resources",
           "links": [
+            { "label": "How it works", "href": "#how-it-works" },
+            { "label": "Common questions", "href": "/faq" },
             { "label": "California coverage", "href": "#service-area" },
+            { "label": "Sample package (#260000)", "href": "/store/260000" },
             { "label": "Estimator desk", "href": "tel:+19162497668" },
-            { "label": "Sign in", "href": "/signin" }
+            { "label": "Support email", "href": "mailto:support@planpanther.pro" }
           ]
         }
       ],
@@ -280,7 +292,7 @@
   "productShowcase": {
     "tryLabel": "Preview a sample PlanPanther package",
     "railLabel": "Six package deliverables",
-    "windowTitle": "planpanther.pro/projects/260001",
+    "windowTitle": "planpanther.pro/store/260001",
     "tabTitle": "PlanPanther Pro",
     "browserBack": "Back",
     "browserForward": "Forward",
@@ -334,18 +346,18 @@
       "biddersNote": "Company and contact info as available. Other GCs may also be bidding. The list updates as more invites arrive.",
       "contactUnavailable": "Contact not listed",
       "bidders": [
-        { "company": "Sierra Ridge Builders", "contact": "A. Chen", "detail": "Estimating · (916) 555-0142" },
-        { "company": "Capitol Peak Construction", "contact": "M. Alvarez", "detail": "Bid desk · (916) 555-0198" },
-        { "company": "Delta Line GC", "contact": "R. Okonkwo", "detail": "Estimating · (916) 555-0114" },
-        { "company": "North Fork Contractors", "contact": "J. Patel", "detail": "Contact not listed" },
-        { "company": "River City Builders", "contact": "S. Nguyen", "detail": "Bid desk · (916) 555-0176" }
+        { "company": "Sierra Ridge Builders (Sample)", "contact": "Estimating Desk", "detail": "Estimating · (916) 555-0142" },
+        { "company": "Capitol Peak Construction (Sample)", "contact": "Bid Coordinator", "detail": "Bid desk · (916) 555-0198" },
+        { "company": "Delta Line GC (Sample)", "contact": "Preconstruction", "detail": "Estimating · (916) 555-0114" },
+        { "company": "North Fork Contractors (Sample)", "contact": "Estimating Desk", "detail": "Contact not listed" },
+        { "company": "River City Builders (Sample)", "contact": "Chief Estimator", "detail": "Bid desk · (916) 555-0176" }
       ],
       "addressLabel": "Full address",
-      "address": "1840 Industrial Blvd, Sacramento, CA 95814",
+      "address": "2450 Harbor Industrial Pkwy, Sacramento, CA 95814 (Sample)",
       "ownerLabel": "Owner",
-      "owner": "Valley Cold Storage LLC",
+      "owner": "Valley Cold Storage LLC (Sample)",
       "architectLabel": "Architect",
-      "architect": "Sierra Design Group",
+      "architect": "Sierra Design Group (Sample)",
       "instructionsLabel": "Bid instructions",
       "instructions": "Submit the coatings proposal to the bidding GC by Jan 11, 2027, 2:00 PM Pacific. Include unit prices for epoxy, urethane cement, polished concrete, and sealed concrete.",
       "shareNote": "Plans, specs, and addenda are included where PlanPanther has the right to share them. The package downloads as one PDF plus the original files.",
@@ -828,9 +840,10 @@
     "creditsTitle": "Extra credits and client-requested services",
     "creditsItems": [
       "Extra credits ($130 / $115 / $100 by level) are for subscribers only, expire 1 month after purchase, and the closest-to-expiring credit is always used first.",
-      "Process my project and Job-walk plan and proposal: subscribers only, 1 credit standard, 2 credits if extremely large (over 100,000 sq ft, multiple buildings, many separate rooms, multiple scopes), up to 2 correction rounds within 7 days."
+      "Process my project and Job-walk plan and proposal: subscribers only, 1 credit standard, 2 credits if extremely large (over 100,000 sq ft, multiple buildings, many separate rooms, multiple scopes), up to 2 correction rounds within 7 days.",
+      "Automatic refunds & reminders: if an order cannot be delivered (project cancelled or documents unavailable), your credit or payment refunds automatically to your ledger. Website and email reminders notify you 7 days and 1 day before unused credits expire."
     ],
-    "rulesSummary": "3-month term, monthly credit rollover, and extra-credit rules apply to paid levels.",
+    "rulesSummary": "3-month term, month-end credit expiry (last-10-day month-1 exception up to 3 credits), and extra-credit rules apply to paid levels.",
     "readRules": "Read billing & credit rules",
     "hideRules": "Hide rules",
     "agreementTitle": "Review plan & billing agreement",
@@ -886,8 +899,114 @@
     "eyebrow": "CALIFORNIA FLOOR-COATINGS STORE // PREVIEW",
     "headline": "BROWSE CALIFORNIA COATINGS PROJECTS.",
     "description": "Free basic project info across Northern California, the Central Valley, and Southern California. Unlock any eligible package with 1 credit or posted cash pricing.",
-    "demoNotice": "PREVIEW STORE DATA · 8 SAMPLE CALIFORNIA FLOOR-COATINGS LISTINGS (CODES 260001–260008)",
+    "demoNotice": "PREVIEW STORE DATA · 9 SAMPLE CALIFORNIA FLOOR-COATINGS LISTINGS (INCLUDES 1 FREE OPEN BID #260000)",
     "projects": [
+      {
+        "id": "260000",
+        "title": "Sierra Beverage Bottling & Cold Dock: Free Sample Bid",
+        "city": "Roseville",
+        "county": "Placer County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "95678",
+        "projectType": "Tenant Improvement",
+        "sector": "Food & Beverage",
+        "estimatedSf": 22400,
+        "bidDue": "Jan 19, 2027",
+        "bidDueIso": "2027-01-19",
+        "postedAtIso": "2026-12-28",
+        "walkthroughDate": "Jan 08, 2027 · 10:00 AM",
+        "daysUntilDue": 18,
+        "wageType": "Private",
+        "gcCount": 4,
+        "finishes": ["EPX", "UC", "SC"],
+        "processed": true,
+        "isFree": true,
+        "cashTier": "Small",
+        "cashPrice": 0,
+        "status": "FREE BID · UNLOCKED",
+        "deliverableSummary": {
+          "measuredRooms": 5,
+          "coveBaseLf": 1480,
+          "jointFillLf": 1120,
+          "specPagesReviewed": 24,
+          "documentCount": 4
+        },
+        "unlockedSample": {
+          "streetAddress": "1840 Industrial Ave, Suite B, Roseville, CA 95678 (Sample)",
+          "owner": "Sierra Craft Beverage Co. (Sample)",
+          "architect": "Pacific Industrial Architects, AIA (Sample)",
+          "bidInstructions": "Submit line-item bid by 2:00 PM PT via GC portal. Include 6-inch integral cove base and alternate #1 for moisture vapor mitigation.",
+          "takeoffRows": [
+            {
+              "area": "Bottling Hall 101",
+              "scope": "UC",
+              "system": "1/4-inch thermal-shock urethane cement slurry + broadcast",
+              "sf": 9800,
+              "coveLf": 720,
+              "jointsLf": 460
+            },
+            {
+              "area": "Cold Storage Dock 104",
+              "scope": "EPX",
+              "system": "High-build 100% solids epoxy broadcast + urethane topcoat",
+              "sf": 7400,
+              "coveLf": 480,
+              "jointsLf": 380
+            },
+            {
+              "area": "Dry Staging & Pallet Bay 108",
+              "scope": "SC",
+              "system": "Lithium silicate densifier + matte penetrating sealer",
+              "sf": 5200,
+              "coveLf": 280,
+              "jointsLf": 280
+            }
+          ],
+          "specNotes": [
+            "CSI 09 67 23: Shotblast existing concrete to CSP-3 minimum; test RH per ASTM F2170 prior to priming.",
+            "Wet washdown zones require 1/4-inch rake-applied urethane cement with 6-inch integral cant cove base.",
+            "Cold dock epoxy requires slip-resistant quartz aggregate broadcast (30-40 mesh) to wet COF >= 0.65.",
+            "Exclusions flagged: structural slab leveling beyond 1/8 inch over 10 ft and trench drain re-setting by others."
+          ],
+          "bidders": [
+            {
+              "company": "Foothill Commercial Builders (Sample)",
+              "contact": "Estimating Desk",
+              "email": "bids@foothillbuilders.example",
+              "phone": "(916) 555-0142",
+              "status": "Confirmed GC"
+            },
+            {
+              "company": "NorCal Industrial Constructors (Sample)",
+              "contact": "Preconstruction Team",
+              "email": "estimating@norcalic.example",
+              "phone": "(916) 555-0188",
+              "status": "Confirmed GC"
+            },
+            {
+              "company": "Sierra Pacific General Contracting (Sample)",
+              "contact": "Bid Coordinator",
+              "email": "quotes@sierrapacificgc.example",
+              "phone": "(916) 555-0165",
+              "status": "Confirmed GC"
+            },
+            {
+              "company": "Capital Valley Tenant Improvements (Sample)",
+              "contact": "Chief Estimator",
+              "email": "bids@capvalleyti.example",
+              "phone": "(916) 555-0194",
+              "status": "Confirmed GC"
+            }
+          ],
+          "sourceFiles": [
+            { "name": "A1.01_Finish_Floor_Plan_Rev2.pdf", "size": "4.8 MB", "type": "Architectural Plan" },
+            { "name": "A6.10_Room_Finish_Schedule.pdf", "size": "1.2 MB", "type": "Finish Schedule" },
+            { "name": "Div09_67_23_Resinous_Flooring.pdf", "size": "840 KB", "type": "Specification" },
+            { "name": "Addendum_01_Walkthrough_RFI.pdf", "size": "610 KB", "type": "Addendum" }
+          ]
+        }
+      },
       {
         "id": "260001",
         "title": "Valley Cold Storage & Logistics: Refrigerated Expansion",

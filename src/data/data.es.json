@@ -5,7 +5,7 @@
     "phoneDisplay": "(916) 249-7668",
     "phoneHref": "tel:+19162497668",
     "deskHours": "Mesa de soporte de estimación · Lun–Vie 7:00 AM – 5:30 PM PT",
-    "headerCta": "Explorar proyectos",
+    "headerCta": "Ver tienda",
     "signInLabel": "Iniciar sesión",
     "signUpCta": "Regístrate gratis",
     "signInModal": {
@@ -43,7 +43,7 @@
     "openMenuLabel": "Abrir menú",
     "closeMenuLabel": "Cerrar menú",
     "navLinks": [
-      { "label": "Proyectos", "href": "/projects" },
+      { "label": "Tienda", "href": "/store" },
       { "label": "Paquete", "href": "#deliverables" },
       { "label": "Precios", "href": "/pricing" },
       { "label": "Servicios", "href": "#services" },
@@ -53,24 +53,24 @@
     "navItems": [
       {
         "id": "projects",
-        "label": "Proyectos",
-        "href": "/projects",
+        "label": "Tienda",
+        "href": "/store",
         "columns": [
           {
-            "heading": "Tienda",
+            "heading": "Tienda Pública",
             "links": [
-              { "label": "Explorar leads", "href": "/projects" },
-              { "label": "Paquete de muestra", "href": "/projects/260001" },
+              { "label": "Explorar tienda CA", "href": "/store" },
+              { "label": "Paquete de muestra (#260001)", "href": "/store/260001" },
               { "label": "Búsquedas guardadas", "href": "/start?mode=saved-search" }
             ]
           },
           {
             "heading": "Alcances de lanzamiento",
             "links": [
-              { "label": "Epóxico", "href": "/projects?scope=EPX" },
-              { "label": "Cemento uretano", "href": "/projects?scope=UC" },
-              { "label": "Concreto pulido", "href": "/projects?scope=PC" },
-              { "label": "Concreto sellado", "href": "/projects?scope=SC" }
+              { "label": "Epóxico", "href": "/store?scope=EPX" },
+              { "label": "Cemento uretano", "href": "/store?scope=UC" },
+              { "label": "Concreto pulido", "href": "/store?scope=PC" },
+              { "label": "Concreto sellado", "href": "/store?scope=SC" }
             ]
           }
         ]
@@ -94,9 +94,9 @@
           {
             "heading": "Desbloquear",
             "links": [
-              { "label": "Paquete de muestra", "href": "/projects/260001" },
+              { "label": "Paquete de muestra (#260001)", "href": "/store/260001" },
               { "label": "Precios de desbloqueo", "href": "/pricing" },
-              { "label": "Explorar leads", "href": "/projects" }
+              { "label": "Explorar leads", "href": "/store" }
             ]
           }
         ]
@@ -159,7 +159,7 @@
       }
     ],
     "footerLinks": [
-      { "label": "Proyectos", "href": "/projects" },
+      { "label": "Tienda", "href": "/store" },
       { "label": "Precios", "href": "/pricing" },
       { "label": "Servicios", "href": "#services" },
       { "label": "Cómo funciona", "href": "#how-it-works" },
@@ -180,37 +180,49 @@
         {
           "heading": "Tienda",
           "links": [
-            { "label": "Proyectos", "href": "/projects" },
-            { "label": "Precios", "href": "/pricing" },
-            { "label": "Servicios", "href": "#services" },
-            { "label": "Cómo funciona", "href": "#how-it-works" },
-            { "label": "Preguntas", "href": "#faq" }
+            { "label": "Inicio de tienda", "href": "/store" },
+            { "label": "Todas las obras CA", "href": "/store?tab=all" },
+            { "label": "Licitación gratis", "href": "/store/260000" },
+            { "label": "Listas ahora", "href": "/store?tab=ready" },
+            { "label": "Entrega 48 h", "href": "/store?tab=queue" },
+            { "label": "Salario prevaleciente", "href": "/store?tab=prevailing" },
+            { "label": "Comercial privado", "href": "/store?tab=private" },
+            { "label": "Precios y créditos", "href": "/pricing" }
           ]
         },
         {
-          "heading": "Paquete",
+          "heading": "Alcances",
           "links": [
-            { "label": "Seis entregables", "href": "#deliverables" },
-            { "label": "Precios de desbloqueo", "href": "/pricing" },
-            { "label": "Paquete de muestra", "href": "/projects/260001" },
-            { "label": "Explorar leads", "href": "/projects" }
+            { "label": "Recubrimientos epóxicos", "href": "/store?scope=EPX" },
+            { "label": "Cemento uretano", "href": "/store?scope=UC" },
+            { "label": "Concreto pulido", "href": "/store?scope=PC" },
+            { "label": "Concreto sellado", "href": "/store?scope=SC" },
+            { "label": "Leads NorCal", "href": "/store?tab=all&q=NorCal" },
+            { "label": "Valle Central", "href": "/store?tab=all&q=Central+Valley" },
+            { "label": "Leads SoCal", "href": "/store?tab=all&q=SoCal" }
           ]
         },
         {
           "heading": "Suscriptores",
           "links": [
-            { "label": "Búsquedas guardadas", "href": "/start?mode=saved-search" },
-            { "label": "Procesar mi proyecto", "href": "/start?mode=project" },
-            { "label": "Plano y propuesta de visita", "href": "/start?mode=project" },
+            { "label": "Seis entregables", "href": "#deliverables" },
+            { "label": "Procesar mi proyecto", "href": "/store?tab=services" },
+            { "label": "Plano y propuesta de visita", "href": "/store?tab=services" },
+            { "label": "Búsquedas guardadas (75+ mi)", "href": "/start?mode=saved-search" },
+            { "label": "Resumen lunes 7 AM PT", "href": "/start?mode=saved-search" },
+            { "label": "Niveles de suscripción", "href": "/pricing" },
             { "label": "Iniciar sesión", "href": "/signin" }
           ]
         },
         {
-          "heading": "Soporte",
+          "heading": "Recursos",
           "links": [
+            { "label": "Cómo funciona", "href": "#how-it-works" },
+            { "label": "Preguntas frecuentes", "href": "/faq" },
             { "label": "Cobertura en California", "href": "#service-area" },
+            { "label": "Paquete gratis (#260000)", "href": "/store/260000" },
             { "label": "Mesa de estimación", "href": "tel:+19162497668" },
-            { "label": "Iniciar sesión", "href": "/signin" }
+            { "label": "Correo de soporte", "href": "mailto:support@planpanther.pro" }
           ]
         }
       ],
@@ -280,7 +292,7 @@
   "productShowcase": {
     "tryLabel": "Vista previa de un paquete PlanPanther",
     "railLabel": "Seis entregables del paquete",
-    "windowTitle": "planpanther.pro/projects/260001",
+    "windowTitle": "planpanther.pro/store/260001",
     "tabTitle": "PlanPanther Pro",
     "browserBack": "Atrás",
     "browserForward": "Adelante",
@@ -334,18 +346,18 @@
       "biddersNote": "Empresa y contacto según disponibilidad. Otros contratistas generales también pueden estar licitando. La lista se actualiza cuando llegan más invitaciones.",
       "contactUnavailable": "Contacto no publicado",
       "bidders": [
-        { "company": "Sierra Ridge Builders", "contact": "A. Chen", "detail": "Estimaciones · (916) 555-0142" },
-        { "company": "Capitol Peak Construction", "contact": "M. Alvarez", "detail": "Mesa de ofertas · (916) 555-0198" },
-        { "company": "Delta Line GC", "contact": "R. Okonkwo", "detail": "Estimaciones · (916) 555-0114" },
-        { "company": "North Fork Contractors", "contact": "J. Patel", "detail": "Contacto no publicado" },
-        { "company": "River City Builders", "contact": "S. Nguyen", "detail": "Mesa de ofertas · (916) 555-0176" }
+        { "company": "Sierra Ridge Builders (Muestra)", "contact": "Mesa de Estimaciones", "detail": "Estimaciones · (916) 555-0142" },
+        { "company": "Capitol Peak Construction (Muestra)", "contact": "Coordinador de Licitación", "detail": "Mesa de ofertas · (916) 555-0198" },
+        { "company": "Delta Line GC (Muestra)", "contact": "Preconstrucción", "detail": "Estimaciones · (916) 555-0114" },
+        { "company": "North Fork Contractors (Muestra)", "contact": "Mesa de Estimaciones", "detail": "Contacto no publicado" },
+        { "company": "River City Builders (Muestra)", "contact": "Estimador Principal", "detail": "Mesa de ofertas · (916) 555-0176" }
       ],
       "addressLabel": "Dirección completa",
-      "address": "1840 Industrial Blvd, Sacramento, CA 95814",
+      "address": "2450 Harbor Industrial Pkwy, Sacramento, CA 95814 (Muestra)",
       "ownerLabel": "Propietario",
-      "owner": "Valley Cold Storage LLC",
+      "owner": "Valley Cold Storage LLC (Muestra)",
       "architectLabel": "Arquitecto",
-      "architect": "Sierra Design Group",
+      "architect": "Sierra Design Group (Muestra)",
       "instructionsLabel": "Instrucciones de oferta",
       "instructions": "Entregar la propuesta de recubrimientos al contratista general el 11 Ene 2027, 2:00 PM Pacífico. Incluir precios unitarios de epóxico, cemento uretano, concreto pulido y concreto sellado.",
       "shareNote": "Planos, especificaciones y adendas se incluyen donde PlanPanther tiene derecho a compartirlos. El paquete se descarga como un PDF más los archivos originales.",
@@ -828,9 +840,10 @@
     "creditsTitle": "Créditos extra y servicios a pedido",
     "creditsItems": [
       "Los créditos extra ($130 / $115 / $100 según nivel) son solo para suscriptores, vencen 1 mes después de la compra y siempre se usa primero el crédito más próximo a vencer.",
-      "Procesar mi proyecto y Plano y propuesta de visita: solo suscriptores, 1 crédito estándar, 2 créditos si es extremadamente grande (más de 100,000 pies², varios edificios, muchas salas separadas, varios alcances), hasta 2 rondas de corrección en 7 días."
+      "Procesar mi proyecto y Plano y propuesta de visita: solo suscriptores, 1 crédito estándar, 2 créditos si es extremadamente grande (más de 100,000 pies², varios edificios, muchas salas separadas, varios alcances), hasta 2 rondas de corrección en 7 días.",
+      "Reembolsos automáticos y recordatorios: si un pedido no puede entregarse (obra cancelada o documentos no disponibles), tu crédito o pago se reembolsa automáticamente en tu historial. Recibes avisos web y por correo 7 días y 1 día antes de que venzan créditos sin usar."
     ],
-    "rulesSummary": "Aplica plazo de 3 meses, vencimiento mensual de créditos y reglas de créditos extra en niveles de pago.",
+    "rulesSummary": "Aplica plazo de 3 meses, vencimiento mensual de créditos (excepción de últimos 10 días del mes 1 hasta 3 créditos) y reglas de créditos extra en niveles de pago.",
     "readRules": "Ver reglas de cobro y créditos",
     "hideRules": "Ocultar reglas",
     "agreementTitle": "Revisar plan y acuerdo de cobro",
@@ -886,8 +899,114 @@
     "eyebrow": "TIENDA DE RECUBRIMIENTOS CALIFORNIA // VISTA PREVIA",
     "headline": "EXPLORA PROYECTOS DE RECUBRIMIENTOS EN CA.",
     "description": "Información básica gratuita en el Norte de California, Valle Central y Sur de California. Desbloquea cualquier paquete elegible con 1 crédito o pago por proyecto.",
-    "demoNotice": "DATOS DE VISTA PREVIA · 8 PROYECTOS DE MUESTRA EN CALIFORNIA (CÓDIGOS 260001–260008)",
+    "demoNotice": "DATOS DE VISTA PREVIA · 9 PROYECTOS DE MUESTRA EN CALIFORNIA (INCLUYE 1 LICITACIÓN GRATIS #260000)",
     "projects": [
+      {
+        "id": "260000",
+        "title": "Sierra Beverage Bottling & Cold Dock: Licitación Gratis",
+        "city": "Roseville",
+        "county": "Placer County",
+        "state": "CA",
+        "region": "NorCal",
+        "zip": "95678",
+        "projectType": "Adecuación TI",
+        "sector": "Alimentos y Bebidas",
+        "estimatedSf": 22400,
+        "bidDue": "19 Ene 2027",
+        "bidDueIso": "2027-01-19",
+        "postedAtIso": "2026-12-28",
+        "walkthroughDate": "08 Ene 2027 · 10:00 AM",
+        "daysUntilDue": 18,
+        "wageType": "Private",
+        "gcCount": 4,
+        "finishes": ["EPX", "UC", "SC"],
+        "processed": true,
+        "isFree": true,
+        "cashTier": "Small",
+        "cashPrice": 0,
+        "status": "LICITACIÓN GRATIS · ABIERTA",
+        "deliverableSummary": {
+          "measuredRooms": 5,
+          "coveBaseLf": 1480,
+          "jointFillLf": 1120,
+          "specPagesReviewed": 24,
+          "documentCount": 4
+        },
+        "unlockedSample": {
+          "streetAddress": "1840 Industrial Ave, Suite B, Roseville, CA 95678 (Muestra)",
+          "owner": "Sierra Craft Beverage Co. (Muestra)",
+          "architect": "Pacific Industrial Architects, AIA (Muestra)",
+          "bidInstructions": "Enviar cotización antes de las 2:00 PM PT en el portal del GC. Incluir zócalo sanitario de 6 pulgadas y alterna #1 para barrera de humedad.",
+          "takeoffRows": [
+            {
+              "area": "Nave de Embotellado 101",
+              "scope": "UC",
+              "system": "Cemento uretano 1/4 pulg. choque térmico + agregado",
+              "sf": 9800,
+              "coveLf": 720,
+              "jointsLf": 460
+            },
+            {
+              "area": "Andén Frío 104",
+              "scope": "EPX",
+              "system": "Epóxico 100% sólidos con cuarzo + sello uretano",
+              "sf": 7400,
+              "coveLf": 480,
+              "jointsLf": 380
+            },
+            {
+              "area": "Almacén Seco 108",
+              "scope": "SC",
+              "system": "Densificador de silicato de litio + sellador mate",
+              "sf": 5200,
+              "coveLf": 280,
+              "jointsLf": 280
+            }
+          ],
+          "specNotes": [
+            "CSI 09 67 23: Granallado a perfil mínimo CSP-3; prueba de humedad ASTM F2170 antes de imprimar.",
+            "Zonas de lavado húmedo requieren cemento uretano de 1/4 pulg. con zócalo sanitario integral de 6 pulg.",
+            "El epóxico en andén frío exige cuarzo antiderrapante (malla 30-40) con COF húmedo >= 0.65.",
+            "Exclusiones: nivelación estructural mayor a 1/8 pulg. en 10 pies y ajuste de drenajes por otros."
+          ],
+          "bidders": [
+            {
+              "company": "Foothill Commercial Builders (Muestra)",
+              "contact": "Mesa de Estimaciones",
+              "email": "bids@foothillbuilders.example",
+              "phone": "(916) 555-0142",
+              "status": "GC Confirmado"
+            },
+            {
+              "company": "NorCal Industrial Constructors (Muestra)",
+              "contact": "Equipo Preconstrucción",
+              "email": "estimating@norcalic.example",
+              "phone": "(916) 555-0188",
+              "status": "GC Confirmado"
+            },
+            {
+              "company": "Sierra Pacific General Contracting (Muestra)",
+              "contact": "Coordinador de Licitación",
+              "email": "quotes@sierrapacificgc.example",
+              "phone": "(916) 555-0165",
+              "status": "GC Confirmado"
+            },
+            {
+              "company": "Capital Valley Tenant Improvements (Muestra)",
+              "contact": "Estimador Principal",
+              "email": "bids@capvalleyti.example",
+              "phone": "(916) 555-0194",
+              "status": "GC Confirmado"
+            }
+          ],
+          "sourceFiles": [
+            { "name": "A1.01_Finish_Floor_Plan_Rev2.pdf", "size": "4.8 MB", "type": "Plano Arquitectónico" },
+            { "name": "A6.10_Room_Finish_Schedule.pdf", "size": "1.2 MB", "type": "Tabla de Acabados" },
+            { "name": "Div09_67_23_Resinous_Flooring.pdf", "size": "840 KB", "type": "Especificación" },
+            { "name": "Addendum_01_Walkthrough_RFI.pdf", "size": "610 KB", "type": "Adenda" }
+          ]
+        }
+      },
       {
         "id": "260001",
         "title": "Valley Cold Storage & Logistics: Expansión Refrigerada",

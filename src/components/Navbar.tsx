@@ -138,7 +138,12 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   };
 
   const isItemActive = (href: string) =>
-    href === currentPath || (href === '/projects' && currentPath.startsWith('/projects/'));
+    href === currentPath ||
+    ((href === '/store' || href === '/projects') &&
+      (currentPath === '/store' ||
+        currentPath.startsWith('/store/') ||
+        currentPath === '/projects' ||
+        currentPath.startsWith('/projects/')));
 
   const activeNavId = site.navItems.find((item) => isItemActive(item.href))?.id ?? null;
   const targetNavId = hoveredNavId ?? openMenuId ?? activeNavId;
@@ -376,8 +381,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             {site.signInLabel}
           </a>
           <a
-            href="/projects"
-            onClick={(e) => handleNavClick(e, '/projects')}
+            href="/store"
+            onClick={(e) => handleNavClick(e, '/store')}
             className="inline-flex h-10 items-center justify-center rounded-full bg-foreground px-4 text-[12px] font-medium uppercase tracking-[0.04em] text-background hover:opacity-90 transition-opacity whitespace-nowrap"
           >
             {site.headerCta}

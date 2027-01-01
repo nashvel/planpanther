@@ -79,12 +79,12 @@ export function FaqPage({ onBackHome }: FaqPageProps) {
             {
               question: '¿Cómo funcionan la entrega en 48 horas y el corte de 2 días?',
               answer:
-                'Los paquetes ya procesados se descargan al instante, incluso a menos de 2 días del cierre. Los proyectos sin procesar se entregan en un máximo de 48 horas y nunca después de 2 días antes de la fecha límite, por lo que los proyectos sin procesar dentro de esa ventana aparecen como No disponibles.',
+                'Los paquetes ya procesados se descargan al instante, incluso a menos de 2 días del cierre. Los proyectos sin procesar se entregan en un máximo de 48 horas y nunca después de 2 días antes de la fecha límite, por lo que los proyectos sin procesar dentro de esa ventana aparecen como No disponibles. Si un pedido no puede entregarse (obra cancelada o documentos no disponibles), tu crédito o pago se reembolsa automáticamente en tu historial.',
             },
             {
               question: '¿Cómo funcionan las alertas semanales de búsquedas guardadas?',
               answer:
-                'Puedes crear búsquedas guardadas gratuitas filtrando por alcance, código postal o ciudad en California (con un radio mínimo de 75 millas), tipo de salario y fecha límite para recibir un resumen cada lunes a las 7:00 AM hora del Pacífico.',
+                'Puedes crear búsquedas guardadas gratuitas filtrando por alcance, código postal o ciudad en California (con un radio mínimo de 75 millas), tipo de salario y fecha límite para recibir un resumen cada lunes a las 7:00 AM hora del Pacífico. En el portal también recibes recordatorios 3 días antes del cierre de proyectos desbloqueados y avisos 7 días y 1 día antes del vencimiento de créditos.',
             },
             {
               question: '¿Recibo actualizaciones si salen adendas o nuevos postores?',
@@ -174,12 +174,12 @@ export function FaqPage({ onBackHome }: FaqPageProps) {
             {
               question: 'How do the 48-hour turnaround and 2-day bid cutoff work?',
               answer:
-                'Processed-ahead packages download instantly, even inside 2 days of bid due. Unprocessed projects are completed within 48 hours and never delivered later than 2 days before bid due, so unprocessed projects within 2 days show as Unavailable to protect bid quality.',
+                'Processed-ahead packages download instantly, even inside 2 days of bid due. Unprocessed projects are completed within 48 hours and never delivered later than 2 days before bid due, so unprocessed projects within 2 days show as Unavailable to protect bid quality. If an order cannot be delivered (project cancelled or documents unavailable), your credit or payment refunds automatically and is recorded in your credit ledger.',
             },
             {
               question: 'How do Monday 7 AM Pacific saved-search alerts work?',
               answer:
-                'Save a free California search by coating scope, ZIP code or city (minimum 75-mile radius), wage type, and project type to receive weekly matching bid suggestions every Monday at 7:00 AM Pacific.',
+                'Save a free California search by coating scope, ZIP code or city (minimum 75-mile radius), wage type, and project type to receive weekly matching bid suggestions every Monday at 7:00 AM Pacific. Portal buyers and subscribers also receive 3-day bid-due reminders on unlocked projects and 7-day / 1-day alerts before unused credits expire.',
             },
             {
               question: 'Do unlocked packages include free addenda and bidder updates?',

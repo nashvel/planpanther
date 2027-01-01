@@ -1,21 +1,24 @@
 # PlanPanther
 
-> PlanPanther (https://planpanther.pro) provides commercial flooring estimating, project sourcing, CSI Division 09 specification cutsheets, color-coded quantity takeoffs, and verified general contractor (GC) bidder lists for commercial flooring contractors across Northern and Central California.
+> PlanPanther (https://planpanther.pro) is a California commercial floor-coatings bid store where flooring subcontractors browse project leads for free and pay only to unlock PlanPanther's measured 6-part scope packages.
 
 ## Core Facts
-- **Website:** https://planpanther.pro/
-- **Phone (Direct Estimator Desk):** (916) 249-7668 (`+1-916-249-7668`)
-- **Desk Hours:** Monday–Friday, 7:00 AM – 5:30 PM PT
-- **Languages:** English (`?lang=en`), Spanish (`?lang=es`)
-- **Turnaround:** 24–48 hours on standard commercial plan sets under 50,000 SF
-- **Primary Trade Focus:** CSI Division 09 Commercial Flooring (09 30 00 – 09 68 00)
-- **Service Territory:** Northern & Central California (Tri-Valley / Livermore, San Francisco, Oakland, San Jose, Sacramento, Stockton, Santa Rosa, Monterey, Fresno)
+- **Website:** https://planpanther.pro/ (provisional domain)
+- **Phone (Support Desk):** (916) 249-7668 (`+1-916-249-7668`)
+- **Desk Hours:** Monday-Friday, 7:00 AM - 5:30 PM Pacific
+- **Public Storefront Languages:** English (`?lang=en`), Spanish (`?lang=es`)
+- **V1 Trade Scope:** California commercial floor coatings: Epoxy (`EPX`), Urethane Cement (`UC`), Polished Concrete (`PC`), Sealed Concrete (`SC`)
+- **Service Geography:** Statewide California (Northern California, Central Valley, Southern California); saved searches enforce a minimum 75-mile radius from a ZIP code or city
+- **Fulfillment:** Processed packages unlock instantly; unprocessed orders deliver within 48 hours and never later than 2 days before bid due (unprocessed jobs within 2 days of bid due show as Unavailable; undeliverable orders refund automatically)
+- **Pricing:** Level 0 free browsing (`$0`) + cash tiers (`$150` Small / `$200` Medium / `$275` Large), or 3-month subscription terms (Level 1 `$300/mo` 2 credits, Level 2 `$500/mo` 4 credits, Level 3 `$800/mo` 8 credits; 1 credit unlocks any eligible project size)
 
 ## Key Pages
-- [Home & Capabilities](https://planpanther.pro/): Full overview of PlanPanther's Division 09 estimating workflow, interactive MacBook Sheet A-101 takeoff preview, 3D deliverable package, service area map, and FAQ.
-- [Active Commercial Flooring Projects](https://planpanther.pro/projects): Searchable Northern & Central California commercial flooring plan-room feed filterable by finish code, hub, and keyword.
-- [Start a Project / Intake Sheet](https://planpanther.pro/start): Upload architectural plans (PDF/ZIP up to 250 MB) for a 24–48 hr Division 09 takeoff or request local project sourcing.
-- [Spanish Version (Español)](https://planpanther.pro/?lang=es): Full Spanish localization of all PlanPanther pages and intake tools.
+- [Landing Page](https://planpanther.pro/): Overview of the marketplace model, interactive sample package preview, 6 deliverables, how it works, V1 trade scope, coverage, and common questions.
+- [California Bid Store](https://planpanther.pro/store): Free basic project info with Home discovery showcase, general browse tabs, specific category filters, and free sample bid `#260000`.
+- [Pricing & Subscription Levels](https://planpanther.pro/pricing): Level 0 browsing, Levels 1-3 3-month credit plans, cash size tiers, interactive monthly plan estimator, and billing/credit rules.
+- [Common Questions (FAQ)](https://planpanther.pro/faq): Full FAQ covering PlanPanther, pricing & credits, availability/turnaround, and privacy.
+- [Saved Searches & Subscriber Services](https://planpanther.pro/start): Free Monday 7 AM Pacific digest setup (75+ mile radius) and subscriber-only Process my project / Job-walk plan & proposal previews.
+- [Spanish Storefront (Español)](https://planpanther.pro/?lang=es): Full Spanish localization of public pages.
 
 ## Extended AI Reference
-- [Full Machine-Readable Reference](https://planpanther.pro/llms-full.txt): Complete services catalog, all 9 CSI Division 09 MasterFormat finish scopes, deliverables & file formats, 4-step workflow, regional coverage hubs, and verbatim FAQs.
+- [Full Machine-Readable Reference](https://planpanther.pro/llms-full.txt): Complete v1 marketplace model, 6-part package breakdown, pricing/credit rules, subscriber services, weekly digest rules, and FAQs.

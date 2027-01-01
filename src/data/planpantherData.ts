@@ -82,6 +82,34 @@ export type CoatingScopeCode = 'EPX' | 'UC' | 'PC' | 'SC';
 export type WageType = 'Private' | 'Prevailing wage' | 'Davis-Bacon' | 'Union';
 export type CashTier = 'Small' | 'Medium' | 'Large';
 
+export interface CommercialProjectUnlockedSample {
+  streetAddress: string;
+  owner: string;
+  architect: string;
+  bidInstructions: string;
+  takeoffRows: Array<{
+    area: string;
+    scope: CoatingScopeCode;
+    system: string;
+    sf: number;
+    coveLf: number;
+    jointsLf: number;
+  }>;
+  specNotes: string[];
+  bidders: Array<{
+    company: string;
+    contact: string;
+    email: string;
+    phone: string;
+    status: string;
+  }>;
+  sourceFiles: Array<{
+    name: string;
+    size: string;
+    type: string;
+  }>;
+}
+
 export interface CommercialProjectItem {
   id: string;
   title: string;
@@ -102,8 +130,9 @@ export interface CommercialProjectItem {
   gcCount: number;
   finishes: CoatingScopeCode[];
   processed: boolean;
+  isFree?: boolean;
   cashTier: CashTier;
-  cashPrice: 150 | 200 | 275;
+  cashPrice: 0 | 150 | 200 | 275;
   status: string;
   deliverableSummary: {
     measuredRooms: number;
@@ -112,6 +141,7 @@ export interface CommercialProjectItem {
     specPagesReviewed: number;
     documentCount: number;
   };
+  unlockedSample?: CommercialProjectUnlockedSample;
 }
 
 export const SITE_DATA = siteDataJson;

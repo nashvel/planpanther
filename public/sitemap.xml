@@ -8,34 +8,52 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/?lang=en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/?lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://planpanther.pro/projects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/projects?lang=en" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/projects?lang=es" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/projects" />
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://planpanther.pro/store</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/store?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/store?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/store" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://planpanther.pro/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/pricing?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/pricing?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/pricing" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://planpanther.pro/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/faq?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/faq?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/faq" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://planpanther.pro/start</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/start?lang=en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/start?lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/start" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://planpanther.pro/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/privacy?lang=en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/privacy?lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/privacy" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -44,7 +62,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/terms?lang=en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/terms?lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/terms" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -53,7 +71,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://planpanther.pro/cookies?lang=en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://planpanther.pro/cookies?lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://planpanther.pro/cookies" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

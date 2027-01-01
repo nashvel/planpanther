@@ -177,7 +177,6 @@ html[data-theme="dark"] {
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
-    overflow-x: clip;
   }
 
   button:not(:disabled),
@@ -206,12 +205,6 @@ html[data-theme="dark"] {
 
 .site-footer {
   background-color: var(--background);
-  background-image: radial-gradient(circle, color-mix(in oklch, var(--border) 88%, transparent) 1px, transparent 1.15px);
-  background-size: 18px 18px;
-}
-
-html[data-theme="dark"] .site-footer {
-  background-image: none;
 }
 
 /* Typography utilities from design guide */
@@ -521,23 +514,31 @@ html[data-theme="dark"] .liquid-glass-card::before {
   );
 }
 
-/* Sleek thin scrollbar for liquid glass menus */
+/* Hide scrollbars cleanly across all scroll containers while preserving scroll */
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar,
 .glass-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(11, 18, 26, 0.22) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+
+.no-scrollbar::-webkit-scrollbar,
 .glass-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.glass-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.glass-scroll::-webkit-scrollbar-thumb {
-  background: rgba(11, 18, 26, 0.2);
-  border-radius: 9999px;
-}
-.glass-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(11, 18, 26, 0.34);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .cutout-dark-mask {
@@ -896,6 +897,210 @@ html[data-theme="dark"] .step1-video-scrim {
 
 .animate-panther-hop {
   animation: pantherHop 0.42s ease-out;
+}
+
+/* Routed Store Detail Modal Motion (preserves /store/:code URL with modal feel) */
+@keyframes storeModalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes storeModalBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes storeModalSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes storeModalSheetOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes storeDetailSwap {
+  from {
+    opacity: 0.6;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.store-modal-backdrop {
+  animation: storeModalBackdropIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.store-modal-backdrop-closing {
+  animation: storeModalBackdropOut 180ms ease-in forwards;
+}
+
+.store-modal-sheet {
+  transform-origin: center top;
+  will-change: transform, opacity;
+  animation: storeModalSheetIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.store-modal-sheet-closing {
+  transform-origin: center top;
+  will-change: transform, opacity;
+  animation: storeModalSheetOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.store-detail-swap {
+  animation: storeDetailSwap 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Expanding Command Search Modal Motion (blooms from top-center pill) */
+@keyframes searchModalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes searchModalBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes searchModalEnlarge {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes searchModalShrink {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.86);
+  }
+}
+
+.search-modal-backdrop {
+  animation: searchModalBackdropIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.search-modal-backdrop-closing {
+  animation: searchModalBackdropOut 160ms ease-in forwards;
+}
+
+.search-modal-enlarge {
+  transform-origin: center top;
+  will-change: transform, opacity;
+  animation: searchModalEnlarge 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.search-modal-shrink {
+  transform-origin: center top;
+  will-change: transform, opacity;
+  animation: searchModalShrink 170ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* 21st.dev-style Ranked Store Home Numeral (neutral gray at rest -> glossy blue on card hover) */
+.ranked-bid-numeral {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(3.75rem, 5.2vw, 5.25rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: rgba(15, 23, 42, 0.09);
+  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.08);
+  transition:
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-text-stroke-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+html[data-theme="dark"] .ranked-bid-numeral {
+  color: rgba(248, 250, 252, 0.11);
+  -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.09);
+}
+
+.ranked-bid-card:hover .ranked-bid-numeral,
+.ranked-bid-card:focus-within .ranked-bid-numeral {
+  color: #60A5FA;
+  -webkit-text-stroke: 2px #1D4ED8;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.9),
+    0 2px 10px rgba(37, 99, 235, 0.45),
+    0 6px 22px rgba(0, 113, 182, 0.35);
+  transform: translateX(-3px) scale(1.04);
+}
+
+html[data-theme="dark"] .ranked-bid-card:hover .ranked-bid-numeral,
+html[data-theme="dark"] .ranked-bid-card:focus-within .ranked-bid-numeral {
+  color: #93C5FD;
+  -webkit-text-stroke: 2px #0071B6;
+  text-shadow:
+    0 0 8px rgba(75, 174, 237, 0.65),
+    0 4px 20px rgba(0, 113, 182, 0.55);
+  transform: translateX(-3px) scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ranked-bid-numeral {
+    transition: none;
+  }
+  .ranked-bid-card:hover .ranked-bid-numeral,
+  .ranked-bid-card:focus-within .ranked-bid-numeral {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-modal-backdrop,
+  .store-modal-backdrop-closing,
+  .store-modal-sheet,
+  .store-modal-sheet-closing,
+  .store-detail-swap,
+  .search-modal-backdrop,
+  .search-modal-backdrop-closing,
+  .search-modal-enlarge,
+  .search-modal-shrink {
+    animation: none;
+  }
 }
 
 @keyframes pantherSparkle {

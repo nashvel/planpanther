@@ -1,8 +1,10 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import ClickSpark from './components/ClickSpark';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
+import { StoreHeader } from './components/StoreHeader';
+import { useBodyScrollLock } from './hooks/use-body-scroll-lock';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { ProcessAndFinishes } from './components/ProcessAndFinishes';
@@ -299,6 +301,7 @@ interface RouteState {
   query: string;
   location: string;
   scope: string;
+  tab: string;
   mode: 'sourcing' | 'project' | 'saved-search' | 'services';
   projectTitle: string;
 }
@@ -317,13 +320,15 @@ const KNOWN_ROUTES = new Set<RouteState['pathname']>([
 
 function parseRouteFromWindow(): RouteState {
   const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
-  const projectDetailMatch = rawPath.match(/^\/projects\/(\d{6})$/);
+  const projectDetailMatch = rawPath.match(/^\/(?:projects|store)\/(\d{6})$/);
   let pathname: RouteState['pathname'] = '/404';
   let projectCode: string | undefined;
 
   if (projectDetailMatch) {
     pathname = '/projects/:code';
     projectCode = projectDetailMatch[1];
+  } else if (rawPath === '/store') {
+    pathname = '/projects';
   } else if (KNOWN_ROUTES.has(rawPath as RouteState['pathname'])) {
     pathname = rawPath as RouteState['pathname'];
   }
@@ -342,6 +347,7 @@ function parseRouteFromWindow(): RouteState {
     query: params.get('q') ?? '',
     location: params.get('location') ?? '',
     scope: params.get('scope') ?? '',
+    tab: params.get('tab') ?? '',
     mode,
     projectTitle: params.get('project') ?? '',
   };
@@ -349,7 +355,16 @@ function parseRouteFromWindow(): RouteState {
 
 export default function App() {
   const [route, setRoute] = useState<RouteState>(parseRouteFromWindow);
+  const [storeSearchQuery, setStoreSearchQuery] = useState(() => parseRouteFromWindow().query);
   const [signInOpen, setSignInOpen] = useState(() => parseRouteFromWindow().pathname === '/signin');
+  const [detailClosing, setDetailClosing] = useState(false);
+  const detailScrollRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const isStoreRoute = route.pathname === '/projects' || route.pathname === '/projects/:code';
+  const isStoreDetailRoute = route.pathname === '/projects/:code' && Boolean(route.projectCode);
+
+  useBodyScrollLock(isStoreDetailRoute);
 
   const appendLangParam = useCallback((target: string) => {
     const currentLang = new URLSearchParams(window.location.search).get('lang');
@@ -363,16 +378,33 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setDetailClosing(false);
       const nextRoute = parseRouteFromWindow();
       setRoute(nextRoute);
+      setStoreSearchQuery(nextRoute.query);
       setSignInOpen(nextRoute.pathname === '/signin');
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
   }, []);
 
   const navigate = useCallback(
     (href: string) => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setDetailClosing(false);
+
       if (href.startsWith('#')) {
         setSignInOpen(false);
         const targetId = href.slice(1);
@@ -393,13 +425,54 @@ export default function App() {
         return;
       }
 
+      const prevRoute = parseRouteFromWindow();
       setSignInOpen(false);
       window.history.pushState({}, '', appendLangParam(href));
-      setRoute(parseRouteFromWindow());
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const nextRoute = parseRouteFromWindow();
+      setRoute(nextRoute);
+      setStoreSearchQuery(nextRoute.query);
+
+      const isStoreTransition =
+        (prevRoute.pathname === '/projects' && nextRoute.pathname === '/projects/:code') ||
+        (prevRoute.pathname === '/projects/:code' && nextRoute.pathname === '/projects');
+
+      if (nextRoute.pathname === '/projects/:code') {
+        detailScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (!isStoreTransition) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     },
     [appendLangParam]
   );
+
+  const handleCloseStoreDetail = useCallback(() => {
+    if (detailClosing) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      navigate('/store');
+      return;
+    }
+    setDetailClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      setDetailClosing(false);
+      navigate('/store');
+    }, 180);
+  }, [detailClosing, navigate]);
+
+  useEffect(() => {
+    if (!isStoreDetailRoute || signInOpen || detailClosing) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        handleCloseStoreDetail();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isStoreDetailRoute, signInOpen, detailClosing, handleCloseStoreDetail]);
 
   const handleSearchProjects = useCallback(
     (query: string, location: string) => {
@@ -407,7 +480,7 @@ export default function App() {
       if (query) params.set('q', query);
       if (location) params.set('location', location);
       const qs = params.toString();
-      navigate(qs ? `/projects?${qs}` : '/projects');
+      navigate(qs ? `/store?${qs}` : '/store');
     },
     [navigate]
   );
@@ -434,7 +507,11 @@ export default function App() {
         sparkRadius={28}
         duration={460}
       >
-        <div className="min-h-screen bg-background text-foreground flex flex-col">
+        <div
+          className={`min-h-screen bg-background text-foreground flex flex-col ${
+            isStoreRoute ? 'lg:h-screen lg:overflow-hidden' : ''
+          }`}
+        >
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
@@ -442,10 +519,29 @@ export default function App() {
             Skip to main content
           </a>
 
-          {/* Sticky Header across all pages */}
-          <Navbar currentPath={route.rawPath} onNavigate={navigate} />
+          {/* Dedicated Full-Width Store Header on Store routes; Marketing Navbar elsewhere */}
+          {isStoreRoute ? (
+            <StoreHeader
+              currentPath={route.rawPath}
+              isDetailView={false}
+              shortcutActive={!isStoreDetailRoute}
+              searchValue={storeSearchQuery}
+              onSearchChange={setStoreSearchQuery}
+              onSearchSubmit={(val) => handleSearchProjects(val, route.location)}
+              onNavigate={navigate}
+            />
+          ) : (
+            <Navbar currentPath={route.rawPath} onNavigate={navigate} />
+          )}
 
-          <main id="main-content" tabIndex={-1} className="focus:outline-none flex-1">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            aria-hidden={isStoreDetailRoute || undefined}
+            className={`focus:outline-none flex-1 ${
+              isStoreRoute ? 'lg:min-h-0 lg:overflow-hidden' : ''
+            }`}
+          >
             {route.pathname === '/pricing' ? (
               <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
                 <PricingPage
@@ -455,28 +551,23 @@ export default function App() {
                   onBackHome={() => navigate('/')}
                 />
               </Suspense>
-            ) : route.pathname === '/projects/:code' && route.projectCode ? (
-              <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
-                <ProjectDetailPage
-                  code={route.projectCode}
-                  onBackToProjects={() => navigate('/projects')}
-                  onViewPricing={() => navigate('/pricing')}
-                  onSignIn={() => navigate('/signin')}
-                />
-              </Suspense>
-            ) : route.pathname === '/projects' ? (
+            ) : isStoreRoute ? (
               <Suspense fallback={<div className="min-h-[60vh] bg-background" />}>
                 <ProjectSearchPage
-                  query={route.query}
+                  query={storeSearchQuery}
                   location={route.location}
                   scope={route.scope}
+                  tab={route.tab}
+                  onQueryChange={setStoreSearchQuery}
                   onSearch={handleSearchProjects}
                   onBackHome={() => navigate('/')}
                   onRequestProject={(projectTitle, mode) =>
                     handleStartProject(mode ?? 'project', projectTitle)
                   }
-                  onOpenProject={(code) => navigate(`/projects/${code}`)}
+                  onOpenProject={(code) => navigate(`/store/${code}`)}
                   onSaveSearch={() => navigate('/start?mode=saved-search')}
+                  onViewPricing={() => navigate('/pricing')}
+                  onSignIn={() => navigate('/signin')}
                 />
               </Suspense>
             ) : route.pathname === '/start' ? (
@@ -547,8 +638,56 @@ export default function App() {
             )}
           </main>
 
-          <SiteFooter onNavigate={navigate} />
+          {(route.pathname === '/' || route.pathname === '/signin') && (
+            <SiteFooter onNavigate={navigate} />
+          )}
           <CookieConsentBanner onNavigate={navigate} />
+
+          {/* Routed Modal Layer for /store/:code (keeps /store/:code URL + preserves gallery scroll & filters) */}
+          {isStoreDetailRoute && route.projectCode && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Project ${route.projectCode}`}
+              className="fixed inset-0 z-[60] flex flex-col"
+            >
+              <div
+                aria-hidden="true"
+                className={`absolute inset-0 bg-ink/55 backdrop-blur-xs ${
+                  detailClosing ? 'store-modal-backdrop-closing' : 'store-modal-backdrop'
+                }`}
+              />
+              <div
+                ref={detailScrollRef}
+                className={`no-scrollbar relative z-10 flex-1 overflow-y-auto bg-background shadow-2xl ${
+                  detailClosing ? 'store-modal-sheet-closing' : 'store-modal-sheet'
+                }`}
+              >
+                <StoreHeader
+                  currentPath={route.rawPath}
+                  isDetailView={true}
+                  searchValue={storeSearchQuery}
+                  onSearchChange={setStoreSearchQuery}
+                  onSearchSubmit={(val) => handleSearchProjects(val, route.location)}
+                  onNavigate={navigate}
+                  onCloseDetail={handleCloseStoreDetail}
+                />
+                <Suspense fallback={<div className="min-h-[85vh] bg-background" />}>
+                  <div key={route.projectCode} className="store-detail-swap">
+                    <ProjectDetailPage
+                      code={route.projectCode}
+                      onBackToProjects={handleCloseStoreDetail}
+                      onOpenProject={(nextCode) => navigate(`/store/${nextCode}`)}
+                      onViewPricing={() => navigate('/pricing')}
+                      onSignIn={() => navigate('/signin')}
+                      onSaveSearch={() => navigate('/start?mode=saved-search')}
+                    />
+                  </div>
+                </Suspense>
+              </div>
+            </div>
+          )}
+
           <Suspense fallback={null}>
             <SignInModal
               open={signInOpen || route.pathname === '/signin'}

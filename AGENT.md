@@ -1,120 +1,99 @@
-# AGENT.md — PlanPanther Engineering & Design Rules
+# AGENT.md: PlanPanther Landing Page & Storefront Rules
 
-> Mandatory operating manual for AI coding agents working on **PlanPanther (`planpanther.pro`)** — a commercial floor-coatings & Division 09 bid marketplace (CA launch: epoxy, urethane cement, polished concrete, sealed concrete; architected to expand to additional Division 09 trades). Follow every rule below so all future changes remain visually and architecturally consistent.
+> **Mandatory operating manual for all AI coding agents and new sessions working on PlanPanther (`planpanther.pro`).**
+> Before changing any product copy, pricing, store filters, or routes, read **[docs/LANDING_PAGE_VISION.md](./docs/LANDING_PAGE_VISION.md)** (the canonical landing-page spec distilled from the client's 10-page Product Vision PDF).
 
 ---
 
-## 1. Tech Stack & Commands
+## 1. Repository Scope & Guardrails (Read First)
+
+This repository is the **public marketing landing page and California Bid Storefront preview** only. It is a static React + Vite SPA with bundled preview catalog data (`260000`–`260008`). Live accounts, Stripe billing, My Projects file downloads, Monday 7 AM PT cron emails, Helper queues, Admin CRM, and Data-Import APIs belong to the separate Phase 2 portal/backend.
+
+### Hard Rules: Do Not Break or Invent
+1. **Locked V1 Trade Scope:** California **floor coatings only** (`Epoxy` / `EPX`, `Urethane Cement` / `UC`, `Polished Concrete` / `PC`, `Sealed Concrete` / `SC`). Never market carpet tile, LVT, sheet vinyl, porcelain, hardwood, rubber, terrazzo, or nationwide coverage as live v1 defaults.
+2. **Never Expose Internal Sourcing or Backend Roles:** **NEVER mention "TMC"** publicly anywhere (copy, JSON, HTML, metadata). Never add Helper/Admin screens or Admin CRM directories to the public storefront.
+3. **Never Contradict Client Pricing or Contract Terms:**
+   - Level 0 (`$0` browsing), Level 1 (`$300/mo` · 2 credits · `$900/3-mo` · `$150/proj` · extra `$130`), Level 2 (`$500/mo` · 4 credits · `$1,500/3-mo` · `$125/proj` · extra `$115`), Level 3 (`$800/mo` · 8 credits · `$2,400/3-mo` · `$100/proj` · extra `$100`).
+   - Cash tiers: Small `$150` (`<= 20k SF`), Medium `$200` (`> 20k SF` + multi-scope), Large `$275` (`> 100k SF` + multi-scope), tie-breaker drops one tier down.
+   - **3-month non-cancellable terms** (cancel renewal up to 30 days before renewal). Never write *"no contracts"*, *"cancel anytime"*, or *"24–48 hour turnaround"*.
+   - **V1 credit expiry:** Monthly credits expire at **11:59 PM Pacific** on the last day of the month. Unused credits **do not roll over**, except first-month sign-ups in the **last 10 days of a month** roll over up to **3 unused credits** into month 2. Do **not** advertise quarterly rollover as live in v1.
+   - **Turnaround & 2-day cutoff:** Processed packages download instantly (even inside 2 days of bid due); unprocessed jobs take up to **48 hours** and are blocked (`Unavailable <= 2d`) within 2 days of bid due. Undeliverable orders auto-refund to the credit ledger.
+4. **Protect Free Basic Info Rules on Locked Projects:** Never display exact street addresses, owner/architect names, or GC contact names on locked listings (`260001`–`260008`). Always include *"Other GCs may also be bidding."* Sample bid `#260000` is clearly labeled as a `$0` free sample preview with blurred sign-in gates for high-value fields.
+5. **Honest Sample Data & Placeholders:** Never fabricate real contractor testimonials or real PII. Keep `(Sample)` / `(Muestra)` labels on preview GC contacts/addresses and placeholder markers in `TestimonialsSection.tsx` until verified pilot quotes arrive.
+6. **Zero Em Dashes (`\u2014`):** Do not use em dashes in source code, JSON copy, HTML, CSS comments, or UI strings (R-02 anti-slop rule).
+
+---
+
+## 2. Tech Stack & Required Verification Commands
 
 - **Framework:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Animations & Effects:**
-  - `gsap` + `ScrollTrigger` → `AnimatedContent.tsx` (scroll reveals) & `BlurHighlight.tsx` (key-phrase highlighter reveals)
-  - HTML5 Canvas → `ClickSpark.tsx` (global click burst)
-  - 60fps Pointer-tracked 3D → `RisingInk.tsx` (cursor-reactive 3D letter lift on major display headings)
-  - Interactive 3D Glass Folder → `Folder.jsx` + `Folder.css` (Deliverables package showcase)
-  - CSS Keyframes → `src/index.css` (floating Services backdrop shapes + 5-second interactive hover mini-showcases)
-- **Icons:** **Zero external icon packages.** Never install or import `lucide-react`, Heroicons, or FontAwesome. All icons live as custom solid-filled SVGs (`fill="currentColor"`) in `src/components/Icons.tsx`.
-- **Routing:** Native History API routing in `src/App.tsx` for Phase 1 (`/`, `/pricing`, `/projects`, `/projects/:code`, `/start`, `/signin`, `/privacy`, `/terms`, `/cookies`, `/404`). Router package migration is deferred to Phase 2 (authenticated portal/helper/admin routes).
-- **Brand Config:** Centralize brand name, domain, phone, logos, and launch flags in `src/config/brand.ts` (`BRAND`, `LAUNCH_FLAGS`).
-- **Mobile Scroll Lock:** Keep `src/hooks/use-body-scroll-lock.ts` and use it for mobile drawers (including the `/projects` filter drawer).
+- **3D & Motion:**
+  - `three` (`Panther3DMascot.tsx`) for the interactive 3D panther mascot peeking above the sample package preview
+  - `gsap` + `ScrollTrigger` (`AnimatedContent.tsx`, `BlurHighlight.tsx`)
+  - HTML5 Canvas (`ClickSpark.tsx`) and pointer-reactive headings (`RisingInk.tsx`)
+  - GPU-composited CSS animations (`src/index.css`) for routed detail modals, enlarging command search modal, header hover pill glide, and ranked Store Home hover numerals (all respecting `prefers-reduced-motion: reduce`)
+- **Icons:** **Zero external icon packages.** Never install `lucide-react`, Heroicons, or FontAwesome. All UI icons live in `src/components/Icons.tsx` and Store category micro-outline SVGs (`16x16`, `strokeWidth="1.35"`) live in `src/components/StoreCategoryIcons.tsx`.
+- **Routing:** Native History API routing in `src/App.tsx`:
+  - `/` (Landing page; the **only** route rendering `SiteFooter`)
+  - `/store` and `/projects` (Full-width California Bid Store with dedicated `StoreHeader`, sidebar-free `Home` tab, browse tabs with pinned `Categories` sidebar, and `Services` tab)
+  - `/store/:code` and `/projects/:code` (Full-width routed modal detail view preserving underlying Store scroll & filters)
+  - `/pricing` (Subscription levels, Plan Estimator, cash tiers, `PlanAgreementModal`)
+  - `/faq` (Full 4-topic FAQ page)
+  - `/start` (Saved search >= 75-mi radius + Subscriber Services preview)
+  - `/signin` (`SignInModal` overlay over `/`)
+  - `/privacy`, `/terms`, `/cookies`, `/404`
+- **Brand Config:** Centralize brand name, domain, phone, logos, and `LAUNCH_FLAGS` in `src/config/brand.ts`.
 
-### Verification Commands (Required Before Finishing Any Edit)
+### Required Checks Before Finishing Any Edit
 ```powershell
-npm run lint    # tsc --noEmit (must pass with 0 errors)
-npm run build   # vite build (must succeed cleanly)
+npm run lint    # tsc --noEmit (must exit 0)
+npm run build   # vite build (must exit 0)
 ```
-> Note: `vite.config.ts` pre-bundles `['react', 'react-dom', 'react-dom/client', 'gsap', 'gsap/ScrollTrigger']`. If adding a new runtime package, update `optimizeDeps.include` and restart Vite with `--force` to avoid `504 (Outdated Optimize Dep)`.
 
 ---
 
-## 2. Visual Direction & Design System
+## 3. Design System & Theme Architecture
 
-**Direction:** *"Estimator's drawing set"* — crisp, credible, and built for commercial flooring contractors (never generic "AI SaaS" purple gradients or stock hard-hat photos).
-
-### Color Tokens (`src/index.css` — Always Use CSS Variables / Tailwind Tokens)
-- **Light surfaces:** `--background` (`#F8FAFD`), `--card` (`#FFFFFF`), `--foreground` (`#0B121A`), `--muted-foreground` (`#465463`), `--border` (`#D3DCE4`), `--accent` (`#D7EFFF`)
-- **Primary Brand Accent (Blue):** `--primary` (`#0071B6`) on light surfaces; `--primary-bright` (`#4BAEED`) on dark ink surfaces.
-- **Dark Ink Surfaces (Black/Navy):** `--ink` (`#07101A`), `--ink-surface` (`#0D1926`), `--ink-foreground` (`#F2F6F9`), `--ink-muted` (`#A1B0BD`), `--ink-border` (`#1C2B3B`).
-- **Third Accent (Drafting Highlighter Yellow):**
-  - Light surfaces: `--highlight` (`#FEF08A`) / `--highlight-foreground` (`#0B121A`)
-  - Dark ink surfaces: `--highlight-ink` (`#F4C430` @ 22%) / `--highlight-ink-foreground` (`#FDE68A`)
-  - **Restraint rule:** Use Drafting Highlighter Yellow strictly for `<BlurHighlight />` key phrase marks, the rounded star backdrop behind the MacBook in `TakeoffWorkspace.tsx`, the right floating backdrop shape in `ServicesSection.tsx`, and the subtle `#F4C430` spark in `<ClickSpark />`—never for primary CTA buttons or form fills.
-- **Division 09 Finish Palette:** `--finish-1` (CPT-1 `#1F86CD`), `--finish-2` (LVT-1 `#16BBBC`), `--finish-3` (PT-1 `#E7B643`), `--finish-4` (SV-1 `#E87045`), `--finish-5` (RF-1 `#9F7ED6`), `--finish-6` (EP-1 `#53BE70`). Reserve for takeoff visuals, finish badges, and service showcase accents.
-
-### Typography
-- **Display (`.display`):** `Barlow Condensed` (600, 700), uppercase, tight leading (`0.95`). Wrap all major H1/H2 section headlines in `<RisingInk />`. Never set long body copy in condensed caps.
-- **Body:** `Barlow` (400, 500, 600), `16px` base.
-- **Technical / Eyebrows (`.eyebrow`, `font-mono`):** `IBM Plex Mono` (`0.875rem` / `14px`, `font-weight: 600`, `letter-spacing: 0.12em`, uppercase) with `tabular-nums` for section eyebrows, finish codes (`CPT-1`, `LVT-1`), CSI numbers, SF/LF quantities, sheet numbers (`SHEET A-101`), and phone numbers.
-- **Hand-drawn map notes only:** `Caveat` (600, 700) reserved strictly for the outside hand-sketched annotations on the Northern California coverage map.
-
-### Shape, Icons & Depth
-- **Global radius scale (`src/index.css`):** `--radius-sm: 8px`, `--radius-md: 12px`, `--radius-lg: 20px`, `--radius-xl: 24px`, `--radius-2xl: 28px`. Keep all cards smoothly rounded (`rounded-lg`, `rounded-[22px]`, `rounded-[28px]`).
-- **Shadows:** Reserve `--shadow-sheet` (`shadow-sheet`) for lifted paper/drafting sheets (Hero search bar, Sheet A-101 takeoff card, Service Area map card, Quote form sheet, active Services card).
-- **Icons:** Render custom filled SVGs bare on surfaces—**never** wrap icons in tinted square boxes.
+- **Theme System (CRITICAL):** Dark mode uses **`html[data-theme="dark"]`** CSS custom properties in `src/index.css` (managed by `src/context/ThemeContext.tsx`), **NOT** Tailwind `dark:` classes. Always style surfaces via semantic tokens (`bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`, `text-primary`, `bg-success-surface`, `text-success`, `text-destructive`).
+- **Color Palette (`src/index.css`):**
+  - Primary Brand Blue: `--primary` (`#0071B6` light / `#4BAEED` dark accent)
+  - Success / Free Bid CTA: Use fixed `#047857` (`hover:bg-[#065F46]`) with `#FFFFFF` text for solid green buttons (do not use `bg-success text-white` because `--success` flips to `#4ade80` in dark mode).
+  - Dark Destructive: `--destructive: #f87171` in `html[data-theme="dark"]`.
+  - Global Glass Variables: `--glass-bg`, `--glass-border`, `--glass-blur`, `--glass-saturate` for frosted pills, dropdowns, and `SignInModal` in dark mode.
+  - Brand Logo: Always use `<BrandLogo variant="light" />`; it automatically preserves the blue panther in dark mode via `invert(1) hue-rotate(180deg) saturate(1.15)`.
+- **Typography:** `Geist` (UI/body/headings) + `Geist Mono` (`font-mono`, `tabular-nums` for `#codes`, SF/LF, dates, and pricing) + `Caveat` (hand-drawn map annotations only).
+- **Scrollbars:** Hidden globally via `src/index.css` while preserving full wheel, trackpad, touch, and keyboard scrolling. Never add `overflow-x: clip` to `body` (keep it on `html` only so `position: sticky` works reliably in Chromium).
 
 ---
 
-## 3. Data & Internationalization (i18n) Rules
+## 4. Current Page & Component Map
 
-- **Single source of truth for content:** Never hardcode user-facing copy inside JSX components.
-  - English data: `src/data/data.json`
-  - Spanish data: `src/data/data.es.json`
-  - Shared UI chrome strings & provider: `src/context/LanguageContext.tsx` (`useLanguage()`)
-- **Launch Trade & Geography Scope (`docs/MARKETPLACE_SPEC.md`):**
-  - **Trades:** California floor coatings in v1 (**Epoxy**, **Urethane Cement**, **Polished Concrete**, **Sealed Concrete**), architected to expand to additional CSI Division 09 trades later.
-  - **Geography:** Statewide California coverage (NorCal, Central Valley, SoCal); saved searches enforce a **minimum 75-mile radius** from a ZIP code or city.
-  - **TMC Invites:** Internal sourcing channel only — never branded publicly.
-- **Strict EN/ES parity on public storefront; EN-first on future portal/admin:** Whenever you add or edit public storefront copy (`/`, `/pricing`, `/projects`, `/projects/:code`, `/start`, `/signin`, legal pages) in `src/data/data.json`, you **must** update `src/data/data.es.json` (and `UI_LABELS` in `LanguageContext.tsx`, plus bilingual highlight arrays for any `<BlurHighlight />` usage). Authenticated portal, helper, and admin routes (Phase 2+) are EN-first.
-- **Real local assets (never use external authenticated CDN URLs):**
-  - Brand logo: `public/assets/aistudio/planpanther-logo-transparent.png` (preserve aspect ratio; never recolor).
-  - Spokesperson cutouts: true RGBA transparent PNGs in `public/assets/spokesperson/` (`spokesperson_hero.png`, `spokesperson_steps.png`, `spokesperson_contact.png`). Never use opaque JPEGs with CSS mask hacks.
-  - Service card illustrations: `public/assets/services/service_*.jpg` (1:1 colorful studio backdrops).
-  - Division 09 material swatches: `public/assets/finishes/finish_*.jpg` (9 tactile flooring swatches).
-  - Coverage map: `public/assets/maps/norcal-map.png` (zoom-7 ESRI World Street Map with exact Web Mercator hub coordinates).
+### Marketing Landing Page (`/`)
+- `Navbar.tsx`: Floating frosted header (stays flat at scroll `y = 0`, activates float only after scroll, smooth `.nav-glide-pill` hover pill, opens `ProjectSearchModal`).
+- `Hero.tsx`: Looping estimator-desk video backdrop, interactive `TakeoffWorkspace` sample package preview with `Panther3DMascot` peeking cleanly in front of the top frame, followed by `MarketplaceDifferenceSection.tsx` (4 underlined links + hover-unmute/unhover-mute looping ad video `public/assets/marketplace/marketplace_difference.mp4`, no overlay mute/pause controls).
+- `DeliverablePreview.tsx`: Light/theme-aware `My Projects` interactive browser preview (`6/6` deliverables + 3 CA sample packages) + editorial copy.
+- `ProcessAndFinishes.tsx`: Centered white sheet with left full-bleed continuous looping CA leads video (`public/assets/marketplace/step1_ca_leads.mp4`, no pause button) + 3 stacked step cards (`STEP 02`–`STEP 04`).
+- `ServicesSection.tsx`: Borderless 4-column V1 Launch Trade Scope grid (`EPX`, `UC`, `PC`, `SC`) linking to `/store?scope=...`.
+- `CoverageAndPartner.tsx`: California coverage map + `Common questions` preview linking to `/faq`.
+- `TestimonialsSection.tsx`: Neutral gray 3-column staggered masonry grid with `Show more` toggle, 5 locally saved Unsplash-licensed portraits (`public/assets/testimonials/avatar-1..5.jpg` + `LICENSE.md`), and explicitly labeled placeholder pilot quotes.
+- `FinalCtaFooter.tsx`: Bottom CTA band + tall dot-free Kiro-style `SiteFooter` with 4 expanded bilingual columns + vertical `SOCIAL` icon column (**rendered on `/` only**).
 
----
-
-## 4. Page Structure & Interactive Patterns
-
-### Header (`Navbar.tsx`)
-- Borderless frosted-glass blur (`backdrop-blur-xl` with soft bottom gradient mask), no hard bottom border.
-- Hides smoothly on scroll down (`-translate-y-full`) and glides back on scroll up (`cubic-bezier(0.22,1,0.36,1)`).
-- Action order on desktop: phone link → **Start a project** primary CTA → **`EN | ES` language switcher pinned at the far right edge**.
-
-### Landing Page (`/`)
-1. **`Hero.tsx`:** Uncluttered 55/45 split with `<RisingInk />` H1, `<BlurHighlight />` lead copy, `ProjectSearchBar`, single quiet direct-intake link, spokesperson cutout, and full-width 3-column bottom spec strip, followed by **The Bottleneck** + interactive MacBook Pro `TakeoffWorkspace`.
-2. **`ServicesSection.tsx`:** Full-bleed fanned 5-card carousel over animated **Blue (left) + Drafting Yellow (right)** floating backdrop shapes. Hovering any card plays a 5-second interactive cursor-driven mini-showcase (`ServiceHoverShowcase.tsx`, no zoom animation). Below it sits the **Division 09 Material Scopes** 3×3 editorial swatch card grid with CSI codes and tactile material photos.
-3. **`ProcessAndFinishes.tsx`:** Spokesperson Pose 2 + 4 numbered steps.
-4. **`DeliverablePreview.tsx`:** Dark ink section featuring the interactive 3D glass `<Folder />` (`color="#0071B6"`, `variant="glass"`, `mode="flap"`, `label="DIV 09 PKG"`) synced with the 3 deliverable detail cards + full-width blue overflow-partner callout band.
-5. **`CoverageAndPartner.tsx`:** Real Northern California map with hand-drawn ink callouts floating **outside** the map card + fixed-height FAQ accordion (`min-h-[430px+]` so expanding/collapsing never shifts the page; no phone link under the FAQ intro).
-6. **`FinalCtaFooter.tsx`:** Compact dark ink CTA band with `<RisingInk />`, `<BlurHighlight tone="dark" />`, buttons to `/projects` and `/start`, spokesperson Pose 3, and phone card, plus shared `SiteFooter`.
-
-### Dedicated Pages
-- **`/projects` (`ProjectSearchPage.tsx`):** Live searchable & filterable commercial flooring bid directory (pre-populated from Hero search params).
-- **`/start` (`ProjectIntakePage.tsx`):** Dedicated dark-ink page housing the lifted white `BidRequestModal` Project Intake Sheet.
+### California Bid Store (`/store`, `/store/:code`)
+- `StoreHeader.tsx`: Dedicated full-width sticky header (`Bid Store` / `Custom Services`, centered search pill opening `ProjectSearchModal` on click / `/` / `Cmd+K`, saved searches, EN/ES, Light/Dark, split `Plans | 1 credit` pill, `Sign in` or `×` close detail).
+- `ProjectSearchModal.tsx`: Expanding command search modal (`search-modal-enlarge` / `search-modal-shrink`) with category tabs, discovery suggestions, `#260000` / `@NorCal` shortcuts, and live 4×2 thumbnail grid.
+- `ProjectSearchPage.tsx`: Viewport-locked desktop workspace (`lg:h-screen lg:overflow-hidden`) with 8 general top tabs (`Home`, `All Bids`, `Free Bid`, `Ready Now`, `48-Hr Queue`, `Prevailing & Union`, `Private Commercial`, `Services`), sidebar-free `StoreHomeView` on `Home`, 2-card Subscriber Services view on `Services`, and pinned specific `Categories` sidebar (with `StoreCategoryIcons`) on browse tabs.
+- `StoreHomeView.tsx`: Sidebar-free editorial discovery showcase with ranked `1`–`4` cards (glossy blue hover numerals) and curated horizontal shelves.
+- `ProjectDetailPage.tsx`: Routed modal detail view (`App.tsx` `z-[60]`, preserving Store scroll & filters) featuring the photo `Scope preview` / custom-icon `6 deliverables` File Vault (`PDF`, `PLAN`, `SPEC`, `CSV`, `DOC`, `ZIP`), Free Sample Bid `#260000` blurred sign-in teaser gates, sticky right action rail, and 2×2 `Similar California packages` grid.
 
 ---
 
-## 5. Motion & Accessibility Rules
+## 5. Data & Internationalization (i18n) Rules
 
-- **Scroll reveals:** `<AnimatedContent />` (`distance` 40–70px, `duration` 0.75–0.85s, `once={true}`).
-- **Key-phrase highlights:** `<BlurHighlight />` on lead paragraphs (light yellow on light surfaces, warm amber wash on dark ink).
-- **Display headlines:** `<RisingInk />` on all H1/H2 `.display` section headings (`tone="dark"` on ink sections).
-- **Global click feedback:** App root wrapped in `<ClickSpark sparkColor={['#0071B6', '#4BAEED', '#F4C430']} />`.
-- **Accessibility:** Every animation **must** respect `prefers-reduced-motion: reduce`. Preserve visible `focus-visible` rings, semantic landmarks (`header`, `main`, `nav`, `footer`, one `h1` per view), and `aria-live="polite"` on interactive readouts.
-
----
-
-## 6. Pre-Ship Checklist
-
-- [ ] No hardcoded copy in JSX; `data.json` and `data.es.json` keys match 1:1.
-- [ ] Zero external icon imports; all icons come from `src/components/Icons.tsx` and render bare (no tinted boxes).
-- [ ] Blue (`#0071B6`) + Ink Black (`#07101A`) + Drafting Yellow (`--highlight`) palette respected consistently.
-- [ ] All interactive flows work in both `EN` and `ES` across `/`, `/projects`, and `/start`.
-- [ ] `npm run lint` (`tsc --noEmit`) passes with 0 errors and `npm run build` succeeds cleanly.
+- **Strict EN/ES Parity:** Every public copy change in `src/data/data.json` must be mirrored 1:1 in `src/data/data.es.json` (and shared labels in `src/context/LanguageContext.tsx`).
+- **Local Assets Only:** Never link external authenticated CDN URLs or unverified external images. All media lives in `public/assets/`.
 
 <!-- antislop:start -->
-## 7. Anti-Slop Filter (`antislop` v4.1.10)
+## 6. Anti-Slop Filter (`antislop` v4.1.10)
 
-For any task that generates, edits, or reviews UI, web pages, user-facing copy, or code comments, read `.agents/skills/antislop/SKILL.md` (and load `.agents/skills/antislop-ui/SKILL.md`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, or `antislop-pixel` as needed) alongside the PlanPanther design direction above. Follow its Two Usage Modes (`during` vs. `after` audit) and Delivery Gate.
+For any task that generates, edits, or reviews UI, web pages, user-facing copy, or code comments, read `.agents/skills/antislop/SKILL.md` (and load `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`, or `antislop-pixel` as needed) alongside the PlanPanther rules above. Follow its Two Usage Modes (`during` vs. `after` audit) and Delivery Gate.
 <!-- antislop:end -->
