@@ -268,7 +268,7 @@ export function ProjectDetailPage({
   const unlockedSample = project.unlockedSample;
   const isUnavailable = !project.processed && project.daysUntilDue <= 2;
   const heroImage =
-    PROJECT_THUMBNAILS[project.id] ?? '/assets/marketplace/scope_cold_storage_epoxy.jpg';
+    PROJECT_THUMBNAILS[project.id] ?? '/assets/store/projects/project-260001.jpg';
 
   const statusConfig = isFree
     ? {
@@ -1778,7 +1778,7 @@ export function ProjectDetailPage({
                 {similarProjects.map((item) => {
                   const thumb =
                     PROJECT_THUMBNAILS[item.id] ??
-                    '/assets/marketplace/scope_cold_storage_epoxy.jpg';
+                    '/assets/store/projects/project-260001.jpg';
                   return (
                     <button
                       key={item.id}

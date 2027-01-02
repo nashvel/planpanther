@@ -377,6 +377,7 @@ export default function App() {
 
   const isStoreRoute = route.pathname === '/projects' || route.pathname === '/projects/:code';
   const isStoreDetailRoute = route.pathname === '/projects/:code' && Boolean(route.projectCode);
+  const isLandingPage = route.pathname === '/' || route.pathname === '/signin';
 
   useBodyScrollLock(isStoreDetailRoute);
 
@@ -592,7 +593,11 @@ export default function App() {
             tabIndex={-1}
             aria-hidden={isStoreDetailRoute || undefined}
             className={`focus:outline-none flex-1 ${
-              isStoreRoute ? 'lg:min-h-0 lg:overflow-hidden' : ''
+              isStoreRoute
+                ? 'lg:min-h-0 lg:overflow-hidden'
+                : isLandingPage
+                  ? 'relative z-10 bg-background'
+                  : ''
             }`}
           >
             {route.pathname === '/pricing' ? (
@@ -684,6 +689,8 @@ export default function App() {
                 <TestimonialsSection />
                 <FinalCtaFooter
                   onBrowseProjects={() => navigate('/projects')}
+                  onOpenFreeBid={() => navigate('/store/260000')}
+                  onSaveSearch={() => navigate('/start?mode=saved-search')}
                   onViewPricing={() => navigate('/pricing')}
                 />
                 <LandingSectionRail />
@@ -692,9 +699,7 @@ export default function App() {
             )}
           </main>
 
-          {(route.pathname === '/' || route.pathname === '/signin') && (
-            <SiteFooter onNavigate={navigate} />
-          )}
+          {isLandingPage && <SiteFooter onNavigate={navigate} revealBehind />}
           <CookieConsentBanner onNavigate={navigate} />
 
           {/* Card-Origin Enlarging Product Preview Modal (sits cleanly below the transformed StoreHeader) */}

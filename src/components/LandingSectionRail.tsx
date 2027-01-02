@@ -9,20 +9,22 @@ interface SectionEntry {
 }
 
 const LANDING_SECTIONS: SectionEntry[] = [
-  { id: 'marketplace-difference', index: '01', en: 'Marketplace difference', es: 'Diferencia' },
-  { id: 'deliverables', index: '02', en: 'What you unlock', es: 'Lo que desbloqueas' },
-  { id: 'how-it-works', index: '03', en: 'How it works', es: 'Cómo funciona' },
-  { id: 'services', index: '04', en: 'Trade scope', es: 'Alcance V1' },
-  { id: 'service-area', index: '05', en: 'CA coverage', es: 'Cobertura CA' },
-  { id: 'faq', index: '06', en: 'FAQ', es: 'Dudas' },
-  { id: 'testimonials', index: '07', en: 'Feedback', es: 'Opiniones' },
-  { id: 'start', index: '08', en: 'Saved search', es: 'Alertas' },
+  { id: 'what-is-planpanther', index: '01', en: 'What is Plan Panther?', es: '¿Qué es Plan Panther?' },
+  { id: 'why-california-coatings', index: '02', en: 'Why Plan Panther?', es: '¿Por qué Plan Panther?' },
+  { id: 'marketplace-difference', index: '03', en: 'Marketplace difference', es: 'Diferencia' },
+  { id: 'deliverables', index: '04', en: 'What you unlock', es: 'Lo que desbloqueas' },
+  { id: 'how-it-works', index: '05', en: 'How it works', es: 'Cómo funciona' },
+  { id: 'services', index: '06', en: 'Services & scope', es: 'Servicios' },
+  { id: 'service-area', index: '07', en: 'CA coverage', es: 'Cobertura CA' },
+  { id: 'faq', index: '08', en: 'FAQ', es: 'Dudas' },
+  { id: 'testimonials', index: '09', en: 'Feedback', es: 'Opiniones' },
+  { id: 'start', index: '10', en: 'Saved search', es: 'Alertas' },
 ];
 
 export function LandingSectionRail() {
   const { lang } = useLanguage();
   const isEs = lang === 'es';
-  const [activeId, setActiveId] = useState<string>('marketplace-difference');
+  const [activeId, setActiveId] = useState<string>('what-is-planpanther');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -82,15 +84,6 @@ export function LandingSectionRail() {
             >
               <span className="max-w-0 overflow-hidden whitespace-nowrap text-[11.5px] opacity-0 transition-all duration-200 group-hover/rail:max-w-[156px] group-hover/rail:opacity-100 group-focus-within/rail:max-w-[156px] group-focus-within/rail:opacity-100">
                 {isEs ? sec.es : sec.en}
-              </span>
-              <span
-                className={`font-mono text-[10px] tabular-nums transition-opacity duration-150 ${
-                  isActive
-                    ? 'opacity-100 text-primary font-bold'
-                    : 'opacity-0 group-hover/rail:opacity-80 group-focus-within/rail:opacity-80'
-                }`}
-              >
-                {sec.index}
               </span>
               <span
                 aria-hidden="true"

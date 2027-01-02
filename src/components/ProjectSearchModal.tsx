@@ -426,7 +426,7 @@ export function ProjectSearchModal({
                 {gridProjects.map((project) => {
                   const thumb =
                     PROJECT_THUMBNAILS[project.id] ??
-                    '/assets/marketplace/scope_cold_storage_epoxy.jpg';
+                    '/assets/store/projects/project-260001.jpg';
                   return (
                     <button
                       key={project.id}

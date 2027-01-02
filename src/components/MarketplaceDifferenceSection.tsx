@@ -7,7 +7,6 @@ import {
   RulerIcon,
 } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -136,26 +135,12 @@ export function MarketplaceDifferenceSection({
             className="lg:col-span-5 flex flex-col items-start"
           >
             <SectionTitle
-              index="01"
+              index="03"
               sectionId="marketplace-difference"
+              headingId="bottleneck-heading"
               label={isEs ? 'La diferencia del marketplace' : 'The marketplace difference'}
-              className="mb-4"
             />
-            <h2
-              id="bottleneck-heading"
-              className="text-[32px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground text-balance"
-            >
-              <RisingInk
-                text={
-                  isEs
-                    ? 'Deja de pagar por listados sin medir'
-                    : 'Stop paying for unmeasured listings'
-                }
-                maxLift={7}
-                radius={120}
-              />
-            </h2>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-muted-foreground max-w-[430px] text-pretty">
+            <p className="mt-5 text-[15.5px] leading-relaxed text-muted-foreground max-w-[430px] text-pretty">
               {isEs
                 ? 'PlanPanther publica leads gratis de recubrimientos en California y entrega paquetes medidos listos para cotizar.'
                 : 'PlanPanther publishes free California floor-coatings leads up front and delivers measured packages ready to price.'}

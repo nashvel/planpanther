@@ -229,6 +229,70 @@ html[data-theme="dark"] {
   background-color: var(--background);
 }
 
+.site-footer-reveal {
+  position: relative;
+  z-index: 0;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  .site-footer-reveal {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+
+.start-reveal-stage {
+  background-color: #0068aa;
+  clip-path: inset(
+    0
+    calc((1 - var(--start-expand, 1)) * 3.5%)
+    0
+    calc((1 - var(--start-expand, 1)) * 3.5%)
+    round 28px
+  );
+  will-change: clip-path;
+}
+
+html[data-theme="dark"] .start-reveal-stage {
+  background-color: #0b4b7c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 640px) {
+  .start-reveal-stage {
+    clip-path: inset(
+      0
+      calc((1 - var(--start-expand, 1)) * 12%)
+      0
+      calc((1 - var(--start-expand, 1)) * 12%)
+      round calc(40px - var(--start-expand, 1) * 8px)
+    );
+  }
+}
+
+.start-reveal-copy {
+  transform: translate3d(0, calc((1 - var(--start-expand, 1)) * 16px), 0);
+  will-change: transform;
+}
+
+.start-reveal-mark {
+  transform: translate3d(0, calc((1 - var(--start-expand, 1)) * 44px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-reveal-stage {
+    clip-path: inset(0 0 0 0 round 32px);
+    will-change: auto;
+  }
+  .start-reveal-copy,
+  .start-reveal-mark {
+    transform: none;
+    will-change: auto;
+  }
+}
+
 /* Typography utilities from design guide */
 .display {
   font-family: var(--font-display);

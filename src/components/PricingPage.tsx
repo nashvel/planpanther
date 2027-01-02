@@ -266,14 +266,9 @@ export function PricingPage({
               <div>
                 <SectionTitle
                   sectionId="plan-calculator"
+                  headingId="calculator-heading"
                   label={isEs ? 'Estimador de plan' : 'Plan estimator'}
                 />
-                <h2
-                  id="calculator-heading"
-                  className="mt-2.5 text-[28px] sm:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-foreground"
-                >
-                  {isEs ? 'Compara efectivo vs. suscripción.' : 'Compare cash vs. subscription.'}
-                </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground max-w-xl">
                   {isEs
                     ? 'Calcula tu gasto mensual estimado según cuántos proyectos cotizas en California y su alcance típico.'

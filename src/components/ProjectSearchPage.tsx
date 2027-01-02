@@ -1078,8 +1078,6 @@ export function ProjectSearchPage({
             projects={projects}
             lang={lang}
             pricingView={pricingView}
-            bannerVisible={bannerVisible}
-            onDismissBanner={() => setBannerVisible(false)}
             onOpenProject={(code) => onOpenProject?.(code)}
             onSelectTab={handleSelectGeneralTab}
             onSelectScope={handleSelectScopeFromHome}
@@ -1311,21 +1309,21 @@ export function ProjectSearchPage({
                       aria-hidden="true"
                     >
                       <img
-                        src="/assets/marketplace/scope_cold_storage_epoxy.jpg"
+                        src="/assets/store/projects/project-260001.jpg"
                         alt=""
                         width={28}
                         height={28}
                         className="size-7 rounded-full border-2 border-card object-cover"
                       />
                       <img
-                        src="/assets/marketplace/scope_brewery_urethane.jpg"
+                        src="/assets/store/projects/project-260002.jpg"
                         alt=""
                         width={28}
                         height={28}
                         className="size-7 rounded-full border-2 border-card object-cover"
                       />
                       <img
-                        src="/assets/marketplace/scope_warehouse_polished.jpg"
+                        src="/assets/store/projects/project-260005.jpg"
                         alt=""
                         width={28}
                         height={28}

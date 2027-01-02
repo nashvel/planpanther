@@ -28,8 +28,6 @@ interface StoreHomeViewProps {
   projects: CommercialProjectItem[];
   lang: 'en' | 'es';
   pricingView: StorePricingView;
-  bannerVisible: boolean;
-  onDismissBanner: () => void;
   onOpenProject: (code: string) => void;
   onSelectTab: (tab: StoreGeneralTab) => void;
   onSelectScope: (scope: CoatingScopeCode) => void;
@@ -165,7 +163,7 @@ export function StoreHomeView({
             const saved = isBookmarked(project.id);
             const thumb =
               PROJECT_THUMBNAILS[project.id] ??
-              '/assets/marketplace/scope_cold_storage_epoxy.jpg';
+              '/assets/store/projects/project-260001.jpg';
 
             return (
               <article key={project.id} className="group flex flex-col gap-2.5">
@@ -350,7 +348,7 @@ export function StoreHomeView({
             const saved = isBookmarked(project.id);
             const thumb =
               PROJECT_THUMBNAILS[project.id] ??
-              '/assets/marketplace/scope_cold_storage_epoxy.jpg';
+              '/assets/store/projects/project-260001.jpg';
 
             return (
               <article
@@ -506,21 +504,21 @@ export function StoreHomeView({
             <div className="flex items-center gap-3">
               <div className="flex items-center -space-x-2 shrink-0" aria-hidden="true">
                 <img
-                  src="/assets/marketplace/scope_cold_storage_epoxy.jpg"
+                  src="/assets/store/projects/project-260001.jpg"
                   alt=""
                   width={32}
                   height={32}
                   className="size-8 rounded-full border-2 border-card object-cover"
                 />
                 <img
-                  src="/assets/marketplace/scope_brewery_urethane.jpg"
+                  src="/assets/store/projects/project-260002.jpg"
                   alt=""
                   width={32}
                   height={32}
                   className="size-8 rounded-full border-2 border-card object-cover"
                 />
                 <img
-                  src="/assets/marketplace/scope_warehouse_polished.jpg"
+                  src="/assets/store/projects/project-260005.jpg"
                   alt=""
                   width={32}
                   height={32}

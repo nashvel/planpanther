@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { MapPinIcon, PlusIcon } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import type { ServiceHub } from '../data/planpantherData';
@@ -45,17 +44,12 @@ export function CoverageAndPartner({ onBrowseAllFaqs }: CoverageAndPartnerProps)
             >
               <div>
                 <SectionTitle
-                  index="05"
+                  index="07"
                   sectionId="service-area"
+                  headingId="service-area-heading"
                   label={serviceAreaSection.eyebrow}
-                  className="mb-3.5"
+                  className="mb-4"
                 />
-                <h2
-                  id="service-area-heading"
-                  className="display text-4xl sm:text-5xl md:text-[52px] text-foreground mb-4"
-                >
-                  <RisingInk text={serviceAreaSection.headline} maxLift={10} radius={130} />
-                </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
                   {serviceAreaSection.description}
                 </p>
@@ -498,22 +492,12 @@ export function CoverageAndPartner({ onBrowseAllFaqs }: CoverageAndPartnerProps)
           >
             <div className="text-center mb-10">
               <SectionTitle
-                index="06"
+                index="08"
                 sectionId="faq"
+                headingId="faq-heading"
                 align="center"
-                label={isEs ? 'Dudas frecuentes' : 'FAQ'}
-                className="mb-4"
+                label={isEs ? 'Preguntas frecuentes' : 'Common questions'}
               />
-              <h2
-                id="faq-heading"
-                className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.025em] text-foreground"
-              >
-                <RisingInk
-                  text={isEs ? 'Preguntas frecuentes' : 'Common questions'}
-                  maxLift={7}
-                  radius={120}
-                />
-              </h2>
             </div>
 
             <div className="divide-y divide-border border-b border-border">

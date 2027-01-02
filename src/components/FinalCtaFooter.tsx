@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import {
-  ArrowRightIcon,
   ChevronDownIcon,
+  FileTextIcon,
   GlobeIcon,
   MonitorIcon,
   MoonIcon,
+  RadarIcon,
   SearchIcon,
   SunIcon,
 } from './Icons';
 import { BrandLogo } from './BrandLogo';
-import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
-import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme, type ThemePreference } from '../context/ThemeContext';
 import { openCookieSettings } from '../lib/consent';
@@ -19,104 +17,163 @@ import { BRAND } from '../config/brand';
 
 interface FinalCtaFooterProps {
   onBrowseProjects: () => void;
+  onOpenFreeBid: () => void;
+  onSaveSearch: () => void;
   onViewPricing: () => void;
 }
 
-export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFooterProps) {
-  const { lang, data, ui } = useLanguage();
-  const { startSection, site } = data;
+export function FinalCtaFooter({
+  onBrowseProjects,
+  onOpenFreeBid,
+  onSaveSearch,
+  onViewPricing,
+}: FinalCtaFooterProps) {
+  const { lang } = useLanguage();
+  const isEs = lang === 'es';
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      stage.style.setProperty('--start-expand', '1');
+      return;
+    }
+
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const startY = vh * 0.92;
+      const endY = vh * 0.2;
+      const raw = (startY - rect.top) / Math.max(1, startY - endY);
+      const clamped = Math.min(1, Math.max(0, raw));
+      const eased = 1 - Math.pow(1 - clamped, 2.2);
+      stage.style.setProperty('--start-expand', eased.toFixed(4));
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="start"
       aria-labelledby="start-heading"
-      className="bg-card text-foreground border-t border-border py-16 lg:py-20 scroll-mt-16"
+      className="bg-background pt-14 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 px-4 sm:px-6 lg:px-10 scroll-mt-16"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Copy + Dual Page CTAs + Phone Card */}
-          <AnimatedContent
-            distance={50}
-            duration={0.75}
-            stagger={0.08}
-            threshold={0.12}
-            className="lg:col-span-7 flex flex-col gap-6"
+      <div
+        ref={stageRef}
+        className="start-reveal-stage mx-auto w-full max-w-[1440px] min-h-[460px] sm:min-h-[530px] lg:min-h-[580px] flex flex-col items-center justify-between text-center px-6 sm:px-12 pt-14 sm:pt-20 lg:pt-24 pb-0 text-white overflow-hidden"
+      >
+        <div className="start-reveal-copy mx-auto flex w-full max-w-3xl flex-col items-center">
+          <h2
+            id="start-heading"
+            className="text-[2.1rem] sm:text-[3.1rem] lg:text-[3.75rem] font-bold tracking-[-0.035em] leading-[1.06] text-white text-balance"
           >
-            <div>
-              <SectionTitle
-                index="08"
-                sectionId="start"
-                label={startSection.eyebrow}
-                className="mb-3.5"
-              />
-              <h2
-                id="start-heading"
-                className="display text-4xl sm:text-5xl md:text-[56px] text-foreground mb-4"
-              >
-                <RisingInk text={startSection.headline} maxLift={11} radius={135} />
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl text-pretty">
-                {startSection.description}
-              </p>
-            </div>
+            {isEs ? (
+              <>
+                Cotiza más obras de
+                <br />
+                recubrimientos en CA
+              </>
+            ) : (
+              <>
+                Bid more California
+                <br />
+                coatings jobs faster
+              </>
+            )}
+          </h2>
 
-            <div className="flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={onBrowseProjects}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-foreground text-background text-[15px] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
-              >
-                <SearchIcon className="size-4" aria-hidden="true" />
-                <span>{ui.browseActiveProjects}</span>
-              </button>
+          <p className="mt-4 sm:mt-5 max-w-xl text-[15.5px] sm:text-[18px] font-medium leading-relaxed text-white/90 text-pretty">
+            {isEs
+              ? 'Explora leads gratis en California. Desbloquea paquetes medidos solo cuando cotices.'
+              : 'Start with free California floor-coatings leads. Unlock measured packages only when you bid.'}
+          </p>
 
-              <button
-                type="button"
-                onClick={onViewPricing}
-                className="glass-button inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-foreground text-[15px] font-semibold hover:text-primary whitespace-nowrap"
-              >
-                <span>{ui.viewPricing}</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
-              </button>
-            </div>
+          <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onBrowseProjects}
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#0B121A] shadow-[0_2px_10px_rgba(7,16,26,0.14)] transition-all duration-150 hover:bg-[#F1F6FA] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer whitespace-nowrap"
+            >
+              <SearchIcon className="size-4 text-[#0068AA]" aria-hidden="true" />
+              <span>{isEs ? 'Explorar Tienda CA' : 'Browse CA Store'}</span>
+            </button>
 
-            <div className="bg-background border border-border rounded-2xl p-6 sm:p-7 max-w-md flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <span className="eyebrow text-muted-foreground">
-                  {startSection.phoneCard.eyebrow}
-                </span>
-                <span className="eyebrow text-primary">
-                  {startSection.phoneCard.badge}
-                </span>
-              </div>
-              <a
-                href={BRAND.phoneHref}
-                className="display text-4xl sm:text-5xl text-primary hover:text-foreground transition-colors tabular-nums"
-              >
-                {BRAND.phoneDisplay}
-              </a>
-              <p className="text-sm text-muted-foreground">{site.deskHours}</p>
-            </div>
-          </AnimatedContent>
+            <button
+              type="button"
+              onClick={onOpenFreeBid}
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#0B121A] shadow-[0_2px_10px_rgba(7,16,26,0.14)] transition-all duration-150 hover:bg-[#F1F6FA] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer whitespace-nowrap"
+            >
+              <FileTextIcon className="size-4 text-[#0068AA]" aria-hidden="true" />
+              <span>{isEs ? 'Ver Licitación Gratis #260000' : 'Open Free Bid #260000'}</span>
+            </button>
 
-          {/* Right Column: Cutout Estimator Model (Pose 3 on white surface) */}
-          <AnimatedContent
-            distance={60}
-            duration={0.85}
-            delay={0.12}
-            threshold={0.12}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-          >
-            <img
-              src={startSection.spokesperson.src}
-              alt={startSection.spokesperson.alt}
-              width={startSection.spokesperson.width}
-              height={startSection.spokesperson.height}
-              loading="lazy"
-              decoding="async"
-              className="w-full max-w-[340px] h-auto block select-none"
-            />
-          </AnimatedContent>
+            <button
+              type="button"
+              onClick={onSaveSearch}
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#0B121A] shadow-[0_2px_10px_rgba(7,16,26,0.14)] transition-all duration-150 hover:bg-[#F1F6FA] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer whitespace-nowrap"
+            >
+              <RadarIcon className="size-4 text-[#0068AA]" aria-hidden="true" />
+              <span>{isEs ? 'Alertas 75+ Millas' : 'Save 75+ mi Alerts'}</span>
+            </button>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[13.5px] font-medium text-white/85">
+            <button
+              type="button"
+              onClick={onViewPricing}
+              className="underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+            >
+              {isEs ? 'Comparar planes de créditos' : 'Compare credit plans'}
+            </button>
+            <span aria-hidden="true" className="text-white/45">
+              /
+            </span>
+            <a
+              href={BRAND.phoneHref}
+              className="tabular-nums underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {isEs ? 'Mesa de soporte:' : 'Support desk:'} {BRAND.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        {/* Minimal Official PlanPanther Silhouette Peeking From Bottom Edge */}
+        <div
+          aria-hidden="true"
+          className="start-reveal-mark mt-10 sm:mt-12 flex items-end justify-center pointer-events-none select-none"
+        >
+          <img
+            src="/apple-touch-icon.png"
+            alt=""
+            width={180}
+            height={180}
+            loading="lazy"
+            decoding="async"
+            className="h-[88px] sm:h-[112px] lg:h-[126px] w-auto object-contain object-bottom brightness-0 invert opacity-95 -mb-2 sm:-mb-3"
+          />
         </div>
       </div>
     </section>
@@ -125,9 +182,10 @@ export function FinalCtaFooter({ onBrowseProjects, onViewPricing }: FinalCtaFoot
 
 interface SiteFooterProps {
   onNavigate: (path: string) => void;
+  revealBehind?: boolean;
 }
 
-export function SiteFooter({ onNavigate }: SiteFooterProps) {
+export function SiteFooter({ onNavigate, revealBehind = false }: SiteFooterProps) {
   const { lang, setLang, data } = useLanguage();
   const { preference, setPreference } = useTheme();
   const { site } = data;
@@ -216,8 +274,12 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
   ];
 
   return (
-    <footer className="site-footer border-t border-border">
-      <div className="mx-auto w-full max-w-[1380px] px-6 sm:px-10 lg:px-14 pt-16 pb-10 lg:pt-24 lg:pb-12">
+    <footer
+      className={`site-footer ${
+        revealBehind ? 'site-footer-reveal' : 'border-t border-border'
+      }`}
+    >
+      <div className="mx-auto w-full max-w-[1380px] px-6 sm:px-10 lg:px-14 pt-14 pb-9 lg:pt-20 lg:pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(200px,0.9fr)_minmax(0,2.4fr)] gap-14 lg:gap-16 items-start">
           <a
             href="/"
@@ -274,7 +336,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="mt-20 lg:mt-32 pt-6 border-t border-border flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[13.5px] text-muted-foreground">
+        <div className="mt-16 lg:mt-20 pt-6 border-t border-border flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[13.5px] text-muted-foreground">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
             <a
               href="/"

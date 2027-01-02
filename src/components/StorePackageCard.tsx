@@ -15,15 +15,15 @@ export const STORE_SCOPE_META: Record<
 };
 
 export const PROJECT_THUMBNAILS: Record<string, string> = {
-  '260000': '/assets/services/service_cutsheets.webp',
-  '260001': '/assets/marketplace/scope_cold_storage_epoxy.jpg',
-  '260002': '/assets/marketplace/scope_brewery_urethane.jpg',
-  '260003': '/assets/finishes/finish_epoxy.jpg',
-  '260004': '/assets/services/service_takeoffs.webp',
-  '260005': '/assets/marketplace/scope_warehouse_polished.jpg',
-  '260006': '/assets/finishes/finish_terrazzo.jpg',
-  '260007': '/assets/finishes/finish_porcelain.jpg',
-  '260008': '/assets/finishes/finish_sheet_vinyl.jpg',
+  '260000': '/assets/store/projects/project-260000.jpg',
+  '260001': '/assets/store/projects/project-260001.jpg',
+  '260002': '/assets/store/projects/project-260002.jpg',
+  '260003': '/assets/store/projects/project-260003.jpg',
+  '260004': '/assets/store/projects/project-260004.jpg',
+  '260005': '/assets/store/projects/project-260005.jpg',
+  '260006': '/assets/store/projects/project-260006.jpg',
+  '260007': '/assets/store/projects/project-260007.jpg',
+  '260008': '/assets/store/projects/project-260008.jpg',
 };
 
 function formatCompactSf(sf: number): string {
@@ -52,7 +52,7 @@ export function StorePackageCard({
   const saved = isBookmarked(project.id);
   const isUnavailable = !project.processed && project.daysUntilDue <= 2;
   const thumbnail =
-    PROJECT_THUMBNAILS[project.id] ?? '/assets/marketplace/scope_cold_storage_epoxy.jpg';
+    PROJECT_THUMBNAILS[project.id] ?? '/assets/store/projects/project-260001.jpg';
 
   const isFree = Boolean(project.isFree);
   const statusConfig = isFree

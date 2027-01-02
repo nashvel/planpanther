@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRightIcon, FileTextIcon, SearchIcon } from './Icons';
-import { ProductShowcase } from './ProductShowcase';
+// import { ProductShowcase } from './ProductShowcase';
+import { OverviewAndWhySection } from './OverviewAndWhySection';
 import { MarketplaceDifferenceSection } from './MarketplaceDifferenceSection';
 import AnimatedContent from './AnimatedContent';
 import { useLanguage } from '../context/LanguageContext';
@@ -68,8 +69,8 @@ export function Hero({
         aria-labelledby="hero-heading"
         className="bg-background overflow-x-clip -mt-[4.5rem]"
       >
-        <div className="relative lg:h-[min(calc(74vh+6rem),776px)]">
-          <div className="hero-video-stage relative isolate overflow-hidden rounded-b-[28px] lg:absolute lg:inset-0 lg:rounded-b-[48px]">
+        <div className="relative lg:h-[min(74vh,680px)]">
+          <div className="hero-video-stage relative isolate overflow-hidden lg:absolute lg:inset-0">
             <video
               ref={copyVideoRef}
               className="hero-video-media block aspect-video w-full object-cover object-[center_35%] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto"
@@ -172,7 +173,13 @@ export function Hero({
         </div>
       </section>
 
-      <ProductShowcase onOpenProject={onOpenProject} />
+      {/* <ProductShowcase onOpenProject={onOpenProject} /> */}
+
+      <OverviewAndWhySection
+        onBrowseProjects={onBrowseProjects}
+        onViewPricing={() => (onViewPricing ? onViewPricing() : onNavigate('/pricing'))}
+        onOpenProject={onOpenProject}
+      />
 
       <MarketplaceDifferenceSection
         onOpenProject={onOpenProject}

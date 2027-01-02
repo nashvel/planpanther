@@ -10,7 +10,6 @@ import {
   UsersIcon,
 } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import type { CoatingScopeCode, CommercialProjectItem } from '../data/planpantherData';
@@ -1061,26 +1060,12 @@ export function DeliverablePreview({
             className="flex flex-col items-start"
           >
             <SectionTitle
-              index="02"
+              index="04"
               sectionId="deliverables"
+              headingId="deliverables-heading"
               label={isEs ? 'Lo que desbloqueas' : 'What you unlock'}
-              className="mb-4"
             />
-            <h2
-              id="deliverables-heading"
-              className="text-[32px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground text-balance"
-            >
-              <RisingInk
-                text={
-                  isEs
-                    ? 'Seis entregables. Acceso permanente.'
-                    : 'Six deliverables. Permanent access.'
-                }
-                maxLift={7}
-                radius={120}
-              />
-            </h2>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-muted-foreground max-w-[440px] text-pretty">
+            <p className="mt-5 text-[15.5px] leading-relaxed text-muted-foreground max-w-[440px] text-pretty">
               <span className="text-foreground underline underline-offset-4 decoration-foreground/35">
                 {isEs ? 'Mis Proyectos' : 'My Projects'}
               </span>{' '}

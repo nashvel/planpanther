@@ -7,7 +7,6 @@ import {
   RulerIcon,
 } from './Icons';
 import AnimatedContent from './AnimatedContent';
-import RisingInk from './RisingInk';
 import { SectionTitle } from './SectionTitle';
 import { useLanguage } from '../context/LanguageContext';
 import type { FinishChipItem } from '../data/planpantherData';
@@ -146,26 +145,11 @@ export function ServicesSection({
           className="max-w-2xl"
         >
           <SectionTitle
-            index="04"
+            index="06"
             sectionId="services"
+            headingId="services-heading"
             label={servicesSection.eyebrow}
-            className="mb-5"
           />
-
-          <h2
-            id="services-heading"
-            className="text-[36px] sm:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-foreground text-balance"
-          >
-            <RisingInk
-              text={
-                isEs
-                  ? 'Lo que podemos hacer por ti.'
-                  : 'What we can do for you.'
-              }
-              maxLift={7}
-              radius={120}
-            />
-          </h2>
 
           <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-muted-foreground text-pretty">
             {isEs
