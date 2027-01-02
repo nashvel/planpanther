@@ -146,7 +146,7 @@
             "links": [
               { "label": "Preguntas", "href": "/faq" },
               { "label": "Cómo funciona", "href": "#how-it-works" },
-              { "label": "Cobertura en California", "href": "#service-area" }
+              { "label": "Cobertura en California", "href": "#start" }
             ]
           },
           {
@@ -220,7 +220,7 @@
           "links": [
             { "label": "Cómo funciona", "href": "#how-it-works" },
             { "label": "Preguntas frecuentes", "href": "/faq" },
-            { "label": "Cobertura en California", "href": "#service-area" },
+            { "label": "Cobertura en California", "href": "#start" },
             { "label": "Paquete gratis (#260000)", "href": "/store/260000" },
             { "label": "Mesa de estimación", "href": "tel:+19162497668" },
             { "label": "Correo de soporte", "href": "mailto:support@planpanther.pro" }

@@ -3,8 +3,11 @@ import {
   ChevronDownIcon,
   FileTextIcon,
   GlobeIcon,
+  LayersIcon,
+  MapPinIcon,
   MonitorIcon,
   MoonIcon,
+  PhoneIcon,
   RadarIcon,
   SearchIcon,
   SunIcon,
@@ -14,6 +17,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme, type ThemePreference } from '../context/ThemeContext';
 import { openCookieSettings } from '../lib/consent';
 import { BRAND } from '../config/brand';
+import type { ServiceHub } from '../data/planpantherData';
 
 interface FinalCtaFooterProps {
   onBrowseProjects: () => void;
@@ -22,14 +26,30 @@ interface FinalCtaFooterProps {
   onViewPricing: () => void;
 }
 
+const CA_MAP_COORDS: Record<string, { x: number; y: number }> = {
+  Sacramento: { x: 38.28, y: 22.32 },
+  'San Francisco': { x: 31.07, y: 32.4 },
+  Oakland: { x: 32.27, y: 31.97 },
+  'Tri-Valley': { x: 36.14, y: 33.48 },
+  'San Jose': { x: 35.28, y: 37.77 },
+  Stockton: { x: 39.91, y: 30.04 },
+  Fresno: { x: 51.67, y: 45.06 },
+  'Los Angeles / OC': { x: 66.27, y: 79.83 },
+  'San Diego': { x: 72.19, y: 92.92 },
+};
+
 export function FinalCtaFooter({
   onBrowseProjects,
   onOpenFreeBid,
   onSaveSearch,
   onViewPricing,
 }: FinalCtaFooterProps) {
-  const { lang } = useLanguage();
+  const { lang, data } = useLanguage();
   const isEs = lang === 'es';
+  const hubs = data.serviceAreaSection.hubs as ServiceHub[];
+  const [selectedHubName, setSelectedHubName] = useState<string>('Tri-Valley');
+  const selectedHub = hubs.find((h) => h.name === selectedHubName) ?? hubs[0];
+  const activeCoords = CA_MAP_COORDS[selectedHub.name] ?? { x: 36.14, y: 33.48 };
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -74,6 +94,65 @@ export function FinalCtaFooter({
     };
   }, []);
 
+  const scheduleRows = isEs
+    ? [
+        { day: 'LUN', hours: '7:00 AM – 5:30 PM' },
+        { day: 'MAR', hours: '7:00 AM – 5:30 PM' },
+        { day: 'MIÉ', hours: '7:00 AM – 5:30 PM' },
+        { day: 'JUE', hours: '7:00 AM – 5:30 PM' },
+        { day: 'VIE', hours: '7:00 AM – 5:30 PM' },
+        { day: 'SÁB', hours: 'Tienda en línea 24/7' },
+        { day: 'DOM', hours: 'Tienda en línea 24/7' },
+      ]
+    : [
+        { day: 'MON', hours: '7:00 AM – 5:30 PM' },
+        { day: 'TUE', hours: '7:00 AM – 5:30 PM' },
+        { day: 'WED', hours: '7:00 AM – 5:30 PM' },
+        { day: 'THU', hours: '7:00 AM – 5:30 PM' },
+        { day: 'FRI', hours: '7:00 AM – 5:30 PM' },
+        { day: 'SAT', hours: 'Online Store 24/7' },
+        { day: 'SUN', hours: 'Online Store 24/7' },
+      ];
+
+  const socialItems = [
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+        </svg>
+      ),
+    },
+    {
+      label: 'X',
+      href: 'https://x.com',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-3.5">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Facebook',
+      href: 'https://www.facebook.com',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
+          <path d="M13.5 21v-7.8h2.62l.4-3.05H13.5V8.2c0-.88.25-1.48 1.52-1.48h1.63V4c-.28-.04-1.25-.12-2.38-.12-2.35 0-3.96 1.43-3.96 4.07v2.2H7.65v3.05h2.66V21h3.19Z" />
+        </svg>
+      ),
+    },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
+          <path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.77 2 12 2 12s0 3.23.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.23 22 12 22 12s0-3.23-.42-4.81ZM10 15.05V8.95L15.25 12 10 15.05Z" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
     <section
       ref={sectionRef}
@@ -83,97 +162,272 @@ export function FinalCtaFooter({
     >
       <div
         ref={stageRef}
-        className="start-reveal-stage mx-auto w-full max-w-[1440px] min-h-[460px] sm:min-h-[530px] lg:min-h-[580px] flex flex-col items-center justify-between text-center px-6 sm:px-12 pt-14 sm:pt-20 lg:pt-24 pb-0 text-white overflow-hidden"
+        className="start-reveal-stage mx-auto w-full max-w-[1440px] px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 text-[#F5F7FA] overflow-hidden"
       >
-        <div className="start-reveal-copy mx-auto flex w-full max-w-3xl flex-col items-center">
-          <h2
-            id="start-heading"
-            className="text-[2.1rem] sm:text-[3.1rem] lg:text-[3.75rem] font-bold tracking-[-0.035em] leading-[1.06] text-white text-balance"
-          >
-            {isEs ? (
-              <>
-                Cotiza más obras de
-                <br />
-                recubrimientos en CA
-              </>
-            ) : (
-              <>
-                Bid more California
-                <br />
-                coatings jobs faster
-              </>
-            )}
-          </h2>
+        <div className="start-reveal-copy">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,0.96fr)_minmax(0,1.62fr)] gap-10 lg:gap-12 items-start">
+            {/* Column 1: Coverage Area, Phone & V1 Trade Scope */}
+            <div className="flex flex-col gap-9">
+              {/* Coverage Area */}
+              <div className="flex items-start gap-4">
+                <MapPinIcon
+                  className="size-6 shrink-0 text-[#4BAEED] mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h2
+                    id="start-heading"
+                    className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-white"
+                  >
+                    {isEs ? 'Cobertura California' : 'Coverage Area'}
+                  </h2>
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#CBD5E1]">
+                    {isEs
+                      ? 'Todo el estado de California (V1)'
+                      : 'Statewide California (V1 Launch)'}
+                  </p>
+                  <p className="mt-1 inline-block text-[14.5px] text-white border-b border-dashed border-white/35 pb-0.5">
+                    NorCal · Central Valley · SoCal
+                  </p>
+                  <p className="mt-2 text-[13px] text-[#94A3B8]">
+                    {isEs
+                      ? 'Radio mínimo de búsqueda guardada: 75+ millas'
+                      : 'Min 75-mile saved-search alert radius'}
+                  </p>
+                </div>
+              </div>
 
-          <p className="mt-4 sm:mt-5 max-w-xl text-[15.5px] sm:text-[18px] font-medium leading-relaxed text-white/90 text-pretty">
-            {isEs
-              ? 'Explora leads gratis en California. Desbloquea paquetes medidos solo cuando cotices.'
-              : 'Start with free California floor-coatings leads. Unlock measured packages only when you bid.'}
-          </p>
+              {/* Phone */}
+              <div className="flex items-start gap-4">
+                <PhoneIcon
+                  className="size-5 shrink-0 text-[#4BAEED] mt-1"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-white">
+                    {isEs ? 'Teléfono' : 'Phone'}
+                  </h3>
+                  <a
+                    href={BRAND.phoneHref}
+                    className="mt-2.5 inline-block text-[15px] font-medium text-white tabular-nums border-b border-dashed border-white/35 pb-0.5 transition-colors hover:text-[#4BAEED] hover:border-[#4BAEED]"
+                  >
+                    {BRAND.phoneDisplay}
+                  </a>
+                </div>
+              </div>
 
-          <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onBrowseProjects}
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#0B121A] shadow-[0_2px_10px_rgba(7,16,26,0.14)] transition-all duration-150 hover:bg-[#F1F6FA] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer whitespace-nowrap"
-            >
-              <SearchIcon className="size-4 text-[#0068AA]" aria-hidden="true" />
-              <span>{isEs ? 'Explorar Tienda CA' : 'Browse CA Store'}</span>
-            </button>
+              {/* V1 Trade Scope */}
+              <div className="flex items-start gap-4">
+                <LayersIcon
+                  className="size-5 shrink-0 text-[#4BAEED] mt-1"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-white">
+                    {isEs ? 'Alcance V1 de Pisos' : 'V1 Floor-Coatings Scope'}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#CBD5E1]">
+                    {isEs
+                      ? 'Epóxico, Cemento Uretano, Concreto Pulido y Sellado'
+                      : 'Epoxy, Urethane Cement, Polished & Sealed Concrete'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onBrowseProjects}
+                    className="mt-1 inline-block text-[14px] font-mono text-white border-b border-dashed border-white/35 pb-0.5 transition-colors hover:text-[#4BAEED] hover:border-[#4BAEED] cursor-pointer"
+                  >
+                    EPX · UC · PC · SC (CSI 03 / 09)
+                  </button>
+                </div>
+              </div>
+            </div>
 
-            <button
-              type="button"
-              onClick={onOpenFreeBid}
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#0B121A] shadow-[0_2px_10px_rgba(7,16,26,0.14)] transition-all duration-150 hover:bg-[#F1F6FA] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer whitespace-nowrap"
-            >
-              <FileTextIcon className="size-4 text-[#0068AA]" aria-hidden="true" />
-              <span>{isEs ? 'Ver Licitación Gratis #260000' : 'Open Free Bid #260000'}</span>
-            </button>
+            {/* Column 2: Standard Desk Hours (PT) & Follow Us */}
+            <div className="flex flex-col gap-9">
+              <div className="flex items-start gap-4">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="size-6 shrink-0 text-[#4BAEED] mt-0.5"
+                >
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm.75 4.5a.75.75 0 0 0-1.5 0V12c0 .27.145.52.38.653l3.25 1.85a.75.75 0 1 0 .74-1.306l-2.87-1.633V6.75Z"
+                  />
+                </svg>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-white">
+                    {isEs ? 'Horario de Soporte (PT)' : 'Standard Hours (PT)'}
+                  </h3>
+                  <dl className="mt-4 divide-y divide-white/10 text-[13.5px] tabular-nums">
+                    {scheduleRows.map((row) => (
+                      <div
+                        key={row.day}
+                        className="flex items-center justify-between gap-4 py-2"
+                      >
+                        <dt className="font-semibold tracking-[0.04em] text-white">
+                          {row.day}
+                        </dt>
+                        <dd className="text-[#CBD5E1] text-right">{row.hours}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-2.5 text-[12.5px] text-[#94A3B8]">
+                    {isEs
+                      ? 'Resumen semanal enviado cada lunes a las 7:00 AM PT.'
+                      : 'Weekly California bid alerts send Mondays at 7:00 AM PT.'}
+                  </p>
+                </div>
+              </div>
 
-            <button
-              type="button"
-              onClick={onSaveSearch}
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#0B121A] shadow-[0_2px_10px_rgba(7,16,26,0.14)] transition-all duration-150 hover:bg-[#F1F6FA] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer whitespace-nowrap"
-            >
-              <RadarIcon className="size-4 text-[#0068AA]" aria-hidden="true" />
-              <span>{isEs ? 'Alertas 75+ Millas' : 'Save 75+ mi Alerts'}</span>
-            </button>
+              <div className="flex items-start gap-4">
+                <GlobeIcon
+                  className="size-6 shrink-0 text-[#4BAEED] mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] leading-tight text-white">
+                    {isEs ? 'Síguenos' : 'Follow Us'}
+                  </h3>
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {socialItems.map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${BRAND.name} on ${social.label}`}
+                        className="inline-flex size-9 items-center justify-center rounded-md bg-[#0071B6] text-white transition-colors hover:bg-[#4BAEED] hover:text-[#06090E]"
+                      >
+                        {social.icon}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Column 3: Real California Map With Bold 75+ Mile Radius Ring (No Arrow Lines) */}
+            <div className="md:col-span-2 lg:col-span-1">
+              <div className="overflow-hidden rounded-md bg-[#98D2F2] border border-white/15">
+                <div className="relative aspect-[1165/932] w-full overflow-hidden">
+                  <img
+                    src="/assets/marketplace/california-map.jpg"
+                    alt={
+                      isEs
+                        ? 'Mapa de cobertura estatal en California mostrando el radio de búsqueda de 75+ millas'
+                        : 'Statewide California coverage map showing the 75+ mile saved-search radius'
+                    }
+                    width={1165}
+                    height={932}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-full w-full object-cover select-none"
+                  />
+
+                  {/* Bold Blue 75+ Mile Radius Circle + Center Emblem (No Arrow Lines) */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      left: `${activeCoords.x}%`,
+                      top: `${activeCoords.y}%`,
+                    }}
+                    className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[31%] aspect-square rounded-full border-[5px] sm:border-[6px] border-[#2B4EA2] bg-[#2B4EA2]/[0.07] transition-[left,top] duration-300 ease-out flex items-center justify-center"
+                  >
+                    <span className="inline-flex size-7 sm:size-8 items-center justify-center rounded-full bg-[#2B4EA2] ring-2 ring-white shadow-md">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="size-4 text-white"
+                      >
+                        <path d="M12 4.5 19.5 12 12 19.5 4.5 12 12 4.5Z" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  {/* Subtle Map Attribution */}
+                  <div className="pointer-events-none absolute right-2 bottom-2 rounded bg-white/88 px-2 py-0.5 text-[10px] font-medium text-slate-700 shadow-xs">
+                    {selectedHub.name} · 75+ mi · Map data © Esri
+                  </div>
+                </div>
+
+                {/* Compact Interactive Hub Strip Beneath Map */}
+                <div className="border-t border-slate-200 bg-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    className="flex flex-wrap items-center gap-1.5"
+                    role="group"
+                    aria-label={isEs ? 'Centros activos en California' : 'Active California hubs'}
+                  >
+                    {hubs.map((hub) => {
+                      const active = hub.name === selectedHub.name;
+                      return (
+                        <button
+                          key={hub.name}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSelectedHubName(hub.name)}
+                          className={`min-h-11 sm:min-h-8 rounded-md px-3 sm:px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#2B4EA2] text-white font-semibold'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {hub.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span
+                    className="font-mono text-[11px] font-semibold text-[#2B4EA2] tabular-nums"
+                    aria-live="polite"
+                  >
+                    {selectedHub.distance}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[13.5px] font-medium text-white/85">
+          {/* Clean Bottom Quick-Action Strip Inside the Expanding Stage */}
+          <div className="mt-10 pt-7 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onBrowseProjects}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#0071B6] px-4.5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#005e99] cursor-pointer whitespace-nowrap"
+              >
+                <SearchIcon className="size-4" aria-hidden="true" />
+                <span>{isEs ? 'Explorar Tienda CA' : 'Browse CA Store'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenFreeBid}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4.5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-white/12 cursor-pointer whitespace-nowrap"
+              >
+                <FileTextIcon className="size-4 text-[#4BAEED]" aria-hidden="true" />
+                <span>{isEs ? 'Ver Licitación Gratis #260000' : 'Open Free Bid #260000'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onSaveSearch}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4.5 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-white/12 cursor-pointer whitespace-nowrap"
+              >
+                <RadarIcon className="size-4 text-[#4BAEED]" aria-hidden="true" />
+                <span>{isEs ? 'Alertas 75+ Millas' : 'Save 75+ mi Alerts'}</span>
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={onViewPricing}
-              className="underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+              className="text-[13.5px] font-medium text-[#CBD5E1] underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-[#4BAEED] cursor-pointer"
             >
               {isEs ? 'Comparar planes de créditos' : 'Compare credit plans'}
             </button>
-            <span aria-hidden="true" className="text-white/45">
-              /
-            </span>
-            <a
-              href={BRAND.phoneHref}
-              className="tabular-nums underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {isEs ? 'Mesa de soporte:' : 'Support desk:'} {BRAND.phoneDisplay}
-            </a>
           </div>
-        </div>
-
-        {/* Minimal Official PlanPanther Silhouette Peeking From Bottom Edge */}
-        <div
-          aria-hidden="true"
-          className="start-reveal-mark mt-10 sm:mt-12 flex items-end justify-center pointer-events-none select-none"
-        >
-          <img
-            src="/apple-touch-icon.png"
-            alt=""
-            width={180}
-            height={180}
-            loading="lazy"
-            decoding="async"
-            className="h-[88px] sm:h-[112px] lg:h-[126px] w-auto object-contain object-bottom brightness-0 invert opacity-95 -mb-2 sm:-mb-3"
-          />
         </div>
       </div>
     </section>

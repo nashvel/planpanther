@@ -15,10 +15,9 @@ const LANDING_SECTIONS: SectionEntry[] = [
   { id: 'deliverables', index: '04', en: 'What you unlock', es: 'Lo que desbloqueas' },
   { id: 'how-it-works', index: '05', en: 'How it works', es: 'Cómo funciona' },
   { id: 'services', index: '06', en: 'Services & scope', es: 'Servicios' },
-  { id: 'service-area', index: '07', en: 'CA coverage', es: 'Cobertura CA' },
-  { id: 'faq', index: '08', en: 'FAQ', es: 'Dudas' },
-  { id: 'testimonials', index: '09', en: 'Feedback', es: 'Opiniones' },
-  { id: 'start', index: '10', en: 'Saved search', es: 'Alertas' },
+  { id: 'faq', index: '07', en: 'FAQ', es: 'Dudas' },
+  { id: 'testimonials', index: '08', en: 'Feedback', es: 'Opiniones' },
+  { id: 'start', index: '09', en: 'Coverage & hours', es: 'Cobertura' },
 ];
 
 export function LandingSectionRail() {

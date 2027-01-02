@@ -146,7 +146,7 @@
             "links": [
               { "label": "FAQ", "href": "/faq" },
               { "label": "How it works", "href": "#how-it-works" },
-              { "label": "California coverage", "href": "#service-area" }
+              { "label": "California coverage", "href": "#start" }
             ]
           },
           {
@@ -220,7 +220,7 @@
           "links": [
             { "label": "How it works", "href": "#how-it-works" },
             { "label": "Common questions", "href": "/faq" },
-            { "label": "California coverage", "href": "#service-area" },
+            { "label": "California coverage", "href": "#start" },
             { "label": "Sample package (#260000)", "href": "/store/260000" },
             { "label": "Estimator desk", "href": "tel:+19162497668" },
             { "label": "Support email", "href": "mailto:support@planpanther.pro" }
